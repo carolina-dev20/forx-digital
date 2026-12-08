@@ -3,6 +3,7 @@ import { Inter_Tight } from "next/font/google";
 import { notFound } from "next/navigation";
 
 import CookieConsent from "@/app/components/CookieConsent";
+import CTATracker from "@/app/components/CTATracker";
 import LangProvider from "@/app/components/LangProvider";
 import "@/app/globals.css";
 import { hasLocale, htmlLang, locales, ogLocale, type Dict } from "@/app/i18n";
@@ -112,7 +113,19 @@ export default async function RootLayout({
       <body className="min-h-full flex flex-col">
         <LangProvider lang={lang}>
           {children}
+          {/*
+            MEDIÇÃO (GA4 + Pixel da Meta)
+            - Os scripts só carregam depois que o visitante aceita os cookies (LGPD),
+              por isso ficam dentro do CookieConsent, com strategy "lazyOnload"
+              (não atrasam o carregamento da página).
+            - GA4: ID atual em CookieConsent.tsx → <GoogleAnalytics gaId="G-XXXXXXXXXX" />
+            - Pixel da Meta: descomente o bloco "PIXEL DA META" em CookieConsent.tsx
+              e troque SEU_PIXEL_ID pelo ID do Pixel.
+            - Cliques no WhatsApp: CTATracker envia "click_whatsapp" (GA4) e
+              "ClickWhatsApp" (Meta) com a origem do botão (atributo data-cta).
+          */}
           <CookieConsent />
+          <CTATracker />
         </LangProvider>
       </body>
     </html>

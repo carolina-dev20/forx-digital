@@ -190,22 +190,23 @@ const SERVICE_TEXT: Dict<ServiceText[]> = {
 type Step = { number: string; title: string; description: string };
 
 const TEXT: Dict<{
-  hero: { title: [string, string, string]; description: string; primary: string; primaryMsg: string; secondary: string; secondaryMsg: string };
+  hero: { title: [string, string, string]; description: string; note: string; primary: string; primaryMsg: string; secondary: string; secondaryMsg: string };
   services: { label: string; title: [string, string] };
   process: { label: string; title: string; lead: string; steps: Step[] };
   faq: { label: string; title: string; lead: string };
-  contact: { label: string; title: string; lead: string; area: string; whatsapp: string };
-  footer: { text: string; tagline: string; nav: string; contact: string; links: [string, string][]; sites: string; quote: string; rights: string; privacy: string; design: string; instagram: string };
+  contact: { label: string; title: string; lead: string; area: string; whatsapp: string; whatsappMsg: string };
+  footer: { whatsappMsg: string; text: string; tagline: string; nav: string; contact: string; links: [string, string][]; sites: string; quote: string; rights: string; privacy: string; design: string; instagram: string };
 }> = {
   pt: {
     hero: {
       title: ["Mais clientes.", " Agenda cheia.", " Zero bagunça."],
       description:
-        "Site, Google, anúncios e agenda online com lembretes no WhatsApp, tudo num plano mensal só. Você atende, a FORX traz os clientes e organiza o resto.",
+        "Site, Google Meu Negócio, anúncios e agenda online com lembretes no WhatsApp — tudo em um plano mensal.",
+      note: "Para negócios locais de qualquer segmento, com atendimento direto e próximo.",
       primary: "Quero mais clientes",
-      primaryMsg: "Olá! Conheci a FORX Digital pelo site e quero mais clientes para o meu negócio.",
+      primaryMsg: "Oi! Vim pelo site e quero mais clientes para o meu negócio.",
       secondary: "Solicitar um diagnóstico gratuito",
-      secondaryMsg: "Olá! Vi o site da FORX Digital e quero solicitar um diagnóstico gratuito para o meu negócio.",
+      secondaryMsg: "Oi! Vim pelo site e quero meu diagnóstico gratuito.",
     },
     services: { label: "O que fazemos", title: ["Soluções que conectam", "gestão, tecnologia e marketing."] },
     process: {
@@ -230,8 +231,10 @@ const TEXT: Dict<{
       lead: "Conte um pouco sobre sua empresa e o que você precisa melhorar. Vamos conversar sobre as possibilidades.",
       area: "Atendimento 100% online, para empresas de qualquer lugar",
       whatsapp: "Conversar pelo WhatsApp",
+      whatsappMsg: "Oi! Vim pelo site e quero conversar sobre o meu negócio.",
     },
     footer: {
+      whatsappMsg: "Oi! Vim pelo site e quero falar com a FORX.",
       text: "Tecnologia e soluções estratégicas que conectam gestão, automação, software e marketing digital.",
       tagline: "FORX Digital — Tecnologia, gestão e crescimento.",
       nav: "NAVEGAÇÃO",
@@ -249,11 +252,12 @@ const TEXT: Dict<{
     hero: {
       title: ["More customers.", " A full schedule.", " Zero mess."],
       description:
-        "Website, Google, ads and online booking with WhatsApp reminders, all in one monthly plan. You serve your customers; FORX brings them in and organizes the rest.",
+        "Website, Google Business Profile, ads and online booking with WhatsApp reminders — all in one monthly plan.",
+      note: "For local businesses in any field, with direct, personal service.",
       primary: "I want more customers",
-      primaryMsg: "Hi! I found FORX Digital through the website and I want more customers for my business.",
+      primaryMsg: "Hi! I came from the website and I want more customers for my business.",
       secondary: "Request a free assessment",
-      secondaryMsg: "Hi! I saw the FORX Digital website and I would like a free assessment for my business.",
+      secondaryMsg: "Hi! I came from the website and I want my free assessment.",
     },
     services: { label: "What we do", title: ["Solutions that connect", "management, technology and marketing."] },
     process: {
@@ -278,8 +282,10 @@ const TEXT: Dict<{
       lead: "Tell us a little about your company and what you need to improve. Let's talk about the possibilities.",
       area: "100% online service, for businesses anywhere",
       whatsapp: "Chat on WhatsApp",
+      whatsappMsg: "Hi! I came from the website and I want to talk about my business.",
     },
     footer: {
+      whatsappMsg: "Hi! I came from the website and I want to talk to FORX.",
       text: "Technology and strategic solutions that connect management, automation, software and digital marketing.",
       tagline: "FORX Digital — Technology, management and growth.",
       nav: "NAVIGATION",
@@ -297,11 +303,12 @@ const TEXT: Dict<{
     hero: {
       title: ["Más clientes.", " Agenda llena.", " Cero desorden."],
       description:
-        "Sitio web, Google, anuncios y agenda online con recordatorios por WhatsApp, todo en un solo plan mensual. Tú atiendes; FORX trae los clientes y organiza el resto.",
+        "Sitio web, Perfil de Empresa en Google, anuncios y agenda online con recordatorios por WhatsApp — todo en un plan mensual.",
+      note: "Para negocios locales de cualquier rubro, con atención directa y cercana.",
       primary: "Quiero más clientes",
-      primaryMsg: "¡Hola! Conocí FORX Digital por el sitio web y quiero más clientes para mi negocio.",
+      primaryMsg: "¡Hola! Vengo del sitio web y quiero más clientes para mi negocio.",
       secondary: "Solicitar un diagnóstico gratuito",
-      secondaryMsg: "¡Hola! Vi el sitio de FORX Digital y quiero solicitar un diagnóstico gratuito para mi negocio.",
+      secondaryMsg: "¡Hola! Vengo del sitio web y quiero mi diagnóstico gratuito.",
     },
     services: { label: "Lo que hacemos", title: ["Soluciones que conectan", "gestión, tecnología y marketing."] },
     process: {
@@ -326,8 +333,10 @@ const TEXT: Dict<{
       lead: "Cuéntanos un poco sobre tu empresa y lo que necesitas mejorar. Hablemos de las posibilidades.",
       area: "Atención 100% online, para empresas de cualquier lugar",
       whatsapp: "Hablar por WhatsApp",
+      whatsappMsg: "¡Hola! Vengo del sitio web y quiero hablar sobre mi negocio.",
     },
     footer: {
+      whatsappMsg: "¡Hola! Vengo del sitio web y quiero hablar con FORX.",
       text: "Tecnología y soluciones estratégicas que conectan gestión, automatización, software y marketing digital.",
       tagline: "FORX Digital — Tecnología, gestión y crecimiento.",
       nav: "NAVEGACIÓN",
@@ -355,7 +364,6 @@ export default function HomeContent() {
   const href = useHref();
   const t = TEXT[lang];
   const faqs = homeFaqs[lang];
-  const whatsappLink = whatsappUrl();
 
   const services: ShowcaseService[] = serviceBase.map((base, index) => ({
     ...base,
@@ -378,15 +386,18 @@ export default function HomeContent() {
             { text: t.hero.title[2] },
           ]}
           description={t.hero.description}
+          note={t.hero.note}
           primary={{
             label: t.hero.primary,
             href: whatsappUrl(t.hero.primaryMsg),
             external: true,
+            cta: "hero",
           }}
           secondary={{
             label: t.hero.secondary,
             href: whatsappUrl(t.hero.secondaryMsg),
             external: true,
+            cta: "hero-diagnostico",
           }}
         />
 
@@ -463,7 +474,7 @@ export default function HomeContent() {
                 </div>
 
                 <div className={`${s.fade} mt-8`} data-fade style={d(0.2)}>
-                  <DotButton href={whatsappLink} large external>
+                  <DotButton href={whatsappUrl(t.contact.whatsappMsg)} large external cta="contato">
                     {t.contact.whatsapp}
                   </DotButton>
                 </div>
@@ -511,7 +522,12 @@ export default function HomeContent() {
                     <a href="#contato">{t.footer.quote}</a>
                   </li>
                   <li>
-                    <a href={whatsappLink} target="_blank" rel="noopener noreferrer">
+                    <a
+                      href={whatsappUrl(t.footer.whatsappMsg)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-cta="rodape"
+                    >
                       WhatsApp ↗
                     </a>
                   </li>

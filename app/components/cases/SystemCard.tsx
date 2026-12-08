@@ -145,6 +145,7 @@ export default function SystemCard({ index }: { index?: number }) {
             <DotButton
               external
               href={whatsappLink(t.ctaMsg)}
+              cta="case-sistema"
             >
               {t.cta}
             </DotButton>

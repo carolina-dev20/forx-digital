@@ -362,6 +362,7 @@ export default function CaseCard({ item, index }: { item: Case; index: number })
             <DotButton
               external
               href={whatsappLink(t.ctaMsg(item.cliente))}
+              cta="case"
             >
               {t.cta}
             </DotButton>

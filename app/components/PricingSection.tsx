@@ -20,6 +20,8 @@ type Plan = {
   price?: string;
   description: string;
   featured?: boolean;
+  /** Identificador sem acento, usado na medição (data-cta="plano-<slug>"). */
+  slug: string;
 };
 
 type ComparisonRow = {
@@ -31,11 +33,11 @@ type ComparisonRow = {
 
 /** Partes fixas dos planos (preço e destaque); textos em PLAN_TEXT. */
 const planBase: Omit<Plan, "name" | "description">[] = [
-  { id: "Básico", price: "195" },
-  { id: "Essencial", price: "397" },
-  { id: "Growth", price: "797", featured: true },
-  { id: "Premium", price: "1.197" },
-  { id: "Enterprise" },
+  { id: "Básico", slug: "basico", price: "195" },
+  { id: "Essencial", slug: "essencial", price: "397" },
+  { id: "Growth", slug: "growth", price: "797", featured: true },
+  { id: "Premium", slug: "premium", price: "1.197" },
+  { id: "Enterprise", slug: "enterprise" },
 ];
 
 const PLAN_NAMES: Dict<Record<string, string>> = {
@@ -132,8 +134,8 @@ const UI: Dict<{
   talk: string;
 }> = {
   pt: {
-    planMsg: (plan) => `Olá! Tenho interesse no plano ${plan} da FORX Digital. Gostaria de receber mais informações.`,
-    generalMsg: "Olá! Estou vendo os planos da FORX Digital e gostaria de ajuda para escolher o ideal.",
+    planMsg: (plan) => `Oi! Vim pelo site e quero saber sobre o plano ${plan}.`,
+    generalMsg: "Oi! Vim pelo site e quero ajuda para escolher meu plano.",
     included: "Incluso",
     notIncluded: "Não incluso",
     onRequest: "Sob proposta",
@@ -154,8 +156,8 @@ const UI: Dict<{
     talk: "Converse com a FORX",
   },
   en: {
-    planMsg: (plan) => `Hi! I am interested in FORX Digital's ${plan} plan. I would like to receive more information.`,
-    generalMsg: "Hi! I am looking at FORX Digital's plans and would like help choosing the right one.",
+    planMsg: (plan) => `Hi! I came from the website and I want to know about the ${plan} plan.`,
+    generalMsg: "Hi! I came from the website and I want help choosing my plan.",
     included: "Included",
     notIncluded: "Not included",
     onRequest: "Custom quote",
@@ -176,8 +178,8 @@ const UI: Dict<{
     talk: "Talk to FORX",
   },
   es: {
-    planMsg: (plan) => `¡Hola! Me interesa el plan ${plan} de FORX Digital. Me gustaría recibir más información.`,
-    generalMsg: "¡Hola! Estoy viendo los planes de FORX Digital y me gustaría ayuda para elegir el ideal.",
+    planMsg: (plan) => `¡Hola! Vengo del sitio web y quiero saber sobre el plan ${plan}.`,
+    generalMsg: "¡Hola! Vengo del sitio web y quiero ayuda para elegir mi plan.",
     included: "Incluido",
     notIncluded: "No incluido",
     onRequest: "Bajo propuesta",
@@ -267,6 +269,7 @@ function PlanButton({ plan, label }: { plan: Plan; label: string }) {
       href={whatsappUrl(t.planMsg(plan.name))}
       target="_blank"
       rel="noopener noreferrer"
+      data-cta={`plano-${plan.slug}`}
       className={`flex min-h-10 w-full items-center justify-center gap-1.5 rounded-full px-2 text-center text-xs font-medium transition-all duration-300 sm:px-3 sm:text-[13px] ${
         plan.featured
           ? "bg-[#59168b] text-white hover:bg-[#6e11b0] hover:shadow-[0_8px_22px_rgba(89,22,139,0.35)]"
@@ -449,6 +452,7 @@ export default function PricingSection() {
             href={whatsappUrl(t.generalMsg)}
             target="_blank"
             rel="noopener noreferrer"
+            data-cta="planos-ajuda"
             className="mt-5 inline-flex items-center gap-3 rounded-full bg-[#59168b] px-7 py-3.5 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-[#6e11b0] hover:shadow-[0_0_30px_rgba(89,22,139,0.3)]"
           >
             {t.talk}

@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 
 import { whatsappUrl, type Dict } from "../i18n";
+import { trackCTA } from "../tracking";
 import { useT } from "./LangProvider";
 
 type FormData = {
@@ -258,6 +259,7 @@ export default function ContactForm() {
     const url = whatsappUrl(texto);
 
     // Abre o WhatsApp com os dados preenchidos
+    trackCTA("formulario-contato");
     window.open(
       url,
       "_blank",

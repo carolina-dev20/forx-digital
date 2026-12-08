@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { CheckCircle2, X, type LucideIcon } from "lucide-react";
 
@@ -20,7 +21,7 @@ import {
 import s from "./scenes.module.css";
 import SmallFooter from "./SmallFooter";
 import { useHref, useT } from "../LangProvider";
-import { whatsappUrl as waUrl } from "../../i18n";
+import { stripLocale, whatsappUrl as waUrl } from "../../i18n";
 
 /** Textos padrão (quando a página não define os próprios). */
 const DEFAULTS = {
@@ -135,6 +136,8 @@ export default function ServicePage({
   const href = useHref();
 
   const whatsappUrl = waUrl(content.cta.whatsappMessage);
+  // Origem para a medição a partir do endereço: "/en/gestao/crm" → "gestao-crm".
+  const pageCta = stripLocale(usePathname() ?? "/").replace(/^\/|\/$/g, "").replace(/\//g, "-") || "servico";
 
   const benefitsId = ui.benefitsId ?? "por-que";
   const side = comparison ? content.comparison.with : content.comparison.without;
@@ -176,7 +179,7 @@ export default function ServicePage({
           items: content.benefits,
           icon: content.icon,
         }}
-        navCta={{ label: t.talk, href: whatsappUrl, external: true }}
+        navCta={{ label: t.talk, href: whatsappUrl, external: true, cta: `${pageCta}-flutuante` }}
       />
 
       <div ref={rootRef}>
@@ -322,6 +325,7 @@ export default function ServicePage({
             label: ui.ctaButton ?? t.talk,
             href: whatsappUrl,
             external: true,
+            cta: `${pageCta}-final`,
           }}
         />
 

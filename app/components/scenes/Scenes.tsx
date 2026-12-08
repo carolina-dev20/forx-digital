@@ -262,6 +262,7 @@ export function DotButton({
   className = "",
   style,
   external = false,
+  cta,
 }: {
   href: string;
   children: ReactNode;
@@ -269,6 +270,8 @@ export function DotButton({
   className?: string;
   style?: CSSProperties;
   external?: boolean;
+  /** Origem do clique para a medição (data-cta). Use em todo botão de WhatsApp. */
+  cta?: string;
 }) {
   const localize = useHref();
   return (
@@ -276,6 +279,7 @@ export function DotButton({
       href={localize(href)}
       className={`${s.btn} ${large ? s.lg : ""} ${className}`}
       style={style}
+      data-cta={cta}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
     >
       {children}
@@ -301,9 +305,12 @@ export type ScenesProps = {
   /** Título principal, já dividido (use { hl: true } no trecho em destaque). */
   heroTitle: Segment[];
   description: string;
-  primary?: { label: string; href: string; external?: boolean };
+  /** Linha curta abaixo da descrição (opcional), ex.: para quem é o serviço. */
+  note?: string;
+  /** cta: origem do clique para a medição (data-cta). */
+  primary?: { label: string; href: string; external?: boolean; cta?: string };
   /** icon "down": seta para baixo (rolar a página); padrão: cursor. */
-  secondary?: { label: string; href: string; icon?: "pointer" | "down"; external?: boolean };
+  secondary?: { label: string; href: string; icon?: "pointer" | "down"; external?: boolean; cta?: string };
   /** Painel ilustrado à direita do topo (opcional). */
   mock?: { url: string; label: string; title: string; button: string };
   badge?: string;
@@ -324,13 +331,14 @@ export type ScenesProps = {
     noCore?: boolean;
   };
   /** Botão flutuante que aparece durante a frase. */
-  navCta?: { label: string; href: string; external?: boolean };
+  navCta?: { label: string; href: string; external?: boolean; cta?: string };
 };
 
 export default function Scenes({
   eyebrow,
   heroTitle,
   description,
+  note,
   primary,
   secondary,
   mock,
@@ -538,7 +546,7 @@ export default function Scenes({
       {/* BOTÃO FLUTUANTE: ponto → círculo → pílula */}
       {navCta && statement && (
         <div ref={navRef} className={s.navcta}>
-          <DotButton href={navCta.href} external={navCta.external}>
+          <DotButton href={navCta.href} external={navCta.external} cta={navCta.cta}>
             <span className={s.lbl}>{navCta.label}</span>
           </DotButton>
         </div>
@@ -565,10 +573,19 @@ export default function Scenes({
             {description}
           </p>
 
+          {note && (
+            <p
+              className={`${s.fu} mt-3 text-sm font-medium text-[#c9b6ff] sm:text-[15px]`}
+              style={d(1.2)}
+            >
+              {note}
+            </p>
+          )}
+
           {(primary || secondary) && (
             <div className={`${s.actions} ${s.fu}`} style={d(1.3)}>
               {primary && (
-                <DotButton href={primary.href} large external={primary.external}>
+                <DotButton href={primary.href} large external={primary.external} cta={primary.cta}>
                   {primary.label}
                 </DotButton>
               )}
@@ -577,6 +594,7 @@ export default function Scenes({
                 <a
                   href={localize(secondary.href)}
                   className={s.secondary}
+                  data-cta={secondary.cta}
                   {...(secondary.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                   onClick={
                     secondary.icon === "down"

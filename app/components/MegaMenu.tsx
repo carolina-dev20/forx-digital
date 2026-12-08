@@ -44,7 +44,7 @@ const UI: Dict<{
   see: (label: string) => string;
 }> = {
   pt: {
-    whatsapp: "Olá! Vim pela página da FORX Digital e gostaria de iniciar um projeto.",
+    whatsapp: "Oi! Vim pelo site e quero iniciar um projeto com a FORX.",
     nav: "Navegação principal",
     pricing: "Preços e Planos",
     login: "Entrar",
@@ -54,7 +54,7 @@ const UI: Dict<{
     see: (label) => `Ver ${label.toLowerCase()}`,
   },
   en: {
-    whatsapp: "Hi! I found the FORX Digital website and I would like to start a project.",
+    whatsapp: "Hi! I came from the website and I want to start a project with FORX.",
     nav: "Main navigation",
     pricing: "Pricing",
     login: "Log in",
@@ -64,7 +64,7 @@ const UI: Dict<{
     see: (label) => `See ${label.toLowerCase()}`,
   },
   es: {
-    whatsapp: "¡Hola! Vi el sitio de FORX Digital y me gustaría iniciar un proyecto.",
+    whatsapp: "¡Hola! Vengo del sitio web y quiero iniciar un proyecto con FORX.",
     nav: "Navegación principal",
     pricing: "Precios y Planes",
     login: "Entrar",
@@ -350,7 +350,7 @@ export default function MegaMenu() {
 
           <a
             href={platformLoginLink}
-            className="text-sm font-medium text-white/55 transition-colors duration-200 hover:text-white"
+            className="text-[13px] text-white/45 underline-offset-4 transition-colors duration-200 hover:text-white/80 hover:underline"
           >
             {t.login}
           </a>
@@ -359,7 +359,8 @@ export default function MegaMenu() {
             href={whatsappLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-3 text-sm font-medium transition-all hover:border-[#7942E8] hover:bg-[#7942E8]"
+            data-cta="header"
+            className="inline-flex items-center gap-2 rounded-full bg-[#7942E8] px-5 py-3 text-sm font-semibold text-white transition-all hover:bg-[#6934D4] hover:shadow-[0_0_24px_rgba(121,66,232,0.45)]"
           >
             {t.start}
             <ArrowUpRight size={16} />
@@ -558,29 +559,26 @@ export default function MegaMenu() {
                 className="border-b border-white/10 py-4 text-sm"
               />
 
-              {/* ENTRAR MOBILE */}
-              <a
-                href={platformLoginLink}
-                onClick={closeMenus}
-                className="flex items-center justify-between border-b border-white/10 py-5 text-lg text-white"
-              >
-                {t.login}
-                <ArrowUpRight
-                  size={18}
-                  className="text-[#B99AFF]"
-                />
-              </a>
-
               {/* CTA MOBILE - WHATSAPP */}
               <a
                 href={whatsappLink}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={closeMenus}
+                data-cta="header-mobile"
                 className="mt-7 flex items-center justify-center gap-2 rounded-full bg-[#7942E8] px-6 py-4 text-sm font-semibold text-white transition-all hover:bg-[#6934D4]"
               >
                 {t.start}
                 <ArrowUpRight size={17} />
+              </a>
+
+              {/* ENTRAR MOBILE: link de texto discreto */}
+              <a
+                href={platformLoginLink}
+                onClick={closeMenus}
+                className="mt-5 block text-center text-sm text-white/45 underline-offset-4 hover:text-white/80 hover:underline"
+              >
+                {t.login}
               </a>
             </div>
           </motion.div>

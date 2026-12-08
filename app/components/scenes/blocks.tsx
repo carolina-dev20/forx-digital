@@ -249,7 +249,8 @@ export function CtaGlow({
   label: string;
   title: Segment[];
   text: string;
-  button: { label: string; href: string; external?: boolean };
+  /** cta: origem do clique para a medição (data-cta). */
+  button: { label: string; href: string; external?: boolean; cta?: string };
 }) {
   return (
     <section className={`${s.scenes} ${s.cta}`} data-glow>
@@ -262,7 +263,7 @@ export function CtaGlow({
           {text}
         </p>
         <div className={s.fade} data-fade style={d(0.2)}>
-          <DotButton href={button.href} large external={button.external}>
+          <DotButton href={button.href} large external={button.external} cta={button.cta}>
             {button.label}
           </DotButton>
         </div>

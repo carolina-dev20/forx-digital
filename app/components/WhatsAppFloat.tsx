@@ -4,46 +4,34 @@
 import { motion, useReducedMotion } from "motion/react";
 
 import { useT } from "./LangProvider";
+import { whatsappUrl } from "../i18n";
 
 const TEXT = {
   pt: {
-    message: "Olá! Conheci a FORX Digital pelo site e gostaria de solicitar um orçamento.",
+    message: "Oi! Vim pelo site da FORX e quero conversar.",
     label: "Conversar com a FORX Digital pelo WhatsApp",
     tooltip: "Fale com a FORX",
   },
   en: {
-    message: "Hi! I found FORX Digital through the website and I would like to request a quote.",
+    message: "Hi! I came from the FORX website and I want to talk.",
     label: "Chat with FORX Digital on WhatsApp",
     tooltip: "Talk to FORX",
   },
   es: {
-    message: "¡Hola! Conocí FORX Digital por el sitio web y me gustaría solicitar un presupuesto.",
+    message: "¡Hola! Vengo del sitio de FORX y quiero conversar.",
     label: "Hablar con FORX Digital por WhatsApp",
     tooltip: "Habla con FORX",
   },
 };
 
-// WhatsApp oficial da FORX Digital
-const WHATSAPP_NUMBER = "5511994880312";
-
-type WhatsAppFloatProps = {
-  phone?: string;
-};
-
-export default function WhatsAppFloat({
-  phone = WHATSAPP_NUMBER,
-}: WhatsAppFloatProps) {
+export default function WhatsAppFloat() {
   const reduceMotion = useReducedMotion();
   const t = useT(TEXT);
-  const message = t.message;
-
-  const whatsappUrl = `https://wa.me/${phone}?text=${encodeURIComponent(
-    message
-  )}`;
 
   return (
     <motion.a
-      href={whatsappUrl}
+      href={whatsappUrl(t.message)}
+      data-cta="flutuante"
       target="_blank"
       rel="noopener noreferrer"
       aria-label={t.label}

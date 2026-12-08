@@ -134,9 +134,26 @@ export default function CookieConsent() {
 
   return (
     <>
+      {/* GA4: carregado só com consentimento. Para trocar a conta, altere o ID abaixo. */}
       {consent === "accepted" && (
         <GoogleAnalytics gaId="G-VZ6MLMPLTZ" />
       )}
+
+      {/*
+        PIXEL DA META: descomente, troque SEU_PIXEL_ID e importe Script de "next/script".
+        Carrega só com consentimento e em segundo plano (lazyOnload).
+
+      {consent === "accepted" && (
+        <Script id="meta-pixel" strategy="lazyOnload">
+          {`!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+          n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+          n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+          t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+          document,'script','https://connect.facebook.net/en_US/fbevents.js');
+          fbq('init','SEU_PIXEL_ID');fbq('track','PageView');`}
+        </Script>
+      )}
+      */}
 
       {consent === null && (
         <section

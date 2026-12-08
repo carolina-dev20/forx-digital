@@ -235,7 +235,7 @@ export default function CasesContent() {
           label={t.ctaLabel}
           title={twoLines(...t.ctaTitle)}
           text={t.ctaText}
-          button={{ label: t.ctaButton, href: whatsappLink(t.whatsapp), external: true }}
+          button={{ label: t.ctaButton, href: whatsappLink(t.whatsapp), external: true, cta: "cases-final" }}
         />
 
         <SmallFooter />
