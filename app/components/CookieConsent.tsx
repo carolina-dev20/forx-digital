@@ -1,15 +1,15 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
-import { GoogleAnalytics } from "@next/third-parties/google";
 
 import { useHref, useT } from "./LangProvider";
+import { CONSENT_KEY, updateGoogleConsent } from "../tracking";
 
 const TEXT = {
   pt: {
     region: "Preferências de cookies",
     title: "Sua privacidade importa.",
-    body: "Utilizamos cookies necessários para o funcionamento do site e, com sua permissão, cookies de análise para entender como você navega e melhorar nossos serviços.",
+    body: "Utilizamos cookies necessários para o funcionamento do site e, com sua permissão, cookies de análise e de publicidade para entender como você navega, medir nossos anúncios e melhorar nossos serviços.",
     policy: "Política de Privacidade",
     hide: "Ocultar preferências",
     customize: "Personalizar cookies",
@@ -19,13 +19,13 @@ const TEXT = {
     necessary: "Cookies necessários",
     necessaryText: "Essenciais para o funcionamento do site.",
     always: "Sempre ativos",
-    analytics: "Cookies de análise",
+    analytics: "Cookies de análise e publicidade",
     save: "Salvar preferências",
   },
   en: {
     region: "Cookie preferences",
     title: "Your privacy matters.",
-    body: "We use cookies that are necessary for the website to work and, with your permission, analytics cookies to understand how you browse and improve our services.",
+    body: "We use cookies that are necessary for the website to work and, with your permission, analytics and advertising cookies to understand how you browse, measure our ads and improve our services.",
     policy: "Privacy Policy",
     hide: "Hide preferences",
     customize: "Customize cookies",
@@ -35,13 +35,13 @@ const TEXT = {
     necessary: "Necessary cookies",
     necessaryText: "Essential for the website to work.",
     always: "Always on",
-    analytics: "Analytics cookies",
+    analytics: "Analytics and advertising cookies",
     save: "Save preferences",
   },
   es: {
     region: "Preferencias de cookies",
     title: "Tu privacidad importa.",
-    body: "Utilizamos cookies necesarias para el funcionamiento del sitio y, con tu permiso, cookies de análisis para entender cómo navegas y mejorar nuestros servicios.",
+    body: "Utilizamos cookies necesarias para el funcionamiento del sitio y, con tu permiso, cookies de análisis y de publicidad para entender cómo navegas, medir nuestros anuncios y mejorar nuestros servicios.",
     policy: "Política de Privacidad",
     hide: "Ocultar preferencias",
     customize: "Personalizar cookies",
@@ -51,14 +51,13 @@ const TEXT = {
     necessary: "Cookies necesarias",
     necessaryText: "Esenciales para el funcionamiento del sitio.",
     always: "Siempre activas",
-    analytics: "Cookies de análisis",
+    analytics: "Cookies de análisis y publicidad",
     save: "Guardar preferencias",
   },
 };
 
 type ConsentChoice = "accepted" | "rejected" | null;
 
-const CONSENT_KEY = "forx-cookie-consent";
 
 // A escolha fica no navegador (localStorage); estes ouvintes avisam o componente quando ela muda.
 const listeners = new Set<() => void>();
@@ -73,7 +72,7 @@ function subscribe(callback: () => void) {
 }
 
 /**
- * Apaga a escolha de cookies e os cookies do Google Analytics, e recarrega a página
+ * Apaga a escolha de cookies e os cookies do Google (Analytics e Ads), e recarrega a página
  * para o aviso aparecer de novo (usado em "Gerenciar cookies" na Política de Privacidade).
  */
 export function resetCookieConsent() {
@@ -86,14 +85,14 @@ export function resetCookieConsent() {
   const host = window.location.hostname.replace(/^www\./, "");
   for (const cookie of document.cookie.split(";")) {
     const name = cookie.split("=")[0].trim();
-    if (name.startsWith("_ga")) {
+    if (name.startsWith("_ga") || name.startsWith("_gcl")) {
       for (const domain of ["", `; domain=.${host}`, `; domain=${window.location.hostname}`]) {
         document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${domain}`;
       }
     }
   }
 
-  // Recarrega para descarregar o Google Analytics, se estava ativo.
+  // Recarrega para o Google voltar ao modo sem cookies até nova escolha.
   window.location.reload();
 }
 
@@ -122,6 +121,7 @@ export default function CookieConsent() {
       // Navegação privada ou armazenamento bloqueado: a escolha vale só para esta visita.
     }
     setSessionChoice(choice);
+    updateGoogleConsent(choice === "accepted");
     setAnalyticsEnabled(choice === "accepted");
     setShowPreferences(false);
     listeners.forEach((notify) => notify());
@@ -134,11 +134,6 @@ export default function CookieConsent() {
 
   return (
     <>
-      {/* GA4: carregado só com consentimento. Para trocar a conta, altere o ID abaixo. */}
-      {consent === "accepted" && (
-        <GoogleAnalytics gaId="G-VZ6MLMPLTZ" />
-      )}
-
       {/*
         PIXEL DA META: descomente, troque SEU_PIXEL_ID e importe Script de "next/script".
         Carrega só com consentimento e em segundo plano (lazyOnload).

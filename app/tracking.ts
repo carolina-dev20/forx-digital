@@ -4,18 +4,42 @@
  * Todo botão de WhatsApp tem data-cta="<origem>" (ex.: "hero", "header", "plano-growth").
  * O CTATracker (no layout) escuta os cliques nesses botões e chama trackCTA.
  *
- * GA4 (propriedade "Forx Digital", ID G-VZ6MLMPLTZ): carregado pelo CookieConsent
- * só depois que o visitante aceita os cookies. Sem consentimento, window.gtag não
- * existe: nada é enviado e o link abre normalmente.
+ * GA4 (propriedade "Forx Digital"): instalado no layout raiz (app/[lang]/layout.tsx)
+ * em todas as páginas, com o Modo de Consentimento do Google. Se o gtag não estiver
+ * carregado (ex.: bloqueador de anúncios), nada é enviado e o link abre normalmente.
  */
 
-type Gtag = (command: "event", name: string, params: Record<string, unknown>) => void;
+/** ID da propriedade GA4 "Forx Digital". */
+export const GA_ID = "G-VZ6MLMPLTZ";
+
+/** Onde fica salva a escolha do aviso de cookies ("accepted" | "rejected"). */
+export const CONSENT_KEY = "forx-cookie-consent";
+
+type Gtag = (command: "event" | "consent", name: string, params: Record<string, unknown>) => void;
 type Fbq = (command: "trackCustom", name: string, params: Record<string, string>) => void;
 
 declare global {
   interface Window {
     gtag?: Gtag;
     fbq?: Fbq;
+  }
+}
+
+/**
+ * Avisa o Google da escolha do visitante no aviso de cookies (Modo de Consentimento v2).
+ * Aceitou: o GA4 e o Google Ads podem gravar cookies. Recusou: só medições sem cookies.
+ */
+export function updateGoogleConsent(granted: boolean) {
+  const value = granted ? "granted" : "denied";
+  try {
+    window.gtag?.("consent", "update", {
+      analytics_storage: value,
+      ad_storage: value,
+      ad_user_data: value,
+      ad_personalization: value,
+    });
+  } catch {
+    // Sem gtag: nada a atualizar.
   }
 }
 

@@ -13,7 +13,7 @@ const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 function PolicyPt() {
   return (
     <>
-      <p className={s.legalUpdated}>Última atualização: 17 de novembro de 2026</p>
+      <p className={s.legalUpdated}>Última atualização: 8 de dezembro de 2026</p>
 
       <h2>1. Quem somos</h2>
       <p>
@@ -25,17 +25,30 @@ function PolicyPt() {
 
       <h2>2. Quais dados tratamos e por quê</h2>
 
-      <h3>Dados de navegação (Google Analytics)</h3>
+      <h3>Dados de navegação e de anúncios (Google Analytics e Google Ads)</h3>
       <p>
-        <strong>Somente se você aceitar os cookies de análise</strong>, usamos o Google Analytics
-        para entender como o site é usado: páginas visitadas, tempo de visita, tipo de dispositivo e
-        navegador, cidade aproximada e a origem do acesso. Esses dados são usados de forma agregada
-        para melhorar o site e não para identificar você.
+        Usamos o Google Analytics para entender como o site é usado (páginas visitadas, tempo de
+        visita, tipo de dispositivo e navegador, cidade aproximada, origem do acesso e cliques nos
+        botões de WhatsApp) e para medir o resultado dos nossos anúncios no Google Ads. Esses dados
+        são usados de forma agregada e não para identificar você.
       </p>
       <p>
-        <strong>Base legal:</strong> consentimento (art. 7º, I, da LGPD). Se você recusar, o Google
-        Analytics não é carregado.
+        O Google Analytics funciona no &ldquo;modo de consentimento&rdquo; do Google:
       </p>
+      <ul>
+        <li>
+          <strong>Se você aceitar os cookies de análise e publicidade</strong>, o Google pode gravar
+          cookies no seu navegador para reconhecer visitas e medir anúncios. Base legal:
+          consentimento (art. 7º, I, da LGPD).
+        </li>
+        <li>
+          <strong>Se você recusar (ou ainda não tiver escolhido)</strong>, nenhum cookie de análise ou
+          de publicidade é gravado. O Google recebe apenas sinais básicos, sem cookies e sem
+          identificadores de publicidade (por exemplo, que uma página foi aberta ou um botão foi
+          clicado), usados para estatísticas agregadas. Base legal: legítimo interesse (art. 7º, IX,
+          da LGPD), para medir o funcionamento do site e dos anúncios.
+        </li>
+      </ul>
 
       <h3>Sua escolha sobre cookies</h3>
       <p>
@@ -75,7 +88,7 @@ function PolicyPt() {
       <p>Não vendemos dados pessoais. Os dados podem ser tratados por:</p>
       <ul>
         <li>
-          <strong>Google</strong> (Google Analytics), apenas com o seu consentimento;
+          <strong>Google</strong> (Google Analytics e Google Ads), conforme descrito no item 2;
         </li>
         <li>
           <strong>Vercel</strong>, empresa que hospeda o site;
@@ -110,15 +123,16 @@ function PolicyPt() {
 
       <h2>6. Cookies</h2>
       <p>
-        Usamos apenas cookies de análise do Google Analytics (como <code>_ga</code>), e somente depois
-        do seu aceite. Você pode mudar sua escolha a qualquer momento:
+        Usamos apenas cookies de análise e de publicidade do Google (como <code>_ga</code> e{" "}
+        <code>_gcl_au</code>), e somente depois do seu aceite. Você pode mudar sua escolha a qualquer
+        momento:
       </p>
       <p>
         <ManageCookiesButton className={s.legalButton} />
       </p>
       <p>
-        Ao clicar, apagamos sua escolha e os cookies de análise deste site, e o aviso de cookies
-        aparece de novo. Você também pode apagar cookies nas configurações do seu navegador.
+        Ao clicar, apagamos sua escolha e os cookies de análise e publicidade deste site, e o aviso de
+        cookies aparece de novo. Você também pode apagar cookies nas configurações do seu navegador.
       </p>
 
       <h2>7. Seus direitos</h2>
@@ -160,7 +174,7 @@ function PolicyPt() {
       <h2>11. Fale conosco</h2>
       <p>
         Para exercer seus direitos ou tirar dúvidas sobre privacidade, fale com a FORX Digital pelo{" "}
-        <a href={WHATSAPP} {...ext}>
+        <a href={WHATSAPP} {...ext} data-cta="privacidade">
           WhatsApp
         </a>{" "}
         ou pelo{" "}
@@ -176,7 +190,7 @@ function PolicyPt() {
 function PolicyEn() {
   return (
     <>
-      <p className={s.legalUpdated}>Last updated: November 17, 2026</p>
+      <p className={s.legalUpdated}>Last updated: December 8, 2026</p>
       <p>
         <em>
           This is a translation of our{" "}
@@ -195,17 +209,27 @@ function PolicyEn() {
 
       <h2>2. What data we process and why</h2>
 
-      <h3>Browsing data (Google Analytics)</h3>
+      <h3>Browsing and advertising data (Google Analytics and Google Ads)</h3>
       <p>
-        <strong>Only if you accept analytics cookies</strong>, we use Google Analytics to understand
-        how the website is used: pages visited, visit duration, device type and browser, approximate
-        city and where the visit came from. This data is used in aggregate to improve the website and
-        not to identify you.
+        We use Google Analytics to understand how the website is used (pages visited, visit duration,
+        device type and browser, approximate city, where the visit came from and clicks on WhatsApp
+        buttons) and to measure the results of our Google Ads campaigns. This data is used in
+        aggregate and not to identify you.
       </p>
-      <p>
-        <strong>Legal basis:</strong> consent (art. 7, I, LGPD). If you decline, Google Analytics is
-        not loaded.
-      </p>
+      <p>Google Analytics runs in Google&rsquo;s &ldquo;consent mode&rdquo;:</p>
+      <ul>
+        <li>
+          <strong>If you accept analytics and advertising cookies</strong>, Google may store cookies in
+          your browser to recognize visits and measure ads. Legal basis: consent (art. 7, I, LGPD).
+        </li>
+        <li>
+          <strong>If you decline (or have not chosen yet)</strong>, no analytics or advertising cookies
+          are stored. Google only receives basic signals, without cookies or advertising identifiers
+          (for example, that a page was opened or a button was clicked), used for aggregate
+          statistics. Legal basis: legitimate interest (art. 7, IX, LGPD), to measure how the website
+          and ads perform.
+        </li>
+      </ul>
 
       <h3>Your cookie choice</h3>
       <p>
@@ -244,7 +268,7 @@ function PolicyEn() {
       <p>We do not sell personal data. Data may be processed by:</p>
       <ul>
         <li>
-          <strong>Google</strong> (Google Analytics), only with your consent;
+          <strong>Google</strong> (Google Analytics and Google Ads), as described in section 2;
         </li>
         <li>
           <strong>Vercel</strong>, the company that hosts the website;
@@ -279,15 +303,15 @@ function PolicyEn() {
 
       <h2>6. Cookies</h2>
       <p>
-        We only use Google Analytics analytics cookies (such as <code>_ga</code>), and only after you
-        accept them. You can change your choice at any time:
+        We only use Google analytics and advertising cookies (such as <code>_ga</code> and{" "}
+        <code>_gcl_au</code>), and only after you accept them. You can change your choice at any time:
       </p>
       <p>
         <ManageCookiesButton className={s.legalButton} />
       </p>
       <p>
-        When you click, we delete your choice and this website&rsquo;s analytics cookies, and the
-        cookie notice appears again. You can also delete cookies in your browser settings.
+        When you click, we delete your choice and this website&rsquo;s analytics and advertising
+        cookies, and the cookie notice appears again. You can also delete cookies in your browser settings.
       </p>
 
       <h2>7. Your rights</h2>
@@ -329,7 +353,7 @@ function PolicyEn() {
       <h2>11. Contact us</h2>
       <p>
         To exercise your rights or ask questions about privacy, contact FORX Digital on{" "}
-        <a href={WHATSAPP} {...ext}>
+        <a href={WHATSAPP} {...ext} data-cta="privacidade">
           WhatsApp
         </a>{" "}
         or{" "}
@@ -345,7 +369,7 @@ function PolicyEn() {
 function PolicyEs() {
   return (
     <>
-      <p className={s.legalUpdated}>Última actualización: 17 de noviembre de 2026</p>
+      <p className={s.legalUpdated}>Última actualización: 8 de diciembre de 2026</p>
       <p>
         <em>
           Esta es una traducción de nuestra{" "}
@@ -364,17 +388,28 @@ function PolicyEs() {
 
       <h2>2. Qué datos tratamos y por qué</h2>
 
-      <h3>Datos de navegación (Google Analytics)</h3>
+      <h3>Datos de navegación y de anuncios (Google Analytics y Google Ads)</h3>
       <p>
-        <strong>Solo si aceptas las cookies de análisis</strong>, usamos Google Analytics para
-        entender cómo se usa el sitio: páginas visitadas, tiempo de visita, tipo de dispositivo y
-        navegador, ciudad aproximada y el origen del acceso. Estos datos se usan de forma agregada
-        para mejorar el sitio y no para identificarte.
+        Usamos Google Analytics para entender cómo se usa el sitio (páginas visitadas, tiempo de
+        visita, tipo de dispositivo y navegador, ciudad aproximada, origen del acceso y clics en los
+        botones de WhatsApp) y para medir el resultado de nuestros anuncios en Google Ads. Estos
+        datos se usan de forma agregada y no para identificarte.
       </p>
-      <p>
-        <strong>Base legal:</strong> consentimiento (art. 7, I, de la LGPD). Si lo rechazas, Google
-        Analytics no se carga.
-      </p>
+      <p>Google Analytics funciona en el &ldquo;modo de consentimiento&rdquo; de Google:</p>
+      <ul>
+        <li>
+          <strong>Si aceptas las cookies de análisis y publicidad</strong>, Google puede guardar
+          cookies en tu navegador para reconocer visitas y medir anuncios. Base legal:
+          consentimiento (art. 7, I, de la LGPD).
+        </li>
+        <li>
+          <strong>Si las rechazas (o aún no has elegido)</strong>, no se guarda ninguna cookie de
+          análisis ni de publicidad. Google recibe solo señales básicas, sin cookies ni
+          identificadores publicitarios (por ejemplo, que se abrió una página o se hizo clic en un
+          botón), usadas para estadísticas agregadas. Base legal: interés legítimo (art. 7, IX, de la
+          LGPD), para medir el funcionamiento del sitio y de los anuncios.
+        </li>
+      </ul>
 
       <h3>Tu elección sobre cookies</h3>
       <p>
@@ -414,7 +449,7 @@ function PolicyEs() {
       <p>No vendemos datos personales. Los datos pueden ser tratados por:</p>
       <ul>
         <li>
-          <strong>Google</strong> (Google Analytics), solo con tu consentimiento;
+          <strong>Google</strong> (Google Analytics y Google Ads), según lo descrito en el punto 2;
         </li>
         <li>
           <strong>Vercel</strong>, empresa que aloja el sitio;
@@ -449,15 +484,15 @@ function PolicyEs() {
 
       <h2>6. Cookies</h2>
       <p>
-        Usamos solo cookies de análisis de Google Analytics (como <code>_ga</code>), y solo después
-        de tu aceptación. Puedes cambiar tu elección en cualquier momento:
+        Usamos solo cookies de análisis y de publicidad de Google (como <code>_ga</code> y{" "}
+        <code>_gcl_au</code>), y solo después de tu aceptación. Puedes cambiar tu elección en cualquier momento:
       </p>
       <p>
         <ManageCookiesButton className={s.legalButton} />
       </p>
       <p>
-        Al hacer clic, borramos tu elección y las cookies de análisis de este sitio, y el aviso de
-        cookies vuelve a aparecer. También puedes borrar cookies en la configuración de tu navegador.
+        Al hacer clic, borramos tu elección y las cookies de análisis y publicidad de este sitio, y el
+        aviso de cookies vuelve a aparecer. También puedes borrar cookies en la configuración de tu navegador.
       </p>
 
       <h2>7. Tus derechos</h2>
@@ -500,7 +535,7 @@ function PolicyEs() {
       <h2>11. Contáctanos</h2>
       <p>
         Para ejercer tus derechos o resolver dudas sobre privacidad, habla con FORX Digital por{" "}
-        <a href={WHATSAPP} {...ext}>
+        <a href={WHATSAPP} {...ext} data-cta="privacidade">
           WhatsApp
         </a>{" "}
         o por{" "}
