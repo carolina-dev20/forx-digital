@@ -31,7 +31,7 @@ import { DotButton } from "./scenes/Scenes";
 import { BlockHead } from "./scenes/blocks";
 import sc from "./scenes/scenes.module.css";
 import { useT } from "./LangProvider";
-import type { Dict } from "../i18n";
+import { whatsappUrl, type Dict } from "../i18n";
 
 const TEXT: Dict<{
   searching: string;
@@ -43,6 +43,8 @@ const TEXT: Dict<{
   card2: { label: string; title: string; description: string };
   closing: string;
   cta: string;
+  /** Mensagem pronta do WhatsApp para este botão. */
+  ctaMsg: string;
 }> = {
   pt: {
     searching: "Alguém pesquisando sobre você...",
@@ -61,7 +63,8 @@ const TEXT: Dict<{
       description: "As informações estão completas e passam confiança?",
     },
     closing: "Não deixe que seu próximo cliente encontre apenas seus concorrentes.",
-    cta: "Quero melhorar minha presença digital",
+    cta: "Quero aparecer no Google",
+    ctaMsg: "Oi! Vim pelo site e quero aparecer no Google Meu Negócio.",
   },
   en: {
     searching: "Someone searching for you...",
@@ -80,7 +83,8 @@ const TEXT: Dict<{
       description: "Is the information complete and trustworthy?",
     },
     closing: "Don't let your next customer find only your competitors.",
-    cta: "I want to improve my online presence",
+    cta: "I want to show up on Google",
+    ctaMsg: "Hi! I came from the website and I want to show up on Google Business Profile.",
   },
   es: {
     searching: "Alguien buscándote...",
@@ -99,7 +103,8 @@ const TEXT: Dict<{
       description: "¿La información está completa y transmite confianza?",
     },
     closing: "No dejes que tu próximo cliente encuentre solo a tus competidores.",
-    cta: "Quiero mejorar mi presencia digital",
+    cta: "Quiero aparecer en Google",
+    ctaMsg: "¡Hola! Vengo del sitio web y quiero aparecer en el Perfil de Empresa de Google.",
   },
 };
 
@@ -603,7 +608,7 @@ export default function GooglePresence() {
             {t.closing}
           </p>
 
-          <DotButton href="#contato" large>
+          <DotButton href={whatsappUrl(t.ctaMsg)} large external cta="google-meu-negocio">
             {t.cta}
           </DotButton>
         </motion.div>
