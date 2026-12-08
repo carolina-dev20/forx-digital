@@ -1,8 +1,14 @@
 /**
- * Medição de cliques nos botões de WhatsApp.
+ * Medição de cliques para o WhatsApp.
  *
- * Todo botão de WhatsApp tem data-cta="<origem>" (ex.: "hero", "header", "plano-growth").
- * O CTATracker (no layout) escuta os cliques nesses botões e chama trackCTA.
+ * - Links: o WhatsAppTracker (no layout raiz) detecta QUALQUER clique em link para o
+ *   WhatsApp (wa.me, api.whatsapp.com, web.whatsapp.com, whatsapp://), em qualquer
+ *   página, inclusive botões criados no futuro, e chama trackCTA uma única vez.
+ *   A origem vem do atributo data-cta do link; sem ele, é gerada pelo endereço da
+ *   página + texto do botão (ex.: "precos-comecar-agora").
+ * - WhatsApp aberto por JavaScript (window.open, ex.: formulário de contato): chame
+ *   trackCTA(origem) manualmente antes de abrir.
+ * Não chame trackCTA no onClick de links: o clique seria contado duas vezes.
  *
  * GA4 (propriedade "Forx Digital"): instalado no layout raiz (app/[lang]/layout.tsx)
  * em todas as páginas, com o Modo de Consentimento do Google. Se o gtag não estiver
@@ -43,6 +49,27 @@ export function updateGoogleConsent(granted: boolean) {
   }
 }
 
+/** Endereços que abrem o WhatsApp. */
+const WHATSAPP_HREF = /^(whatsapp:|https?:\/\/(wa\.me|api\.whatsapp\.com|web\.whatsapp\.com)(\/|$|\?))/i;
+
+export function isWhatsAppHref(href: string | null | undefined): boolean {
+  return Boolean(href && WHATSAPP_HREF.test(href.trim()));
+}
+
+/** "Começar agora!" → "comecar-agora" (no máximo 5 palavras). */
+export function slugify(text: string): string {
+  return text
+    .normalize("NFD")
+    .replace(/\p{Diacritic}/gu, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim()
+    .split(" ")
+    .filter(Boolean)
+    .slice(0, 5)
+    .join("-");
+}
+
 /** Tempo máximo de espera pelo envio antes de seguir com o link na mesma aba. */
 const MAX_WAIT_MS = 800;
 
@@ -69,12 +96,15 @@ export function trackCTA(origem: string, onDone?: () => void) {
     if (typeof window.gtag === "function") {
       // Conversão do Google Ads (importada do GA4) e evento próprio de clique.
       // "beacon": o navegador entrega o envio mesmo que a página seja deixada.
+      const page_path = window.location.pathname;
       window.gtag("event", "ads_conversion_Contact_1", {
         cta: origem,
+        page_path,
         transport_type: "beacon",
       });
       window.gtag("event", "click_whatsapp", {
         cta: origem,
+        page_path,
         transport_type: "beacon",
         event_callback: done,
         event_timeout: MAX_WAIT_MS,

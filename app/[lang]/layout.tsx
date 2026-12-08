@@ -4,7 +4,7 @@ import { Inter_Tight } from "next/font/google";
 import { notFound } from "next/navigation";
 
 import CookieConsent from "@/app/components/CookieConsent";
-import CTATracker from "@/app/components/CTATracker";
+import WhatsAppTracker from "@/app/components/WhatsAppTracker";
 import LangProvider from "@/app/components/LangProvider";
 import "@/app/globals.css";
 import { hasLocale, htmlLang, locales, ogLocale, type Dict } from "@/app/i18n";
@@ -145,12 +145,13 @@ export default async function RootLayout({
             - GA4: tag no topo do <body> (acima), ID em app/tracking.ts (GA_ID).
             - Pixel da Meta: carrega só com consentimento; descomente o bloco "PIXEL DA META" em CookieConsent.tsx
               e troque SEU_PIXEL_ID pelo ID do Pixel.
-            - Cliques no WhatsApp: CTATracker (app/tracking.ts) envia, antes de abrir o link,
-              "ads_conversion_Contact_1" e "click_whatsapp" (GA4) e "ClickWhatsApp" (Meta),
-              com a origem do botão (atributo data-cta).
+            - Cliques no WhatsApp: WhatsAppTracker mede todo link para o WhatsApp do site
+              (inclusive botões futuros) e envia "ads_conversion_Contact_1" e
+              "click_whatsapp" (GA4) e "ClickWhatsApp" (Meta), com a origem (data-cta)
+              e a página. Detalhes em app/tracking.ts.
           */}
           <CookieConsent />
-          <CTATracker />
+          <WhatsAppTracker />
         </LangProvider>
       </body>
     </html>

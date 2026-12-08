@@ -452,7 +452,7 @@ export default function PricingSection() {
             href={whatsappUrl(t.generalMsg)}
             target="_blank"
             rel="noopener noreferrer"
-            data-cta="planos-ajuda"
+            data-cta="precos-ajuda"
             className="mt-5 inline-flex items-center gap-3 rounded-full bg-[#59168b] px-7 py-3.5 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-[#6e11b0] hover:shadow-[0_0_30px_rgba(89,22,139,0.3)]"
           >
             {t.talk}

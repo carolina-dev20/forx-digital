@@ -259,7 +259,7 @@ export default function ContactForm() {
     const url = whatsappUrl(texto);
 
     // Abre o WhatsApp com os dados preenchidos
-    trackCTA("formulario-contato");
+    trackCTA("contato-form");
     window.open(
       url,
       "_blank",
