@@ -118,11 +118,12 @@ export default async function RootLayout({
             - Os scripts só carregam depois que o visitante aceita os cookies (LGPD),
               por isso ficam dentro do CookieConsent, com strategy "lazyOnload"
               (não atrasam o carregamento da página).
-            - GA4: ID atual em CookieConsent.tsx → <GoogleAnalytics gaId="G-XXXXXXXXXX" />
+            - GA4 (propriedade "Forx Digital"): instalado em CookieConsent.tsx → <GoogleAnalytics gaId="G-VZ6MLMPLTZ" />
             - Pixel da Meta: descomente o bloco "PIXEL DA META" em CookieConsent.tsx
               e troque SEU_PIXEL_ID pelo ID do Pixel.
-            - Cliques no WhatsApp: CTATracker envia "click_whatsapp" (GA4) e
-              "ClickWhatsApp" (Meta) com a origem do botão (atributo data-cta).
+            - Cliques no WhatsApp: CTATracker (app/tracking.ts) envia, antes de abrir o link,
+              "ads_conversion_Contact_1" e "click_whatsapp" (GA4) e "ClickWhatsApp" (Meta),
+              com a origem do botão (atributo data-cta).
           */}
           <CookieConsent />
           <CTATracker />

@@ -3,11 +3,13 @@
  *
  * Todo botão de WhatsApp tem data-cta="<origem>" (ex.: "hero", "header", "plano-growth").
  * O CTATracker (no layout) escuta os cliques nesses botões e chama trackCTA.
- * Se o Google Analytics ou o Pixel da Meta não estiverem carregados (ex.: visitante
- * recusou os cookies), nada acontece e o link abre normalmente.
+ *
+ * GA4 (propriedade "Forx Digital", ID G-VZ6MLMPLTZ): carregado pelo CookieConsent
+ * só depois que o visitante aceita os cookies. Sem consentimento, window.gtag não
+ * existe: nada é enviado e o link abre normalmente.
  */
 
-type Gtag = (command: "event", name: string, params: Record<string, string>) => void;
+type Gtag = (command: "event", name: string, params: Record<string, unknown>) => void;
 type Fbq = (command: "trackCustom", name: string, params: Record<string, string>) => void;
 
 declare global {
@@ -17,12 +19,43 @@ declare global {
   }
 }
 
-export function trackCTA(origem: string) {
-  if (typeof window === "undefined") return;
+/** Tempo máximo de espera pelo envio antes de seguir com o link na mesma aba. */
+const MAX_WAIT_MS = 800;
+
+/**
+ * Registra o clique no WhatsApp.
+ *
+ * onDone (opcional): chamado depois que o GA4 confirma o envio, ou após MAX_WAIT_MS,
+ * ou na hora se o gtag não estiver carregado. Usado quando o link abre na mesma aba,
+ * para o evento não se perder ao sair da página. Links em nova aba não precisam.
+ */
+export function trackCTA(origem: string, onDone?: () => void) {
+  let finished = false;
+  const done = () => {
+    if (finished) return;
+    finished = true;
+    onDone?.();
+  };
+
+  if (typeof window === "undefined") return done();
+
+  let waiting = false;
 
   try {
     if (typeof window.gtag === "function") {
-      window.gtag("event", "click_whatsapp", { cta: origem });
+      // Conversão do Google Ads (importada do GA4) e evento próprio de clique.
+      // "beacon": o navegador entrega o envio mesmo que a página seja deixada.
+      window.gtag("event", "ads_conversion_Contact_1", {
+        cta: origem,
+        transport_type: "beacon",
+      });
+      window.gtag("event", "click_whatsapp", {
+        cta: origem,
+        transport_type: "beacon",
+        event_callback: done,
+        event_timeout: MAX_WAIT_MS,
+      });
+      waiting = Boolean(onDone);
     }
   } catch {
     // Falha no Analytics não pode impedir o clique.
@@ -35,4 +68,8 @@ export function trackCTA(origem: string) {
   } catch {
     // Falha no Pixel não pode impedir o clique.
   }
+
+  if (!waiting) return done();
+  // Garantia extra caso o event_callback nunca seja chamado (ex.: bloqueador de anúncios).
+  window.setTimeout(done, MAX_WAIT_MS + 100);
 }
