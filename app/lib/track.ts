@@ -9,7 +9,11 @@
  * IDs (variáveis de ambiente, veja .env.example). Sem o ID, o envio é ignorado.
  */
 
-export const GA4_ID = process.env.NEXT_PUBLIC_GA4_ID ?? "";
+/**
+ * GA4: usa NEXT_PUBLIC_GA4_ID quando existir; sem ela, cai no ID atual do site
+ * (é público, aparece no HTML) para a medição não parar se a variável faltar.
+ */
+export const GA4_ID = process.env.NEXT_PUBLIC_GA4_ID || "G-VZ6MLMPLTZ";
 export const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID ?? "";
 export const GADS_ID = process.env.NEXT_PUBLIC_GADS_ID ?? "";
 export const GADS_LEAD_LABEL = process.env.NEXT_PUBLIC_GADS_LEAD_LABEL ?? "";
