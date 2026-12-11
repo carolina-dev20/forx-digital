@@ -13,6 +13,7 @@ import { ArrowDown, MousePointer2, Sparkles, type LucideIcon } from "lucide-reac
 
 import s from "./scenes.module.css";
 import { useHref } from "../LangProvider";
+import WhatsAppLink, { type WhatsAppTarget } from "../WhatsAppLink";
 
 // ==========================================
 // CORES
@@ -27,8 +28,6 @@ export const INK: RGB = [26, 18, 56]; // texto principal
 export const HERO_HL: RGB = [59, 7, 100]; // purple-950
 const STMT_HL: RGB = [59, 7, 100]; // purple-950
 export const REVEAL: RGB = [139, 92, 246]; // cor intermediária da revelação
-export const PANEL_GHOST: RGB = [110, 95, 150];
-export const PANEL_ACCENT: RGB = [201, 182, 255];
 
 // ==========================================
 // UTILIDADES
@@ -255,40 +254,65 @@ function Chevron() {
   );
 }
 
+/**
+ * Botão com ponto/seta. Use href para links comuns ou whatsapp para abrir o
+ * WhatsApp (passa pelo WhatsAppLink, que mede o lead).
+ */
 export function DotButton({
-  href,
+  href = "",
+  whatsapp,
   children,
   large = false,
   className = "",
   style,
   external = false,
-  cta,
 }: {
-  href: string;
+  href?: string;
+  whatsapp?: WhatsAppTarget;
   children: ReactNode;
   large?: boolean;
   className?: string;
   style?: CSSProperties;
   external?: boolean;
-  /** Origem do clique para a medição (data-cta). Use em todo botão de WhatsApp. */
-  cta?: string;
 }) {
   const localize = useHref();
-  return (
-    <a
-      href={localize(href)}
-      className={`${s.btn} ${large ? s.lg : ""} ${className}`}
-      style={style}
-      data-cta={cta}
-      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-    >
+  const cls = `${s.btn} ${large ? s.lg : ""} ${className}`;
+  const content = (
+    <>
       {children}
       <span className={s.dot} aria-hidden="true">
         <Chevron />
       </span>
+    </>
+  );
+
+  if (whatsapp) {
+    return (
+      <WhatsAppLink {...whatsapp} className={cls} style={style}>
+        {content}
+      </WhatsAppLink>
+    );
+  }
+
+  return (
+    <a
+      href={localize(href)}
+      className={cls}
+      style={style}
+      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+    >
+      {content}
     </a>
   );
 }
+
+/** Destino de um botão: link comum (href) ou WhatsApp (whatsapp). */
+export type ButtonTarget = {
+  label: string;
+  href?: string;
+  external?: boolean;
+  whatsapp?: WhatsAppTarget;
+};
 
 export type SceneItem = {
   icon: LucideIcon;
@@ -307,10 +331,11 @@ export type ScenesProps = {
   description: string;
   /** Linha curta abaixo da descrição (opcional), ex.: para quem é o serviço. */
   note?: string;
-  /** cta: origem do clique para a medição (data-cta). */
-  primary?: { label: string; href: string; external?: boolean; cta?: string };
+  primary?: ButtonTarget;
   /** icon "down": seta para baixo (rolar a página); padrão: cursor. */
-  secondary?: { label: string; href: string; icon?: "pointer" | "down"; external?: boolean; cta?: string };
+  secondary?: ButtonTarget & { icon?: "pointer" | "down" };
+  /** Linha pequena com link abaixo dos botões (opcional), ex.: preço inicial. */
+  footnote?: { text: string; href: string };
   /** Painel ilustrado à direita do topo (opcional). */
   mock?: { url: string; label: string; title: string; button: string };
   badge?: string;
@@ -331,7 +356,7 @@ export type ScenesProps = {
     noCore?: boolean;
   };
   /** Botão flutuante que aparece durante a frase. */
-  navCta?: { label: string; href: string; external?: boolean; cta?: string };
+  navCta?: ButtonTarget;
 };
 
 export default function Scenes({
@@ -341,6 +366,7 @@ export default function Scenes({
   note,
   primary,
   secondary,
+  footnote,
   mock,
   badge,
   compact = false,
@@ -434,7 +460,7 @@ export default function Scenes({
       if (splitEl) {
         const top = (splitEl.getBoundingClientRect().top - HEADER) / H;
         const p2 = reduce ? 1 : clamp((0.8 - top) / 0.65);
-        paint(h2P, p2, 0.35, WHITE, PANEL_ACCENT, PANEL_GHOST, PANEL_ACCENT);
+        paint(h2P, p2, 0.35, INK, REVEAL, WHITE, HERO_HL);
 
         const show = p2 > 0.92;
         if (show !== rowShown && rowRef.current) {
@@ -546,7 +572,7 @@ export default function Scenes({
       {/* BOTÃO FLUTUANTE: ponto → círculo → pílula */}
       {navCta && statement && (
         <div ref={navRef} className={s.navcta}>
-          <DotButton href={navCta.href} external={navCta.external} cta={navCta.cta}>
+          <DotButton href={navCta.href} external={navCta.external} whatsapp={navCta.whatsapp}>
             <span className={s.lbl}>{navCta.label}</span>
           </DotButton>
         </div>
@@ -575,7 +601,7 @@ export default function Scenes({
 
           {note && (
             <p
-              className={`${s.fu} mt-3 text-sm font-medium text-[#c9b6ff] sm:text-[15px]`}
+              className={`${s.fu} mt-3 text-sm font-medium text-[#4c1d95] sm:text-[15px]`}
               style={d(1.2)}
             >
               {note}
@@ -585,16 +611,27 @@ export default function Scenes({
           {(primary || secondary) && (
             <div className={`${s.actions} ${s.fu}`} style={d(1.3)}>
               {primary && (
-                <DotButton href={primary.href} large external={primary.external} cta={primary.cta}>
+                <DotButton
+                  href={primary.href}
+                  large
+                  external={primary.external}
+                  whatsapp={primary.whatsapp}
+                >
                   {primary.label}
                 </DotButton>
               )}
 
-              {secondary && (
+              {secondary?.whatsapp && (
+                <WhatsAppLink {...secondary.whatsapp} className={s.secondary}>
+                  {secondary.label}
+                  <MousePointer2 size={17} aria-hidden="true" />
+                </WhatsAppLink>
+              )}
+
+              {secondary && !secondary.whatsapp && (
                 <a
-                  href={localize(secondary.href)}
+                  href={localize(secondary.href ?? "")}
                   className={s.secondary}
-                  data-cta={secondary.cta}
                   {...(secondary.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                   onClick={
                     secondary.icon === "down"
@@ -620,6 +657,23 @@ export default function Scenes({
                 </a>
               )}
             </div>
+          )}
+
+          {footnote && (
+            <p className={`${s.fu} mt-5 text-sm text-[var(--ink-2)]`} style={d(1.4)}>
+              {/* .scenes a zera cor e sublinhado; por isso o sublinhado vai inline. */}
+              <Link
+                href={localize(footnote.href)}
+                className="transition-colors hover:text-[#4c1d95]"
+                style={{
+                  textDecoration: "underline",
+                  textDecorationColor: "rgba(76, 29, 149, 0.35)",
+                  textUnderlineOffset: "4px",
+                }}
+              >
+                {footnote.text}
+              </Link>
+            </p>
           )}
         </div>
 

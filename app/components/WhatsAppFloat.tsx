@@ -4,7 +4,7 @@
 import { motion, useReducedMotion } from "motion/react";
 
 import { useT } from "./LangProvider";
-import { whatsappUrl } from "../i18n";
+import WhatsAppLink from "./WhatsAppLink";
 
 const TEXT = {
   pt: {
@@ -24,23 +24,25 @@ const TEXT = {
   },
 };
 
+/** Botão redondo de WhatsApp (computador e tablet; no celular vale a barra fixa StickyWhatsApp). */
 export default function WhatsAppFloat() {
   const reduceMotion = useReducedMotion();
   const t = useT(TEXT);
 
   return (
-    <motion.a
-      href={whatsappUrl(t.message)}
-      data-cta="flutuante"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={t.label}
+    <motion.div
       initial={reduceMotion ? false : { opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay: 0.5 }}
       whileHover={reduceMotion ? undefined : { scale: 1.08 }}
       whileTap={{ scale: 0.96 }}
-      className="group fixed bottom-6 right-6 z-[100] flex h-14 w-14 items-center justify-center rounded-full border border-white/20 bg-[#111111] text-white shadow-[0_8px_24px_rgba(0,0,0,0.35)] transition-shadow duration-300 hover:shadow-[0_0_28px_rgba(121,66,232,0.6)] md:bottom-8 md:right-8"
+      className="fixed bottom-8 right-8 z-[100] hidden md:block"
+    >
+    <WhatsAppLink
+      source="flutuante"
+      message={t.message}
+      aria-label={t.label}
+      className="group relative flex h-14 w-14 items-center justify-center rounded-full border border-white/20 bg-[#111111] text-white shadow-[0_8px_24px_rgba(0,0,0,0.35)] transition-shadow duration-300 hover:shadow-[0_0_28px_rgba(121,66,232,0.6)]"
     >
       <svg
   xmlns="http://www.w3.org/2000/svg"
@@ -54,6 +56,7 @@ export default function WhatsAppFloat() {
       <span className="pointer-events-none absolute right-[70px] hidden whitespace-nowrap rounded-lg bg-[#111111] px-4 py-2 text-xs text-white opacity-0 shadow-lg transition-opacity duration-300 group-hover:opacity-100 md:block">
         {t.tooltip}
       </span>
-    </motion.a>
+    </WhatsAppLink>
+    </motion.div>
   );
 }

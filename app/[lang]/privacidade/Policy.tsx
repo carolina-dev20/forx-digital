@@ -1,11 +1,10 @@
 import Link from "next/link";
 
 import s from "@/app/components/scenes/scenes.module.css";
-import { localizePath, whatsappUrl, type Locale } from "@/app/i18n";
+import WhatsAppLink from "@/app/components/WhatsAppLink";
+import { localizePath, type Locale } from "@/app/i18n";
 import { INSTAGRAM } from "@/app/seo";
 import ManageCookiesButton from "./ManageCookiesButton";
-
-const WHATSAPP = whatsappUrl();
 
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 
@@ -13,7 +12,7 @@ const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 function PolicyPt() {
   return (
     <>
-      <p className={s.legalUpdated}>Última atualização: 8 de dezembro de 2026</p>
+      <p className={s.legalUpdated}>Última atualização: 11 de dezembro de 2026</p>
 
       <h2>1. Quem somos</h2>
       <p>
@@ -50,6 +49,29 @@ function PolicyPt() {
         </li>
       </ul>
 
+      <h3>Pixel da Meta, Google Ads e Microsoft Clarity</h3>
+      <p>
+        <strong>Somente se você aceitar os cookies de análise e publicidade</strong>, também usamos:
+      </p>
+      <ul>
+        <li>
+          <strong>Pixel da Meta</strong> (Facebook e Instagram): para saber quais anúncios trouxeram
+          visitas e contatos e para mostrar anúncios a quem já visitou o site;
+        </li>
+        <li>
+          <strong>Google Ads</strong>: para medir quais anúncios do Google geraram contatos;
+        </li>
+        <li>
+          <strong>Microsoft Clarity</strong>: para ver, de forma agregada, como as páginas são usadas
+          (cliques, rolagem e mapas de calor), sem registrar o que você digita nos formulários.
+        </li>
+      </ul>
+      <p>
+        Também registramos a origem da sua visita (por exemplo, o anúncio ou a campanha pela qual você
+        chegou) para entender quais canais trazem contatos. Base legal: consentimento (art. 7º, I, da
+        LGPD) para as três ferramentas acima. Se você recusar, nenhuma delas é carregada.
+      </p>
+
       <h3>Sua escolha sobre cookies</h3>
       <p>
         Guardamos no seu próprio navegador a escolha feita no aviso de cookies (aceitar ou recusar),
@@ -60,12 +82,14 @@ function PolicyPt() {
         site (legítimo interesse, art. 7º, IX).
       </p>
 
-      <h3>Contato pelo WhatsApp</h3>
+      <h3>Formulário de contato e WhatsApp</h3>
       <p>
-        O formulário de contato e os botões &ldquo;Entre em contato&rdquo; não guardam nada no site:
-        eles apenas abrem o WhatsApp com uma mensagem preenchida (nome, empresa, telefone, serviço e
-        detalhes que você escreveu). A mensagem só chega até nós se você decidir enviá-la. Usamos
-        essas informações para responder ao seu contato e preparar propostas.
+        Quando você envia o formulário de contato, guardamos o seu nome, o seu WhatsApp, o tipo do seu
+        negócio, o seu Instagram (se informado), o botão ou a página de onde você veio e a origem da
+        visita (por exemplo, o anúncio ou a campanha). Em seguida, o WhatsApp abre com uma mensagem
+        preenchida. Os botões de WhatsApp do site não guardam dados: só abrem a conversa, e a mensagem
+        só chega até nós se você decidir enviá-la. Usamos essas informações para responder ao seu
+        contato, preparar propostas e saber quais canais trazem clientes.
       </p>
       <p>
         <strong>Base legal:</strong> procedimentos preliminares a um contrato, a seu pedido (art. 7º,
@@ -91,7 +115,14 @@ function PolicyPt() {
           <strong>Google</strong> (Google Analytics e Google Ads), conforme descrito no item 2;
         </li>
         <li>
+          <strong>Meta</strong> (Pixel da Meta) e <strong>Microsoft</strong> (Clarity), apenas com o
+          seu consentimento;
+        </li>
+        <li>
           <strong>Vercel</strong>, empresa que hospeda o site;
+        </li>
+        <li>
+          <strong>Supabase</strong>, onde ficam guardados os dados enviados pelo formulário de contato;
         </li>
         <li>
           <strong>Meta</strong> (WhatsApp), quando você escolhe falar conosco por lá;
@@ -116,15 +147,16 @@ function PolicyPt() {
           cookies&rdquo; abaixo.
         </li>
         <li>
-          <strong>Conversas de contato:</strong> enquanto forem necessárias para o atendimento e a
-          relação comercial, ou pelo prazo exigido por lei.
+          <strong>Dados do formulário e conversas de contato:</strong> enquanto forem necessários para o
+          atendimento e a relação comercial, ou pelo prazo exigido por lei.
         </li>
       </ul>
 
       <h2>6. Cookies</h2>
       <p>
-        Usamos apenas cookies de análise e de publicidade do Google (como <code>_ga</code> e{" "}
-        <code>_gcl_au</code>), e somente depois do seu aceite. Você pode mudar sua escolha a qualquer
+        Usamos apenas cookies de análise e de publicidade do Google, da Meta e da Microsoft (como{" "}
+        <code>_ga</code>, <code>_gcl_au</code>, <code>_fbp</code> e <code>_clck</code>), e somente depois
+        do seu aceite. Você pode mudar sua escolha a qualquer
         momento:
       </p>
       <p>
@@ -174,9 +206,9 @@ function PolicyPt() {
       <h2>11. Fale conosco</h2>
       <p>
         Para exercer seus direitos ou tirar dúvidas sobre privacidade, fale com a FORX Digital pelo{" "}
-        <a href={WHATSAPP} {...ext} data-cta="privacidade">
+        <WhatsAppLink source="privacidade" message="">
           WhatsApp
-        </a>{" "}
+        </WhatsAppLink>{" "}
         ou pelo{" "}
         <a href={INSTAGRAM} {...ext}>
           Instagram
@@ -190,7 +222,7 @@ function PolicyPt() {
 function PolicyEn() {
   return (
     <>
-      <p className={s.legalUpdated}>Last updated: December 8, 2026</p>
+      <p className={s.legalUpdated}>Last updated: December 11, 2026</p>
       <p>
         <em>
           This is a translation of our{" "}
@@ -231,6 +263,29 @@ function PolicyEn() {
         </li>
       </ul>
 
+      <h3>Meta Pixel, Google Ads and Microsoft Clarity</h3>
+      <p>
+        <strong>Only if you accept analytics and advertising cookies</strong>, we also use:
+      </p>
+      <ul>
+        <li>
+          <strong>Meta Pixel</strong> (Facebook and Instagram): to know which ads brought visits and
+          contacts, and to show ads to people who have visited the website;
+        </li>
+        <li>
+          <strong>Google Ads</strong>: to measure which Google ads generated contacts;
+        </li>
+        <li>
+          <strong>Microsoft Clarity</strong>: to see, in aggregate, how pages are used (clicks,
+          scrolling and heatmaps), without recording what you type in forms.
+        </li>
+      </ul>
+      <p>
+        We also record where your visit came from (for example, the ad or campaign that brought you)
+        to understand which channels bring contacts. Legal basis: consent (art. 7, I, LGPD) for the
+        three tools above. If you decline, none of them is loaded.
+      </p>
+
       <h3>Your cookie choice</h3>
       <p>
         We store the choice you made in the cookie notice (accept or decline) in your own browser, so
@@ -241,12 +296,14 @@ function PolicyEn() {
         (legitimate interest, art. 7, IX).
       </p>
 
-      <h3>Contact via WhatsApp</h3>
+      <h3>Contact form and WhatsApp</h3>
       <p>
-        The contact form and the contact buttons do not store anything on the website: they only open
-        WhatsApp with a pre-filled message (name, company, phone, service and the details you wrote).
-        The message only reaches us if you decide to send it. We use this information to reply to
-        you and prepare proposals.
+        When you send the contact form, we store your name, your WhatsApp number, your type of
+        business, your Instagram (if provided), the button or page you came from and where your visit
+        came from (for example, the ad or campaign). WhatsApp then opens with a pre-filled message.
+        The website&rsquo;s WhatsApp buttons do not store any data: they only open the conversation,
+        and the message only reaches us if you decide to send it. We use this information to reply to
+        you, prepare proposals and learn which channels bring customers.
       </p>
       <p>
         <strong>Legal basis:</strong> pre-contractual steps at your request (art. 7, V) and
@@ -271,7 +328,14 @@ function PolicyEn() {
           <strong>Google</strong> (Google Analytics and Google Ads), as described in section 2;
         </li>
         <li>
+          <strong>Meta</strong> (Meta Pixel) and <strong>Microsoft</strong> (Clarity), only with your
+          consent;
+        </li>
+        <li>
           <strong>Vercel</strong>, the company that hosts the website;
+        </li>
+        <li>
+          <strong>Supabase</strong>, where the data sent through the contact form is stored;
         </li>
         <li>
           <strong>Meta</strong> (WhatsApp), when you choose to talk to us there;
@@ -296,15 +360,16 @@ function PolicyEn() {
           below.
         </li>
         <li>
-          <strong>Contact conversations:</strong> for as long as they are needed for service and the
-          business relationship, or for the period required by law.
+          <strong>Contact form data and conversations:</strong> for as long as they are needed for
+          service and the business relationship, or for the period required by law.
         </li>
       </ul>
 
       <h2>6. Cookies</h2>
       <p>
-        We only use Google analytics and advertising cookies (such as <code>_ga</code> and{" "}
-        <code>_gcl_au</code>), and only after you accept them. You can change your choice at any time:
+        We only use analytics and advertising cookies from Google, Meta and Microsoft (such as{" "}
+        <code>_ga</code>, <code>_gcl_au</code>, <code>_fbp</code> and <code>_clck</code>), and only after
+        you accept them. You can change your choice at any time:
       </p>
       <p>
         <ManageCookiesButton className={s.legalButton} />
@@ -353,9 +418,9 @@ function PolicyEn() {
       <h2>11. Contact us</h2>
       <p>
         To exercise your rights or ask questions about privacy, contact FORX Digital on{" "}
-        <a href={WHATSAPP} {...ext} data-cta="privacidade">
+        <WhatsAppLink source="privacidade" message="">
           WhatsApp
-        </a>{" "}
+        </WhatsAppLink>{" "}
         or{" "}
         <a href={INSTAGRAM} {...ext}>
           Instagram
@@ -369,7 +434,7 @@ function PolicyEn() {
 function PolicyEs() {
   return (
     <>
-      <p className={s.legalUpdated}>Última actualización: 8 de diciembre de 2026</p>
+      <p className={s.legalUpdated}>Última actualización: 11 de diciembre de 2026</p>
       <p>
         <em>
           Esta es una traducción de nuestra{" "}
@@ -411,6 +476,29 @@ function PolicyEs() {
         </li>
       </ul>
 
+      <h3>Píxel de Meta, Google Ads y Microsoft Clarity</h3>
+      <p>
+        <strong>Solo si aceptas las cookies de análisis y publicidad</strong>, también usamos:
+      </p>
+      <ul>
+        <li>
+          <strong>Píxel de Meta</strong> (Facebook e Instagram): para saber qué anuncios trajeron
+          visitas y contactos, y para mostrar anuncios a quienes ya visitaron el sitio;
+        </li>
+        <li>
+          <strong>Google Ads</strong>: para medir qué anuncios de Google generaron contactos;
+        </li>
+        <li>
+          <strong>Microsoft Clarity</strong>: para ver, de forma agregada, cómo se usan las páginas
+          (clics, desplazamiento y mapas de calor), sin registrar lo que escribes en los formularios.
+        </li>
+      </ul>
+      <p>
+        También registramos el origen de tu visita (por ejemplo, el anuncio o la campaña por la que
+        llegaste) para entender qué canales traen contactos. Base legal: consentimiento (art. 7, I, de
+        la LGPD) para las tres herramientas anteriores. Si lo rechazas, ninguna se carga.
+      </p>
+
       <h3>Tu elección sobre cookies</h3>
       <p>
         Guardamos en tu propio navegador la elección que hiciste en el aviso de cookies (aceptar o
@@ -421,12 +509,14 @@ function PolicyEs() {
         sitio (interés legítimo, art. 7, IX).
       </p>
 
-      <h3>Contacto por WhatsApp</h3>
+      <h3>Formulario de contacto y WhatsApp</h3>
       <p>
-        El formulario de contacto y los botones de contacto no guardan nada en el sitio: solo abren
-        WhatsApp con un mensaje completado (nombre, empresa, teléfono, servicio y los detalles que
-        escribiste). El mensaje solo nos llega si decides enviarlo. Usamos esta información para
-        responder a tu contacto y preparar propuestas.
+        Cuando envías el formulario de contacto, guardamos tu nombre, tu WhatsApp, el tipo de tu
+        negocio, tu Instagram (si lo indicas), el botón o la página de donde viniste y el origen de la
+        visita (por ejemplo, el anuncio o la campaña). Luego, WhatsApp se abre con un mensaje
+        completado. Los botones de WhatsApp del sitio no guardan datos: solo abren la conversación, y
+        el mensaje solo nos llega si decides enviarlo. Usamos esta información para responder a tu
+        contacto, preparar propuestas y saber qué canales traen clientes.
       </p>
       <p>
         <strong>Base legal:</strong> procedimientos preliminares a un contrato, a tu pedido (art. 7,
@@ -452,7 +542,14 @@ function PolicyEs() {
           <strong>Google</strong> (Google Analytics y Google Ads), según lo descrito en el punto 2;
         </li>
         <li>
+          <strong>Meta</strong> (Píxel de Meta) y <strong>Microsoft</strong> (Clarity), solo con tu
+          consentimiento;
+        </li>
+        <li>
           <strong>Vercel</strong>, empresa que aloja el sitio;
+        </li>
+        <li>
+          <strong>Supabase</strong>, donde se guardan los datos enviados por el formulario de contacto;
         </li>
         <li>
           <strong>Meta</strong> (WhatsApp), cuando eliges hablar con nosotros por allí;
@@ -477,15 +574,16 @@ function PolicyEs() {
           cookies&rdquo; abajo.
         </li>
         <li>
-          <strong>Conversaciones de contacto:</strong> mientras sean necesarias para la atención y la
-          relación comercial, o durante el plazo exigido por ley.
+          <strong>Datos del formulario y conversaciones de contacto:</strong> mientras sean necesarios
+          para la atención y la relación comercial, o durante el plazo exigido por ley.
         </li>
       </ul>
 
       <h2>6. Cookies</h2>
       <p>
-        Usamos solo cookies de análisis y de publicidad de Google (como <code>_ga</code> y{" "}
-        <code>_gcl_au</code>), y solo después de tu aceptación. Puedes cambiar tu elección en cualquier momento:
+        Usamos solo cookies de análisis y de publicidad de Google, Meta y Microsoft (como{" "}
+        <code>_ga</code>, <code>_gcl_au</code>, <code>_fbp</code> y <code>_clck</code>), y solo después
+        de tu aceptación. Puedes cambiar tu elección en cualquier momento:
       </p>
       <p>
         <ManageCookiesButton className={s.legalButton} />
@@ -535,9 +633,9 @@ function PolicyEs() {
       <h2>11. Contáctanos</h2>
       <p>
         Para ejercer tus derechos o resolver dudas sobre privacidad, habla con FORX Digital por{" "}
-        <a href={WHATSAPP} {...ext} data-cta="privacidade">
+        <WhatsAppLink source="privacidade" message="">
           WhatsApp
-        </a>{" "}
+        </WhatsAppLink>{" "}
         o por{" "}
         <a href={INSTAGRAM} {...ext}>
           Instagram

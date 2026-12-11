@@ -16,8 +16,6 @@ import {
   HEADER,
   HERO_HL,
   INK,
-  PANEL_ACCENT,
-  PANEL_GHOST,
   REVEAL,
   SplitText,
   WHITE,
@@ -25,7 +23,7 @@ import {
   makePainter,
   paint,
   plain,
-  type RGB,
+  type ButtonTarget,
   type Segment,
 } from "./Scenes";
 import s from "./scenes.module.css";
@@ -34,13 +32,9 @@ export const d = (seconds: number) => ({ "--d": `${seconds}s` }) as CSSPropertie
 
 export const EASE = [0.22, 0.7, 0.2, 1] as const;
 
-/** Cores da revelação sobre o fundo roxo (seções data-tone="violet"). */
-const VIOLET_ACCENT: RGB = [228, 217, 255];
-const VIOLET_GHOST: RGB = [150, 118, 236];
-
 /**
  * Efeitos de rolagem dentro de um contêiner:
- * - [data-reveal="dark"|"light"]: título revelado letra a letra;
+ * - [data-reveal]: título revelado letra a letra (tinta escura sobre fundo branco);
  * - [data-fade]: sobe e aparece ao entrar na tela;
  * - [data-glow]: recebe --g (0 → 1) para o brilho roxo crescer.
  */
@@ -51,13 +45,9 @@ export function useSceneEffects(rootRef: RefObject<HTMLElement | null>) {
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    // O tom da seção ([data-tone]) define as cores da revelação; sem ele, vale data-reveal.
+    // Todas as seções têm fundo branco: os títulos são revelados em tinta escura.
     const titles = Array.from(root.querySelectorAll<HTMLElement>("[data-reveal]")).map(
-      (el) => {
-        const section = el.closest<HTMLElement>("[data-tone]")?.dataset.tone;
-        const tone = section === "light" || section === "violet" ? section : el.dataset.reveal;
-        return { el, tone, painter: makePainter(el) };
-      }
+      (el) => ({ el, painter: makePainter(el) })
     );
     const glows = Array.from(root.querySelectorAll<HTMLElement>("[data-glow]"));
 
@@ -68,13 +58,7 @@ export function useSceneEffects(rootRef: RefObject<HTMLElement | null>) {
       for (const t of titles) {
         const top = (t.el.getBoundingClientRect().top - HEADER) / H;
         const p = reduce ? 1 : clamp((0.9 - top) / 0.5);
-        if (t.tone === "light") {
-          paint(t.painter, p, 0.35, INK, REVEAL, WHITE, HERO_HL);
-        } else if (t.tone === "violet") {
-          paint(t.painter, p, 0.35, WHITE, VIOLET_ACCENT, VIOLET_GHOST, VIOLET_ACCENT);
-        } else {
-          paint(t.painter, p, 0.35, WHITE, PANEL_ACCENT, PANEL_GHOST, PANEL_ACCENT);
-        }
+        paint(t.painter, p, 0.35, INK, REVEAL, WHITE, HERO_HL);
       }
 
       for (const el of glows) {
@@ -120,17 +104,15 @@ export function useSceneEffects(rootRef: RefObject<HTMLElement | null>) {
 /** Título revelado letra a letra conforme entra na tela. */
 export function RevealTitle({
   segments,
-  tone = "dark",
   className = s.h2,
   as: Tag = "h2",
 }: {
   segments: Segment[];
-  tone?: "dark" | "light";
   className?: string;
   as?: "h2" | "h3";
 }) {
   return (
-    <Tag className={className} data-reveal={tone} aria-label={plain(segments)}>
+    <Tag className={className} data-reveal="" aria-label={plain(segments)}>
       <span aria-hidden="true">
         <SplitText segments={segments} />
       </span>
@@ -249,8 +231,7 @@ export function CtaGlow({
   label: string;
   title: Segment[];
   text: string;
-  /** cta: origem do clique para a medição (data-cta). */
-  button: { label: string; href: string; external?: boolean; cta?: string };
+  button: ButtonTarget;
 }) {
   return (
     <section className={`${s.scenes} ${s.cta}`} data-glow>
@@ -258,12 +239,12 @@ export function CtaGlow({
         <span className={`${s.label} ${s.fade}`} data-fade>
           {label}
         </span>
-        <RevealTitle className={s.ctaTitle} tone="light" segments={title} />
+        <RevealTitle className={s.ctaTitle} segments={title} />
         <p className={`${s.ctaText} ${s.fade}`} data-fade style={d(0.1)}>
           {text}
         </p>
         <div className={s.fade} data-fade style={d(0.2)}>
-          <DotButton href={button.href} large external={button.external} cta={button.cta}>
+          <DotButton href={button.href} large external={button.external} whatsapp={button.whatsapp}>
             {button.label}
           </DotButton>
         </div>

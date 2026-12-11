@@ -6,7 +6,8 @@ import { Check, Minus, ArrowUpRight, Info, Sparkles } from "lucide-react";
 import { d } from "./scenes/blocks";
 import sc from "./scenes/scenes.module.css";
 import { useHref, useLang, useT } from "./LangProvider";
-import { whatsappUrl, type Dict, type Locale } from "../i18n";
+import type { Dict, Locale } from "../i18n";
+import WhatsAppLink from "./WhatsAppLink";
 
 /** Marcadores das células: incluso / não incluso (iguais em todos os idiomas). */
 const YES = "Sim";
@@ -20,7 +21,7 @@ type Plan = {
   price?: string;
   description: string;
   featured?: boolean;
-  /** Identificador sem acento, usado na medição (data-cta="plano-<slug>"). */
+  /** Identificador sem acento, usado na medição (source "precos_<slug>"). */
   slug: string;
 };
 
@@ -265,20 +266,18 @@ function PlanPrice({ price }: { price?: string }) {
 function PlanButton({ plan, label }: { plan: Plan; label: string }) {
   const t = useT(UI);
   return (
-    <a
-      href={whatsappUrl(t.planMsg(plan.name))}
-      target="_blank"
-      rel="noopener noreferrer"
-      data-cta={`plano-${plan.slug}`}
+    <WhatsAppLink
+      source={`precos_${plan.slug}`}
+      message={t.planMsg(plan.name)}
       className={`flex min-h-10 w-full items-center justify-center gap-1.5 rounded-full px-2 text-center text-xs font-medium transition-all duration-300 sm:px-3 sm:text-[13px] ${
         plan.featured
-          ? "bg-[#59168b] text-white hover:bg-[#6e11b0] hover:shadow-[0_8px_22px_rgba(89,22,139,0.35)]"
-          : "border border-[#1a1238]/15 text-[#1a1238] hover:border-[#3b0764] hover:bg-[#3b0764]/[0.06]"
+          ? "bg-[#59168b] text-white! hover:bg-[#6e11b0] hover:shadow-[0_8px_22px_rgba(89,22,139,0.35)]"
+          : "border border-[#1a1238]/15 text-[#1a1238]! hover:border-[#3b0764] hover:bg-[#3b0764]/[0.06]"
       }`}
     >
       {label}
       <ArrowUpRight size={14} />
-    </a>
+    </WhatsAppLink>
   );
 }
 
@@ -448,16 +447,14 @@ export default function PricingSection() {
             {t.doubts}
           </p>
 
-          <a
-            href={whatsappUrl(t.generalMsg)}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-cta="precos-ajuda"
-            className="mt-5 inline-flex items-center gap-3 rounded-full bg-[#59168b] px-7 py-3.5 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-[#6e11b0] hover:shadow-[0_0_30px_rgba(89,22,139,0.3)]"
+          <WhatsAppLink
+            source="precos_ajuda"
+            message={t.generalMsg}
+            className="mt-5 inline-flex items-center gap-3 rounded-full bg-[#59168b] px-7 py-3.5 text-sm font-semibold text-white! transition-all hover:-translate-y-0.5 hover:bg-[#6e11b0] hover:shadow-[0_0_30px_rgba(89,22,139,0.3)]"
           >
             {t.talk}
             <ArrowUpRight size={17} />
-          </a>
+          </WhatsAppLink>
         </div>
       </div>
     </section>

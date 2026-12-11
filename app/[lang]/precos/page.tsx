@@ -4,11 +4,12 @@ import MegaMenu from "@/app/components/MegaMenu";
 import PricingSection from "@/app/components/PricingSection";
 import Scenes from "@/app/components/scenes/Scenes";
 import SmallFooter from "@/app/components/scenes/SmallFooter";
-import { SceneEffectsRoot } from "@/app/components/scenes/blocks";
+import { BlockHead, FaqList, SceneEffectsRoot } from "@/app/components/scenes/blocks";
 import s from "@/app/components/scenes/scenes.module.css";
 import { getLang } from "@/app/i18n-server";
 import type { Dict } from "@/app/i18n";
-import { breadcrumbSchema, jsonLd, pageMetadata } from "@/app/seo";
+import { breadcrumbSchema, faqSchema, jsonLd, pageMetadata } from "@/app/seo";
+import { SHOW_PRECOS_FAQ, answeredFaqs, precosFaqs } from "./faqs";
 
 const PATH = "/precos";
 
@@ -19,6 +20,8 @@ const TEXT: Dict<{
   eyebrow: string;
   hero: [string, string];
   lead: string;
+  faqLabel: string;
+  faqTitle: string;
 }> = {
   pt: {
     title: "Preços e Planos: Site, Sistema e Tráfego",
@@ -28,6 +31,8 @@ const TEXT: Dict<{
     eyebrow: "PLANOS FORX DIGITAL",
     hero: ["Escolha o plano ideal", "para o seu negócio."],
     lead: "Compare site, sistema e tráfego pago em cada plano e descubra quais soluções fazem sentido para o momento da sua empresa.",
+    faqLabel: "PERGUNTAS FREQUENTES",
+    faqTitle: "Dúvidas sobre os planos",
   },
   en: {
     title: "Pricing and Plans: Website, System and Ads",
@@ -37,6 +42,8 @@ const TEXT: Dict<{
     eyebrow: "FORX DIGITAL PLANS",
     hero: ["Choose the right plan", "for your business."],
     lead: "Compare website, system and paid ads in each plan and find the solutions that make sense for where your company is right now.",
+    faqLabel: "FAQ",
+    faqTitle: "Questions about the plans",
   },
   es: {
     title: "Precios y Planes: Sitio Web, Sistema y Publicidad",
@@ -46,6 +53,8 @@ const TEXT: Dict<{
     eyebrow: "PLANES FORX DIGITAL",
     hero: ["Elige el plan ideal", "para tu negocio."],
     lead: "Compara sitio web, sistema y publicidad pagada en cada plan y descubre qué soluciones tienen sentido para el momento de tu empresa.",
+    faqLabel: "PREGUNTAS FRECUENTES",
+    faqTitle: "Dudas sobre los planes",
   },
 };
 
@@ -58,12 +67,15 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function PrecosPage() {
   const lang = await getLang();
   const t = TEXT[lang];
+  // FAQ: oculta até SHOW_PRECOS_FAQ = true; só entram perguntas já respondidas.
+  const faqs = SHOW_PRECOS_FAQ ? answeredFaqs(precosFaqs[lang]) : [];
+  const breadcrumb = breadcrumbSchema(lang, [{ name: t.crumb, path: PATH }]);
 
   return (
     <main className={s.main}>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={jsonLd(breadcrumbSchema(lang, [{ name: t.crumb, path: PATH }]))}
+        dangerouslySetInnerHTML={jsonLd(faqs.length > 0 ? [breadcrumb, faqSchema(faqs)] : breadcrumb)}
       />
 
       <MegaMenu />
@@ -79,6 +91,14 @@ export default async function PrecosPage() {
       {/* TABELA DE PLANOS EM ROXO-CLARO */}
       <SceneEffectsRoot className={`${s.scenes} ${s.lightPanel}`}>
         <PricingSection />
+
+        {/* PERGUNTAS FREQUENTES (abaixo da tabela) */}
+        {faqs.length > 0 && (
+          <section id="perguntas" className={`${s.block} scroll-mt-20`} data-tone="light">
+            <BlockHead label={t.faqLabel} title={[{ text: t.faqTitle }]} />
+            <FaqList faqs={faqs} />
+          </section>
+        )}
       </SceneEffectsRoot>
 
       <SmallFooter />

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Check, Globe, Wallet } from "lucide-react";
 
 import { getCases } from "@/data/cases";
-import CaseCard, { whatsappLink } from "@/app/components/cases/CaseCard";
+import CaseCard from "@/app/components/cases/CaseCard";
 import MegaMenu from "@/app/components/MegaMenu";
 import WhatsAppFloat from "@/app/components/WhatsAppFloat";
 import Scenes from "@/app/components/scenes/Scenes";
@@ -202,7 +202,7 @@ export default function CasesContent() {
           </section>
 
           {/* PRÓXIMOS PASSOS */}
-          <section className={s.block} data-tone="violet">
+          <section className={s.block} data-tone="light">
             <BlockHead label={t.relatedLabel} title={twoLines(...t.relatedTitle)} />
 
             <div className={s.related}>
@@ -235,7 +235,7 @@ export default function CasesContent() {
           label={t.ctaLabel}
           title={twoLines(...t.ctaTitle)}
           text={t.ctaText}
-          button={{ label: t.ctaButton, href: whatsappLink(t.whatsapp), external: true, cta: "cases-final" }}
+          button={{ label: t.ctaButton, whatsapp: { source: "cases_final", message: t.whatsapp } }}
         />
 
         <SmallFooter />

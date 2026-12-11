@@ -238,3 +238,11 @@ canvas {
     animation: none !important;
   }
 }
+
+/* Celular: espaço no fim da página para a barra fixa de WhatsApp (StickyWhatsApp)
+   não cobrir o rodapé. Some a partir de md (768px), onde a barra não aparece. */
+@media (max-width: 47.99rem) {
+  body {
+    padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+  }
+}

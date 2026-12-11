@@ -31,7 +31,7 @@ import { DotButton } from "./scenes/Scenes";
 import { BlockHead } from "./scenes/blocks";
 import sc from "./scenes/scenes.module.css";
 import { useT } from "./LangProvider";
-import { whatsappUrl, type Dict } from "../i18n";
+import type { Dict } from "../i18n";
 
 const TEXT: Dict<{
   searching: string;
@@ -608,7 +608,7 @@ export default function GooglePresence() {
             {t.closing}
           </p>
 
-          <DotButton href={whatsappUrl(t.ctaMsg)} large external cta="google-meu-negocio">
+          <DotButton large whatsapp={{ source: "google_meu_negocio", message: t.ctaMsg }}>
             {t.cta}
           </DotButton>
         </motion.div>

@@ -3,19 +3,13 @@
 import { useRef } from "react";
 import Link from "next/link";
 
-import {
-  BriefcaseBusiness,
-  Code2,
-  MapPin,
-  MonitorSmartphone,
-  Target,
-  Users,
-  Workflow,
-} from "lucide-react";
+import { CalendarCheck, MapPin, MonitorSmartphone, Target } from "lucide-react";
 
 import MegaMenu from "@/app/components/MegaMenu";
 import GooglePresence from "@/app/components/GooglePresence";
 import HomePortfolio from "@/app/components/HomePortfolio";
+import QuemCuida from "@/app/components/QuemCuida";
+import Depoimentos from "@/app/components/Depoimentos";
 import ContactForm from "@/app/components/ContactForm";
 import WhatsAppFloat from "@/app/components/WhatsAppFloat";
 import ServicesShowcase, { type ShowcaseService } from "@/app/components/ServicesShowcase";
@@ -28,7 +22,8 @@ import {
 } from "@/app/components/scenes/blocks";
 import s from "@/app/components/scenes/scenes.module.css";
 import { useHref, useLang } from "@/app/components/LangProvider";
-import { whatsappUrl, type Dict } from "@/app/i18n";
+import type { Dict } from "@/app/i18n";
+import WhatsAppLink from "@/app/components/WhatsAppLink";
 import { INSTAGRAM } from "@/app/seo";
 import { homeFaqs } from "./home-faqs";
 
@@ -36,14 +31,16 @@ import { homeFaqs } from "./home-faqs";
 // SERVIÇOS
 // ==========================================
 
-/** Dados fixos de cada serviço (ícone, âncora e link); os textos ficam em SERVICE_TEXT. */
+/**
+ * Dados fixos de cada serviço (ícone, âncora e link); os textos ficam em SERVICE_TEXT.
+ * Os 4 serviços principais. Gestão, CRM, automação e software deixaram de ser
+ * serviços avulsos na home (as páginas /gestao/* continuam no ar, só sem link aqui).
+ */
 const serviceBase = [
-  { id: "gestao-processos", number: "01", icon: BriefcaseBusiness, href: "/gestao/processos-internos" },
-  { id: "relacionamento-clientes", number: "02", icon: Users, href: "/gestao/crm" },
-  { id: "automacao", number: "03", icon: Workflow, href: "/gestao/automacao" },
-  { id: "desenvolvimento-software", number: "04", icon: Code2, href: "#contato" },
-  { id: "criacao-de-sites", number: "05", icon: MonitorSmartphone, href: "/criacao-de-sites" },
-  { id: "marketing-digital", number: "06", icon: Target, href: "#contato" },
+  { id: "criacao-de-sites", number: "01", icon: MonitorSmartphone, href: "/criacao-de-sites" },
+  { id: "google-meu-negocio", number: "02", icon: MapPin, href: "#presenca-google" },
+  { id: "trafego-pago", number: "03", icon: Target, href: "#contato" },
+  { id: "sistema-forx", number: "04", icon: CalendarCheck, href: "/sistema-forx" },
 ];
 
 type ServiceText = { tab: string; title: string; description: string; tags: string[] };
@@ -51,134 +48,92 @@ type ServiceText = { tab: string; title: string; description: string; tags: stri
 const SERVICE_TEXT: Dict<ServiceText[]> = {
   pt: [
     {
-      tab: "Gestão",
-      title: "Gestão e processos",
-      description:
-        "Estruturação de processos internos, rotinas e indicadores para dar mais clareza, controle e eficiência à operação da sua empresa.",
-      tags: ["Processos internos", "Indicadores", "Organização"],
-    },
-    {
-      tab: "CRM",
-      title: "Relacionamento com clientes",
-      description:
-        "Organização do atendimento e do funil comercial com CRM, para acompanhar contatos, oportunidades e não perder nenhum cliente.",
-      tags: ["CRM", "Funil de vendas", "Atendimento"],
-    },
-    {
-      tab: "Automação",
-      title: "Automação",
-      description:
-        "Automatizamos tarefas repetitivas, avisos e fluxos de trabalho para sua equipe ganhar tempo e focar no que gera resultado.",
-      tags: ["Fluxos", "Integrações", "WhatsApp"],
-    },
-    {
-      tab: "Software",
-      title: "Desenvolvimento de software",
-      description:
-        "Plataformas digitais e sistemas sob medida, desenvolvidos para as necessidades reais do seu negócio.",
-      tags: ["Plataformas", "Sistemas web", "Sob medida"],
-    },
-    {
       tab: "Sites",
-      title: "Criação de sites",
+      title: "Sites e landing pages",
       description:
         "Sites institucionais e landing pages profissionais, responsivos e preparados para o Google, que fortalecem sua presença no mercado.",
       tags: ["Institucionais", "Landing pages", "SEO"],
     },
     {
-      tab: "Marketing",
-      title: "Marketing digital e tráfego pago",
+      tab: "Google",
+      title: "Google Meu Negócio",
       description:
-        "Campanhas no Google Ads e Meta Ads, SEO local e estratégias de crescimento online para atrair clientes de forma consistente.",
-      tags: ["Google Ads", "Meta Ads", "SEO local"],
+        "Criamos ou organizamos o Perfil da Empresa no Google para o seu negócio ser encontrado por quem pesquisa na sua região, com informações completas que passam confiança.",
+      tags: ["Perfil da Empresa", "Google Maps", "Busca local"],
+    },
+    {
+      tab: "Anúncios",
+      title: "Tráfego pago no Google e na Meta",
+      description:
+        "Campanhas no Google Ads e na Meta (Instagram e Facebook) para atrair clientes da sua região de forma consistente.",
+      tags: ["Google Ads", "Meta Ads", "Campanhas locais"],
+    },
+    {
+      tab: "Sistema FORX",
+      title: "Sistema FORX",
+      description:
+        "Agenda online pelo link do seu negócio, lembretes automáticos no WhatsApp e CRM para acompanhar seus clientes, tudo em um só lugar.",
+      tags: ["Agenda online", "Lembretes no WhatsApp", "CRM"],
     },
   ],
   en: [
     {
-      tab: "Management",
-      title: "Management and processes",
-      description:
-        "We structure internal processes, routines and metrics to bring more clarity, control and efficiency to your company's operation.",
-      tags: ["Internal processes", "Metrics", "Organization"],
-    },
-    {
-      tab: "CRM",
-      title: "Customer relationships",
-      description:
-        "We organize customer service and the sales pipeline with a CRM, so you can track contacts and opportunities and never lose a customer.",
-      tags: ["CRM", "Sales pipeline", "Customer service"],
-    },
-    {
-      tab: "Automation",
-      title: "Automation",
-      description:
-        "We automate repetitive tasks, notifications and workflows so your team saves time and focuses on what brings results.",
-      tags: ["Workflows", "Integrations", "WhatsApp"],
-    },
-    {
-      tab: "Software",
-      title: "Software development",
-      description:
-        "Digital platforms and custom systems, built for the real needs of your business.",
-      tags: ["Platforms", "Web systems", "Custom-built"],
-    },
-    {
       tab: "Websites",
-      title: "Website design",
+      title: "Websites and landing pages",
       description:
         "Professional business websites and landing pages, responsive and ready for Google, that strengthen your market presence.",
       tags: ["Business websites", "Landing pages", "SEO"],
     },
     {
-      tab: "Marketing",
-      title: "Digital marketing and paid ads",
+      tab: "Google",
+      title: "Google Business Profile",
       description:
-        "Google Ads and Meta Ads campaigns, local SEO and online growth strategies to attract customers consistently.",
-      tags: ["Google Ads", "Meta Ads", "Local SEO"],
+        "We create or organize your Google Business Profile so people searching in your area can find your business, with complete information that inspires trust.",
+      tags: ["Business Profile", "Google Maps", "Local search"],
+    },
+    {
+      tab: "Ads",
+      title: "Paid ads on Google and Meta",
+      description:
+        "Google Ads and Meta (Instagram and Facebook) campaigns to attract customers in your area consistently.",
+      tags: ["Google Ads", "Meta Ads", "Local campaigns"],
+    },
+    {
+      tab: "FORX System",
+      title: "FORX System",
+      description:
+        "Online booking through your business link, automatic WhatsApp reminders and a CRM to keep track of your customers, all in one place.",
+      tags: ["Online booking", "WhatsApp reminders", "CRM"],
     },
   ],
   es: [
     {
-      tab: "Gestión",
-      title: "Gestión y procesos",
-      description:
-        "Estructuramos procesos internos, rutinas e indicadores para dar más claridad, control y eficiencia a la operación de tu empresa.",
-      tags: ["Procesos internos", "Indicadores", "Organización"],
-    },
-    {
-      tab: "CRM",
-      title: "Relación con clientes",
-      description:
-        "Organizamos la atención y el embudo comercial con un CRM, para seguir contactos y oportunidades y no perder ningún cliente.",
-      tags: ["CRM", "Embudo de ventas", "Atención"],
-    },
-    {
-      tab: "Automatización",
-      title: "Automatización",
-      description:
-        "Automatizamos tareas repetitivas, avisos y flujos de trabajo para que tu equipo gane tiempo y se enfoque en lo que da resultados.",
-      tags: ["Flujos", "Integraciones", "WhatsApp"],
-    },
-    {
-      tab: "Software",
-      title: "Desarrollo de software",
-      description:
-        "Plataformas digitales y sistemas a medida, desarrollados para las necesidades reales de tu negocio.",
-      tags: ["Plataformas", "Sistemas web", "A medida"],
-    },
-    {
       tab: "Sitios web",
-      title: "Creación de sitios web",
+      title: "Sitios web y landing pages",
       description:
         "Sitios institucionales y landing pages profesionales, adaptables a cualquier pantalla y preparados para Google, que fortalecen tu presencia en el mercado.",
       tags: ["Institucionales", "Landing pages", "SEO"],
     },
     {
-      tab: "Marketing",
-      title: "Marketing digital y publicidad pagada",
+      tab: "Google",
+      title: "Perfil de Empresa en Google",
       description:
-        "Campañas en Google Ads y Meta Ads, SEO local y estrategias de crecimiento online para atraer clientes de forma constante.",
-      tags: ["Google Ads", "Meta Ads", "SEO local"],
+        "Creamos u organizamos el Perfil de Empresa en Google para que quien busca en tu zona encuentre tu negocio, con información completa que transmite confianza.",
+      tags: ["Perfil de Empresa", "Google Maps", "Búsqueda local"],
+    },
+    {
+      tab: "Anuncios",
+      title: "Publicidad pagada en Google y Meta",
+      description:
+        "Campañas en Google Ads y Meta (Instagram y Facebook) para atraer clientes de tu zona de forma constante.",
+      tags: ["Google Ads", "Meta Ads", "Campañas locales"],
+    },
+    {
+      tab: "Sistema FORX",
+      title: "Sistema FORX",
+      description:
+        "Agenda online por el enlace de tu negocio, recordatorios automáticos por WhatsApp y CRM para seguir a tus clientes, todo en un solo lugar.",
+      tags: ["Agenda online", "Recordatorios por WhatsApp", "CRM"],
     },
   ],
 };
@@ -190,7 +145,7 @@ const SERVICE_TEXT: Dict<ServiceText[]> = {
 type Step = { number: string; title: string; description: string };
 
 const TEXT: Dict<{
-  hero: { title: [string, string, string]; description: string; note: string; primary: string; primaryMsg: string; secondary: string; secondaryMsg: string };
+  hero: { title: [string, string, string]; description: string; note: string; primary: string; primaryMsg: string; secondary: string; footnote: string };
   services: { label: string; title: [string, string] };
   process: { label: string; title: string; lead: string; steps: Step[] };
   faq: { label: string; title: string; lead: string };
@@ -205,10 +160,10 @@ const TEXT: Dict<{
       note: "Para negócios locais de qualquer segmento, com atendimento direto e próximo.",
       primary: "Quero mais clientes",
       primaryMsg: "Oi! Vim pelo site e quero mais clientes para o meu negócio.",
-      secondary: "Solicitar um diagnóstico gratuito",
-      secondaryMsg: "Oi! Vim pelo site e quero meu diagnóstico gratuito.",
+      secondary: "Análise grátis do meu Google",
+      footnote: "Planos a partir de R$ 195/mês · Atendimento 100% online",
     },
-    services: { label: "O que fazemos", title: ["Soluções que conectam", "gestão, tecnologia e marketing."] },
+    services: { label: "O que fazemos", title: ["Tudo para o seu negócio", "ser encontrado e lotar a agenda."] },
     process: {
       label: "NOSSO PROCESSO",
       title: "Do desafio à solução funcionando.",
@@ -235,11 +190,11 @@ const TEXT: Dict<{
     },
     footer: {
       whatsappMsg: "Oi! Vim pelo site e quero falar com a FORX.",
-      text: "Tecnologia e soluções estratégicas que conectam gestão, automação, software e marketing digital.",
+      text: "Sites, Google Meu Negócio, anúncios e agenda online para negócios locais.",
       tagline: "FORX Digital — Tecnologia, gestão e crescimento.",
       nav: "NAVEGAÇÃO",
       contact: "CONTATO",
-      links: [["Serviços", "#servicos"], ["Gestão", "#gestao-processos"], ["Cases", "/cases"]],
+      links: [["Serviços", "#servicos"], ["Sistema FORX", "/sistema-forx"], ["Cases", "/cases"]],
       sites: "Criação de Sites",
       quote: "Solicitar orçamento ↗",
       rights: "© 2026 FORX Digital. Todos os direitos reservados.",
@@ -256,10 +211,10 @@ const TEXT: Dict<{
       note: "For local businesses in any field, with direct, personal service.",
       primary: "I want more customers",
       primaryMsg: "Hi! I came from the website and I want more customers for my business.",
-      secondary: "Request a free assessment",
-      secondaryMsg: "Hi! I came from the website and I want my free assessment.",
+      secondary: "Free review of my Google profile",
+      footnote: "Plans from R$ 195/month · 100% online service",
     },
-    services: { label: "What we do", title: ["Solutions that connect", "management, technology and marketing."] },
+    services: { label: "What we do", title: ["Everything your business needs", "to be found and fill its schedule."] },
     process: {
       label: "OUR PROCESS",
       title: "From challenge to a working solution.",
@@ -286,11 +241,11 @@ const TEXT: Dict<{
     },
     footer: {
       whatsappMsg: "Hi! I came from the website and I want to talk to FORX.",
-      text: "Technology and strategic solutions that connect management, automation, software and digital marketing.",
+      text: "Websites, Google Business Profile, ads and online booking for local businesses.",
       tagline: "FORX Digital — Technology, management and growth.",
       nav: "NAVIGATION",
       contact: "CONTACT",
-      links: [["Services", "#servicos"], ["Management", "#gestao-processos"], ["Case studies", "/cases"]],
+      links: [["Services", "#servicos"], ["FORX System", "/sistema-forx"], ["Case studies", "/cases"]],
       sites: "Website Design",
       quote: "Request a quote ↗",
       rights: "© 2026 FORX Digital. All rights reserved.",
@@ -307,10 +262,10 @@ const TEXT: Dict<{
       note: "Para negocios locales de cualquier rubro, con atención directa y cercana.",
       primary: "Quiero más clientes",
       primaryMsg: "¡Hola! Vengo del sitio web y quiero más clientes para mi negocio.",
-      secondary: "Solicitar un diagnóstico gratuito",
-      secondaryMsg: "¡Hola! Vengo del sitio web y quiero mi diagnóstico gratuito.",
+      secondary: "Análisis gratis de mi Google",
+      footnote: "Planes desde R$ 195/mes · Atención 100% online",
     },
-    services: { label: "Lo que hacemos", title: ["Soluciones que conectan", "gestión, tecnología y marketing."] },
+    services: { label: "Lo que hacemos", title: ["Todo para que tu negocio", "sea encontrado y llene su agenda."] },
     process: {
       label: "NUESTRO PROCESO",
       title: "Del desafío a la solución funcionando.",
@@ -337,11 +292,11 @@ const TEXT: Dict<{
     },
     footer: {
       whatsappMsg: "¡Hola! Vengo del sitio web y quiero hablar con FORX.",
-      text: "Tecnología y soluciones estratégicas que conectan gestión, automatización, software y marketing digital.",
+      text: "Sitios web, Perfil de Empresa en Google, anuncios y agenda online para negocios locales.",
       tagline: "FORX Digital — Tecnología, gestión y crecimiento.",
       nav: "NAVEGACIÓN",
       contact: "CONTACTO",
-      links: [["Servicios", "#servicos"], ["Gestión", "#gestao-processos"], ["Casos", "/cases"]],
+      links: [["Servicios", "#servicos"], ["Sistema FORX", "/sistema-forx"], ["Casos", "/cases"]],
       sites: "Creación de Sitios Web",
       quote: "Solicitar presupuesto ↗",
       rights: "© 2026 FORX Digital. Todos los derechos reservados.",
@@ -389,16 +344,10 @@ export default function HomeContent() {
           note={t.hero.note}
           primary={{
             label: t.hero.primary,
-            href: whatsappUrl(t.hero.primaryMsg),
-            external: true,
-            cta: "hero",
+            whatsapp: { source: "hero_mais_clientes", message: t.hero.primaryMsg },
           }}
-          secondary={{
-            label: t.hero.secondary,
-            href: whatsappUrl(t.hero.secondaryMsg),
-            external: true,
-            cta: "hero-diagnostico",
-          }}
+          secondary={{ label: t.hero.secondary, href: "#contato" }}
+          footnote={{ text: t.hero.footnote, href: "/precos" }}
         />
 
       </div>
@@ -412,14 +361,20 @@ export default function HomeContent() {
           services={services}
         />
         <div className={`${s.scenes} ${s.rest}`}>
-          {/* PORTFÓLIO + QUEM CUIDA DO SEU PROJETO */}
+          {/* PORTFÓLIO */}
           <HomePortfolio />
+
+          {/* QUEM CUIDA DO SEU PROJETO (oculta até ser preenchida) */}
+          <QuemCuida />
+
+          {/* DEPOIMENTOS (não aparece enquanto data/depoimentos.ts estiver vazio) */}
+          <Depoimentos />
 
           {/* PRESENÇA NO GOOGLE */}
           <GooglePresence />
 
           {/* PROCESSO */}
-          <section id="processo" className={s.block} data-tone="violet">
+          <section id="processo" className={s.block} data-tone="light">
             <BlockHead
               label={t.process.label}
               title={[{ text: t.process.title }]}
@@ -455,7 +410,7 @@ export default function HomeContent() {
           </section>
 
           {/* CONTATO */}
-          <section id="contato" className={`${s.block} scroll-mt-20`} data-tone="black">
+          <section id="contato" className={`${s.block} scroll-mt-20`} data-tone="light">
             <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
               <div>
                 <BlockHead
@@ -465,16 +420,19 @@ export default function HomeContent() {
                 />
 
                 <div
-                  className={`${s.fade} mt-8 flex items-center gap-3 text-sm text-white/55`}
+                  className={`${s.fade} mt-8 flex items-center gap-3 text-sm text-[var(--fg-2)]`}
                   data-fade
                   style={d(0.15)}
                 >
-                  <MapPin size={18} className="text-[#c9b6ff]" />
+                  <MapPin size={18} className="text-[var(--hl)]" />
                   {t.contact.area}
                 </div>
 
                 <div className={`${s.fade} mt-8`} data-fade style={d(0.2)}>
-                  <DotButton href={whatsappUrl(t.contact.whatsappMsg)} large external cta="contato">
+                  <DotButton
+                    large
+                    whatsapp={{ source: "contato_whatsapp", message: t.contact.whatsappMsg }}
+                  >
                     {t.contact.whatsapp}
                   </DotButton>
                 </div>
@@ -522,14 +480,9 @@ export default function HomeContent() {
                     <a href="#contato">{t.footer.quote}</a>
                   </li>
                   <li>
-                    <a
-                      href={whatsappUrl(t.footer.whatsappMsg)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      data-cta="rodape"
-                    >
+                    <WhatsAppLink source="footer" message={t.footer.whatsappMsg}>
                       WhatsApp ↗
-                    </a>
+                    </WhatsAppLink>
                   </li>
                   <li>
                     <a

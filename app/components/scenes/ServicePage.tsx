@@ -21,7 +21,7 @@ import {
 import s from "./scenes.module.css";
 import SmallFooter from "./SmallFooter";
 import { useHref, useT } from "../LangProvider";
-import { stripLocale, whatsappUrl as waUrl } from "../../i18n";
+import { stripLocale } from "../../i18n";
 
 /** Textos padrão (quando a página não define os próprios). */
 const DEFAULTS = {
@@ -135,9 +135,13 @@ export default function ServicePage({
   const t = useT(DEFAULTS);
   const href = useHref();
 
-  const whatsappUrl = waUrl(content.cta.whatsappMessage);
-  // Origem para a medição a partir do endereço: "/en/gestao/crm" → "gestao-crm".
-  const pageCta = stripLocale(usePathname() ?? "/").replace(/^\/|\/$/g, "").replace(/\//g, "-") || "servico";
+  // Origem para a medição a partir do endereço: "/en/gestao/crm" → "gestao_crm".
+  const pageCta =
+    stripLocale(usePathname() ?? "/").replace(/^\/|\/$/g, "").replace(/[/-]/g, "_") || "servico";
+  const whatsapp = (place: string) => ({
+    source: `${pageCta}_${place}`,
+    message: content.cta.whatsappMessage,
+  });
 
   const benefitsId = ui.benefitsId ?? "por-que";
   const side = comparison ? content.comparison.with : content.comparison.without;
@@ -179,7 +183,7 @@ export default function ServicePage({
           items: content.benefits,
           icon: content.icon,
         }}
-        navCta={{ label: t.talk, href: whatsappUrl, external: true, cta: `${pageCta}-flutuante` }}
+        navCta={{ label: t.talk, whatsapp: whatsapp("flutuante") }}
       />
 
       <div ref={rootRef}>
@@ -241,7 +245,7 @@ export default function ServicePage({
           </section>
 
           {/* SOLUÇÕES / ENTREGAS */}
-          <section id={ui.solutionsId} className={s.block} data-tone="violet">
+          <section id={ui.solutionsId} className={s.block} data-tone="light">
             <BlockHead
               label={ui.solutionsLabel ?? t.solutionsLabel}
               title={twoLines(
@@ -273,8 +277,8 @@ export default function ServicePage({
             </div>
           </section>
 
-          {/* PERGUNTAS FREQUENTES (preto quando é a última seção, antes da chamada branca) */}
-          <section className={s.block} data-tone={hasRelated ? "light" : "black"}>
+          {/* PERGUNTAS FREQUENTES */}
+          <section className={s.block} data-tone="light">
             <BlockHead
               label={t.faqLabel}
               title={twoLines(...t.faqTitle)}
@@ -284,7 +288,7 @@ export default function ServicePage({
 
           {/* OUTRAS SOLUÇÕES */}
           {hasRelated && (
-            <section className={s.block} data-tone="black">
+            <section className={s.block} data-tone="light">
               <BlockHead
                 label={t.relatedLabel}
                 title={twoLines(...t.relatedTitle)}
@@ -323,9 +327,7 @@ export default function ServicePage({
           text={content.cta.description}
           button={{
             label: ui.ctaButton ?? t.talk,
-            href: whatsappUrl,
-            external: true,
-            cta: `${pageCta}-final`,
+            whatsapp: whatsapp("final"),
           }}
         />
 

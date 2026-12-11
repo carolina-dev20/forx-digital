@@ -15,7 +15,7 @@ const TEXT = {
 };
 
 export type ShowcaseService = {
-  /** Âncora usada pelo menu (ex.: "desenvolvimento-software"). */
+  /** Âncora usada pelo menu (ex.: "trafego-pago"). */
   id: string;
   /** Rótulo curto da aba. */
   tab: string;
@@ -92,7 +92,7 @@ export default function ServicesShowcase({
     return () => window.clearInterval(timer);
   }, [on, paused, tick, services.length]);
 
-  // Link do menu com âncora de um serviço (ex.: /#automacao) abre a aba certa.
+  // Link do menu com âncora de um serviço (ex.: /#trafego-pago) abre a aba certa.
   useEffect(() => {
     function syncWithHash() {
       const i = services.findIndex((s) => `#${s.id}` === window.location.hash);
@@ -235,7 +235,7 @@ export default function ServicesShowcase({
                   </ul>
 
                   <CardLink href={service.href}>
-                    {service.href.startsWith("#") ? t.talk : t.learn}
+                    {service.href === "#contato" ? t.talk : t.learn}
                     <ArrowRight size={16} aria-hidden="true" />
                   </CardLink>
                 </div>

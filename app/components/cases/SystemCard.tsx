@@ -4,7 +4,7 @@ import Image from "next/image";
 import { BellRing, CalendarCheck, CalendarPlus } from "lucide-react";
 
 import { DotButton } from "../scenes/Scenes";
-import { BlockLabel, CARD, ImagePlaceholder, whatsappLink } from "./CaseCard";
+import { BlockLabel, CARD, ImagePlaceholder } from "./CaseCard";
 import { useT } from "../LangProvider";
 import type { Dict } from "../../i18n";
 
@@ -142,11 +142,7 @@ export default function SystemCard({ index }: { index?: number }) {
           </div>
 
           <div className="border-t border-[var(--panel-line)] pt-6">
-            <DotButton
-              external
-              href={whatsappLink(t.ctaMsg)}
-              cta="case-sistema-forx"
-            >
+            <DotButton whatsapp={{ source: "case_sistema_forx", message: t.ctaMsg }}>
               {t.cta}
             </DotButton>
           </div>

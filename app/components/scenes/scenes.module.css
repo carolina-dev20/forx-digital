@@ -2,7 +2,7 @@
    GESTÃO — TOPO ANIMADO EM 3 PARTES
    1) Topo branco com brilho roxo em forma de cuia
    2) Frase fixa revelada letra a letra com a rolagem
-   3) Painel roxo-escuro dividido
+   3) Painel dividido (fundo branco)
    ========================================= */
 
 .scenes {
@@ -430,8 +430,10 @@
   min-height: var(--H);
   display: grid;
   grid-template-columns: 58.3% 41.7%;
-  background: var(--panel);
-  color: #fff;
+  background: #fff;
+  color: var(--ink);
+  --panel-line: rgba(26, 18, 56, 0.1);
+  --hl: #3b0764;
 }
 
 .l {
@@ -488,7 +490,7 @@
 }
 
 .item svg {
-  color: #c9b6ff;
+  color: var(--accent);
 }
 
 .item h3 {
@@ -503,7 +505,7 @@
   max-width: 22em;
   font-size: clamp(13px, 1.05vw, 15px);
   line-height: 1.45;
-  color: rgba(255, 255, 255, 0.55);
+  color: #5b5375;
 }
 
 /* Arte roxa (direita), com leve zoom de afastamento */
@@ -649,42 +651,10 @@
 .rest {
   position: relative;
   z-index: 2;
-  background: var(--panel);
-  color: #fff;
-
-  /* Cores das seções (tom preto por padrão; veja [data-tone] abaixo). */
-  --bg: var(--panel);
-  --fg: #fff;
-  --fg-2: rgba(255, 255, 255, 0.58);
-  --fg-3: rgba(255, 255, 255, 0.4);
-  --hl: #c9b6ff;
-  --card: rgba(255, 255, 255, 0.02);
-  --card-2: rgba(255, 255, 255, 0.05);
-  --on-fg: #1a1238;
-}
-
-/* =========================================
-   RITMO DE CORES: cada seção escolhe um tom
-   - light  (branco): leitura (grades, FAQ, comparação)
-   - black  (preto):  vitrine (cases, painel de serviços, contato)
-   - violet (roxo):   destaque de marca (1–2 por página)
-   Seções vizinhas nunca repetem o tom.
-   ========================================= */
-
-.rest [data-tone] {
   background: var(--bg);
   color: var(--fg);
-}
 
-.rest .block[data-tone] {
-  border-top: 0;
-}
-
-.rest [data-tone="black"] {
-  --bg: var(--panel);
-}
-
-.rest [data-tone="light"] {
+  /* Todas as seções no mesmo fundo branco, sem separação entre elas. */
   --bg: #fff;
   --fg: #1a1238;
   --fg-2: #5b5375;
@@ -696,24 +666,9 @@
   --panel-line: rgba(26, 18, 56, 0.1);
 }
 
-.rest [data-tone="violet"] {
-  --bg:
-    radial-gradient(70% 60% at 88% 0%, rgba(185, 148, 255, 0.16), transparent 70%),
-    #3b0764; /* purple-950 */
-  --fg: #fff;
-  --fg-2: rgba(255, 255, 255, 0.8);
-  --fg-3: rgba(255, 255, 255, 0.62);
-  --hl: #e4d9ff;
-  --card: rgba(255, 255, 255, 0.07);
-  --card-2: rgba(255, 255, 255, 0.12);
-  --panel-line: rgba(255, 255, 255, 0.2);
-}
-
-/* Botão escuro some no fundo preto/roxo: lá ele fica branco. */
-.rest [data-tone="black"] .btn,
-.rest [data-tone="violet"] .btn {
-  background: #fff;
-  color: var(--ink) !important;
+/* Seções em sequência: sem linha divisória entre elas. */
+.rest .block {
+  border-top: 0;
 }
 
 /* Linha-guia vertical de cada seção (acompanha o tom). */
@@ -959,8 +914,8 @@
   color: var(--ink);
 }
 
-/* Em seção clara, o ícone aberto fica em purple-950. */
-.rest [data-tone="light"] .faqItem[data-open] .faqIcon {
+/* Nas seções (fundo branco), o ícone aberto fica em purple-950. */
+.rest .faqItem[data-open] .faqIcon {
   background: #3b0764;
   border-color: #3b0764;
   color: #fff;
@@ -1189,6 +1144,16 @@
   color: var(--ink);
   background: linear-gradient(180deg, #ede6ff 0%, #f5f1ff 45%, #faf8ff 100%);
   border-top: 1px solid rgba(59, 7, 100, 0.12);
+
+  /* Mesma paleta clara de .rest, para blocos (rótulos, FAQ) dentro do painel. */
+  --fg: #1a1238;
+  --fg-2: #5b5375;
+  --fg-3: #77708f;
+  --hl: #3b0764;
+  --card: #f8f6fd;
+  --card-2: #f1ecfc;
+  --on-fg: #fff;
+  --panel-line: rgba(26, 18, 56, 0.1);
 }
 
 /* Topo sem painel ilustrado: tudo centralizado. */

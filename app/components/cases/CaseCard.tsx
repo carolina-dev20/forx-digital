@@ -10,9 +10,8 @@ import DeviceMockup from "../DeviceMockup";
 import { DotButton } from "../scenes/Scenes";
 import { useHref, useLang, useT } from "../LangProvider";
 import { planName } from "../PricingSection";
-import { whatsappUrl, type Dict } from "../../i18n";
+import type { Dict } from "../../i18n";
 
-export const whatsappLink = (message: string) => whatsappUrl(message);
 
 export const CASE_TEXT: Dict<{
   done: string;
@@ -360,9 +359,10 @@ export default function CaseCard({ item, index }: { item: Case; index: number })
           {/* 10. CTAs */}
           <div className="flex flex-wrap items-center gap-x-6 gap-y-4 border-t border-[var(--panel-line)] pt-6">
             <DotButton
-              external
-              href={whatsappLink(t.ctaMsg(item.cliente))}
-              cta={`case-${item.slug}`}
+              whatsapp={{
+                source: `case_${item.slug.replace(/-/g, "_")}`,
+                message: t.ctaMsg(item.cliente),
+              }}
             >
               {t.cta}
             </DotButton>

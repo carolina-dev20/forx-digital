@@ -10,11 +10,12 @@ import {
   X,
 } from "lucide-react";
 
-import { whatsappUrl, type Dict } from "../i18n";
+import type { Dict } from "../i18n";
+import WhatsAppLink from "./WhatsAppLink";
 import LanguageSwitcher from "./LanguageSwitcher";
 import { useHref, useLang } from "./LangProvider";
 
-type MenuKey = "servicos" | "gestao" | "cases" | "sistema";
+type MenuKey = "servicos" | "cases" | "sistema";
 
 type MenuLink = {
   label: string;
@@ -81,20 +82,10 @@ const MENU: Dict<Record<MenuKey, MenuSection>> = {
       title: "O que podemos fazer pelo seu negócio",
       subtitle: "Tecnologia e estratégia para crescer no digital.",
       links: [
-        { label: "Criação de sites", href: "/criacao-de-sites", description: "Sites institucionais e landing pages" },
-        { label: "Desenvolvimento de software", href: "/#desenvolvimento-software", description: "Plataformas e sistemas sob medida" },
-        { label: "Marketing e tráfego pago", href: "/#marketing-digital", description: "Google Ads, Meta Ads e SEO local" },
-        { label: "Presença no Google", href: "/#presenca-google", description: "Mais visibilidade nas pesquisas" },
-      ],
-    },
-    gestao: {
-      title: "Gestão que organiza sua operação",
-      subtitle: "Processos, clientes e automações trabalhando a seu favor.",
-      links: [
-        { label: "Processos internos", href: "/gestao/processos-internos", description: "Rotinas, indicadores e organização" },
-        { label: "CRM e clientes", href: "/gestao/crm", description: "Atendimento e funil comercial" },
-        { label: "Automação", href: "/gestao/automacao", description: "Menos tarefas manuais e retrabalho" },
-        { label: "Fale com a FORX", href: "/#contato", description: "Vamos entender o seu desafio" },
+        { label: "Sites e landing pages", href: "/criacao-de-sites", description: "Sites institucionais e landing pages" },
+        { label: "Google Meu Negócio", href: "/#presenca-google", description: "Mais visibilidade nas pesquisas" },
+        { label: "Tráfego pago", href: "/#trafego-pago", description: "Anúncios no Google e na Meta" },
+        { label: "Sistema FORX", href: "/sistema-forx", description: "Agenda, lembretes no WhatsApp e CRM" },
       ],
     },
     cases: {
@@ -121,20 +112,10 @@ const MENU: Dict<Record<MenuKey, MenuSection>> = {
       title: "What we can do for your business",
       subtitle: "Technology and strategy to grow online.",
       links: [
-        { label: "Website design", href: "/criacao-de-sites", description: "Business websites and landing pages" },
-        { label: "Software development", href: "/#desenvolvimento-software", description: "Custom platforms and systems" },
-        { label: "Marketing and paid ads", href: "/#marketing-digital", description: "Google Ads, Meta Ads and local SEO" },
-        { label: "Google presence", href: "/#presenca-google", description: "More visibility in searches" },
-      ],
-    },
-    gestao: {
-      title: "Management that organizes your operation",
-      subtitle: "Processes, customers and automations working for you.",
-      links: [
-        { label: "Internal processes", href: "/gestao/processos-internos", description: "Routines, metrics and organization" },
-        { label: "CRM and customers", href: "/gestao/crm", description: "Customer service and sales pipeline" },
-        { label: "Automation", href: "/gestao/automacao", description: "Fewer manual tasks and less rework" },
-        { label: "Talk to FORX", href: "/#contato", description: "Tell us about your challenge" },
+        { label: "Websites and landing pages", href: "/criacao-de-sites", description: "Business websites and landing pages" },
+        { label: "Google Business Profile", href: "/#presenca-google", description: "More visibility in searches" },
+        { label: "Paid ads", href: "/#trafego-pago", description: "Ads on Google and Meta" },
+        { label: "FORX System", href: "/sistema-forx", description: "Booking, WhatsApp reminders and CRM" },
       ],
     },
     cases: {
@@ -161,20 +142,10 @@ const MENU: Dict<Record<MenuKey, MenuSection>> = {
       title: "Lo que podemos hacer por tu negocio",
       subtitle: "Tecnología y estrategia para crecer en digital.",
       links: [
-        { label: "Creación de sitios web", href: "/criacao-de-sites", description: "Sitios institucionales y landing pages" },
-        { label: "Desarrollo de software", href: "/#desenvolvimento-software", description: "Plataformas y sistemas a medida" },
-        { label: "Marketing y publicidad pagada", href: "/#marketing-digital", description: "Google Ads, Meta Ads y SEO local" },
-        { label: "Presencia en Google", href: "/#presenca-google", description: "Más visibilidad en las búsquedas" },
-      ],
-    },
-    gestao: {
-      title: "Gestión que organiza tu operación",
-      subtitle: "Procesos, clientes y automatizaciones trabajando a tu favor.",
-      links: [
-        { label: "Procesos internos", href: "/gestao/processos-internos", description: "Rutinas, indicadores y organización" },
-        { label: "CRM y clientes", href: "/gestao/crm", description: "Atención y embudo comercial" },
-        { label: "Automatización", href: "/gestao/automacao", description: "Menos tareas manuales y retrabajo" },
-        { label: "Habla con FORX", href: "/#contato", description: "Cuéntanos tu desafío" },
+        { label: "Sitios web y landing pages", href: "/criacao-de-sites", description: "Sitios institucionales y landing pages" },
+        { label: "Perfil de Empresa en Google", href: "/#presenca-google", description: "Más visibilidad en las búsquedas" },
+        { label: "Publicidad pagada", href: "/#trafego-pago", description: "Anuncios en Google y Meta" },
+        { label: "Sistema FORX", href: "/sistema-forx", description: "Agenda, recordatorios por WhatsApp y CRM" },
       ],
     },
     cases: {
@@ -201,19 +172,16 @@ const MENU: Dict<Record<MenuKey, MenuSection>> = {
 const ITEMS: Dict<{ key: MenuKey; label: string; href: string }[]> = {
   pt: [
     { key: "servicos", label: "Serviços", href: "/#servicos" },
-    { key: "gestao", label: "Gestão", href: "/#gestao-processos" },
     { key: "cases", label: "Cases", href: "/cases" },
     { key: "sistema", label: "Sistema FORX", href: "/sistema-forx" },
   ],
   en: [
     { key: "servicos", label: "Services", href: "/#servicos" },
-    { key: "gestao", label: "Management", href: "/#gestao-processos" },
     { key: "cases", label: "Case studies", href: "/cases" },
     { key: "sistema", label: "FORX System", href: "/sistema-forx" },
   ],
   es: [
     { key: "servicos", label: "Servicios", href: "/#servicos" },
-    { key: "gestao", label: "Gestión", href: "/#gestao-processos" },
     { key: "cases", label: "Casos", href: "/cases" },
     { key: "sistema", label: "Sistema FORX", href: "/sistema-forx" },
   ],
@@ -231,7 +199,6 @@ export default function MegaMenu() {
   const t = UI[lang];
   const menuData = MENU[lang];
   const menuItems = ITEMS[lang];
-  const whatsappLink = whatsappUrl(t.whatsapp);
 
   useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
@@ -355,16 +322,14 @@ export default function MegaMenu() {
             {t.login}
           </a>
 
-          <a
-            href={whatsappLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-cta="header"
+          <WhatsAppLink
+            source="header_iniciar_projeto"
+            message={t.whatsapp}
             className="inline-flex items-center gap-2 rounded-full bg-[#7942E8] px-5 py-3 text-sm font-semibold text-white transition-all hover:bg-[#6934D4] hover:shadow-[0_0_24px_rgba(121,66,232,0.45)]"
           >
             {t.start}
             <ArrowUpRight size={16} />
-          </a>
+          </WhatsAppLink>
         </div>
 
         {/* BOTÃO MOBILE */}
@@ -560,17 +525,15 @@ export default function MegaMenu() {
               />
 
               {/* CTA MOBILE - WHATSAPP */}
-              <a
-                href={whatsappLink}
-                target="_blank"
-                rel="noopener noreferrer"
+              <WhatsAppLink
+                source="header_mobile_iniciar_projeto"
+                message={t.whatsapp}
                 onClick={closeMenus}
-                data-cta="header-mobile"
                 className="mt-7 flex items-center justify-center gap-2 rounded-full bg-[#7942E8] px-6 py-4 text-sm font-semibold text-white transition-all hover:bg-[#6934D4]"
               >
                 {t.start}
                 <ArrowUpRight size={17} />
-              </a>
+              </WhatsAppLink>
 
               {/* ENTRAR MOBILE: link de texto discreto */}
               <a

@@ -4,8 +4,8 @@ const isDev = process.env.NODE_ENV === "development";
 
 /**
  * Política de segurança de conteúdo (CSP): o navegador só carrega e executa
- * recursos do próprio site, do Google (Analytics 4 e conversões do Google Ads)
- * e da barra de comentários da Vercel nas prévias.
+ * recursos do próprio site, do Google (Analytics 4 e Google Ads), do Pixel da Meta,
+ * do Microsoft Clarity e da barra de comentários da Vercel nas prévias.
  *
  * Sem "nonce" de propósito: o site é estático, e nonces obrigariam cada página a
  * ser gerada no servidor a cada visita. 'unsafe-inline' em scripts é necessário
@@ -13,11 +13,11 @@ const isDev = process.env.NODE_ENV === "development";
  */
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://www.googletagmanager.com https://vercel.live https://*.googletagmanager.com https://www.googleadservices.com https://*.doubleclick.net`,
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://www.googletagmanager.com https://vercel.live https://*.googletagmanager.com https://www.googleadservices.com https://*.doubleclick.net https://connect.facebook.net https://www.clarity.ms https://*.clarity.ms`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' blob: data: https://*.google-analytics.com https://*.googletagmanager.com https://vercel.live https://vercel.com https://www.google.com https://www.google.com.br https://*.doubleclick.net https://www.googleadservices.com",
+  "img-src 'self' blob: data: https://*.google-analytics.com https://*.googletagmanager.com https://vercel.live https://vercel.com https://www.google.com https://www.google.com.br https://*.doubleclick.net https://www.googleadservices.com https://pagead2.googlesyndication.com https://www.facebook.com https://*.clarity.ms https://c.bing.com",
   "font-src 'self' https://vercel.live",
-  "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://vercel.live wss://ws-us3.pusher.com https://analytics.google.com https://www.google.com https://www.google.com.br https://*.doubleclick.net https://www.googleadservices.com",
+  "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://vercel.live wss://ws-us3.pusher.com https://analytics.google.com https://www.google.com https://www.google.com.br https://*.doubleclick.net https://www.googleadservices.com https://pagead2.googlesyndication.com https://www.facebook.com https://connect.facebook.net https://*.clarity.ms https://c.bing.com",
   "frame-src https://vercel.live https://td.doubleclick.net https://www.googletagmanager.com",
   "media-src 'self'",
   "object-src 'none'",

@@ -1,0 +1,168 @@
+"use client";
+
+import { ArrowUpRight, Check } from "lucide-react";
+
+import ContactForm from "@/app/components/ContactForm";
+import DeviceMockup from "@/app/components/DeviceMockup";
+import WhatsAppFloat from "@/app/components/WhatsAppFloat";
+import WhatsAppLink from "@/app/components/WhatsAppLink";
+import Scenes from "@/app/components/scenes/Scenes";
+import SmallFooter from "@/app/components/scenes/SmallFooter";
+import { BlockHead, FaqList, SceneEffectsRoot, d } from "@/app/components/scenes/blocks";
+import s from "@/app/components/scenes/scenes.module.css";
+import { getCases } from "@/data/cases";
+import { getNicho } from "@/data/nichos";
+
+/** Conteúdo da landing page de um nicho (dados em data/nichos.ts). Só em português. */
+export default function LpContent({ slug }: { slug: string }) {
+  const nicho = getNicho(slug);
+  if (!nicho) return null;
+
+  const caso = nicho.caseSlug ? getCases("pt").find((c) => c.slug === nicho.caseSlug) : undefined;
+  const source = `lp_${nicho.slug}`;
+  const whatsapp = (where: string) => ({ source: `${source}_${where}`, message: nicho.whatsappMessage });
+
+  return (
+    <main className={s.main}>
+      {/* TOPO SÓ COM O LOGO (sem menu, para não tirar a atenção) */}
+      <header className="sticky top-0 z-50 w-full border-b border-white/10 bg-[#080808] text-white">
+        <div className="mx-auto flex h-[82px] max-w-[1400px] items-center px-6 md:px-10 lg:px-16">
+          <span className="text-[24px] font-bold tracking-[-0.07em]">
+            FORX
+            <span className="ml-1 text-[15px] font-medium tracking-normal text-white/60">Digital</span>
+            <span className="text-[#7942E8]">.</span>
+          </span>
+        </div>
+      </header>
+
+      <Scenes
+        compact
+        eyebrow={nicho.eyebrow}
+        heroTitle={[{ text: nicho.heroTitle[0] }, { br: true }, { text: nicho.heroTitle[1], hl: true }]}
+        description={nicho.heroDescription}
+        primary={{ label: "Falar no WhatsApp", whatsapp: whatsapp("hero") }}
+        secondary={{ label: "Pedir análise grátis", href: "#contato" }}
+        footnote={{ text: `A partir de R$ ${nicho.plano.preco}/mês · Atendimento 100% online`, href: "#plano" }}
+      />
+
+      <SceneEffectsRoot className={`${s.scenes} ${s.rest}`}>
+        {/* 3 BENEFÍCIOS */}
+        <section className={s.block} data-tone="light">
+          <BlockHead label="O QUE VOCÊ GANHA" title={[{ text: "Feito para o seu tipo de negócio." }]} />
+          <div className="mt-10 grid gap-5 md:grid-cols-3">
+            {nicho.beneficios.map(({ icon: Icon, titulo, texto }, index) => (
+              <div
+                key={titulo}
+                className={`${s.fade} rounded-[20px] border border-[var(--panel-line)] bg-[var(--card)] p-6`}
+                data-fade
+                style={d(0.08 * index)}
+              >
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#3b0764] text-white">
+                  <Icon size={20} aria-hidden="true" />
+                </span>
+                <h3 className="mt-5 text-[20px] font-medium tracking-[-0.02em] text-[var(--fg)]">{titulo}</h3>
+                <p className="mt-2 text-[15px] leading-6 text-[var(--fg-2)]">{texto}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* CASE REAL (só aparece se existir em data/cases.ts) */}
+        {caso && (
+          <section id="case" className={`${s.block} scroll-mt-20`} data-tone="light">
+            <BlockHead label="CASE" title={[{ text: caso.cliente }]} lead={caso.subtitulo || caso.tipoProjeto} />
+            <div className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-center">
+              <div className={s.fade} data-fade>
+                <DeviceMockup desktop={caso.imagens.desktop} mobile={caso.imagens.mobile} />
+              </div>
+              <div className={s.fade} data-fade style={d(0.1)}>
+                <p className="text-sm text-[var(--fg-2)]">
+                  {[caso.segmento, caso.cidade].filter(Boolean).join(" · ")}
+                </p>
+                <ul className="mt-4 grid gap-3">
+                  {caso.oQueFizemos.map((item) => (
+                    <li key={item} className="flex items-start gap-3 text-[15px] text-[var(--fg)]">
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#3b0764] text-white">
+                        <Check size={12} strokeWidth={3} aria-hidden="true" />
+                      </span>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+                <a
+                  href={caso.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#1a1238] px-5 py-3 text-sm font-semibold text-white! transition-colors hover:bg-[#3b0764]"
+                >
+                  Ver o site no ar
+                  <ArrowUpRight size={16} aria-hidden="true" />
+                  <span className="sr-only"> de {caso.cliente} (abre em nova aba)</span>
+                </a>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* PREÇO */}
+        <section id="plano" className={`${s.block} scroll-mt-20`} data-tone="light">
+          <BlockHead label="INVESTIMENTO" title={[{ text: "Quanto custa?" }]} />
+          <div
+            className={`${s.fade} mt-10 max-w-2xl rounded-[22px] border border-[var(--panel-line)] bg-[var(--card)] p-6 sm:p-8`}
+            data-fade
+          >
+            <p className="text-sm font-medium text-[var(--fg-2)]">Plano {nicho.plano.nome}</p>
+            <p className="mt-2 text-[var(--fg)]">
+              <span className="text-sm">a partir de </span>
+              <span className="text-[40px] font-medium tracking-[-0.03em]">R$ {nicho.plano.preco}</span>
+              <span className="text-sm">/mês</span>
+            </p>
+            <ul className="mt-6 grid gap-3">
+              {nicho.plano.inclui.map((item) => (
+                <li key={item} className="flex items-start gap-3 text-[15px] text-[var(--fg)]">
+                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#3b0764] text-white">
+                    <Check size={12} strokeWidth={3} aria-hidden="true" />
+                  </span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+            {nicho.plano.observacao && (
+              <p className="mt-5 text-sm leading-6 text-[var(--fg-2)]">{nicho.plano.observacao}</p>
+            )}
+            <WhatsAppLink
+              {...whatsapp("plano")}
+              className="mt-7 inline-flex items-center gap-2 rounded-full bg-[#59168b] px-6 py-3.5 text-sm font-semibold text-white! transition-colors hover:bg-[#6e11b0]"
+            >
+              Começar agora
+              <ArrowUpRight size={16} aria-hidden="true" />
+            </WhatsAppLink>
+          </div>
+        </section>
+
+        {/* FORMULÁRIO CURTO */}
+        <section id="contato" className={`${s.block} scroll-mt-20`} data-tone="light">
+          <BlockHead
+            label="ANÁLISE GRATUITA"
+            title={[{ text: "Peça sua análise grátis." }]}
+            lead="Preencha seus dados e continue a conversa direto no WhatsApp."
+          />
+          <div className={`${s.compare} ${s.fade} max-w-2xl`} data-fade>
+            <ContactForm compact source={source} />
+          </div>
+        </section>
+
+        {/* PERGUNTAS FREQUENTES */}
+        <section className={s.block} data-tone="light">
+          <BlockHead label="PERGUNTAS FREQUENTES" title={[{ text: "Dúvidas comuns" }]} />
+          <FaqList faqs={nicho.faqs} />
+        </section>
+      </SceneEffectsRoot>
+
+      <SmallFooter />
+
+      {/* WhatsApp fixo: botão redondo no computador; no celular, a barra fixa do layout. */}
+      <WhatsAppFloat />
+    </main>
+  );
+}

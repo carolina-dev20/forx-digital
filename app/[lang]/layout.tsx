@@ -1,15 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import Script from "next/script";
 import { Inter_Tight } from "next/font/google";
 import { notFound } from "next/navigation";
 
 import CookieConsent from "@/app/components/CookieConsent";
-import WhatsAppTracker from "@/app/components/WhatsAppTracker";
+import Analytics from "@/app/components/analytics/Analytics";
 import LangProvider from "@/app/components/LangProvider";
+import StickyWhatsApp from "@/app/components/StickyWhatsApp";
 import "@/app/globals.css";
 import { hasLocale, htmlLang, locales, ogLocale, type Dict } from "@/app/i18n";
 import { SITE_NAME, SITE_URL } from "@/app/seo";
-import { CONSENT_KEY, GA_ID } from "@/app/tracking";
 
 // Inter Tight: fonte única do site (400/500/600/700), hospedada pelo next/font
 const interTight = Inter_Tight({
@@ -113,45 +112,18 @@ export default async function RootLayout({
       className={`${interTight.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        {/*
-          GOOGLE ANALYTICS 4 (propriedade "Forx Digital"), em todas as páginas.
-          Modo de Consentimento v2: até o visitante aceitar os cookies, o Google mede
-          sem gravar cookies; ao aceitar, o CookieConsent libera (updateGoogleConsent).
-          Quem já aceitou em outra visita começa liberado.
-        */}
-        <Script
-          src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
-          strategy="afterInteractive"
-        />
-        <Script id="ga4" strategy="afterInteractive">{`
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          window.gtag = gtag;
-          var consent = 'denied';
-          try { if (localStorage.getItem('${CONSENT_KEY}') === 'accepted') consent = 'granted'; } catch (e) {}
-          gtag('consent', 'default', {
-            analytics_storage: consent,
-            ad_storage: consent,
-            ad_user_data: consent,
-            ad_personalization: consent
-          });
-          gtag('js', new Date());
-          gtag('config', '${GA_ID}');
-        `}</Script>
         <LangProvider lang={lang}>
           {children}
           {/*
-            MEDIÇÃO
-            - GA4: tag no topo do <body> (acima), ID em app/tracking.ts (GA_ID).
-            - Pixel da Meta: carrega só com consentimento; descomente o bloco "PIXEL DA META" em CookieConsent.tsx
-              e troque SEU_PIXEL_ID pelo ID do Pixel.
-            - Cliques no WhatsApp: WhatsAppTracker mede todo link para o WhatsApp do site
-              (inclusive botões futuros) e envia "ads_conversion_Contact_1" e
-              "click_whatsapp" (GA4) e "ClickWhatsApp" (Meta), com a origem (data-cta)
-              e a página. Detalhes em app/tracking.ts.
+            MEDIÇÃO (IDs nas variáveis de ambiente, veja .env.example)
+            - Analytics: GA4 (Consent Mode v2), e, após "Aceitar" no aviso de cookies,
+              Google Ads, Pixel da Meta e Microsoft Clarity. Também guarda as UTMs da visita.
+            - Leads: todo botão de WhatsApp usa o componente WhatsAppLink, que chama
+              trackLead (app/lib/track.ts) no clique.
           */}
+          <Analytics />
+          <StickyWhatsApp />
           <CookieConsent />
-          <WhatsAppTracker />
         </LangProvider>
       </body>
     </html>
