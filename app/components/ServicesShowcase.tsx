@@ -17,6 +17,8 @@ const TEXT = {
 export type ShowcaseService = {
   /** Âncora usada pelo menu (ex.: "trafego-pago"). */
   id: string;
+  /** Âncoras antigas que também abrem esta aba (links e sitelinks já publicados). */
+  aliases?: string[];
   /** Rótulo curto da aba. */
   tab: string;
   icon: LucideIcon;
@@ -95,7 +97,8 @@ export default function ServicesShowcase({
   // Link do menu com âncora de um serviço (ex.: /#trafego-pago) abre a aba certa.
   useEffect(() => {
     function syncWithHash() {
-      const i = services.findIndex((s) => `#${s.id}` === window.location.hash);
+      const hash = window.location.hash.slice(1);
+      const i = services.findIndex((s) => s.id === hash || s.aliases?.includes(hash));
       if (i >= 0) {
         setActive(i);
         setTick((n) => n + 1);
@@ -121,8 +124,8 @@ export default function ServicesShowcase({
       className={`${c.section} relative z-[2] scroll-mt-20 bg-white text-black`}
     >
       {/* Âncoras do menu para cada serviço */}
-      {services.map((s) => (
-        <span key={s.id} id={s.id} className="block h-0 scroll-mt-24" aria-hidden="true" />
+      {services.flatMap((s) => [s.id, ...(s.aliases ?? [])]).map((anchor) => (
+        <span key={anchor} id={anchor} className="block h-0 scroll-mt-24" aria-hidden="true" />
       ))}
 
       {/* Mesmo espaçamento, rótulo e tamanho de título das outras seções. */}

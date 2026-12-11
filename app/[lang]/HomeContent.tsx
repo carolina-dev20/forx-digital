@@ -37,10 +37,17 @@ import { homeFaqs } from "./home-faqs";
  * serviços avulsos na home (as páginas /gestao/* continuam no ar, só sem link aqui).
  */
 const serviceBase = [
-  { id: "criacao-de-sites", number: "01", icon: MonitorSmartphone, href: "/criacao-de-sites" },
+  // aliases: âncoras dos serviços antigos, para links e sitelinks já publicados continuarem funcionando.
+  { id: "criacao-de-sites", aliases: ["desenvolvimento-software"], number: "01", icon: MonitorSmartphone, href: "/criacao-de-sites" },
   { id: "google-meu-negocio", number: "02", icon: MapPin, href: "#presenca-google" },
-  { id: "trafego-pago", number: "03", icon: Target, href: "#contato" },
-  { id: "sistema-forx", number: "04", icon: CalendarCheck, href: "/sistema-forx" },
+  { id: "trafego-pago", aliases: ["marketing-digital"], number: "03", icon: Target, href: "#contato" },
+  {
+    id: "sistema-forx",
+    aliases: ["gestao-processos", "relacionamento-clientes", "automacao"],
+    number: "04",
+    icon: CalendarCheck,
+    href: "/sistema-forx",
+  },
 ];
 
 type ServiceText = { tab: string; title: string; description: string; tags: string[] };
