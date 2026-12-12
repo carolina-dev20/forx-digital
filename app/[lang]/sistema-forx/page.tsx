@@ -26,7 +26,7 @@ const TEXT: Dict<{
   pt: {
     title: "Sistema FORX: CRM, Agenda Online e WhatsApp",
     description:
-      "Sistema FORX nas versões FORX Pro e FORX Clínica: agenda online pelo link, lembretes automáticos no WhatsApp, CRM e relatórios para faturar mais.",
+      "Sistema FORX nas versões FORX Pro e FORX Clínica: agenda online pelo link, lembretes automáticos no WhatsApp, pagamentos por Pix, boleto e cartão pelo Asaas, CRM e relatórios.",
     name: "Sistema FORX",
     eyebrow: "SISTEMA FORX",
     hero: ["Agenda e lembretes", "automáticos."],
@@ -35,7 +35,7 @@ const TEXT: Dict<{
   en: {
     title: "FORX System: CRM, Online Booking and WhatsApp",
     description:
-      "The FORX System in FORX Pro and FORX Clínica editions: online booking by link, automatic WhatsApp reminders, CRM and reports to grow revenue.",
+      "The FORX System in FORX Pro and FORX Clínica editions: online booking by link, automatic WhatsApp reminders, Pix, boleto and card payments by Asaas, CRM and reports.",
     name: "FORX System",
     eyebrow: "FORX SYSTEM",
     hero: ["Automatic booking", "and reminders."],
@@ -44,7 +44,7 @@ const TEXT: Dict<{
   es: {
     title: "Sistema FORX: CRM, Agenda Online y WhatsApp",
     description:
-      "Sistema FORX en las versiones FORX Pro y FORX Clínica: agenda online por enlace, recordatorios automáticos por WhatsApp, CRM e informes para facturar más.",
+      "Sistema FORX en las versiones FORX Pro y FORX Clínica: agenda online por enlace, recordatorios automáticos por WhatsApp, pagos por Pix, boleto y tarjeta con Asaas, CRM e informes.",
     name: "Sistema FORX",
     eyebrow: "SISTEMA FORX",
     hero: ["Agenda y recordatorios", "automáticos."],

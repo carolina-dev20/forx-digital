@@ -7,6 +7,7 @@ import {
   CalendarX2,
   Filter,
   RefreshCcw,
+  Wallet,
   Star,
   type LucideIcon,
 } from "lucide-react";
@@ -21,10 +22,10 @@ import type { Dict } from "../i18n";
  * /sistema-forx: como o Sistema FORX (Pro e Clínica) ajuda a aumentar o faturamento.
  * Cada item corresponde a um recurso que existe na plataforma (forx-platform):
  * lembretes, agendamento online, Recuperação de Clientes, funil de vendas,
- * Reputação & Feedback e Financeiro/Relatórios. Sem números ou promessas de resultado.
+ * Reputação & Feedback, pagamentos pelo Asaas e Financeiro/Relatórios. Sem números ou promessas de resultado.
  */
 
-const ICONS: LucideIcon[] = [CalendarX2, CalendarClock, RefreshCcw, Filter, Star, BarChart3];
+const ICONS: LucideIcon[] = [CalendarX2, CalendarClock, RefreshCcw, Filter, Star, Wallet, BarChart3];
 
 type Item = { title: string; problem: string; solution: string };
 
@@ -72,6 +73,11 @@ const TEXT: Dict<{
         solution: "Depois do atendimento, o cliente recebe uma pesquisa de satisfação e o convite para avaliar no Google. Quem ficou insatisfeito vira uma tarefa de recuperação para a sua equipe.",
       },
       {
+        title: "Pagamentos sem atraso",
+        problem: "Cobrar cliente por mensagem toma tempo, e pagamento esquecido é dinheiro que não entra.",
+        solution: "O CRM é integrado ao Asaas: você gera a cobrança por Pix, boleto ou cartão na ficha do cliente, e o pagamento fica registrado no financeiro.",
+      },
+      {
         title: "Decisões com números reais",
         problem: "Sem saber o que dá lucro, fica difícil decidir onde investir.",
         solution: "Financeiro com fluxo de caixa, DRE e relatórios para ver quais serviços e clientes trazem mais receita.",
@@ -112,6 +118,11 @@ const TEXT: Dict<{
         title: "More Google reviews",
         problem: "Good reviews attract new customers, but almost nobody remembers to leave one.",
         solution: "After the service, customers get a satisfaction survey and an invitation to review you on Google. Unhappy customers become a recovery task for your team.",
+      },
+      {
+        title: "Payments on time",
+        problem: "Chasing customers by message takes time, and a forgotten payment is money that never comes in.",
+        solution: "The CRM is integrated with Asaas: you create a Pix, boleto or card charge from the customer's record, and the payment is recorded in your finances.",
       },
       {
         title: "Decisions based on real numbers",
@@ -156,6 +167,11 @@ const TEXT: Dict<{
         solution: "Después de la atención, el cliente recibe una encuesta de satisfacción y la invitación a reseñar en Google. Quien quedó insatisfecho se convierte en una tarea de recuperación para tu equipo.",
       },
       {
+        title: "Pagos sin atrasos",
+        problem: "Cobrar a los clientes por mensaje lleva tiempo, y un pago olvidado es dinero que no entra.",
+        solution: "El CRM está integrado con Asaas: generas el cobro por Pix, boleto o tarjeta en la ficha del cliente, y el pago queda registrado en tus finanzas.",
+      },
+      {
         title: "Decisiones con números reales",
         problem: "Sin saber qué da ganancia, es difícil decidir dónde invertir.",
         solution: "Finanzas con flujo de caja, estado de resultados e informes para ver qué servicios y clientes traen más ingresos.",
@@ -185,7 +201,7 @@ export default function SistemaFaturamento() {
           return (
             <article
               key={item.title}
-              className={`${s.fade} flex flex-col rounded-[20px] border border-[var(--panel-line)] bg-[var(--card)] p-6`}
+              className={`${s.fade} ${index === t.items.length - 1 && t.items.length % 3 === 1 ? "xl:col-start-2" : ""} flex flex-col rounded-[20px] border border-[var(--panel-line)] bg-[var(--card)] p-6`}
               data-fade
               style={d(0.06 * (index % 3))}
             >
