@@ -75,7 +75,7 @@ const TEXT: Dict<{
       {
         title: "Pagamentos sem atraso",
         problem: "Cobrar cliente por mensagem toma tempo, e pagamento esquecido é dinheiro que não entra.",
-        solution: "O CRM é integrado ao Asaas: você gera a cobrança por Pix, boleto ou cartão na ficha do cliente, e o pagamento fica registrado no financeiro.",
+        solution: "O CRM é integrado ao Asaas: você gera a cobrança por Pix, boleto ou cartão na ficha do cliente, o link chega pelo WhatsApp com lembrete de vencimento, e o pagamento fica registrado no financeiro.",
       },
       {
         title: "Decisões com números reais",
@@ -122,7 +122,7 @@ const TEXT: Dict<{
       {
         title: "Payments on time",
         problem: "Chasing customers by message takes time, and a forgotten payment is money that never comes in.",
-        solution: "The CRM is integrated with Asaas: you create a Pix, boleto or card charge from the customer's record, and the payment is recorded in your finances.",
+        solution: "The CRM is integrated with Asaas: you create a Pix, boleto or card charge from the customer's record, the link arrives on WhatsApp with a due date reminder, and the payment is recorded in your finances.",
       },
       {
         title: "Decisions based on real numbers",
@@ -169,7 +169,7 @@ const TEXT: Dict<{
       {
         title: "Pagos sin atrasos",
         problem: "Cobrar a los clientes por mensaje lleva tiempo, y un pago olvidado es dinero que no entra.",
-        solution: "El CRM está integrado con Asaas: generas el cobro por Pix, boleto o tarjeta en la ficha del cliente, y el pago queda registrado en tus finanzas.",
+        solution: "El CRM está integrado con Asaas: generas el cobro por Pix, boleto o tarjeta en la ficha del cliente, el enlace llega por WhatsApp con recordatorio de vencimiento, y el pago queda registrado en tus finanzas.",
       },
       {
         title: "Decisiones con números reales",
