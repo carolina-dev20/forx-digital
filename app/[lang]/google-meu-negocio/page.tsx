@@ -12,7 +12,7 @@ import { SITE_NAME, breadcrumbSchema, faqSchema, jsonLd, serviceSchema } from "@
  * Só em português: /en/... e /es/... dão 404. Fica no sitemap (só a versão pt).
  */
 const PATH = "/google-meu-negocio";
-const TITLE = "Google Meu Negócio para salões e clínicas | FORX Digital";
+const TITLE = "Google Meu Negócio para empresas locais | FORX Digital";
 const DESCRIPTION =
   "Apareça no Google Maps com perfil completo, fotos e botão de WhatsApp. Configuração feita por mim, a partir de R$ 195/mês.";
 

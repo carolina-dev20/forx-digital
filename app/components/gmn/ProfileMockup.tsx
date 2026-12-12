@@ -9,8 +9,8 @@ import { Clock, ImageOff, MapPin, MessageCircle, Navigation, Phone, Star } from 
  */
 export default function ProfileMockup({
   variant = "completo",
-  name = "Seu Salão",
-  labels = { call: "Ligar", route: "Rota", whatsapp: "WhatsApp", open: "Aberto agora · fecha às 19h", noPhotos: "Sem fotos", noHours: "Horário não informado", noReviews: "Nenhuma avaliação", category: "Salão de beleza" },
+  name = "Sua Empresa",
+  labels = { call: "Ligar", route: "Rota", whatsapp: "WhatsApp", open: "Aberto agora · fecha às 19h", noPhotos: "Sem fotos", noHours: "Horário não informado", noReviews: "Nenhuma avaliação", category: "Empresa local" },
   className = "",
 }: {
   variant?: "completo" | "incompleto";

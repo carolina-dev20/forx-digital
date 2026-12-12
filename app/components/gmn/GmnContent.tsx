@@ -58,7 +58,7 @@ const MOCKUP_LABELS = {
   noPhotos: "Sem fotos",
   noHours: "Horário não informado",
   noReviews: "Nenhuma avaliação",
-  category: "Salão de beleza",
+  category: "Empresa local",
 };
 
 /** Landing page do Google Meu Negócio (destino dos anúncios), com o menu do site. */
@@ -89,7 +89,7 @@ export default function GmnContent() {
               </h1>
               <p className="mt-5 max-w-xl text-[17px] leading-7 text-[#3d3558]">
                 Configuração completa do seu Perfil da Empresa no Google, com fotos, serviços, horários e botão de
-                WhatsApp. Para salões, clínicas e profissionais da beleza.
+                WhatsApp. Para qualquer negócio local: lojas, restaurantes, clínicas, salões, oficinas e prestadores de serviço.
               </p>
 
               <div className="mt-7 inline-flex flex-col rounded-2xl border border-[#3b0764]/15 bg-white/80 px-5 py-4">
