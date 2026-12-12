@@ -78,6 +78,7 @@ const PLAN_DESCRIPTIONS: Dict<string[]> = {
 
 const ROWS: Dict<ComparisonRow[]> = {
   pt: [
+    { label: "Google Meu Negócio configurado", href: "/google-meu-negocio", values: [YES, YES, YES, YES, YES] },
     { label: "Site", values: ["Landing page (1 página)", "Site até 5 páginas", "Site até 5 páginas", "Site até 8 páginas + blog", "Sob medida"] },
     { label: "Hospedagem, domínio e SSL", values: [YES, YES, YES, YES, YES] },
     { label: "Alterações no site por mês", values: ["1", "2", "3", "Ilimitadas (pequenas)", "Sob medida"] },
@@ -89,6 +90,7 @@ const ROWS: Dict<ComparisonRow[]> = {
     { label: "Suporte", values: ["WhatsApp, horário comercial", "WhatsApp, horário comercial", "WhatsApp, prioridade", "WhatsApp, prioridade", "Dedicado"] },
   ],
   en: [
+    { label: "Google Business Profile set up", values: [YES, YES, YES, YES, YES] },
     { label: "Website", values: ["Landing page (1 page)", "Website up to 5 pages", "Website up to 5 pages", "Website up to 8 pages + blog", "Custom"] },
     { label: "Hosting, domain and SSL", values: [YES, YES, YES, YES, YES] },
     { label: "Website changes per month", values: ["1", "2", "3", "Unlimited (small)", "Custom"] },
@@ -100,6 +102,7 @@ const ROWS: Dict<ComparisonRow[]> = {
     { label: "Support", values: ["WhatsApp, business hours", "WhatsApp, business hours", "WhatsApp, priority", "WhatsApp, priority", "Dedicated"] },
   ],
   es: [
+    { label: "Perfil de Empresa en Google configurado", values: [YES, YES, YES, YES, YES] },
     { label: "Sitio web", values: ["Landing page (1 página)", "Sitio de hasta 5 páginas", "Sitio de hasta 5 páginas", "Sitio de hasta 8 páginas + blog", "A medida"] },
     { label: "Alojamiento, dominio y SSL", values: [YES, YES, YES, YES, YES] },
     { label: "Cambios en el sitio por mes", values: ["1", "2", "3", "Ilimitados (pequeños)", "A medida"] },

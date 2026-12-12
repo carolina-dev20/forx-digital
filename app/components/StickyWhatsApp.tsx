@@ -21,6 +21,18 @@ const TEXT = {
   },
 };
 
+/** Páginas de anúncio com mensagem e origem próprias na barra. */
+const PAGE_OVERRIDES: Record<string, { source: string; message: string }> = {
+  "/google-meu-negocio": {
+    source: "gmn-sticky",
+    message: "Oi! Vim pela página do Google Meu Negócio e quero meu diagnóstico gratuito.",
+  },
+  "/identidade-visual": {
+    source: "idv-sticky",
+    message: "Olá! Vi a página de identidade visual e quero saber mais.",
+  },
+};
+
 /** Rolagem a partir da qual a barra aparece. */
 const SHOW_AFTER_PX = 300;
 
@@ -63,6 +75,7 @@ export default function StickyWhatsApp() {
   }, [pathname]);
 
   const show = scrolled && !formVisible;
+  const override = PAGE_OVERRIDES[pathname];
 
   return (
     <div
@@ -73,8 +86,8 @@ export default function StickyWhatsApp() {
       aria-hidden={!show}
     >
       <WhatsAppLink
-        source="sticky_mobile"
-        message={t.message}
+        source={override?.source ?? "sticky_mobile"}
+        message={override?.message ?? t.message}
         tabIndex={show ? undefined : -1}
         className="flex h-14 w-full items-center justify-center rounded-full bg-[#7942E8] text-base font-semibold text-white shadow-[0_10px_30px_rgba(26,18,56,0.3)] transition-colors hover:bg-[#6934D4]"
       >

@@ -4,6 +4,7 @@ import Image from "next/image";
 import { BellRing, CalendarCheck, CalendarPlus } from "lucide-react";
 
 import { DotButton } from "../scenes/Scenes";
+import AgendaDemo from "./AgendaDemo";
 import { BlockLabel, CARD, ImagePlaceholder } from "./CaseCard";
 import { useT } from "../LangProvider";
 import type { Dict } from "../../i18n";
@@ -95,27 +96,32 @@ export default function SystemCard({ index }: { index?: number }) {
       </header>
 
       <div className="mt-7 grid gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-10">
-        <div className="grid gap-4 rounded-[16px] bg-gradient-to-br from-[#f4effe] to-[#e4d9ff] p-4 sm:grid-cols-2 sm:p-6">
-          {shots.map((shot) => (
-            <div
-              key={shot.alt}
-              className="relative aspect-[9/16] overflow-hidden rounded-[14px] border-[5px] border-[#242329] bg-[#16131f] sm:aspect-[3/4]"
-            >
-              {shot.src ? (
-                <Image
-                  src={shot.src}
-                  alt={shot.alt}
-                  fill
-                  sizes="(min-width: 1024px) 220px, 45vw"
-                  className="object-cover object-top"
-                  unoptimized={shot.src.endsWith(".gif")}
-                />
-              ) : (
-                <ImagePlaceholder label={`${shot.alt} (${t.soon})`} />
-              )}
-            </div>
-          ))}
-        </div>
+        {/* Animação do sistema funcionando (nomes fictícios); prints reais podem voltar em SHOT_SRC. */}
+        {shots.some((shot) => shot.src) ? (
+          <div className="grid gap-4 rounded-[16px] bg-gradient-to-br from-[#f4effe] to-[#e4d9ff] p-4 sm:grid-cols-2 sm:p-6">
+            {shots.map((shot) => (
+              <div
+                key={shot.alt}
+                className="relative aspect-[9/16] overflow-hidden rounded-[14px] border-[5px] border-[#242329] bg-[#16131f] sm:aspect-[3/4]"
+              >
+                {shot.src ? (
+                  <Image
+                    src={shot.src}
+                    alt={shot.alt}
+                    fill
+                    sizes="(min-width: 1024px) 220px, 45vw"
+                    className="object-cover object-top"
+                    unoptimized={shot.src.endsWith(".gif")}
+                  />
+                ) : (
+                  <ImagePlaceholder label={`${shot.alt} (${t.soon})`} />
+                )}
+              </div>
+            ))}
+          </div>
+        ) : (
+          <AgendaDemo />
+        )}
 
         <div className="grid content-start gap-7">
           <div>

@@ -91,6 +91,7 @@ export const nichos: Nicho[] = [
       nome: "Básico",
       preco: "195",
       inclui: [
+        "Google Meu Negócio configurado",
         "Landing page (1 página)",
         "Hospedagem, domínio e SSL",
         "1 alteração no site por mês",

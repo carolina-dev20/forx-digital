@@ -6,11 +6,12 @@ import Link from "next/link";
 import { CalendarCheck, MapPin, MonitorSmartphone, Target } from "lucide-react";
 
 import MegaMenu from "@/app/components/MegaMenu";
-import GooglePresence from "@/app/components/GooglePresence";
+import GmnHome from "@/app/components/gmn/GmnHome";
+import IdentidadeHome from "@/app/components/identidade/IdentidadeHome";
 import HomePortfolio from "@/app/components/HomePortfolio";
 import QuemCuida from "@/app/components/QuemCuida";
+import SistemaProdutos from "@/app/components/SistemaProdutos";
 import Depoimentos from "@/app/components/Depoimentos";
-import ContactForm from "@/app/components/ContactForm";
 import WhatsAppFloat from "@/app/components/WhatsAppFloat";
 import ServicesShowcase, { type ShowcaseService } from "@/app/components/ServicesShowcase";
 import Scenes, { DotButton } from "@/app/components/scenes/Scenes";
@@ -149,12 +150,9 @@ const SERVICE_TEXT: Dict<ServiceText[]> = {
 // TEXTOS DA PÁGINA
 // ==========================================
 
-type Step = { number: string; title: string; description: string };
-
 const TEXT: Dict<{
   hero: { title: [string, string, string]; description: string; note: string; primary: string; primaryMsg: string; secondary: string; footnote: string };
   services: { label: string; title: [string, string] };
-  process: { label: string; title: string; lead: string; steps: Step[] };
   faq: { label: string; title: string; lead: string };
   contact: { label: string; title: string; lead: string; area: string; whatsapp: string; whatsappMsg: string };
   footer: { whatsappMsg: string; text: string; tagline: string; nav: string; contact: string; links: [string, string][]; sites: string; quote: string; rights: string; privacy: string; design: string; instagram: string };
@@ -171,17 +169,6 @@ const TEXT: Dict<{
       footnote: "Planos a partir de R$ 195/mês · Atendimento 100% online",
     },
     services: { label: "O que fazemos", title: ["Tudo para o seu negócio", "ser encontrado e lotar a agenda."] },
-    process: {
-      label: "NOSSO PROCESSO",
-      title: "Do desafio à solução funcionando.",
-      lead: "Um processo claro, com foco no que realmente faz diferença para a operação e o crescimento do seu negócio.",
-      steps: [
-        { number: "01", title: "Diagnóstico", description: "Entendemos seu negócio, sua operação e os desafios que precisam ser resolvidos." },
-        { number: "02", title: "Planejamento", description: "Definimos a solução ideal: processos, tecnologia e estratégias de crescimento." },
-        { number: "03", title: "Desenvolvimento", description: "Construímos sistemas, automações, sites e campanhas alinhados aos seus objetivos." },
-        { number: "04", title: "Implantação", description: "Colocamos a solução em funcionamento e acompanhamos os resultados com você." },
-      ],
-    },
     faq: {
       label: "PERGUNTAS FREQUENTES",
       title: "Ainda tem dúvidas?",
@@ -192,7 +179,7 @@ const TEXT: Dict<{
       title: "Vamos transformar seu desafio em solução.",
       lead: "Conte um pouco sobre sua empresa e o que você precisa melhorar. Vamos conversar sobre as possibilidades.",
       area: "Atendimento 100% online, para empresas de qualquer lugar",
-      whatsapp: "Conversar pelo WhatsApp",
+      whatsapp: "Conversar com um especialista",
       whatsappMsg: "Oi! Vim pelo site e quero conversar sobre o meu negócio.",
     },
     footer: {
@@ -201,7 +188,7 @@ const TEXT: Dict<{
       tagline: "FORX Digital — Tecnologia, gestão e crescimento.",
       nav: "NAVEGAÇÃO",
       contact: "CONTATO",
-      links: [["Serviços", "#servicos"], ["Sistema FORX", "/sistema-forx"], ["Cases", "/cases"]],
+      links: [["Serviços", "#servicos"], ["Sistema FORX", "/sistema-forx"], ["Identidade Visual", "/identidade-visual"], ["Cases", "/cases"]],
       sites: "Criação de Sites",
       quote: "Solicitar orçamento ↗",
       rights: "© 2026 FORX Digital. Todos os direitos reservados.",
@@ -222,17 +209,6 @@ const TEXT: Dict<{
       footnote: "Plans from R$ 195/month · 100% online service",
     },
     services: { label: "What we do", title: ["Everything your business needs", "to be found and fill its schedule."] },
-    process: {
-      label: "OUR PROCESS",
-      title: "From challenge to a working solution.",
-      lead: "A clear process, focused on what really makes a difference to your business's operation and growth.",
-      steps: [
-        { number: "01", title: "Assessment", description: "We get to know your business, your operation and the challenges that need solving." },
-        { number: "02", title: "Planning", description: "We define the right solution: processes, technology and growth strategies." },
-        { number: "03", title: "Development", description: "We build systems, automations, websites and campaigns aligned with your goals." },
-        { number: "04", title: "Launch", description: "We put the solution to work and track the results with you." },
-      ],
-    },
     faq: {
       label: "FREQUENTLY ASKED QUESTIONS",
       title: "Still have questions?",
@@ -243,7 +219,7 @@ const TEXT: Dict<{
       title: "Let's turn your challenge into a solution.",
       lead: "Tell us a little about your company and what you need to improve. Let's talk about the possibilities.",
       area: "100% online service, for businesses anywhere",
-      whatsapp: "Chat on WhatsApp",
+      whatsapp: "Talk to a specialist",
       whatsappMsg: "Hi! I came from the website and I want to talk about my business.",
     },
     footer: {
@@ -273,17 +249,6 @@ const TEXT: Dict<{
       footnote: "Planes desde R$ 195/mes · Atención 100% online",
     },
     services: { label: "Lo que hacemos", title: ["Todo para que tu negocio", "sea encontrado y llene su agenda."] },
-    process: {
-      label: "NUESTRO PROCESO",
-      title: "Del desafío a la solución funcionando.",
-      lead: "Un proceso claro, enfocado en lo que realmente marca la diferencia en la operación y el crecimiento de tu negocio.",
-      steps: [
-        { number: "01", title: "Diagnóstico", description: "Entendemos tu negocio, tu operación y los desafíos que hay que resolver." },
-        { number: "02", title: "Planificación", description: "Definimos la solución ideal: procesos, tecnología y estrategias de crecimiento." },
-        { number: "03", title: "Desarrollo", description: "Construimos sistemas, automatizaciones, sitios web y campañas alineados con tus objetivos." },
-        { number: "04", title: "Implementación", description: "Ponemos la solución en marcha y seguimos los resultados contigo." },
-      ],
-    },
     faq: {
       label: "PREGUNTAS FRECUENTES",
       title: "¿Todavía tienes dudas?",
@@ -294,7 +259,7 @@ const TEXT: Dict<{
       title: "Convirtamos tu desafío en una solución.",
       lead: "Cuéntanos un poco sobre tu empresa y lo que necesitas mejorar. Hablemos de las posibilidades.",
       area: "Atención 100% online, para empresas de cualquier lugar",
-      whatsapp: "Hablar por WhatsApp",
+      whatsapp: "Hablar con un especialista",
       whatsappMsg: "¡Hola! Vengo del sitio web y quiero hablar sobre mi negocio.",
     },
     footer: {
@@ -314,6 +279,25 @@ const TEXT: Dict<{
   },
 };
 
+/** Mensagens do WhatsApp dos botões que antes levavam ao formulário. */
+const MSG: Dict<{ secondary: string; traffic: string; quote: string }> = {
+  pt: {
+    secondary: "Oi! Vim pelo site e quero uma análise grátis do meu Google.",
+    traffic: "Oi! Vim pelo site e quero saber sobre anúncios no Google e no Instagram.",
+    quote: "Oi! Vim pelo site e quero um orçamento.",
+  },
+  en: {
+    secondary: "Hi! I came from the website and I want a free review of my Google profile.",
+    traffic: "Hi! I came from the website and I want to know about Google and Instagram ads.",
+    quote: "Hi! I came from the website and I want a quote.",
+  },
+  es: {
+    secondary: "¡Hola! Vengo del sitio web y quiero un análisis gratis de mi Google.",
+    traffic: "¡Hola! Vengo del sitio web y quiero saber sobre anuncios en Google e Instagram.",
+    quote: "¡Hola! Vengo del sitio web y quiero un presupuesto.",
+  },
+};
+
 // ==========================================
 // PÁGINA PRINCIPAL
 // ==========================================
@@ -327,9 +311,12 @@ export default function HomeContent() {
   const t = TEXT[lang];
   const faqs = homeFaqs[lang];
 
+  const msg = MSG[lang];
   const services: ShowcaseService[] = serviceBase.map((base, index) => ({
     ...base,
     ...SERVICE_TEXT[lang][index],
+    // Tráfego pago não tem página própria: o botão abre o WhatsApp direto.
+    ...(base.id === "trafego-pago" ? { whatsapp: { source: "servicos_trafego", message: msg.traffic } } : {}),
   }));
 
   return (
@@ -353,7 +340,10 @@ export default function HomeContent() {
             label: t.hero.primary,
             whatsapp: { source: "hero_mais_clientes", message: t.hero.primaryMsg },
           }}
-          secondary={{ label: t.hero.secondary, href: "#contato" }}
+          secondary={{
+            label: t.hero.secondary,
+            whatsapp: { source: "hero_analise_google", message: msg.secondary },
+          }}
           footnote={{ text: t.hero.footnote, href: "/precos" }}
         />
 
@@ -368,43 +358,23 @@ export default function HomeContent() {
           services={services}
         />
         <div className={`${s.scenes} ${s.rest}`}>
+          {/* IDENTIDADE VISUAL (leva para /identidade-visual) */}
+          <IdentidadeHome />
+
           {/* PORTFÓLIO */}
           <HomePortfolio />
 
           {/* QUEM CUIDA DO SEU PROJETO (oculta até ser preenchida) */}
           <QuemCuida />
 
-          {/* DEPOIMENTOS (não aparece enquanto data/depoimentos.ts estiver vazio) */}
+          {/* GOOGLE MEU NEGÓCIO (leva para /google-meu-negocio) */}
+          <GmnHome />
+
+          {/* SISTEMA FORX: CRM nas versões FORX Pro e FORX Clínica */}
+          <SistemaProdutos />
+
+          {/* AVALIAÇÕES NO GOOGLE (não aparece enquanto data/depoimentos.ts estiver vazio) */}
           <Depoimentos />
-
-          {/* PRESENÇA NO GOOGLE */}
-          <GooglePresence />
-
-          {/* PROCESSO */}
-          <section id="processo" className={s.block} data-tone="light">
-            <BlockHead
-              label={t.process.label}
-              title={[{ text: t.process.title }]}
-              lead={t.process.lead}
-            />
-
-            <div className={s.grid}>
-              {t.process.steps.map((step, index) => (
-                <div
-                  key={step.number}
-                  className={`${s.cell} ${s.fade}`}
-                  data-fade
-                  style={d(0.08 * (index % 2))}
-                >
-                  <div className={s.cellTop}>
-                    <span>{step.number}</span>
-                  </div>
-                  <h3>{step.title}</h3>
-                  <p>{step.description}</p>
-                </div>
-              ))}
-            </div>
-          </section>
 
           {/* PERGUNTAS FREQUENTES */}
           <section className={s.block} data-tone="light">
@@ -418,35 +388,30 @@ export default function HomeContent() {
 
           {/* CONTATO */}
           <section id="contato" className={`${s.block} scroll-mt-20`} data-tone="light">
-            <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-              <div>
-                <BlockHead
-                  label={t.contact.label}
-                  title={[{ text: t.contact.title }]}
-                  lead={t.contact.lead}
-                />
+            {/* Sem formulário: o contato é direto pelo WhatsApp (converte mais). */}
+            <div className="max-w-3xl">
+              <BlockHead
+                label={t.contact.label}
+                title={[{ text: t.contact.title }]}
+                lead={t.contact.lead}
+              />
 
-                <div
-                  className={`${s.fade} mt-8 flex items-center gap-3 text-sm text-[var(--fg-2)]`}
-                  data-fade
-                  style={d(0.15)}
-                >
-                  <MapPin size={18} className="text-[var(--hl)]" />
-                  {t.contact.area}
-                </div>
-
-                <div className={`${s.fade} mt-8`} data-fade style={d(0.2)}>
-                  <DotButton
-                    large
-                    whatsapp={{ source: "contato_whatsapp", message: t.contact.whatsappMsg }}
-                  >
-                    {t.contact.whatsapp}
-                  </DotButton>
-                </div>
+              <div
+                className={`${s.fade} mt-8 flex items-center gap-3 text-sm text-[var(--fg-2)]`}
+                data-fade
+                style={d(0.15)}
+              >
+                <MapPin size={18} className="text-[var(--hl)]" />
+                {t.contact.area}
               </div>
 
-              <div className={`${s.compare} ${s.fade}`} data-fade style={d(0.1)}>
-                <ContactForm />
+              <div className={`${s.fade} mt-8`} data-fade style={d(0.2)}>
+                <DotButton
+                  large
+                  whatsapp={{ source: "contato_whatsapp", message: t.contact.whatsappMsg }}
+                >
+                  {t.contact.whatsapp}
+                </DotButton>
               </div>
             </div>
           </section>
@@ -484,7 +449,9 @@ export default function HomeContent() {
                 <h3>{t.footer.contact}</h3>
                 <ul>
                   <li>
-                    <a href="#contato">{t.footer.quote}</a>
+                    <WhatsAppLink source="footer_orcamento" message={msg.quote}>
+                      {t.footer.quote}
+                    </WhatsAppLink>
                   </li>
                   <li>
                     <WhatsAppLink source="footer" message={t.footer.whatsappMsg}>

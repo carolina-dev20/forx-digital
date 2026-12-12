@@ -73,15 +73,38 @@ export function pageMetadata({
 type Json = Record<string, unknown>;
 
 const ORG_DESCRIPTION: Dict<string> = {
-  pt: "Tecnologia e soluções estratégicas que conectam gestão, automação, desenvolvimento de software e marketing digital para empresas crescerem de forma inteligente.",
-  en: "Technology and strategic solutions that connect management, automation, software development and digital marketing so businesses can grow smartly.",
-  es: "Tecnología y soluciones estratégicas que conectan gestión, automatización, desarrollo de software y marketing digital para que las empresas crezcan de forma inteligente.",
+  pt: "Marketing, tecnologia e gestão para pequenos negócios: sites, Google Meu Negócio, identidade visual, anúncios e o Sistema FORX com agenda online, CRM e lembretes no WhatsApp. Atendimento 100% online.",
+  en: "Marketing, technology and management for small businesses: websites, Google Business Profile, brand identity, ads and the FORX System with online booking, CRM and WhatsApp reminders. 100% online service.",
+  es: "Marketing, tecnología y gestión para pequeños negocios: sitios web, Perfil de Empresa en Google, identidad visual, anuncios y el Sistema FORX con agenda online, CRM y recordatorios por WhatsApp. Atención 100% online.",
 };
 
 const ORG_TOPICS: Dict<string[]> = {
-  pt: ["Criação de sites", "Landing pages", "SEO local", "Google Ads", "Meta Ads", "CRM", "Automação de processos", "Gestão de processos", "Desenvolvimento de software"],
-  en: ["Website design", "Landing pages", "Local SEO", "Google Ads", "Meta Ads", "CRM", "Process automation", "Process management", "Software development"],
-  es: ["Creación de sitios web", "Landing pages", "SEO local", "Google Ads", "Meta Ads", "CRM", "Automatización de procesos", "Gestión de procesos", "Desarrollo de software"],
+  pt: ["Criação de sites", "Landing pages", "Google Meu Negócio", "SEO local", "Identidade visual", "Google Ads", "Meta Ads", "Agenda online", "CRM", "Lembretes automáticos no WhatsApp"],
+  en: ["Website design", "Landing pages", "Google Business Profile", "Local SEO", "Brand identity", "Google Ads", "Meta Ads", "Online booking", "CRM", "Automatic WhatsApp reminders"],
+  es: ["Creación de sitios web", "Landing pages", "Perfil de Empresa en Google", "SEO local", "Identidad visual", "Google Ads", "Meta Ads", "Agenda online", "CRM", "Recordatorios automáticos por WhatsApp"],
+};
+
+/** Serviços com página própria (Google Meu Negócio e Identidade visual só existem em português). */
+const SERVICES_LABEL: Dict<string> = { pt: "Serviços FORX Digital", en: "FORX Digital services", es: "Servicios FORX Digital" };
+const SERVICES: Dict<[string, string][]> = {
+  pt: [
+    ["Criação de sites e landing pages", "/criacao-de-sites"],
+    ["Google Meu Negócio", "/google-meu-negocio"],
+    ["Identidade visual", "/identidade-visual"],
+    ["Sistema FORX: agenda online, CRM e lembretes no WhatsApp", "/sistema-forx"],
+  ],
+  en: [
+    ["Websites and landing pages", "/en/criacao-de-sites"],
+    ["Google Business Profile", "/google-meu-negocio"],
+    ["Brand identity", "/identidade-visual"],
+    ["FORX System: online booking, CRM and WhatsApp reminders", "/en/sistema-forx"],
+  ],
+  es: [
+    ["Sitios web y landing pages", "/es/criacao-de-sites"],
+    ["Perfil de Empresa en Google", "/google-meu-negocio"],
+    ["Identidad visual", "/identidade-visual"],
+    ["Sistema FORX: agenda online, CRM y recordatorios por WhatsApp", "/es/sistema-forx"],
+  ],
 };
 
 /** Empresa: serviço profissional com atendimento online (sede em Guarulhos/SP). */
@@ -103,6 +126,15 @@ export const organizationSchema = (lang: Locale): Json => ({
   },
   sameAs: [INSTAGRAM],
   knowsAbout: ORG_TOPICS[lang],
+  priceRange: "A partir de R$ 195/mês",
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: SERVICES_LABEL[lang],
+    itemListElement: SERVICES[lang].map(([name, path]) => ({
+      "@type": "Offer",
+      itemOffered: { "@type": "Service", name, url: `${SITE_URL}${path}` },
+    })),
+  },
 });
 
 export const websiteSchema = (lang: Locale): Json => ({

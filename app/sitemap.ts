@@ -23,11 +23,24 @@ const pages: Entry[] = [
   { path: "/privacidade", changeFrequency: "yearly", priority: 0.3 },
 ];
 
+/** Páginas que existem só em português (sem versões em inglês e espanhol). */
+const ptOnly: Entry[] = [
+  { path: "/google-meu-negocio", changeFrequency: "monthly", priority: 0.9 },
+  { path: "/identidade-visual", changeFrequency: "monthly", priority: 0.8 },
+];
+
 /** Cada página em português, inglês e espanhol, com os links entre os idiomas. */
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
 
-  return pages.flatMap((page) => {
+  const ptEntries: MetadataRoute.Sitemap = ptOnly.map((page) => ({
+    url: `${SITE_URL}${page.path}`,
+    lastModified,
+    changeFrequency: page.changeFrequency,
+    priority: page.priority,
+  }));
+
+  const allLanguages: MetadataRoute.Sitemap = pages.flatMap((page) => {
     const languages = Object.fromEntries(
       Object.entries(languageAlternates(page.path))
         .filter(([key]) => key !== "x-default")
@@ -43,4 +56,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternates: { languages },
     }));
   });
+
+  return [...allLanguages, ...ptEntries];
 }

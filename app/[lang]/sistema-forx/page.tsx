@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import MegaMenu from "@/app/components/MegaMenu";
 import WhatsAppFloat from "@/app/components/WhatsAppFloat";
 import SystemCard from "@/app/components/cases/SystemCard";
+import SistemaFaturamento from "@/app/components/SistemaFaturamento";
+import SistemaProdutos from "@/app/components/SistemaProdutos";
 import Scenes from "@/app/components/scenes/Scenes";
 import SmallFooter from "@/app/components/scenes/SmallFooter";
 import { SceneEffectsRoot } from "@/app/components/scenes/blocks";
@@ -22,27 +24,27 @@ const TEXT: Dict<{
   lead: string;
 }> = {
   pt: {
-    title: "Sistema FORX: Agenda Online e Lembretes no WhatsApp",
+    title: "Sistema FORX: CRM, Agenda Online e WhatsApp",
     description:
-      "Sistema FORX: agenda online pelo link do seu negócio, aprovação dos horários e lembretes automáticos no WhatsApp para quem trabalha com horário marcado.",
+      "Sistema FORX nas versões FORX Pro e FORX Clínica: agenda online pelo link, lembretes automáticos no WhatsApp, CRM e relatórios para faturar mais.",
     name: "Sistema FORX",
     eyebrow: "SISTEMA FORX",
     hero: ["Agenda e lembretes", "automáticos."],
     lead: "Sistema próprio da FORX para negócios que trabalham com horário marcado: o cliente agenda pelo link, você aprova e ele recebe o lembrete no WhatsApp.",
   },
   en: {
-    title: "FORX System: Online Booking and WhatsApp Reminders",
+    title: "FORX System: CRM, Online Booking and WhatsApp",
     description:
-      "FORX System: online booking through your business's link, appointment approval and automatic WhatsApp reminders for appointment-based businesses.",
+      "The FORX System in FORX Pro and FORX Clínica editions: online booking by link, automatic WhatsApp reminders, CRM and reports to grow revenue.",
     name: "FORX System",
     eyebrow: "FORX SYSTEM",
     hero: ["Automatic booking", "and reminders."],
     lead: "FORX's own system for appointment-based businesses: the customer books through the link, you approve and they get the reminder on WhatsApp.",
   },
   es: {
-    title: "Sistema FORX: Agenda Online y Recordatorios por WhatsApp",
+    title: "Sistema FORX: CRM, Agenda Online y WhatsApp",
     description:
-      "Sistema FORX: agenda online por el enlace de tu negocio, aprobación de las citas y recordatorios automáticos por WhatsApp para negocios con cita previa.",
+      "Sistema FORX en las versiones FORX Pro y FORX Clínica: agenda online por enlace, recordatorios automáticos por WhatsApp, CRM e informes para facturar más.",
     name: "Sistema FORX",
     eyebrow: "SISTEMA FORX",
     hero: ["Agenda y recordatorios", "automáticos."],
@@ -80,11 +82,18 @@ export default async function SistemaForxPage() {
       />
 
       <SceneEffectsRoot className={`${s.scenes} ${s.rest}`}>
+        {/* COMO O SISTEMA AJUDA A AUMENTAR O FATURAMENTO */}
+        <SistemaFaturamento />
+
+        {/* COMO FUNCIONA O AGENDAMENTO */}
         <section className={s.block} data-tone="light">
           <div className={`${s.fade} max-w-[1180px]`} data-fade>
             <SystemCard />
           </div>
         </section>
+
+        {/* AS DUAS VERSÕES: FORX PRO E FORX CLÍNICA */}
+        <SistemaProdutos showPageLink={false} />
       </SceneEffectsRoot>
 
       <SmallFooter />

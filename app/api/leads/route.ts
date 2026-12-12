@@ -27,7 +27,8 @@ const LeadSchema = z.object({
     .string()
     .refine(isValidPhone, "whatsapp inválido")
     .transform(phoneDigits),
-  negocio: z.string().trim().min(2).max(80),
+  // Opcional: o formulário curto da página /google-meu-negocio pede só nome e WhatsApp.
+  negocio: optionalText(80),
   instagram: optionalText(80).transform((value) =>
     value
       ? value

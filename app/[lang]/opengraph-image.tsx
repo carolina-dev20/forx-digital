@@ -2,22 +2,22 @@ import { localizedOg } from "@/app/og";
 
 const og = localizedOg({
   "pt": {
-    "alt": "FORX Digital: tecnologia, gestão e crescimento",
-    "eyebrow": "Tecnologia, gestão e crescimento",
-    "title": "Sites, CRM, automação e tráfego pago",
-    "highlight": "para sua empresa crescer."
+    "alt": "FORX Digital: sites, Google Meu Negócio, anúncios e agenda online para pequenos negócios",
+    "eyebrow": "Marketing, tecnologia e gestão",
+    "title": "Mais clientes. Agenda cheia.",
+    "highlight": "Zero bagunça."
   },
   "en": {
-    "alt": "FORX Digital: technology, management and growth",
-    "eyebrow": "Technology, management and growth",
-    "title": "Websites, CRM, automation and paid ads",
-    "highlight": "to help your business grow."
+    "alt": "FORX Digital: websites, Google Business Profile, ads and online booking for small businesses",
+    "eyebrow": "Marketing, technology and management",
+    "title": "More customers. A full schedule.",
+    "highlight": "Zero mess."
   },
   "es": {
-    "alt": "FORX Digital: tecnología, gestión y crecimiento",
-    "eyebrow": "Tecnología, gestión y crecimiento",
-    "title": "Sitios web, CRM, automatización y anuncios",
-    "highlight": "para que tu empresa crezca."
+    "alt": "FORX Digital: sitios web, Perfil de Empresa en Google, anuncios y agenda online para pequeños negocios",
+    "eyebrow": "Marketing, tecnología y gestión",
+    "title": "Más clientes. Agenda llena.",
+    "highlight": "Cero desorden."
   }
 });
 

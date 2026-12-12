@@ -2,7 +2,6 @@
 
 import { ArrowUpRight, Check } from "lucide-react";
 
-import ContactForm from "@/app/components/ContactForm";
 import DeviceMockup from "@/app/components/DeviceMockup";
 import WhatsAppFloat from "@/app/components/WhatsAppFloat";
 import WhatsAppLink from "@/app/components/WhatsAppLink";
@@ -21,6 +20,10 @@ export default function LpContent({ slug }: { slug: string }) {
   const caso = nicho.caseSlug ? getCases("pt").find((c) => c.slug === nicho.caseSlug) : undefined;
   const source = `lp_${nicho.slug}`;
   const whatsapp = (where: string) => ({ source: `${source}_${where}`, message: nicho.whatsappMessage });
+  const analise = (where: string) => ({
+    source: `${source}_${where}`,
+    message: "Oi! Vim pelo site e quero uma análise grátis da presença online do meu negócio.",
+  });
 
   return (
     <main className={s.main}>
@@ -41,7 +44,7 @@ export default function LpContent({ slug }: { slug: string }) {
         heroTitle={[{ text: nicho.heroTitle[0] }, { br: true }, { text: nicho.heroTitle[1], hl: true }]}
         description={nicho.heroDescription}
         primary={{ label: "Falar no WhatsApp", whatsapp: whatsapp("hero") }}
-        secondary={{ label: "Pedir análise grátis", href: "#contato" }}
+        secondary={{ label: "Pedir análise grátis", whatsapp: analise("analise_hero") }}
         footnote={{ text: `A partir de R$ ${nicho.plano.preco}/mês · Atendimento 100% online`, href: "#plano" }}
       />
 
@@ -140,15 +143,21 @@ export default function LpContent({ slug }: { slug: string }) {
           </div>
         </section>
 
-        {/* FORMULÁRIO CURTO */}
+        {/* ANÁLISE GRATUITA: direto no WhatsApp (sem formulário, converte mais) */}
         <section id="contato" className={`${s.block} scroll-mt-20`} data-tone="light">
           <BlockHead
             label="ANÁLISE GRATUITA"
             title={[{ text: "Peça sua análise grátis." }]}
-            lead="Preencha seus dados e continue a conversa direto no WhatsApp."
+            lead="Chame no WhatsApp e receba a análise do seu negócio, sem compromisso."
           />
-          <div className={`${s.compare} ${s.fade} max-w-2xl`} data-fade>
-            <ContactForm compact source={source} />
+          <div className={`${s.fade} mt-8`} data-fade>
+            <WhatsAppLink
+              {...analise("analise")}
+              className="inline-flex items-center gap-2 rounded-full bg-[#59168b] px-6 py-3.5 text-sm font-semibold text-white! transition-colors hover:bg-[#6e11b0]"
+            >
+              Pedir análise grátis no WhatsApp
+              <ArrowUpRight size={16} aria-hidden="true" />
+            </WhatsAppLink>
           </div>
         </section>
 

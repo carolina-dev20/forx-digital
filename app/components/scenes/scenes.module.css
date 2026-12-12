@@ -1596,3 +1596,23 @@
 .foot .footLinks a:hover {
   color: var(--accent);
 }
+
+/* Topo seguido de seção clara (sem frase/painel escuro): o brilho roxo
+   esmaece até o branco no fim, em vez de terminar numa linha reta. */
+.fadeEnd::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: min(320px, 38%);
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.55) 45%,
+    rgba(255, 255, 255, 0.9) 75%,
+    #fff 100%
+  );
+}

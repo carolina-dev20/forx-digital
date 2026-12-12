@@ -246,3 +246,12 @@ canvas {
     padding-bottom: calc(5rem + env(safe-area-inset-bottom));
   }
 }
+
+/* AgendaDemo (Sistema FORX): nome sendo digitado no formulário de agendamento. */
+@keyframes agenda-typing {
+  from { max-width: 0; }
+  to { max-width: 14em; }
+}
+.agenda-typing {
+  animation: agenda-typing 1.1s steps(14, end) both;
+}

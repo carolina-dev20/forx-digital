@@ -3,7 +3,7 @@
 import type { AnchorHTMLAttributes, MouseEvent, ReactNode } from "react";
 
 import { whatsappUrl } from "@/app/i18n";
-import { trackLead } from "@/app/lib/track";
+import { trackWhatsAppClick } from "@/app/lib/track";
 import { utmSuffix } from "@/app/lib/utm";
 import { useLang } from "./LangProvider";
 
@@ -23,7 +23,7 @@ type WhatsAppLinkProps = WhatsAppTarget &
  * ÚNICO jeito de linkar para o WhatsApp no site (não use wa.me direto).
  *
  * - Abre em nova aba (a página do site continua aberta e a medição é enviada).
- * - No clique: registra o lead (trackLead) e, se a visita veio de um anúncio ou
+ * - No clique: envia click_whatsapp e registra o lead (trackWhatsAppClick) e, se a visita veio de um anúncio ou
  *   campanha com UTM, acrescenta a origem à mensagem, ex.: " (vim pelo Google)".
  */
 export default function WhatsAppLink({
@@ -39,7 +39,7 @@ export default function WhatsAppLink({
   function prepare(event: MouseEvent<HTMLAnchorElement>) {
     // A origem só é conhecida no navegador: o endereço final é montado no clique.
     if (message) event.currentTarget.href = whatsappUrl(message + utmSuffix(lang));
-    trackLead(source);
+    trackWhatsAppClick(source);
   }
 
   return (

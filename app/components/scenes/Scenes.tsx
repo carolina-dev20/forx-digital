@@ -563,7 +563,10 @@ export default function Scenes({
   const ArtIcon = split?.icon;
 
   return (
-    <div ref={wrapRef} className={`${s.scenes} ${ready ? s.ready : ""}`}>
+    <div
+      ref={wrapRef}
+      className={`${s.scenes} ${ready ? s.ready : ""} ${!statement && !split ? s.fadeEnd : ""}`}
+    >
       {/* FUNDO: BRILHO ROXO */}
       <div className={s.atmo} aria-hidden="true">
         <canvas ref={canvasRef} width={BW} height={BH} />

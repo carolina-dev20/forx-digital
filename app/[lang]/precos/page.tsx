@@ -26,7 +26,7 @@ const TEXT: Dict<{
   pt: {
     title: "Preços e Planos: Site, Sistema e Tráfego",
     description:
-      "Compare os planos da FORX Digital: site, Sistema FORX com agendamento e tráfego pago a partir de R$ 195/mês.",
+      "Compare os planos da FORX Digital: site, Google Meu Negócio, Sistema FORX com agenda online e tráfego pago, a partir de R$ 195/mês.",
     crumb: "Preços e Planos",
     eyebrow: "PLANOS FORX DIGITAL",
     hero: ["Escolha o plano ideal", "para o seu negócio."],
@@ -37,7 +37,7 @@ const TEXT: Dict<{
   en: {
     title: "Pricing and Plans: Website, System and Ads",
     description:
-      "Compare FORX Digital's plans: website, the FORX System with online booking, and paid ads, from R$ 195/month.",
+      "Compare FORX Digital's plans: website, Google Business Profile, the FORX System with online booking, and paid ads, from R$ 195/month.",
     crumb: "Pricing",
     eyebrow: "FORX DIGITAL PLANS",
     hero: ["Choose the right plan", "for your business."],
@@ -48,7 +48,7 @@ const TEXT: Dict<{
   es: {
     title: "Precios y Planes: Sitio Web, Sistema y Publicidad",
     description:
-      "Compara los planes de FORX Digital: sitio web, Sistema FORX con agenda online y publicidad pagada desde R$ 195/mes.",
+      "Compara los planes de FORX Digital: sitio web, Perfil de Empresa en Google, Sistema FORX con agenda online y publicidad pagada, desde R$ 195/mes.",
     crumb: "Precios y Planes",
     eyebrow: "PLANES FORX DIGITAL",
     hero: ["Elige el plan ideal", "para tu negocio."],

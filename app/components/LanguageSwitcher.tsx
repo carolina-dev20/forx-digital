@@ -6,6 +6,9 @@ import { AnimatePresence, motion } from "motion/react";
 import { Check, ChevronDown, Globe } from "lucide-react";
 
 import { htmlLang, localeName, localizePath, locales, stripLocale } from "../i18n";
+
+/** Páginas que existem só em português. */
+const PT_ONLY = ["/google-meu-negocio", "/identidade-visual", "/lp"];
 import { useLang } from "./LangProvider";
 
 const LABEL = { pt: "Idioma", en: "Language", es: "Idioma" };
@@ -28,6 +31,11 @@ export default function LanguageSwitcher({
 }) {
   const current = useLang();
   const pathname = stripLocale(usePathname() || "/");
+  // Páginas só em português (anúncios): nos outros idiomas, leva para a home.
+  const target = (lang: (typeof locales)[number]) =>
+    lang !== "pt" && PT_ONLY.some((p) => pathname === p || pathname.startsWith(`${p}/`))
+      ? localizePath(lang, "/")
+      : localizePath(lang, pathname);
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
 
@@ -57,7 +65,7 @@ export default function LanguageSwitcher({
             <span key={lang} className="flex items-center gap-1">
               {index > 0 && <span className="text-white/25" aria-hidden="true">·</span>}
               <a
-                href={localizePath(lang, pathname)}
+                href={target(lang)}
                 hrefLang={htmlLang[lang]}
                 lang={htmlLang[lang]}
                 aria-current={active ? "true" : undefined}
@@ -114,7 +122,7 @@ export default function LanguageSwitcher({
               return (
                 <li key={lang}>
                   <a
-                    href={localizePath(lang, pathname)}
+                    href={target(lang)}
                     hrefLang={htmlLang[lang]}
                     lang={htmlLang[lang]}
                     aria-current={active ? "true" : undefined}

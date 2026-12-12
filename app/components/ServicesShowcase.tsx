@@ -7,6 +7,7 @@ import { ArrowRight, Check, type LucideIcon } from "lucide-react";
 import c from "./ServicesShowcase.module.css";
 import s from "./scenes/scenes.module.css";
 import { useHref, useT } from "./LangProvider";
+import WhatsAppLink, { type WhatsAppTarget } from "./WhatsAppLink";
 
 const TEXT = {
   pt: { tabs: "Serviços FORX", talk: "Falar sobre isso", learn: "Conhecer o serviço" },
@@ -26,6 +27,8 @@ export type ShowcaseService = {
   description: string;
   href: string;
   tags: string[];
+  /** Se definido, o botão do card abre o WhatsApp direto (em vez de ir para href). */
+  whatsapp?: WhatsAppTarget;
 };
 
 const CYCLE_MS = 4000;
@@ -33,10 +36,25 @@ const CYCLE_MS = 4000;
 /** Atraso da entrada em cascata: 0,1s, 0,2s, 0,3s... */
 const delay = (step: number) => ({ "--d": `${step / 10}s` }) as CSSProperties;
 
-function CardLink({ href, children }: { href: string; children: React.ReactNode }) {
+function CardLink({
+  href,
+  whatsapp,
+  children,
+}: {
+  href: string;
+  whatsapp?: WhatsAppTarget;
+  children: React.ReactNode;
+}) {
   const localize = useHref();
   const cls =
     "mt-6 inline-flex items-center gap-2 rounded-full bg-black px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-gray-800";
+  if (whatsapp) {
+    return (
+      <WhatsAppLink {...whatsapp} className={cls}>
+        {children}
+      </WhatsAppLink>
+    );
+  }
   return href.startsWith("#") ? (
     <a href={href} className={cls}>
       {children}
@@ -237,8 +255,8 @@ export default function ServicesShowcase({
                     ))}
                   </ul>
 
-                  <CardLink href={service.href}>
-                    {service.href === "#contato" ? t.talk : t.learn}
+                  <CardLink href={service.href} whatsapp={service.whatsapp}>
+                    {service.whatsapp ? t.talk : t.learn}
                     <ArrowRight size={16} aria-hidden="true" />
                   </CardLink>
                 </div>

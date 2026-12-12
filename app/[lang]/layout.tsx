@@ -24,15 +24,15 @@ export async function generateStaticParams() {
 }
 
 const DEFAULT_TITLE: Dict<string> = {
-  pt: "FORX Digital | Sites, CRM, Automação e Tráfego Pago",
-  en: "FORX Digital | Websites, CRM, Automation and Paid Ads",
-  es: "FORX Digital | Sitios web, CRM, Automatización y Publicidad Pagada",
+  pt: "FORX Digital | Sites, Google Meu Negócio e Agenda Online",
+  en: "FORX Digital | Websites, Google Business Profile and Online Booking",
+  es: "FORX Digital | Sitios web, Perfil de Google y Agenda Online",
 };
 
 const DEFAULT_DESCRIPTION: Dict<string> = {
-  pt: "Criação de sites, CRM, automação de processos e tráfego pago para empresas, com atendimento 100% online. Tecnologia e gestão para o seu negócio crescer.",
-  en: "Websites, CRM, process automation and paid ads for businesses, with 100% online service. Technology and management to help your business grow.",
-  es: "Creación de sitios web, CRM, automatización de procesos y publicidad pagada para empresas, con atención 100% online. Tecnología y gestión para que tu negocio crezca.",
+  pt: "Sites, Google Meu Negócio, identidade visual, anúncios e o Sistema FORX com agenda online, CRM e lembretes no WhatsApp. Planos a partir de R$ 195/mês.",
+  en: "Websites, Google Business Profile, ads and the FORX System with online booking, CRM and WhatsApp reminders. Plans from R$ 195/month.",
+  es: "Sitios web, Perfil de Empresa en Google, anuncios y el Sistema FORX con agenda online, CRM y recordatorios por WhatsApp. Planes desde R$ 195/mes.",
 };
 
 export async function generateMetadata({

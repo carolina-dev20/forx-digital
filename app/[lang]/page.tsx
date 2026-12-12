@@ -14,19 +14,19 @@ import {
 
 const META: Dict<{ title: string; description: string }> = {
   pt: {
-    title: "Sites, CRM, Automação e Tráfego Pago para Empresas | FORX Digital",
+    title: "Sites, Google Meu Negócio e Agenda Online | FORX Digital",
     description:
-      "Criação de sites, CRM, automação de processos e tráfego pago para empresas, com atendimento 100% online. Tecnologia e gestão para o seu negócio crescer.",
+      "Sites, Google Meu Negócio, identidade visual, anúncios e o Sistema FORX com agenda online, CRM e lembretes no WhatsApp. Planos a partir de R$ 195/mês.",
   },
   en: {
-    title: "Websites, CRM, Automation and Paid Ads for Businesses | FORX Digital",
+    title: "Websites, Google Business Profile and Online Booking | FORX Digital",
     description:
-      "Websites, CRM, process automation and paid ads for businesses, with 100% online service. Technology and management to help your business grow.",
+      "Websites, Google Business Profile, ads and the FORX System with online booking, CRM and WhatsApp reminders. Plans from R$ 195/month.",
   },
   es: {
-    title: "Sitios web, CRM, Automatización y Publicidad para Empresas | FORX Digital",
+    title: "Sitios web, Perfil de Google y Agenda Online | FORX Digital",
     description:
-      "Creación de sitios web, CRM, automatización de procesos y publicidad pagada para empresas, con atención 100% online. Tecnología y gestión para que tu negocio crezca.",
+      "Sitios web, Perfil de Empresa en Google, anuncios y el Sistema FORX con agenda online, CRM y recordatorios por WhatsApp. Planes desde R$ 195/mes.",
   },
 };
 

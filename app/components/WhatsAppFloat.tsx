@@ -25,7 +25,15 @@ const TEXT = {
 };
 
 /** Botão redondo de WhatsApp (computador e tablet; no celular vale a barra fixa StickyWhatsApp). */
-export default function WhatsAppFloat() {
+export default function WhatsAppFloat({
+  source = "flutuante",
+  message,
+}: {
+  /** Origem do clique (medição); cada página de anúncio pode ter a sua. */
+  source?: string;
+  /** Mensagem pronta; sem ela, usa a mensagem padrão do site. */
+  message?: string;
+} = {}) {
   const reduceMotion = useReducedMotion();
   const t = useT(TEXT);
 
@@ -39,8 +47,8 @@ export default function WhatsAppFloat() {
       className="fixed bottom-8 right-8 z-[100] hidden md:block"
     >
     <WhatsAppLink
-      source="flutuante"
-      message={t.message}
+      source={source}
+      message={message ?? t.message}
       aria-label={t.label}
       className="group relative flex h-14 w-14 items-center justify-center rounded-full border border-white/20 bg-[#111111] text-white shadow-[0_8px_24px_rgba(0,0,0,0.35)] transition-shadow duration-300 hover:shadow-[0_0_28px_rgba(121,66,232,0.6)]"
     >

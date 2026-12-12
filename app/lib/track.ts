@@ -120,3 +120,22 @@ export function trackLead(
   // Garantia caso o event_callback nunca seja chamado (ex.: bloqueador de anúncios).
   window.setTimeout(done, MAX_WAIT_MS + 100);
 }
+
+/**
+ * Clique em botão de WhatsApp: envia click_whatsapp ao GA4 e registra o lead (trackLead).
+ * Usado pelo WhatsAppLink; formulários usam trackLead direto.
+ */
+export function trackWhatsAppClick(source: string) {
+  try {
+    if (typeof window !== "undefined" && typeof window.gtag === "function" && GA4_ID) {
+      window.gtag("event", "click_whatsapp", {
+        cta: source,
+        page_path: window.location.pathname,
+        transport_type: "beacon",
+      });
+    }
+  } catch {
+    // Falha de medição não pode impedir o clique.
+  }
+  trackLead(source);
+}

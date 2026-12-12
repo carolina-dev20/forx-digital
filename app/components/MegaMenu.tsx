@@ -21,7 +21,36 @@ type MenuLink = {
   label: string;
   href: string;
   description?: string;
+  /** Se definido, o item abre o WhatsApp direto (com esta origem e mensagem) em vez de ir para href. */
+  whatsapp?: { source: string; message: string };
 };
+
+/** Item do menu: link interno ou, quando tem `whatsapp`, botão direto para o WhatsApp. */
+function MenuItemLink({
+  link,
+  className,
+  onClick,
+  children,
+}: {
+  link: MenuLink;
+  className: string;
+  onClick: () => void;
+  children: React.ReactNode;
+}) {
+  const href = useHref();
+  if (link.whatsapp) {
+    return (
+      <WhatsAppLink {...link.whatsapp} onClick={onClick} className={className}>
+        {children}
+      </WhatsAppLink>
+    );
+  }
+  return (
+    <Link href={href(link.href)} onClick={onClick} className={className}>
+      {children}
+    </Link>
+  );
+}
 
 type MenuSection = {
   title: string;
@@ -83,9 +112,9 @@ const MENU: Dict<Record<MenuKey, MenuSection>> = {
       subtitle: "Tecnologia e estratégia para crescer no digital.",
       links: [
         { label: "Sites e landing pages", href: "/criacao-de-sites", description: "Sites institucionais e landing pages" },
-        { label: "Google Meu Negócio", href: "/#presenca-google", description: "Mais visibilidade nas pesquisas" },
+        { label: "Google Meu Negócio", href: "/google-meu-negocio", description: "Apareça no Google Maps · a partir de R$ 195/mês" },
+        { label: "Identidade visual", href: "/identidade-visual", description: "Uma marca que passa confiança e vende mais" },
         { label: "Tráfego pago", href: "/#trafego-pago", description: "Anúncios no Google e na Meta" },
-        { label: "Sistema FORX", href: "/sistema-forx", description: "Agenda, lembretes no WhatsApp e CRM" },
       ],
     },
     cases: {
@@ -102,8 +131,9 @@ const MENU: Dict<Record<MenuKey, MenuSection>> = {
       subtitle: "Agenda online e lembretes automáticos no WhatsApp.",
       links: [
         { label: "Visão geral", href: "/sistema-forx", description: "Para negócios com horário marcado" },
+        { label: "Mais faturamento", href: "/sistema-forx#faturamento", description: "Como o sistema ajuda a faturar mais" },
         { label: "Como funciona", href: "/sistema-forx#como-funciona", description: "Agenda pelo link, aprovação e lembrete" },
-        { label: "Fale com a FORX", href: "/#contato", description: "Peça uma demonstração do sistema" },
+        { label: "Fale com a FORX", href: "/#contato", description: "Peça uma demonstração do sistema", whatsapp: { source: "menu_sistema_demo", message: "Oi! Vim pelo site e quero uma demonstração do Sistema FORX." } },
       ],
     },
   },
@@ -115,7 +145,6 @@ const MENU: Dict<Record<MenuKey, MenuSection>> = {
         { label: "Websites and landing pages", href: "/criacao-de-sites", description: "Business websites and landing pages" },
         { label: "Google Business Profile", href: "/#presenca-google", description: "More visibility in searches" },
         { label: "Paid ads", href: "/#trafego-pago", description: "Ads on Google and Meta" },
-        { label: "FORX System", href: "/sistema-forx", description: "Booking, WhatsApp reminders and CRM" },
       ],
     },
     cases: {
@@ -132,8 +161,9 @@ const MENU: Dict<Record<MenuKey, MenuSection>> = {
       subtitle: "Online booking and automatic WhatsApp reminders.",
       links: [
         { label: "Overview", href: "/sistema-forx", description: "For appointment-based businesses" },
+        { label: "More revenue", href: "/sistema-forx#faturamento", description: "How the system helps you earn more" },
         { label: "How it works", href: "/sistema-forx#como-funciona", description: "Booking link, approval and reminder" },
-        { label: "Talk to FORX", href: "/#contato", description: "Ask for a demo of the system" },
+        { label: "Talk to FORX", href: "/#contato", description: "Ask for a demo of the system", whatsapp: { source: "menu_sistema_demo", message: "Hi! I came from the website and I want a demo of the FORX System." } },
       ],
     },
   },
@@ -145,7 +175,6 @@ const MENU: Dict<Record<MenuKey, MenuSection>> = {
         { label: "Sitios web y landing pages", href: "/criacao-de-sites", description: "Sitios institucionales y landing pages" },
         { label: "Perfil de Empresa en Google", href: "/#presenca-google", description: "Más visibilidad en las búsquedas" },
         { label: "Publicidad pagada", href: "/#trafego-pago", description: "Anuncios en Google y Meta" },
-        { label: "Sistema FORX", href: "/sistema-forx", description: "Agenda, recordatorios por WhatsApp y CRM" },
       ],
     },
     cases: {
@@ -162,8 +191,9 @@ const MENU: Dict<Record<MenuKey, MenuSection>> = {
       subtitle: "Agenda online y recordatorios automáticos por WhatsApp.",
       links: [
         { label: "Visión general", href: "/sistema-forx", description: "Para negocios con cita previa" },
+        { label: "Más facturación", href: "/sistema-forx#faturamento", description: "Cómo el sistema ayuda a facturar más" },
         { label: "Cómo funciona", href: "/sistema-forx#como-funciona", description: "Agenda por enlace, aprobación y recordatorio" },
-        { label: "Habla con FORX", href: "/#contato", description: "Pide una demostración del sistema" },
+        { label: "Habla con FORX", href: "/#contato", description: "Pide una demostración del sistema", whatsapp: { source: "menu_sistema_demo", message: "¡Hola! Vengo del sitio web y quiero una demostración del Sistema FORX." } },
       ],
     },
   },
@@ -296,6 +326,19 @@ export default function MegaMenu() {
             </Link>
           ))}
 
+          {/* GOOGLE MEU NEGÓCIO (página só em português) */}
+          {lang === "pt" && (
+            <Link
+              href="/google-meu-negocio"
+              onMouseEnter={() => setActiveMenu(null)}
+              onFocus={() => setActiveMenu(null)}
+              onClick={closeMenus}
+              className="py-7 text-sm font-medium text-white/55 transition-colors duration-200 hover:text-white"
+            >
+              Google Meu Negócio
+            </Link>
+          )}
+
           {/* PREÇOS E PLANOS */}
           <Link
             href={href("/precos")}
@@ -377,7 +420,7 @@ export default function MegaMenu() {
               </div>
 
               {/* LINKS HORIZONTAIS */}
-              <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
+              <div className={`grid grid-cols-2 gap-4 ${menuData[activeMenu].links.length > 4 ? "xl:grid-cols-5" : "xl:grid-cols-4"}`}>
                 {menuData[activeMenu].links.map((link, index) => (
                   <motion.div
                     key={`${activeMenu}-${link.label}`}
@@ -388,8 +431,8 @@ export default function MegaMenu() {
                       delay: index * 0.045,
                     }}
                   >
-                  <Link
-                    href={href(link.href)}
+                  <MenuItemLink
+                    link={link}
                     onClick={closeMenus}
                     className="group flex h-full min-h-[150px] flex-col justify-between rounded-[20px] border border-black/10 bg-[#F7F7F7] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#3b0764]/35 hover:bg-[#3b0764]/[0.06]"
                   >
@@ -409,7 +452,7 @@ export default function MegaMenu() {
                         </p>
                       )}
                     </div>
-                  </Link>
+                  </MenuItemLink>
                   </motion.div>
                 ))}
               </div>
@@ -483,9 +526,9 @@ export default function MegaMenu() {
                             </Link>
 
                             {menuData[item.key].links.map((link) => (
-                              <Link
+                              <MenuItemLink
                                 key={link.label}
-                                href={href(link.href)}
+                                link={link}
                                 onClick={closeMenus}
                                 className="flex items-center justify-between rounded-xl bg-white/5 px-4 py-4 text-sm text-white/75"
                               >
@@ -494,7 +537,7 @@ export default function MegaMenu() {
                                   size={15}
                                   className="text-[#B99AFF]"
                                 />
-                              </Link>
+                              </MenuItemLink>
                             ))}
                           </div>
                         </motion.div>
@@ -503,6 +546,18 @@ export default function MegaMenu() {
                   </div>
                 );
               })}
+
+              {/* GOOGLE MEU NEGÓCIO MOBILE (página só em português) */}
+              {lang === "pt" && (
+                <Link
+                  href="/google-meu-negocio"
+                  onClick={closeMenus}
+                  className="flex items-center justify-between border-b border-white/10 py-5 text-lg text-white"
+                >
+                  Google Meu Negócio
+                  <ArrowUpRight size={18} className="text-[#B99AFF]" />
+                </Link>
+              )}
 
               {/* PREÇOS E PLANOS MOBILE */}
               <Link
