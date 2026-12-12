@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef } from "react";
-import Link from "next/link";
 
 import { CalendarCheck, MapPin, MonitorSmartphone, Target } from "lucide-react";
 
@@ -13,6 +12,7 @@ import QuemCuida from "@/app/components/QuemCuida";
 import SistemaProdutos from "@/app/components/SistemaProdutos";
 import Depoimentos from "@/app/components/Depoimentos";
 import WhatsAppFloat from "@/app/components/WhatsAppFloat";
+import SiteFooter from "@/app/components/SiteFooter";
 import ServicesShowcase, { type ShowcaseService } from "@/app/components/ServicesShowcase";
 import Scenes, { DotButton } from "@/app/components/scenes/Scenes";
 import {
@@ -22,10 +22,8 @@ import {
   useSceneEffects,
 } from "@/app/components/scenes/blocks";
 import s from "@/app/components/scenes/scenes.module.css";
-import { useHref, useLang } from "@/app/components/LangProvider";
+import { useLang } from "@/app/components/LangProvider";
 import type { Dict } from "@/app/i18n";
-import WhatsAppLink from "@/app/components/WhatsAppLink";
-import { INSTAGRAM } from "@/app/seo";
 import { homeFaqs } from "./home-faqs";
 
 // ==========================================
@@ -155,7 +153,6 @@ const TEXT: Dict<{
   services: { label: string; title: [string, string] };
   faq: { label: string; title: string; lead: string };
   contact: { label: string; title: string; lead: string; area: string; whatsapp: string; whatsappMsg: string };
-  footer: { whatsappMsg: string; text: string; tagline: string; nav: string; contact: string; links: [string, string][]; sites: string; quote: string; rights: string; privacy: string; design: string; instagram: string };
 }> = {
   pt: {
     hero: {
@@ -181,20 +178,6 @@ const TEXT: Dict<{
       area: "Atendimento 100% online, para empresas de qualquer lugar",
       whatsapp: "Conversar com um especialista",
       whatsappMsg: "Oi! Vim pelo site e quero conversar sobre o meu negócio.",
-    },
-    footer: {
-      whatsappMsg: "Oi! Vim pelo site e quero falar com a FORX.",
-      text: "Sites, Google Meu Negócio, anúncios e agenda online para negócios locais.",
-      tagline: "FORX Digital — Tecnologia, gestão e crescimento.",
-      nav: "NAVEGAÇÃO",
-      contact: "CONTATO",
-      links: [["Serviços", "#servicos"], ["Sistema FORX", "/sistema-forx"], ["Identidade Visual", "/identidade-visual"], ["Cases", "/cases"]],
-      sites: "Criação de Sites",
-      quote: "Solicitar orçamento ↗",
-      rights: "© 2026 FORX Digital. Todos os direitos reservados.",
-      privacy: "Política de Privacidade",
-      design: "Design & desenvolvimento digital.",
-      instagram: "Instagram da FORX Digital",
     },
   },
   en: {
@@ -222,20 +205,6 @@ const TEXT: Dict<{
       whatsapp: "Talk to a specialist",
       whatsappMsg: "Hi! I came from the website and I want to talk about my business.",
     },
-    footer: {
-      whatsappMsg: "Hi! I came from the website and I want to talk to FORX.",
-      text: "Websites, Google Business Profile, ads and online booking for local businesses.",
-      tagline: "FORX Digital — Technology, management and growth.",
-      nav: "NAVIGATION",
-      contact: "CONTACT",
-      links: [["Services", "#servicos"], ["FORX System", "/sistema-forx"], ["Case studies", "/cases"]],
-      sites: "Website Design",
-      quote: "Request a quote ↗",
-      rights: "© 2026 FORX Digital. All rights reserved.",
-      privacy: "Privacy Policy",
-      design: "Digital design & development.",
-      instagram: "FORX Digital on Instagram",
-    },
   },
   es: {
     hero: {
@@ -262,39 +231,22 @@ const TEXT: Dict<{
       whatsapp: "Hablar con un especialista",
       whatsappMsg: "¡Hola! Vengo del sitio web y quiero hablar sobre mi negocio.",
     },
-    footer: {
-      whatsappMsg: "¡Hola! Vengo del sitio web y quiero hablar con FORX.",
-      text: "Sitios web, Perfil de Empresa en Google, anuncios y agenda online para negocios locales.",
-      tagline: "FORX Digital — Tecnología, gestión y crecimiento.",
-      nav: "NAVEGACIÓN",
-      contact: "CONTACTO",
-      links: [["Servicios", "#servicos"], ["Sistema FORX", "/sistema-forx"], ["Casos", "/cases"]],
-      sites: "Creación de Sitios Web",
-      quote: "Solicitar presupuesto ↗",
-      rights: "© 2026 FORX Digital. Todos los derechos reservados.",
-      privacy: "Política de Privacidad",
-      design: "Diseño y desarrollo digital.",
-      instagram: "Instagram de FORX Digital",
-    },
   },
 };
 
 /** Mensagens do WhatsApp dos botões que antes levavam ao formulário. */
-const MSG: Dict<{ secondary: string; traffic: string; quote: string }> = {
+const MSG: Dict<{ secondary: string; traffic: string }> = {
   pt: {
     secondary: "Oi! Vim pelo site e quero uma análise grátis do meu Google.",
     traffic: "Oi! Vim pelo site e quero saber sobre anúncios no Google e no Instagram.",
-    quote: "Oi! Vim pelo site e quero um orçamento.",
   },
   en: {
     secondary: "Hi! I came from the website and I want a free review of my Google profile.",
     traffic: "Hi! I came from the website and I want to know about Google and Instagram ads.",
-    quote: "Hi! I came from the website and I want a quote.",
   },
   es: {
     secondary: "¡Hola! Vengo del sitio web y quiero un análisis gratis de mi Google.",
     traffic: "¡Hola! Vengo del sitio web y quiero saber sobre anuncios en Google e Instagram.",
-    quote: "¡Hola! Vengo del sitio web y quiero un presupuesto.",
   },
 };
 
@@ -307,7 +259,6 @@ export default function HomeContent() {
   useSceneEffects(rootRef);
 
   const lang = useLang();
-  const href = useHref();
   const t = TEXT[lang];
   const faqs = homeFaqs[lang];
 
@@ -417,69 +368,8 @@ export default function HomeContent() {
           </section>
         </div>
 
-        {/* RODAPÉ */}
-        <footer className={`${s.scenes} ${s.footBig}`}>
-          <div className={s.footGrid}>
-            <div>
-              <a href="#inicio" className={s.footBrand}>
-                FORX DIGITAL<em>.</em>
-              </a>
-              <p className={s.footText}>
-                {t.footer.text}
-                <strong>{t.footer.tagline}</strong>
-              </p>
-            </div>
-
-            <div className={s.footCols}>
-              <div>
-                <h3>{t.footer.nav}</h3>
-                <ul>
-                  {t.footer.links.map(([label, link]) => (
-                    <li key={link}>
-                      <a href={href(link)}>{label}</a>
-                    </li>
-                  ))}
-                  <li>
-                    <Link href={href("/criacao-de-sites")}>{t.footer.sites}</Link>
-                  </li>
-                </ul>
-              </div>
-
-              <div>
-                <h3>{t.footer.contact}</h3>
-                <ul>
-                  <li>
-                    <WhatsAppLink source="footer_orcamento" message={msg.quote}>
-                      {t.footer.quote}
-                    </WhatsAppLink>
-                  </li>
-                  <li>
-                    <WhatsAppLink source="footer" message={t.footer.whatsappMsg}>
-                      WhatsApp ↗
-                    </WhatsAppLink>
-                  </li>
-                  <li>
-                    <a
-                      href={INSTAGRAM}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={t.footer.instagram}
-                    >
-                      Instagram ↗
-                    </a>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <div className={s.footBottom}>
-            <p>{t.footer.rights}</p>
-            <p>
-              <Link href={href("/privacidade")}>{t.footer.privacy}</Link> · {t.footer.design}
-            </p>
-          </div>
-        </footer>
+        {/* RODAPÉ (o mesmo de todas as páginas) */}
+        <SiteFooter />
       </div>
 
       {/* WHATSAPP FLUTUANTE */}

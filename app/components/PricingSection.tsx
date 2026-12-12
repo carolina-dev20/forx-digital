@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Check, Minus, ArrowUpRight, Info, Sparkles } from "lucide-react";
+import { Check, Minus, ArrowUpRight, Info, Sparkles, MoveHorizontal } from "lucide-react";
 
 import { d } from "./scenes/blocks";
 import sc from "./scenes/scenes.module.css";
@@ -136,6 +136,7 @@ const UI: Dict<{
   adsText: string;
   doubts: string;
   talk: string;
+  swipe: string;
 }> = {
   pt: {
     planMsg: (plan) => `Oi! Vim pelo site e quero saber sobre o plano ${plan}.`,
@@ -158,6 +159,7 @@ const UI: Dict<{
     adsText: "a verba de anúncios não está inclusa em nenhum plano. O investimento é pago separadamente, direto à plataforma (Google ou Meta), conforme o orçamento definido para as campanhas.",
     doubts: "Ainda tem dúvidas sobre qual plano escolher?",
     talk: "Converse com a FORX",
+    swipe: "Arraste a tabela para o lado para ver os 5 planos",
   },
   en: {
     planMsg: (plan) => `Hi! I came from the website and I want to know about the ${plan} plan.`,
@@ -180,6 +182,7 @@ const UI: Dict<{
     adsText: "the ad budget is not included in any plan. It is paid separately, directly to the platform (Google or Meta), according to the budget set for the campaigns.",
     doubts: "Still not sure which plan to choose?",
     talk: "Talk to FORX",
+    swipe: "Swipe the table sideways to see all 5 plans",
   },
   es: {
     planMsg: (plan) => `¡Hola! Vengo del sitio web y quiero saber sobre el plan ${plan}.`,
@@ -202,13 +205,14 @@ const UI: Dict<{
     adsText: "el presupuesto de anuncios no está incluido en ningún plan. La inversión se paga por separado, directamente a la plataforma (Google o Meta), según el presupuesto definido para las campañas.",
     doubts: "¿Todavía tienes dudas sobre qué plan elegir?",
     talk: "Habla con FORX",
+    swipe: "Desliza la tabla hacia el lado para ver los 5 planes",
   },
 };
 
 const featuredIndex = planBase.findIndex((plan) => plan.featured);
 
 const gridCols =
-  "grid grid-cols-[170px_repeat(5,minmax(150px,1fr))] lg:grid-cols-[200px_repeat(5,minmax(0,1fr))]";
+  "grid grid-cols-[132px_repeat(5,minmax(148px,1fr))] sm:grid-cols-[170px_repeat(5,minmax(150px,1fr))] lg:grid-cols-[200px_repeat(5,minmax(0,1fr))]";
 
 /** Primeira coluna fica fixa ao rolar a tabela para o lado no celular. */
 const stickyCol = "sticky left-0 z-10";
@@ -311,6 +315,12 @@ export default function PricingSection() {
           </h2>
         </div>
 
+        {/* AVISO: no celular a tabela rola para o lado */}
+        <p className="mb-3 flex items-center justify-center gap-2 text-[13px] font-medium text-[#3b0764] lg:hidden">
+          <MoveHorizontal size={16} aria-hidden="true" />
+          {t.swipe}
+        </p>
+
         {/* TABELA COMPARATIVA */}
         <div
           data-fade
@@ -319,7 +329,7 @@ export default function PricingSection() {
         >
           {/* ROLAGEM SOMENTE QUANDO NECESSÁRIA */}
           <div className="w-full overflow-x-auto">
-            <div className="w-full min-w-[920px] lg:min-w-0">
+            <div className="w-full min-w-[872px] sm:min-w-[920px] lg:min-w-0">
               {/* CABEÇALHO DOS PLANOS */}
               <div className={gridCols}>
                 <div

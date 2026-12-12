@@ -13,6 +13,12 @@ import LpContent from "./LpContent";
  */
 type Props = { params: Promise<{ lang: string; nicho: string }> };
 
+/**
+ * Sem validação de "navegação instantânea": as landing pages são abertas direto pelos
+ * anúncios (não por links do site) e já são pré-geradas para cada nicho.
+ */
+export const instant = false;
+
 export async function generateStaticParams() {
   return nichos.map((n) => ({ nicho: n.slug }));
 }

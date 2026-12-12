@@ -232,6 +232,9 @@
   display: inline-flex;
   align-items: center;
   gap: 9px;
+  /* Área de toque confortável no celular (mín. 44px de altura). */
+  min-height: 44px;
+  padding: 8px 6px;
   font-size: 15px;
   font-weight: 500;
   opacity: 0.85;
@@ -1305,13 +1308,16 @@
 }
 
 .footCols ul {
-  margin-top: 18px;
+  margin-top: 8px;
   list-style: none;
   display: grid;
-  gap: 12px;
+  gap: 0;
 }
 
 .footCols a {
+  /* Área de toque maior no celular, com o mesmo espaçamento visual de antes. */
+  display: inline-block;
+  padding: 10px 0;
   font-size: 14px;
   color: var(--ink-2);
   transition: color 0.2s;

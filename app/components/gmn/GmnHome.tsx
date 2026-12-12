@@ -140,7 +140,7 @@ export default function GmnHome() {
             <WhatsAppLink
               source="home-gmn"
               message={t.message}
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[#3b0764]! hover:text-[#1a1238]!"
+              className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#3b0764]! hover:text-[#1a1238]!"
               style={{ textDecoration: "underline", textUnderlineOffset: "4px" }}
             >
               <MessageCircle size={16} aria-hidden="true" />

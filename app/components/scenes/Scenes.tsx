@@ -663,11 +663,11 @@ export default function Scenes({
           )}
 
           {footnote && (
-            <p className={`${s.fu} mt-5 text-sm text-[var(--ink-2)]`} style={d(1.4)}>
+            <p className={`${s.fu} mt-4 text-sm text-balance text-[var(--ink-2)]`} style={d(1.4)}>
               {/* .scenes a zera cor e sublinhado; por isso o sublinhado vai inline. */}
               <Link
                 href={localize(footnote.href)}
-                className="transition-colors hover:text-[#4c1d95]"
+                className="inline-block py-2.5 transition-colors hover:text-[#4c1d95]"
                 style={{
                   textDecoration: "underline",
                   textDecorationColor: "rgba(76, 29, 149, 0.35)",

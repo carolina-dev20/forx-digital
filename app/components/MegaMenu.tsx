@@ -594,7 +594,7 @@ export default function MegaMenu() {
               <a
                 href={platformLoginLink}
                 onClick={closeMenus}
-                className="mt-5 block text-center text-sm text-white/45 underline-offset-4 hover:text-white/80 hover:underline"
+                className="mt-3 block py-3 text-center text-sm text-white/45 underline-offset-4 hover:text-white/80 hover:underline"
               >
                 {t.login}
               </a>

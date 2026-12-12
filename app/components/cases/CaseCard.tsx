@@ -228,7 +228,7 @@ export function ExternalLink({ href, children }: { href: string; children: React
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex items-center gap-1.5 text-sm text-[var(--fg-2)] underline-offset-4 transition-colors hover:text-[var(--fg)] hover:underline"
+      className="inline-flex min-h-11 items-center gap-1.5 text-sm text-[var(--fg-2)] underline-offset-4 transition-colors hover:text-[var(--fg)] hover:underline"
     >
       {children}
       <ArrowUpRight size={16} aria-hidden="true" />

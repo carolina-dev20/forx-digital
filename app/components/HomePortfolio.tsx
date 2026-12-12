@@ -95,7 +95,7 @@ export default function HomePortfolio() {
                 </a>
                 <Link
                   href={href(`/cases#${item.slug}`)}
-                  className="text-sm font-medium text-[var(--fg-2)]! underline-offset-4 hover:text-[var(--fg)]! hover:underline"
+                  className="inline-flex min-h-11 items-center px-2 text-sm font-medium text-[var(--fg-2)]! underline-offset-4 hover:text-[var(--fg)]! hover:underline"
                 >
                   {t.case}<span className="sr-only">{t.caseSr(item.cliente)}</span>
                 </Link>

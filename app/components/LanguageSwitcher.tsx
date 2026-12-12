@@ -72,7 +72,7 @@ export default function LanguageSwitcher({
                 aria-label={localeName[lang]}
                 title={localeName[lang]}
                 onClick={onNavigate}
-                className={`rounded px-1.5 py-1 uppercase tracking-[0.08em] transition-colors ${
+                className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded px-1.5 py-1 uppercase tracking-[0.08em] transition-colors ${
                   active ? "text-white" : "text-white/45 hover:text-white"
                 }`}
               >
