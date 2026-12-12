@@ -115,6 +115,7 @@ const MENU: Dict<Record<MenuKey, MenuSection>> = {
         { label: "Google Meu Negócio", href: "/google-meu-negocio", description: "Apareça no Google Maps · a partir de R$ 195/mês" },
         { label: "Identidade visual", href: "/identidade-visual", description: "Uma marca que passa confiança e vende mais" },
         { label: "Tráfego pago", href: "/#trafego-pago", description: "Anúncios no Google e na Meta" },
+        { label: "Redes sociais", href: "/#conteudo-redes-sociais", description: "Conteúdo para postar no Instagram e Facebook" },
       ],
     },
     cases: {
@@ -145,6 +146,7 @@ const MENU: Dict<Record<MenuKey, MenuSection>> = {
         { label: "Websites and landing pages", href: "/criacao-de-sites", description: "Business websites and landing pages" },
         { label: "Google Business Profile", href: "/#presenca-google", description: "More visibility in searches" },
         { label: "Paid ads", href: "/#trafego-pago", description: "Ads on Google and Meta" },
+        { label: "Social media", href: "/#conteudo-redes-sociais", description: "Content to post on Instagram and Facebook" },
       ],
     },
     cases: {
@@ -175,6 +177,7 @@ const MENU: Dict<Record<MenuKey, MenuSection>> = {
         { label: "Sitios web y landing pages", href: "/criacao-de-sites", description: "Sitios institucionales y landing pages" },
         { label: "Perfil de Empresa en Google", href: "/#presenca-google", description: "Más visibilidad en las búsquedas" },
         { label: "Publicidad pagada", href: "/#trafego-pago", description: "Anuncios en Google y Meta" },
+        { label: "Redes sociales", href: "/#conteudo-redes-sociais", description: "Contenido para publicar en Instagram y Facebook" },
       ],
     },
     cases: {
@@ -270,7 +273,7 @@ export default function MegaMenu() {
       onMouseLeave={() => setActiveMenu(null)}
       className="sticky top-0 z-50 w-full border-b border-white/10 bg-[#080808] text-white"
     >
-      <div className="mx-auto flex h-[82px] max-w-[1400px] items-center justify-between px-6 md:px-10 lg:px-16">
+      <div className="mx-auto flex h-[82px] max-w-[1400px] items-center justify-between px-6 md:px-10 2xl:px-16">
 
         {/* LOGO */}
         <Link
@@ -288,7 +291,7 @@ export default function MegaMenu() {
         {/* NAVEGAÇÃO DESKTOP */}
         <nav
           aria-label={t.nav}
-          className="hidden items-center gap-9 lg:flex"
+          className="hidden items-center gap-7 whitespace-nowrap xl:flex"
         >
           {menuItems.map((item) => (
             <Link
@@ -354,7 +357,7 @@ export default function MegaMenu() {
         {/* AÇÕES DESKTOP - ENTRAR + WHATSAPP */}
         <div
           onMouseEnter={() => setActiveMenu(null)}
-          className="hidden items-center gap-5 lg:flex"
+          className="hidden items-center gap-5 whitespace-nowrap xl:flex"
         >
           <LanguageSwitcher />
 
@@ -384,7 +387,7 @@ export default function MegaMenu() {
             setMobileOpen((current) => !current);
             setActiveMenu(null);
           }}
-          className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 lg:hidden"
+          className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 xl:hidden"
         >
           {mobileOpen ? <X size={21} /> : <Menu size={21} />}
         </button>
@@ -400,7 +403,7 @@ export default function MegaMenu() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.22 }}
-            className="absolute left-0 right-0 top-full hidden border-b border-black/10 bg-white text-[#151515] shadow-[0_25px_55px_rgba(0,0,0,0.12)] lg:block"
+            className="absolute left-0 right-0 top-full hidden border-b border-black/10 bg-white text-[#151515] shadow-[0_25px_55px_rgba(0,0,0,0.12)] xl:block"
           >
             <div className="mx-auto grid max-w-[1400px] gap-12 px-10 py-11 lg:grid-cols-[0.85fr_2fr] lg:px-16">
 
@@ -469,7 +472,7 @@ export default function MegaMenu() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25 }}
-            className="max-h-[calc(100dvh-82px)] overflow-y-auto border-t border-white/10 bg-[#101010] lg:hidden"
+            className="max-h-[calc(100dvh-82px)] overflow-y-auto border-t border-white/10 bg-[#101010] xl:hidden"
           >
             <div className="px-6 py-6">
 

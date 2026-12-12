@@ -186,6 +186,9 @@ export default function ServicesShowcase({
                     aria-controls="servico-painel"
                     onClick={() => choose(i)}
                     className={`flex items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-medium transition-colors ${
+                      // Número ímpar de abas: a última ocupa a linha inteira no celular.
+                      i === services.length - 1 && services.length % 2 === 1 ? "col-span-2 md:col-span-1" : ""
+                    } ${
                       selected ? "bg-white text-black shadow-sm" : "text-gray-600 hover:text-black"
                     }`}
                   >

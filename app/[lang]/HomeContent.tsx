@@ -2,11 +2,12 @@
 
 import { useRef } from "react";
 
-import { CalendarCheck, MapPin, MonitorSmartphone, Target } from "lucide-react";
+import { CalendarCheck, ImagePlus, MapPin, MonitorSmartphone, Target } from "lucide-react";
 
 import MegaMenu from "@/app/components/MegaMenu";
 import GmnHome from "@/app/components/gmn/GmnHome";
 import IdentidadeHome from "@/app/components/identidade/IdentidadeHome";
+import RedesSociaisHome from "@/app/components/RedesSociaisHome";
 import HomePortfolio from "@/app/components/HomePortfolio";
 import QuemCuida from "@/app/components/QuemCuida";
 import SistemaProdutos from "@/app/components/SistemaProdutos";
@@ -32,7 +33,7 @@ import { homeFaqs } from "./home-faqs";
 
 /**
  * Dados fixos de cada serviço (ícone, âncora e link); os textos ficam em SERVICE_TEXT.
- * Os 4 serviços principais. Gestão, CRM, automação e software deixaram de ser
+ * Os 5 serviços principais. Gestão, CRM, automação e software deixaram de ser
  * serviços avulsos na home (as páginas /gestao/* continuam no ar, só sem link aqui).
  */
 const serviceBase = [
@@ -40,10 +41,11 @@ const serviceBase = [
   { id: "criacao-de-sites", aliases: ["desenvolvimento-software"], number: "01", icon: MonitorSmartphone, href: "/criacao-de-sites" },
   { id: "google-meu-negocio", number: "02", icon: MapPin, href: "#presenca-google" },
   { id: "trafego-pago", aliases: ["marketing-digital"], number: "03", icon: Target, href: "#contato" },
+  { id: "redes-sociais", number: "04", icon: ImagePlus, href: "#contato" },
   {
     id: "sistema-forx",
     aliases: ["gestao-processos", "relacionamento-clientes", "automacao"],
-    number: "04",
+    number: "05",
     icon: CalendarCheck,
     href: "/sistema-forx",
   },
@@ -73,6 +75,13 @@ const SERVICE_TEXT: Dict<ServiceText[]> = {
       description:
         "Campanhas no Google Ads e na Meta (Instagram e Facebook) para atrair clientes da sua região de forma consistente.",
       tags: ["Google Ads", "Meta Ads", "Campanhas locais"],
+    },
+    {
+      tab: "Redes sociais",
+      title: "Conteúdo para redes sociais",
+      description:
+        "Criamos os posts do seu negócio para Instagram e Facebook: artes, legendas e calendário de publicações, com a identidade da sua marca e foco em atrair clientes da sua região.",
+      tags: ["Artes para posts", "Legendas", "Calendário de publicações"],
     },
     {
       tab: "Sistema FORX",
@@ -105,6 +114,13 @@ const SERVICE_TEXT: Dict<ServiceText[]> = {
       tags: ["Google Ads", "Meta Ads", "Local campaigns"],
     },
     {
+      tab: "Social media",
+      title: "Social media content",
+      description:
+        "We create your business's posts for Instagram and Facebook: graphics, captions and a posting calendar, with your brand identity and a focus on attracting customers in your area.",
+      tags: ["Post graphics", "Captions", "Posting calendar"],
+    },
+    {
       tab: "FORX System",
       title: "FORX System",
       description:
@@ -133,6 +149,13 @@ const SERVICE_TEXT: Dict<ServiceText[]> = {
       description:
         "Campañas en Google Ads y Meta (Instagram y Facebook) para atraer clientes de tu zona de forma constante.",
       tags: ["Google Ads", "Meta Ads", "Campañas locales"],
+    },
+    {
+      tab: "Redes sociales",
+      title: "Contenido para redes sociales",
+      description:
+        "Creamos las publicaciones de tu negocio para Instagram y Facebook: diseños, textos y calendario de publicaciones, con la identidad de tu marca y el foco en atraer clientes de tu zona.",
+      tags: ["Diseños para posts", "Textos", "Calendario de publicaciones"],
     },
     {
       tab: "Sistema FORX",
@@ -232,18 +255,21 @@ const TEXT: Dict<{
 };
 
 /** Mensagens do WhatsApp dos botões que antes levavam ao formulário. */
-const MSG: Dict<{ secondary: string; traffic: string }> = {
+const MSG: Dict<{ secondary: string; traffic: string; social: string }> = {
   pt: {
     secondary: "Oi! Vim pelo site e quero uma análise grátis do meu Google.",
     traffic: "Oi! Vim pelo site e quero saber sobre anúncios no Google e no Instagram.",
+    social: "Oi! Vim pelo site e quero saber sobre a produção de conteúdo para redes sociais.",
   },
   en: {
     secondary: "Hi! I came from the website and I want a free review of my Google profile.",
     traffic: "Hi! I came from the website and I want to know about Google and Instagram ads.",
+    social: "Hi! I came from the website and I want to know about social media content.",
   },
   es: {
     secondary: "¡Hola! Vengo del sitio web y quiero un análisis gratis de mi Google.",
     traffic: "¡Hola! Vengo del sitio web y quiero saber sobre anuncios en Google e Instagram.",
+    social: "¡Hola! Vengo del sitio web y quiero saber sobre la creación de contenido para redes sociales.",
   },
 };
 
@@ -263,8 +289,9 @@ export default function HomeContent() {
   const services: ShowcaseService[] = serviceBase.map((base, index) => ({
     ...base,
     ...SERVICE_TEXT[lang][index],
-    // Tráfego pago não tem página própria: o botão abre o WhatsApp direto.
+    // Tráfego pago e redes sociais não têm página própria: o botão abre o WhatsApp direto.
     ...(base.id === "trafego-pago" ? { whatsapp: { source: "servicos_trafego", message: msg.traffic } } : {}),
+    ...(base.id === "redes-sociais" ? { whatsapp: { source: "servicos_redes_sociais", message: msg.social } } : {}),
   }));
 
   return (
@@ -308,6 +335,9 @@ export default function HomeContent() {
         <div className={`${s.scenes} ${s.rest}`}>
           {/* IDENTIDADE VISUAL (leva para /identidade-visual) */}
           <IdentidadeHome />
+
+          {/* REDES SOCIAIS (conteúdo para postagem) */}
+          <RedesSociaisHome />
 
           {/* PORTFÓLIO */}
           <HomePortfolio />
