@@ -598,13 +598,13 @@ export default function Scenes({
             </span>
           </h1>
 
-          <p className={`${s.trust} ${s.fu}`} style={d(1.15)}>
+          <p className={`${s.trust} ${s.fu} text-balance`} style={d(1.15)}>
             {description}
           </p>
 
           {note && (
             <p
-              className={`${s.fu} mt-3 text-sm font-medium text-[#4c1d95] sm:text-[15px]`}
+              className={`${s.fu} mx-auto mt-3 max-w-[34em] text-base font-semibold text-balance text-[#4c1d95] sm:text-lg`}
               style={d(1.2)}
             >
               {note}

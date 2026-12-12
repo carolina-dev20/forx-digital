@@ -157,9 +157,8 @@ const TEXT: Dict<{
   pt: {
     hero: {
       title: ["Mais clientes.", " Agenda cheia.", " Zero bagunça."],
-      description:
-        "Site, Google Meu Negócio, anúncios e agenda online com lembretes no WhatsApp — tudo em um plano mensal.",
-      note: "Para negócios locais de qualquer segmento, com atendimento direto e próximo.",
+      description: "Site, Google Meu Negócio, anúncios e agenda online com lembretes no WhatsApp, tudo em um só plano mensal.",
+      note: "Você atende, a FORX traz os clientes e organiza o resto.",
       primary: "Quero mais clientes",
       primaryMsg: "Oi! Vim pelo site e quero mais clientes para o meu negócio.",
       secondary: "Análise grátis do meu Google",
@@ -183,9 +182,8 @@ const TEXT: Dict<{
   en: {
     hero: {
       title: ["More customers.", " A full schedule.", " Zero mess."],
-      description:
-        "Website, Google Business Profile, ads and online booking with WhatsApp reminders — all in one monthly plan.",
-      note: "For local businesses in any field, with direct, personal service.",
+      description: "Website, Google Business Profile, ads and online booking with WhatsApp reminders, all in one monthly plan.",
+      note: "You serve your customers, FORX brings them in and organizes the rest.",
       primary: "I want more customers",
       primaryMsg: "Hi! I came from the website and I want more customers for my business.",
       secondary: "Free review of my Google profile",
@@ -209,9 +207,8 @@ const TEXT: Dict<{
   es: {
     hero: {
       title: ["Más clientes.", " Agenda llena.", " Cero desorden."],
-      description:
-        "Sitio web, Perfil de Empresa en Google, anuncios y agenda online con recordatorios por WhatsApp — todo en un plan mensual.",
-      note: "Para negocios locales de cualquier rubro, con atención directa y cercana.",
+      description: "Sitio web, Perfil de Empresa en Google, anuncios y agenda online con recordatorios por WhatsApp, todo en un solo plan mensual.",
+      note: "Tú atiendes, FORX trae los clientes y organiza el resto.",
       primary: "Quiero más clientes",
       primaryMsg: "¡Hola! Vengo del sitio web y quiero más clientes para mi negocio.",
       secondary: "Análisis gratis de mi Google",
