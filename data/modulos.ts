@@ -185,12 +185,12 @@ const TEXT: Dict<Record<ModuleSlug, ModuleText>> = {
       menu: "Redes, franquias e várias unidades",
       hero: ["Várias unidades,", "uma só gestão."],
       description:
-        "Para redes, franquias e negócios com mais de um endereço: acompanhe cada unidade e o negócio como um todo, no mesmo sistema.",
-      panel: ["Cada unidade com a sua operação", "Visão do negócio como um todo", "Usuários e unidades sob medida", "Para redes e franquias"],
+        "Para redes, franquias e negócios com mais de um endereço: cada unidade com a sua agenda e os seus clientes, relatórios que comparam as unidades e cada pessoa da equipe vendo só a unidade em que trabalha.",
+      panel: ["Agenda e clientes por unidade", "Relatórios comparando as unidades", "Acesso de cada usuário por unidade", "Para redes e franquias"],
       features: [
-        { title: "Unidades separadas", text: "Cada unidade com a sua agenda, os seus clientes e os seus números." },
-        { title: "Visão do todo", text: "Compare as unidades e acompanhe o resultado do negócio inteiro." },
-        { title: "Plano sob medida", text: "Usuários e unidades definidos de acordo com o tamanho da sua rede." },
+        { title: "Cada unidade com a sua operação", text: "Agenda e clientes separados por unidade, sem misturar o dia a dia de um endereço com o de outro." },
+        { title: "Unidades lado a lado", text: "Relatórios comparam os números de cada unidade e mostram o resultado do negócio inteiro." },
+        { title: "Acesso por unidade", text: "Cada usuário vê só a unidade em que trabalha, e a gestão acompanha todas." },
       ],
     },
     financeiro: {
@@ -221,15 +221,15 @@ const TEXT: Dict<Record<ModuleSlug, ModuleText>> = {
     },
     configuracoes: {
       name: "Configurações",
-      menu: "Serviços, horários e equipe do seu jeito",
+      menu: "Serviços, horários, equipe e mensagens",
       hero: ["O sistema do jeito", "do seu negócio."],
       description:
-        "Cadastre seus serviços, horários e equipe, e ajuste o sistema à rotina do seu negócio. A FORX faz a implantação e acompanha com você.",
-      panel: ["Serviços e horários", "Equipe e usuários", "Link de agendamento", "Implantação feita pela FORX"],
+        "Cadastre serviços com preço e duração, defina os horários de funcionamento, organize a equipe com permissões e edite as mensagens do WhatsApp. A FORX faz a implantação e acompanha com você.",
+      panel: ["Serviços, preços e duração", "Horários de funcionamento", "Equipe e permissões", "Mensagens do WhatsApp"],
       features: [
-        { title: "Serviços e horários", text: "Cadastre o que você oferece e quando atende." },
-        { title: "Equipe e acessos", text: "Cada pessoa da equipe com o seu usuário. A quantidade de usuários depende do plano." },
-        { title: "Implantação com a FORX", text: "A FORX configura o sistema com você e acompanha os primeiros passos." },
+        { title: "Serviços e horários", text: "Cadastre cada serviço com preço e duração e defina os dias e horários de atendimento do negócio e de cada profissional." },
+        { title: "Equipe e permissões", text: "Cada pessoa da equipe com o seu usuário e com acesso só ao que precisa. A quantidade de usuários depende do plano." },
+        { title: "Mensagens do seu jeito", text: "Edite os textos dos lembretes e das mensagens automáticas do WhatsApp com a linguagem do seu negócio." },
       ],
     },
   },
@@ -343,12 +343,12 @@ const TEXT: Dict<Record<ModuleSlug, ModuleText>> = {
       menu: "Chains, franchises and multiple locations",
       hero: ["Many locations,", "one management."],
       description:
-        "For chains, franchises and businesses with more than one address: follow each location and the business as a whole, in the same system.",
-      panel: ["Each location with its own operation", "A view of the whole business", "Custom users and locations", "For chains and franchises"],
+        "For chains, franchises and businesses with more than one address: each location with its own schedule and customers, reports comparing locations, and each team member seeing only the location they work at.",
+      panel: ["Schedule and customers per location", "Reports comparing locations", "User access by location", "For chains and franchises"],
       features: [
-        { title: "Separate locations", text: "Each location with its own schedule, customers and numbers." },
-        { title: "The whole picture", text: "Compare locations and follow the results of the entire business." },
-        { title: "Custom plan", text: "Users and locations set according to the size of your chain." },
+        { title: "Each location with its own operation", text: "Schedules and customers kept separate by location, so one address's day doesn't mix with another's." },
+        { title: "Locations side by side", text: "Reports compare each location's numbers and show the results of the whole business." },
+        { title: "Access by location", text: "Each user sees only the location they work at, while management follows them all." },
       ],
     },
     financeiro: {
@@ -379,15 +379,15 @@ const TEXT: Dict<Record<ModuleSlug, ModuleText>> = {
     },
     configuracoes: {
       name: "Settings",
-      menu: "Services, hours and team your way",
+      menu: "Services, hours, team and messages",
       hero: ["The system shaped", "around your business."],
       description:
-        "Add your services, hours and team, and adjust the system to your business routine. FORX handles the setup and follows up with you.",
-      panel: ["Services and hours", "Team and users", "Booking link", "Setup done by FORX"],
+        "Add services with price and duration, set your business hours, organize your team with permissions and edit your WhatsApp messages. FORX handles the setup and follows up with you.",
+      panel: ["Services, prices and duration", "Business hours", "Team and permissions", "WhatsApp messages"],
       features: [
-        { title: "Services and hours", text: "Add what you offer and when you work." },
-        { title: "Team and access", text: "Each team member with their own user. The number of users depends on the plan." },
-        { title: "Setup with FORX", text: "FORX sets up the system with you and follows your first steps." },
+        { title: "Services and hours", text: "Add each service with its price and duration, and set the working days and hours of the business and each professional." },
+        { title: "Team and permissions", text: "Each team member with their own user and access only to what they need. The number of users depends on the plan." },
+        { title: "Messages your way", text: "Edit the text of reminders and automatic WhatsApp messages in your business's own voice." },
       ],
     },
   },
@@ -501,12 +501,12 @@ const TEXT: Dict<Record<ModuleSlug, ModuleText>> = {
       menu: "Redes, franquicias y varias unidades",
       hero: ["Varias unidades,", "una sola gestión."],
       description:
-        "Para redes, franquicias y negocios con más de una dirección: sigue cada unidad y el negocio en su conjunto, en el mismo sistema.",
-      panel: ["Cada unidad con su operación", "Visión del negocio completo", "Usuarios y unidades a medida", "Para redes y franquicias"],
+        "Para redes, franquicias y negocios con más de una dirección: cada unidad con su agenda y sus clientes, informes que comparan las unidades y cada persona del equipo viendo solo la unidad donde trabaja.",
+      panel: ["Agenda y clientes por unidad", "Informes comparando las unidades", "Acceso de cada usuario por unidad", "Para redes y franquicias"],
       features: [
-        { title: "Unidades separadas", text: "Cada unidad con su agenda, sus clientes y sus números." },
-        { title: "Visión del conjunto", text: "Compara las unidades y sigue el resultado de todo el negocio." },
-        { title: "Plan a medida", text: "Usuarios y unidades definidos según el tamaño de tu red." },
+        { title: "Cada unidad con su operación", text: "Agenda y clientes separados por unidad, sin mezclar el día a día de una dirección con otra." },
+        { title: "Unidades lado a lado", text: "Los informes comparan los números de cada unidad y muestran el resultado de todo el negocio." },
+        { title: "Acceso por unidad", text: "Cada usuario ve solo la unidad donde trabaja, y la gestión sigue todas." },
       ],
     },
     financeiro: {
@@ -537,15 +537,15 @@ const TEXT: Dict<Record<ModuleSlug, ModuleText>> = {
     },
     configuracoes: {
       name: "Configuración",
-      menu: "Servicios, horarios y equipo a tu manera",
+      menu: "Servicios, horarios, equipo y mensajes",
       hero: ["El sistema a la medida", "de tu negocio."],
       description:
-        "Registra tus servicios, horarios y equipo, y ajusta el sistema a la rutina de tu negocio. FORX hace la implementación y te acompaña.",
-      panel: ["Servicios y horarios", "Equipo y usuarios", "Enlace de agenda", "Implementación hecha por FORX"],
+        "Registra servicios con precio y duración, define los horarios de atención, organiza el equipo con permisos y edita los mensajes de WhatsApp. FORX hace la implementación y te acompaña.",
+      panel: ["Servicios, precios y duración", "Horarios de atención", "Equipo y permisos", "Mensajes de WhatsApp"],
       features: [
-        { title: "Servicios y horarios", text: "Registra lo que ofreces y cuándo atiendes." },
-        { title: "Equipo y accesos", text: "Cada persona del equipo con su usuario. La cantidad de usuarios depende del plan." },
-        { title: "Implementación con FORX", text: "FORX configura el sistema contigo y acompaña los primeros pasos." },
+        { title: "Servicios y horarios", text: "Registra cada servicio con precio y duración y define los días y horarios de atención del negocio y de cada profesional." },
+        { title: "Equipo y permisos", text: "Cada persona del equipo con su usuario y acceso solo a lo que necesita. La cantidad de usuarios depende del plan." },
+        { title: "Mensajes a tu manera", text: "Edita los textos de los recordatorios y de los mensajes automáticos de WhatsApp con el tono de tu negocio." },
       ],
     },
   },
