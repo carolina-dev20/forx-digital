@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 
 import { defaultLocale } from "@/app/i18n";
 import { faqSchema, jsonLd } from "@/app/seo";
@@ -37,8 +37,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function LandingPage({ params }: Props) {
   const { lang, nicho } = await params;
-  const data = lang === defaultLocale ? getNicho(nicho) : undefined;
+  const data = getNicho(nicho);
   if (!data) notFound();
+  // Só em português: /en/lp/... e /es/lp/... levam para a versão em português.
+  if (lang !== defaultLocale) permanentRedirect(`/lp/${data.slug}`);
 
   return (
     <>

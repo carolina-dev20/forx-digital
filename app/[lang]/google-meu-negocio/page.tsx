@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { permanentRedirect } from "next/navigation";
 
 import GmnContent from "@/app/components/gmn/GmnContent";
 import { gmnFaqsAnswered } from "@/app/components/gmn/data";
@@ -38,7 +38,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function GoogleMeuNegocioPage() {
   const lang = await getLang();
-  if (lang !== defaultLocale) notFound();
+  // Página só em português: /en/... e /es/... levam para a versão em português.
+  if (lang !== defaultLocale) permanentRedirect(PATH);
 
   return (
     <>

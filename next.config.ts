@@ -49,6 +49,8 @@ const nextConfig: NextConfig = {
   /* config options here */
   experimental: {
     agentFeedback: true,
+    // 404 com o visual do site (app/global-not-found.tsx): o layout raiz fica em [lang].
+    globalNotFound: true,
   },
   cacheComponents: true,
   partialPrefetching: true,

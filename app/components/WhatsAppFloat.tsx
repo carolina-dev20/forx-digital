@@ -1,8 +1,10 @@
 
 "use client";
 
+import { useEffect } from "react";
 import { motion, useReducedMotion } from "motion/react";
 
+import { setPageWhatsAppMessage } from "@/app/lib/page-whatsapp";
 import { useT } from "./LangProvider";
 import WhatsAppLink from "./WhatsAppLink";
 
@@ -36,6 +38,12 @@ export default function WhatsAppFloat({
 } = {}) {
   const reduceMotion = useReducedMotion();
   const t = useT(TEXT);
+
+  // A barra fixa do celular usa a mesma mensagem desta página.
+  useEffect(() => {
+    setPageWhatsAppMessage(message ?? null);
+    return () => setPageWhatsAppMessage(null);
+  }, [message]);
 
   return (
     <motion.div

@@ -1,7 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
+
+import {
+  getPageWhatsAppMessage,
+  subscribePageWhatsAppMessage,
+} from "@/app/lib/page-whatsapp";
 
 import { useT } from "./LangProvider";
 import WhatsAppLink from "./WhatsAppLink";
@@ -74,6 +79,13 @@ export default function StickyWhatsApp() {
     };
   }, [pathname]);
 
+  // Mensagem da página atual (registrada pelo WhatsAppFloat da página).
+  const pageMessage = useSyncExternalStore(
+    subscribePageWhatsAppMessage,
+    getPageWhatsAppMessage,
+    () => null
+  );
+
   const show = scrolled && !formVisible;
   const override = PAGE_OVERRIDES[pathname];
 
@@ -87,7 +99,7 @@ export default function StickyWhatsApp() {
     >
       <WhatsAppLink
         source={override?.source ?? "sticky_mobile"}
-        message={override?.message ?? t.message}
+        message={override?.message ?? pageMessage ?? t.message}
         tabIndex={show ? undefined : -1}
         className="flex h-14 w-full items-center justify-center rounded-full bg-[#7942E8] text-base font-semibold text-white shadow-[0_10px_30px_rgba(26,18,56,0.3)] transition-colors hover:bg-[#6934D4]"
       >

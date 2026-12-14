@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { redirect } from "next/navigation";
 
 import MegaMenu from "@/app/components/MegaMenu";
 import SiteFooter from "@/app/components/SiteFooter";
@@ -90,7 +90,8 @@ const UI: Dict<{
 
 async function getModule(params: Props["params"]) {
   const [{ modulo }, lang] = await Promise.all([params, getLang()]);
-  if (!isModuleSlug(modulo)) notFound();
+  // Módulo que não existe: leva para a página do Sistema FORX (sem beco sem saída).
+  if (!isModuleSlug(modulo)) redirect(localizePath(lang, "/sistema-forx"));
   const modules = getModules(lang);
   const current = modules.find((m) => m.slug === modulo)!;
   return { lang, modules, current };

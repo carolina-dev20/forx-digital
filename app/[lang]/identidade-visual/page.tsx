@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { permanentRedirect } from "next/navigation";
 
 import IdentidadeContent from "@/app/components/identidade/IdentidadeContent";
 import { IDV_FAQS, IDV_PAGE } from "@/app/components/identidade/data";
@@ -37,7 +37,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function IdentidadeVisualPage() {
   const lang = await getLang();
-  if (lang !== defaultLocale) notFound();
+  // Página só em português: /en/... e /es/... levam para a versão em português.
+  if (lang !== defaultLocale) permanentRedirect(IDV_PAGE);
 
   return (
     <>
