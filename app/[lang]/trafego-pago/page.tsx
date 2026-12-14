@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { BriefcaseBusiness, Monitor, PanelsTopLeft, Search, Video } from "lucide-react";
+import { BriefcaseBusiness, Monitor, PanelsTopLeft, Search, Target, Video } from "lucide-react";
 
 import MegaMenu from "@/app/components/MegaMenu";
 import WhatsAppFloat from "@/app/components/WhatsAppFloat";
-import Scenes from "@/app/components/scenes/Scenes";
+import SplitHero, { HeroPanel } from "@/app/components/scenes/SplitHero";
 import SmallFooter from "@/app/components/scenes/SmallFooter";
 import { BlockHead, CtaGlow, SceneEffectsRoot } from "@/app/components/scenes/blocks";
 import { FeatureCards, StepCards } from "@/app/components/scenes/cards";
@@ -22,6 +22,7 @@ const TEXT: Dict<{
   eyebrow: string;
   hero: [string, string];
   lead: string;
+  heroNote: string;
   platformsLabel: string;
   platformsTitle: [string, string];
   platformsLead: string;
@@ -40,6 +41,7 @@ const TEXT: Dict<{
     description: "Conheça como a FORX planeja, cria e acompanha campanhas no Google Ads, Meta Ads, Microsoft Ads, TikTok Ads e LinkedIn Ads para atrair oportunidades para o seu negócio.",
     name: "Tráfego pago",
     eyebrow: "TRÁFEGO PAGO",
+    heroNote: "Você acompanha os resultados de cada campanha.",
     hero: ["Anúncios para alcançar", "quem importa."],
     lead: "Cada plataforma encontra pessoas em momentos diferentes. A FORX ajuda a escolher os canais, criar campanhas e acompanhar os resultados com objetivos definidos para o seu negócio.",
     platformsLabel: "PLATAFORMAS DE ANÚNCIOS",
@@ -71,6 +73,7 @@ const TEXT: Dict<{
     description: "Learn how FORX plans, creates, and monitors Google Ads, Meta Ads, Microsoft Ads, TikTok Ads, and LinkedIn Ads campaigns to bring opportunities to your business.",
     name: "Paid advertising",
     eyebrow: "PAID ADVERTISING",
+    heroNote: "You can follow the results of every campaign.",
     hero: ["Ads that reach", "the right people."],
     lead: "Each platform reaches people at different moments. FORX helps you choose the channels, create campaigns, and track results around your business goals.",
     platformsLabel: "ADVERTISING PLATFORMS",
@@ -102,6 +105,7 @@ const TEXT: Dict<{
     description: "Conoce cómo FORX planifica, crea y acompaña campañas en Google Ads, Meta Ads, Microsoft Ads, TikTok Ads y LinkedIn Ads para atraer oportunidades a tu negocio.",
     name: "Publicidad digital",
     eyebrow: "PUBLICIDAD DIGITAL",
+    heroNote: "Sigues los resultados de cada campaña.",
     hero: ["Anuncios para llegar", "a las personas indicadas."],
     lead: "Cada plataforma llega a las personas en momentos distintos. FORX te ayuda a elegir los canales, crear campañas y seguir los resultados según los objetivos de tu negocio.",
     platformsLabel: "PLATAFORMAS DE ANUNCIOS",
@@ -152,13 +156,20 @@ export default async function TrafegoPagoPage() {
         ])}
       />
       <MegaMenu />
-      <Scenes
-        compact
+      <SplitHero
         eyebrow={t.eyebrow}
-        heroTitle={[{ text: t.hero[0] }, { br: true }, { text: t.hero[1], hl: true }]}
+        title={{ before: t.hero[0], highlight: t.hero[1] }}
         description={t.lead}
-        primary={{ label: t.ctaButton, href: "#contato" }}
-        secondary={{ label: t.platformsLabel, href: "#plataformas" }}
+        primary={{ label: t.ctaButton, whatsapp: { source: "trafego_pago_hero", message: t.whatsapp } }}
+        note={t.heroNote}
+        aside={
+          <HeroPanel
+            icon={<Target size={22} aria-hidden="true" />}
+            title={t.name}
+            subtitle={t.platformsLabel}
+            items={t.platforms.map((platform) => platform.name)}
+          />
+        }
       />
 
       <SceneEffectsRoot className={`${s.scenes} ${s.rest}`}>

@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 
 import type { Dict } from "../i18n";
+import { MODULE_GROUPS, getModules, type ModuleGroup } from "@/data/modulos";
 import WhatsAppLink from "./WhatsAppLink";
 import LanguageSwitcher from "./LanguageSwitcher";
 import { useHref, useLang } from "./LangProvider";
@@ -238,6 +239,13 @@ export default function MegaMenu() {
   const t = UI[lang];
   const menuData = MENU[lang];
   const menuItems = ITEMS[lang];
+  // Módulos do Sistema FORX, agrupados como no menu do CRM.
+  const modules = getModules(lang);
+  const moduleGroups = (["relacionamento", "operacao", "gestao"] as ModuleGroup[]).map((group) => ({
+    group,
+    label: MODULE_GROUPS[lang][group],
+    items: modules.filter((m) => m.group === group),
+  }));
 
   useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
@@ -434,12 +442,62 @@ export default function MegaMenu() {
                         </span>
                       </MenuItemLink>
                     ))}
+
+                    {/* Atalhos da página do sistema */}
+                    <div className="mt-3 grid gap-0.5">
+                      {menuData.sistema.links.filter((link) => !link.href.includes("#forx-")).map((link) => (
+                        <MenuItemLink
+                          key={link.label}
+                          link={link}
+                          onClick={closeMenus}
+                          className="group flex items-center justify-between rounded-lg px-2 py-2 text-[13px] font-medium text-black/60 transition-colors hover:bg-[#7942E8]/[0.05] hover:text-[#7942E8]"
+                        >
+                          {link.label}
+                          <ArrowUpRight size={14} className="text-black/30 group-hover:text-[#7942E8]" />
+                        </MenuItemLink>
+                      ))}
+                    </div>
                   </div>
                 )}
               </div>
 
+              {activeMenu === "sistema" ? (
+                /* MÓDULOS DO SISTEMA FORX (mesmos grupos do CRM) */
+                <div className="grid gap-x-6 gap-y-5 border-t border-black/[0.08] pt-4 sm:grid-cols-3 lg:border-l lg:border-t-0 lg:pl-7 lg:pt-0">
+                  {moduleGroups.map(({ group, label, items }, groupIndex) => (
+                    <motion.div
+                      key={group}
+                      initial={{ opacity: 0, y: 12 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.3, delay: groupIndex * 0.06 }}
+                    >
+                      <p className="mb-2 px-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-black/40">{label}</p>
+                      <ul className="grid gap-0.5">
+                        {items.map((item) => {
+                          const Icon = item.icon;
+                          return (
+                            <li key={item.slug}>
+                              <Link
+                                href={href(item.href)}
+                                onClick={closeMenus}
+                                className="group flex items-start gap-3 rounded-lg px-2 py-2 transition-colors hover:bg-[#7942E8]/[0.05]"
+                              >
+                                <Icon size={17} className="mt-0.5 shrink-0 text-black/45 transition-colors group-hover:text-[#7942E8]" />
+                                <span className="min-w-0">
+                                  <span className="block text-[14px] font-medium leading-snug text-[#151515] group-hover:text-[#7942E8]">{item.name}</span>
+                                  <span className="mt-0.5 block line-clamp-1 text-xs text-black/45">{item.menu}</span>
+                                </span>
+                              </Link>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </motion.div>
+                  ))}
+                </div>
+              ) : (
               <div className="grid grid-cols-1 gap-x-8 border-t border-black/[0.08] pt-4 sm:grid-cols-2 lg:border-l lg:border-t-0 lg:pl-7 lg:pt-0">
-                  {menuData[activeMenu].links.filter((link) => activeMenu !== "sistema" || !link.href.includes("#forx-")).map((link, index) => (
+                  {menuData[activeMenu].links.map((link, index) => (
                     <motion.div
                       key={`${activeMenu}-${link.label}`}
                       initial={{ opacity: 0, y: 12 }}
@@ -460,6 +518,7 @@ export default function MegaMenu() {
                     </motion.div>
                   ))}
               </div>
+              )}
             </div>
           </motion.div>
         )}
@@ -542,6 +601,30 @@ export default function MegaMenu() {
                                 />
                               </MenuItemLink>
                             ))}
+
+                            {/* Módulos do Sistema FORX, agrupados como no CRM */}
+                            {item.key === "sistema" &&
+                              moduleGroups.map(({ group, label, items }) => (
+                                <div key={group} className="pt-3">
+                                  <p className="px-1 pb-2 text-[10px] font-semibold tracking-[0.2em] text-white/40">{label}</p>
+                                  <div className="grid grid-cols-2 gap-2">
+                                    {items.map((module) => {
+                                      const Icon = module.icon;
+                                      return (
+                                        <Link
+                                          key={module.slug}
+                                          href={href(module.href)}
+                                          onClick={closeMenus}
+                                          className="flex items-center gap-2.5 rounded-xl bg-white/5 px-3 py-3.5 text-sm text-white/75"
+                                        >
+                                          <Icon size={16} className="shrink-0 text-[#B99AFF]" />
+                                          {module.name}
+                                        </Link>
+                                      );
+                                    })}
+                                  </div>
+                                </div>
+                              ))}
                           </div>
                         </motion.div>
                       )}

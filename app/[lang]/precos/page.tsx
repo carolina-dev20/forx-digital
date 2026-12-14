@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { Tag } from "lucide-react";
 
 import MegaMenu from "@/app/components/MegaMenu";
 import PricingSection from "@/app/components/PricingSection";
 import WhatsAppFloat from "@/app/components/WhatsAppFloat";
-import Scenes from "@/app/components/scenes/Scenes";
+import SplitHero, { HeroPanel } from "@/app/components/scenes/SplitHero";
 import SmallFooter from "@/app/components/scenes/SmallFooter";
 import { BlockHead, CtaGlow, FaqList, SceneEffectsRoot } from "@/app/components/scenes/blocks";
 import s from "@/app/components/scenes/scenes.module.css";
@@ -21,6 +22,10 @@ const TEXT: Dict<{
   eyebrow: string;
   hero: [string, string];
   lead: string;
+  seePlans: string;
+  panelTitle: string;
+  panel: string[];
+  from: string;
   faqLabel: string;
   faqTitle: string;
   ctaLabel: string;
@@ -37,6 +42,10 @@ const TEXT: Dict<{
     eyebrow: "PLANOS FORX DIGITAL",
     hero: ["Escolha o plano ideal", "para o seu negócio."],
     lead: "Compare site, sistema e tráfego pago em cada plano e descubra quais soluções fazem sentido para o momento da sua empresa.",
+    seePlans: "Ver os planos",
+    panelTitle: "Planos FORX Digital",
+    panel: ["Site e landing page", "Google Meu Negócio", "Sistema FORX com agenda online", "Tráfego pago"],
+    from: "A partir de R$ 195/mês",
     faqLabel: "PERGUNTAS FREQUENTES",
     faqTitle: "Dúvidas sobre os planos",
     ctaLabel: "AINDA NA DÚVIDA?",
@@ -53,6 +62,10 @@ const TEXT: Dict<{
     eyebrow: "FORX DIGITAL PLANS",
     hero: ["Choose the right plan", "for your business."],
     lead: "Compare website, system and paid ads in each plan and find the solutions that make sense for where your company is right now.",
+    seePlans: "See the plans",
+    panelTitle: "FORX Digital plans",
+    panel: ["Website and landing page", "Google Business Profile", "FORX System with online booking", "Paid ads"],
+    from: "From R$ 195/month",
     faqLabel: "FAQ",
     faqTitle: "Questions about the plans",
     ctaLabel: "STILL UNSURE?",
@@ -69,6 +82,10 @@ const TEXT: Dict<{
     eyebrow: "PLANES FORX DIGITAL",
     hero: ["Elige el plan ideal", "para tu negocio."],
     lead: "Compara sitio web, sistema y publicidad pagada en cada plan y descubre qué soluciones tienen sentido para el momento de tu empresa.",
+    seePlans: "Ver los planes",
+    panelTitle: "Planes FORX Digital",
+    panel: ["Sitio web y landing page", "Perfil de Empresa en Google", "Sistema FORX con agenda online", "Publicidad pagada"],
+    from: "Desde R$ 195/mes",
     faqLabel: "PREGUNTAS FRECUENTES",
     faqTitle: "Dudas sobre los planes",
     ctaLabel: "¿AÚN CON DUDAS?",
@@ -101,12 +118,21 @@ export default async function PrecosPage() {
 
       <MegaMenu />
 
-      {/* TOPO: branco com brilho roxo e título revelado */}
-      <Scenes
-        compact
+      {/* TOPO (padrão do site) */}
+      <SplitHero
         eyebrow={t.eyebrow}
-        heroTitle={[{ text: t.hero[0] }, { br: true }, { text: t.hero[1], hl: true }]}
+        title={{ before: t.hero[0], highlight: t.hero[1] }}
         description={t.lead}
+        primary={{ label: t.seePlans, href: "#pricing" }}
+        secondary={{ label: t.ctaButton, whatsapp: { source: "precos_hero", message: t.whatsapp } }}
+        aside={
+          <HeroPanel
+            icon={<Tag size={22} aria-hidden="true" />}
+            title={t.panelTitle}
+            items={t.panel}
+            badge={t.from}
+          />
+        }
       />
 
       {/* TABELA DE PLANOS EM ROXO-CLARO */}

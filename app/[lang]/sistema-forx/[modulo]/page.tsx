@@ -1,0 +1,209 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+
+import MegaMenu from "@/app/components/MegaMenu";
+import SiteFooter from "@/app/components/SiteFooter";
+import WhatsAppFloat from "@/app/components/WhatsAppFloat";
+import AgendaDemo from "@/app/components/cases/AgendaDemo";
+import SplitHero, { HeroPanel } from "@/app/components/scenes/SplitHero";
+import { BlockHead, CtaGlow, SceneEffectsRoot } from "@/app/components/scenes/blocks";
+import { CARD, CARD_HOVER, FeatureCards } from "@/app/components/scenes/cards";
+import s from "@/app/components/scenes/scenes.module.css";
+import { getLang } from "@/app/i18n-server";
+import { localizePath, type Dict } from "@/app/i18n";
+import { breadcrumbSchema, jsonLd, pageMetadata, serviceSchema } from "@/app/seo";
+import { MODULE_GROUPS, MODULE_SLUGS, getModules, isModuleSlug } from "@/data/modulos";
+
+/** Página de cada módulo do Sistema FORX: /sistema-forx/crm, /sistema-forx/agenda... */
+type Props = { params: Promise<{ modulo: string }> };
+
+export async function generateStaticParams() {
+  return MODULE_SLUGS.map((modulo) => ({ modulo }));
+}
+
+const UI: Dict<{
+  system: string;
+  seoTitle: (name: string) => string;
+  primary: (name: string) => string;
+  overview: string;
+  note: string;
+  featuresLabel: string;
+  featuresTitle: (name: string) => string;
+  othersLabel: string;
+  othersTitle: string;
+  ctaLabel: string;
+  ctaTitle: [string, string];
+  ctaText: string;
+  ctaButton: string;
+  whatsapp: (name: string) => string;
+}> = {
+  pt: {
+    system: "Sistema FORX",
+    seoTitle: (name) => `${name} no Sistema FORX`,
+    primary: () => "Quero ver funcionando",
+    overview: "Conhecer o Sistema FORX",
+    note: "A FORX implanta o sistema e acompanha com você.",
+    featuresLabel: "O QUE O MÓDULO FAZ",
+    featuresTitle: (name) => `${name} no dia a dia.`,
+    othersLabel: "OUTROS MÓDULOS",
+    othersTitle: "Tudo o que o Sistema FORX faz.",
+    ctaLabel: "VAMOS CONVERSAR?",
+    ctaTitle: ["Veja o Sistema FORX", "funcionando no seu negócio."],
+    ctaText: "Peça uma demonstração pelo WhatsApp e descubra qual versão, FORX Pro ou FORX Clínica, combina com a sua rotina.",
+    ctaButton: "Quero uma demonstração",
+    whatsapp: (name) => `Oi! Vim pelo site e quero uma demonstração do Sistema FORX (${name}).`,
+  },
+  en: {
+    system: "FORX System",
+    seoTitle: (name) => `${name} in the FORX System`,
+    primary: () => "See it in action",
+    overview: "Explore the FORX System",
+    note: "FORX sets up the system and follows up with you.",
+    featuresLabel: "WHAT THE MODULE DOES",
+    featuresTitle: (name) => `${name}, day to day.`,
+    othersLabel: "OTHER MODULES",
+    othersTitle: "Everything the FORX System does.",
+    ctaLabel: "SHALL WE TALK?",
+    ctaTitle: ["See the FORX System", "working in your business."],
+    ctaText: "Request a demo on WhatsApp and find out which edition, FORX Pro or FORX Clínica, fits your routine.",
+    ctaButton: "I want a demo",
+    whatsapp: (name) => `Hi! I came from the website and I want a demo of the FORX System (${name}).`,
+  },
+  es: {
+    system: "Sistema FORX",
+    seoTitle: (name) => `${name} en el Sistema FORX`,
+    primary: () => "Verlo funcionando",
+    overview: "Conocer el Sistema FORX",
+    note: "FORX implementa el sistema y te acompaña.",
+    featuresLabel: "QUÉ HACE EL MÓDULO",
+    featuresTitle: (name) => `${name} en el día a día.`,
+    othersLabel: "OTROS MÓDULOS",
+    othersTitle: "Todo lo que hace el Sistema FORX.",
+    ctaLabel: "¿HABLAMOS?",
+    ctaTitle: ["Mira el Sistema FORX", "funcionando en tu negocio."],
+    ctaText: "Pide una demostración por WhatsApp y descubre qué versión, FORX Pro o FORX Clínica, encaja con tu rutina.",
+    ctaButton: "Quiero una demostración",
+    whatsapp: (name) => `¡Hola! Vengo del sitio web y quiero una demostración del Sistema FORX (${name}).`,
+  },
+};
+
+async function getModule(params: Props["params"]) {
+  const [{ modulo }, lang] = await Promise.all([params, getLang()]);
+  if (!isModuleSlug(modulo)) notFound();
+  const modules = getModules(lang);
+  const current = modules.find((m) => m.slug === modulo)!;
+  return { lang, modules, current };
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { lang, current } = await getModule(params);
+  return pageMetadata({
+    lang,
+    title: UI[lang].seoTitle(current.name),
+    description: current.description,
+    path: current.href,
+  });
+}
+
+export default async function ModuloPage({ params }: Props) {
+  const { lang, modules, current } = await getModule(params);
+  const t = UI[lang];
+  const Icon = current.icon;
+  const whatsapp = (place: string) => ({
+    source: `sistema_${current.slug.replace(/-/g, "_")}_${place}`,
+    message: t.whatsapp(current.name),
+  });
+  const others = modules.filter((m) => m.slug !== current.slug);
+
+  return (
+    <main className={s.main}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={jsonLd([
+          breadcrumbSchema(lang, [
+            { name: t.system, path: "/sistema-forx" },
+            { name: current.name, path: current.href },
+          ]),
+          serviceSchema({ lang, name: t.seoTitle(current.name), description: current.description, path: current.href }),
+        ])}
+      />
+
+      <MegaMenu />
+
+      {/* TOPO (padrão do site) */}
+      <SplitHero
+        eyebrow={`${t.system.toUpperCase()} · ${MODULE_GROUPS[lang][current.group]}`}
+        title={{ before: current.hero[0], highlight: current.hero[1] }}
+        description={current.description}
+        primary={{ label: t.primary(current.name), whatsapp: whatsapp("hero") }}
+        secondary={{ label: t.overview, href: localizePath(lang, "/sistema-forx") }}
+        note={t.note}
+        aside={
+          current.slug === "agenda" ? (
+            <AgendaDemo />
+          ) : (
+            <HeroPanel
+              icon={<Icon size={22} aria-hidden="true" />}
+              title={current.name}
+              subtitle={t.system}
+              items={current.panel}
+            />
+          )
+        }
+      />
+
+      <SceneEffectsRoot className={`${s.scenes} ${s.rest}`}>
+        {/* O QUE O MÓDULO FAZ */}
+        <section className={s.block} data-tone="light">
+          <BlockHead label={t.featuresLabel} title={[{ text: t.featuresTitle(current.name) }]} />
+          <FeatureCards
+            items={current.features.map((feature) => ({
+              icon: <Icon size={20} aria-hidden="true" />,
+              title: feature.title,
+              text: feature.text,
+            }))}
+          />
+        </section>
+
+        {/* OUTROS MÓDULOS */}
+        <section className={s.block} data-tone="light">
+          <BlockHead label={t.othersLabel} title={[{ text: t.othersTitle }]} />
+          <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {others.map((item) => {
+              const ItemIcon = item.icon;
+              return (
+                <li key={item.slug}>
+                  <Link
+                    href={localizePath(lang, item.href)}
+                    className={`group flex h-full items-start gap-4 ${CARD} ${CARD_HOVER} p-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7942E8]`}
+                  >
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#3b0764] text-white transition-colors duration-300 group-hover:bg-[#7942E8]">
+                      <ItemIcon size={18} aria-hidden="true" />
+                    </span>
+                    <span>
+                      <span className="block text-[17px] font-medium text-[var(--fg)]">{item.name}</span>
+                      <span className="mt-1 block text-sm leading-5 text-[var(--fg-2)]">{item.menu}</span>
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+
+        {/* CHAMADA FINAL */}
+        <CtaGlow
+          label={t.ctaLabel}
+          title={[{ text: t.ctaTitle[0] }, { br: true }, { text: ` ${t.ctaTitle[1]}` }]}
+          text={t.ctaText}
+          button={{ label: t.ctaButton, whatsapp: whatsapp("final") }}
+        />
+      </SceneEffectsRoot>
+
+      <SiteFooter />
+
+      <WhatsAppFloat {...whatsapp("flutuante")} />
+    </main>
+  );
+}

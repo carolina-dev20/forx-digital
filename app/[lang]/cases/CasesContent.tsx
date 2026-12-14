@@ -8,7 +8,8 @@ import { getCases } from "@/data/cases";
 import CaseCard from "@/app/components/cases/CaseCard";
 import MegaMenu from "@/app/components/MegaMenu";
 import WhatsAppFloat from "@/app/components/WhatsAppFloat";
-import Scenes from "@/app/components/scenes/Scenes";
+import DeviceMockup from "@/app/components/DeviceMockup";
+import SplitHero from "@/app/components/scenes/SplitHero";
 import SmallFooter from "@/app/components/scenes/SmallFooter";
 import {
   BlockHead,
@@ -31,6 +32,7 @@ const TEXT: Dict<{
   hero: [string, string, string];
   description: string;
   casesLabel: string;
+  casesButton: string;
   casesTitle: [string, string];
   casesLead: string;
   includedLabel: string;
@@ -49,10 +51,11 @@ const TEXT: Dict<{
     eyebrow: "CASES FORX",
     hero: ["Negócios que agora", "aparecem no Google", " e recebem contato pelo WhatsApp."],
     description: "Veja o que fizemos para cada cliente, em quanto tempo e quanto custa um projeto parecido.",
-    casesLabel: "01 / CASES",
+    casesLabel: "CASES",
+    casesButton: "Ver os cases",
     casesTitle: ["Antes e depois", "de cada negócio."],
     casesLead: "O problema de cada cliente, o que fizemos e o que mudou.",
-    includedLabel: "02 / O QUE VEM NO SEU PROJETO",
+    includedLabel: "O QUE VEM NO SEU PROJETO",
     includedTitle: ["Tudo o que", "vem no pacote."],
     included: [
       "Site responsivo (celular, tablet e computador)",
@@ -62,7 +65,7 @@ const TEXT: Dict<{
       "Botão de WhatsApp em todas as páginas",
       "Agenda online (opcional)",
     ],
-    relatedLabel: "03 / SOLUÇÕES FORX",
+    relatedLabel: "SOLUÇÕES FORX",
     relatedTitle: ["Seu negócio pode", "ser o próximo case."],
     related: [
       { slug: "criacao-de-sites", href: "/criacao-de-sites", icon: Globe, label: "Criação de sites", tag: "DESENVOLVIMENTO WEB" },
@@ -78,10 +81,11 @@ const TEXT: Dict<{
     eyebrow: "FORX CASE STUDIES",
     hero: ["Businesses that now", "show up on Google", " and get contacted on WhatsApp."],
     description: "See what we did for each client, how long it took and how much a similar project costs.",
-    casesLabel: "01 / CASE STUDIES",
+    casesLabel: "CASE STUDIES",
+    casesButton: "See the case studies",
     casesTitle: ["Before and after", "for each business."],
     casesLead: "Each client's problem, what we did and what changed.",
-    includedLabel: "02 / WHAT COMES WITH YOUR PROJECT",
+    includedLabel: "WHAT COMES WITH YOUR PROJECT",
     includedTitle: ["Everything that", "comes in the package."],
     included: [
       "Responsive website (phone, tablet and computer)",
@@ -91,7 +95,7 @@ const TEXT: Dict<{
       "WhatsApp button on every page",
       "Online booking (optional)",
     ],
-    relatedLabel: "03 / FORX SOLUTIONS",
+    relatedLabel: "FORX SOLUTIONS",
     relatedTitle: ["Your business could be", "the next case study."],
     related: [
       { slug: "criacao-de-sites", href: "/criacao-de-sites", icon: Globe, label: "Website design", tag: "WEB DEVELOPMENT" },
@@ -107,10 +111,11 @@ const TEXT: Dict<{
     eyebrow: "CASOS FORX",
     hero: ["Negocios que ahora", "aparecen en Google", " y reciben contactos por WhatsApp."],
     description: "Mira lo que hicimos para cada cliente, en cuánto tiempo y cuánto cuesta un proyecto similar.",
-    casesLabel: "01 / CASOS",
+    casesLabel: "CASOS",
+    casesButton: "Ver los casos",
     casesTitle: ["Antes y después", "de cada negocio."],
     casesLead: "El problema de cada cliente, lo que hicimos y lo que cambió.",
-    includedLabel: "02 / QUÉ INCLUYE TU PROYECTO",
+    includedLabel: "QUÉ INCLUYE TU PROYECTO",
     includedTitle: ["Todo lo que", "viene en el paquete."],
     included: [
       "Sitio adaptable (celular, tablet y computadora)",
@@ -120,7 +125,7 @@ const TEXT: Dict<{
       "Botón de WhatsApp en todas las páginas",
       "Agenda online (opcional)",
     ],
-    relatedLabel: "03 / SOLUCIONES FORX",
+    relatedLabel: "SOLUCIONES FORX",
     relatedTitle: ["Tu negocio puede", "ser el próximo caso."],
     related: [
       { slug: "criacao-de-sites", href: "/criacao-de-sites", icon: Globe, label: "Creación de sitios web", tag: "DESARROLLO WEB" },
@@ -146,17 +151,16 @@ export default function CasesContent() {
     <main className={s.main}>
       <MegaMenu />
 
-      {/* TOPO (curto: os cases vêm logo abaixo) */}
-      <Scenes
-        compact
+      {/* TOPO (padrão do site) */}
+      <SplitHero
         eyebrow={t.eyebrow}
-        heroTitle={[
-          { text: t.hero[0] },
-          { br: true },
-          { text: t.hero[1], hl: true },
-          { text: t.hero[2] },
-        ]}
+        title={{ before: t.hero[0], highlight: t.hero[1], after: t.hero[2].trim() || undefined }}
         description={t.description}
+        primary={{ label: t.ctaButton, whatsapp: { source: "cases_hero", message: t.whatsapp } }}
+        secondary={{ label: t.casesButton, href: "#cases" }}
+        aside={
+          cases[0] && <DeviceMockup desktop={cases[0].imagens.desktop} mobile={cases[0].imagens.mobile} />
+        }
       />
 
       <div ref={rootRef}>

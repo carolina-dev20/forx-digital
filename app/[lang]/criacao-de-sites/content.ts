@@ -28,7 +28,7 @@ type CriacaoText = Omit<ServiceContent, "icon" | "benefits" | "deliverables" | "
 
 const text: Dict<CriacaoText> = {
   pt: {
-    eyebrow: "FORX DIGITAL / DESENVOLVIMENTO WEB",
+    eyebrow: "DESENVOLVIMENTO WEB",
     hero: {
       before: "Sua marca merece",
       highlight: "um espaço próprio",
@@ -96,7 +96,7 @@ const text: Dict<CriacaoText> = {
     },
   },
   en: {
-    eyebrow: "FORX DIGITAL / WEB DEVELOPMENT",
+    eyebrow: "WEB DEVELOPMENT",
     hero: {
       before: "Your brand deserves",
       highlight: "its own place",
@@ -164,7 +164,7 @@ const text: Dict<CriacaoText> = {
     },
   },
   es: {
-    eyebrow: "FORX DIGITAL / DESARROLLO WEB",
+    eyebrow: "DESARROLLO WEB",
     hero: {
       before: "Tu marca merece",
       highlight: "un espacio propio",

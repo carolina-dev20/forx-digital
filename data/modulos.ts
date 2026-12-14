@@ -1,0 +1,568 @@
+/**
+ * Módulos do Sistema FORX (os mesmos itens do menu lateral do CRM), em cada idioma.
+ * Usados no MegaMenu e nas páginas /sistema-forx/<módulo>.
+ *
+ * Os textos seguem o que o site já descreve sobre a plataforma (SistemaFaturamento,
+ * SistemaProdutos e a tabela de preços). Se um recurso mudar no CRM, atualize aqui.
+ */
+import {
+  Building2,
+  CalendarDays,
+  ChartColumn,
+  Hourglass,
+  MessageSquare,
+  RotateCcw,
+  Settings,
+  Star,
+  Target,
+  Users,
+  Wallet,
+  Zap,
+  type LucideIcon,
+} from "lucide-react";
+
+import type { Dict, Locale } from "@/app/i18n";
+
+export const MODULE_SLUGS = [
+  "crm",
+  "recuperacao",
+  "oportunidades",
+  "whatsapp",
+  "reputacao",
+  "agenda",
+  "lista-de-espera",
+  "automacoes",
+  "unidades",
+  "financeiro",
+  "relatorios",
+  "configuracoes",
+] as const;
+
+export type ModuleSlug = (typeof MODULE_SLUGS)[number];
+export type ModuleGroup = "relacionamento" | "operacao" | "gestao";
+
+const BASE: Record<ModuleSlug, { icon: LucideIcon; group: ModuleGroup }> = {
+  crm: { icon: Users, group: "relacionamento" },
+  recuperacao: { icon: RotateCcw, group: "relacionamento" },
+  oportunidades: { icon: Target, group: "relacionamento" },
+  whatsapp: { icon: MessageSquare, group: "relacionamento" },
+  reputacao: { icon: Star, group: "relacionamento" },
+  agenda: { icon: CalendarDays, group: "operacao" },
+  "lista-de-espera": { icon: Hourglass, group: "operacao" },
+  automacoes: { icon: Zap, group: "operacao" },
+  unidades: { icon: Building2, group: "gestao" },
+  financeiro: { icon: Wallet, group: "gestao" },
+  relatorios: { icon: ChartColumn, group: "gestao" },
+  configuracoes: { icon: Settings, group: "gestao" },
+};
+
+export const MODULE_GROUPS: Dict<Record<ModuleGroup, string>> = {
+  pt: { relacionamento: "RELACIONAMENTO", operacao: "OPERAÇÃO", gestao: "GESTÃO" },
+  en: { relacionamento: "RELATIONSHIPS", operacao: "OPERATIONS", gestao: "MANAGEMENT" },
+  es: { relacionamento: "RELACIÓN", operacao: "OPERACIÓN", gestao: "GESTIÓN" },
+};
+
+type ModuleText = {
+  name: string;
+  /** Descrição curta (menu e cartões de outros módulos). */
+  menu: string;
+  /** Título do topo: o 2º trecho vai em destaque. */
+  hero: [string, string];
+  description: string;
+  /** Destaques do cartão ao lado do título. */
+  panel: string[];
+  features: { title: string; text: string }[];
+};
+
+const TEXT: Dict<Record<ModuleSlug, ModuleText>> = {
+  pt: {
+    crm: {
+      name: "CRM",
+      menu: "Clientes, histórico e contatos num só lugar",
+      hero: ["Todos os seus clientes", "num só lugar."],
+      description:
+        "Cadastro de clientes (ou pacientes, no FORX Clínica) com contatos, histórico de atendimentos e tudo o que já foi combinado. Sua equipe consulta e atualiza a mesma ficha.",
+      panel: ["Ficha completa de cada cliente", "Histórico de atendimentos", "Cobranças geradas na ficha", "Equipe com as mesmas informações"],
+      features: [
+        { title: "Ficha do cliente", text: "Dados de contato, observações e histórico ficam juntos, sem planilhas nem anotações soltas." },
+        { title: "Histórico de atendimentos", text: "Veja quando o cliente veio e o que foi feito antes de cada novo atendimento." },
+        { title: "Cobrança pela ficha", text: "Gere a cobrança por Pix, boleto ou cartão pelo Asaas direto na ficha do cliente." },
+      ],
+    },
+    recuperacao: {
+      name: "Recuperação",
+      menu: "Traga de volta quem parou de voltar",
+      hero: ["Traga de volta", "quem parou de voltar."],
+      description:
+        "Muitos clientes simplesmente param de voltar, e ninguém percebe a tempo. A Recuperação de Clientes identifica quem sumiu, chama de volta pelo WhatsApp e mostra o resultado.",
+      panel: ["Clientes que pararam de voltar", "Separação por risco e por valor", "Campanhas no WhatsApp", "Receita recuperada"],
+      features: [
+        { title: "Quem sumiu, na hora certa", text: "O sistema identifica os clientes que pararam de voltar antes que eles virem clientes perdidos." },
+        { title: "Prioridade para quem importa", text: "Os clientes são separados por risco e por valor, para a equipe saber por onde começar." },
+        { title: "Resultado à vista", text: "Campanhas no WhatsApp chamam o cliente de volta, e o sistema mostra quantos voltaram e quanta receita foi recuperada." },
+      ],
+    },
+    oportunidades: {
+      name: "Oportunidades",
+      menu: "Funil de vendas do primeiro contato ao fechamento",
+      hero: ["Nenhum orçamento", "esquecido."],
+      description:
+        "No FORX Pro, contatos e orçamentos viram oportunidades num funil de vendas, para você acompanhar cada negociação até o fechamento.",
+      panel: ["Funil de vendas", "Cada negociação em uma etapa", "Orçamentos acompanhados", "Disponível no FORX Pro"],
+      features: [
+        { title: "Funil de vendas", text: "Veja em que etapa está cada negociação, do primeiro contato ao fechamento." },
+        { title: "Orçamentos acompanhados", text: "Contatos e orçamentos ficam registrados e visíveis para a equipe, sem cair no esquecimento." },
+        { title: "Ligado ao CRM", text: "Cada oportunidade fica ligada à ficha do cliente, com todo o histórico." },
+      ],
+    },
+    whatsapp: {
+      name: "WhatsApp",
+      menu: "Lembretes, cobranças e campanhas pelo WhatsApp",
+      hero: ["O WhatsApp trabalhando", "pelo seu negócio."],
+      description:
+        "Lembretes de horário, confirmações, cobranças com lembrete de vencimento e campanhas para trazer clientes de volta, enviados pelo WhatsApp.",
+      panel: ["Lembretes automáticos de horário", "Confirmação do atendimento", "Cobrança com lembrete de vencimento", "Campanhas de recuperação"],
+      features: [
+        { title: "Lembretes e confirmação", text: "O cliente recebe o lembrete do horário no WhatsApp e confirma, o que ajuda a reduzir faltas." },
+        { title: "Cobranças pelo WhatsApp", text: "O link de pagamento chega pelo WhatsApp, com lembrete de vencimento." },
+        { title: "Campanhas de volta", text: "Quem parou de voltar recebe uma mensagem para agendar de novo." },
+      ],
+    },
+    reputacao: {
+      name: "Reputação",
+      menu: "Pesquisa de satisfação e avaliações no Google",
+      hero: ["Mais avaliações", "no Google."],
+      description:
+        "Boas avaliações atraem clientes novos, mas quase ninguém lembra de avaliar. Depois do atendimento, o cliente recebe uma pesquisa de satisfação e o convite para avaliar no Google.",
+      panel: ["Pesquisa de satisfação", "Convite para avaliar no Google", "Insatisfeitos viram tarefa da equipe"],
+      features: [
+        { title: "Pesquisa de satisfação", text: "Depois do atendimento, o cliente conta como foi a experiência." },
+        { title: "Convite para avaliar", text: "Quem gostou recebe o convite para deixar uma avaliação no Google." },
+        { title: "Nenhum insatisfeito esquecido", text: "Quem não ficou satisfeito vira uma tarefa de recuperação para a sua equipe." },
+      ],
+    },
+    agenda: {
+      name: "Agenda",
+      menu: "Agendamento pelo link, aprovação e lembrete",
+      hero: ["Agenda aberta", "24 horas."],
+      description:
+        "O cliente pede o horário pelo link do seu negócio a qualquer hora, você aprova e ele recebe o lembrete no WhatsApp. No FORX Clínica, a agenda é por profissional e sala.",
+      panel: ["Agendamento pelo link", "Aprovação do horário", "Lembrete automático no WhatsApp", "Agenda por profissional e sala (Clínica)"],
+      features: [
+        { title: "Agendamento pelo link", text: "O cliente escolhe o horário pelo link, mesmo fora do expediente ou enquanto você atende." },
+        { title: "Você aprova", text: "Cada pedido de horário passa por você antes de entrar na agenda." },
+        { title: "Lembrete e confirmação", text: "O cliente recebe o lembrete no WhatsApp e confirma o horário." },
+      ],
+    },
+    "lista-de-espera": {
+      name: "Lista de espera",
+      menu: "Quem chamar quando abrir um horário",
+      hero: ["Horário vago", "não fica parado."],
+      description:
+        "Quem quer um horário que já está ocupado entra na lista de espera. Quando alguém desmarca, você já sabe quem chamar.",
+      panel: ["Clientes aguardando horário", "Fila organizada", "Quem chamar na desistência", "Ligada à agenda"],
+      features: [
+        { title: "Fila organizada", text: "Os clientes que querem um horário ocupado ficam registrados, em ordem." },
+        { title: "Vaga aproveitada", text: "Quando alguém desmarca, você já sabe quem pode ocupar o horário." },
+        { title: "Junto da agenda", text: "A lista de espera fica ao lado da agenda, no mesmo sistema." },
+      ],
+    },
+    automacoes: {
+      name: "Automações",
+      menu: "Lembretes e mensagens que acontecem sozinhos",
+      hero: ["Tarefas repetitivas", "no automático."],
+      description:
+        "Lembretes, mensagens depois do atendimento, lembretes de vencimento e campanhas acontecem sozinhos, sem alguém precisar lembrar de enviar.",
+      panel: ["Lembretes de horário", "Pesquisa após o atendimento", "Lembrete de vencimento", "Campanhas de recuperação"],
+      features: [
+        { title: "Menos trabalho manual", text: "Mensagens que a equipe enviava uma a uma passam a sair automaticamente." },
+        { title: "Nada esquecido", text: "Lembretes e cobranças saem na hora certa, todos os dias." },
+        { title: "Equipe no atendimento", text: "Com o repetitivo no automático, sobra tempo para cuidar dos clientes." },
+      ],
+    },
+    unidades: {
+      name: "Gestão de Unidades",
+      menu: "Redes, franquias e várias unidades",
+      hero: ["Várias unidades,", "uma só gestão."],
+      description:
+        "Para redes, franquias e negócios com mais de um endereço: acompanhe cada unidade e o negócio como um todo, no mesmo sistema.",
+      panel: ["Cada unidade com a sua operação", "Visão do negócio como um todo", "Usuários e unidades sob medida", "Para redes e franquias"],
+      features: [
+        { title: "Unidades separadas", text: "Cada unidade com a sua agenda, os seus clientes e os seus números." },
+        { title: "Visão do todo", text: "Compare as unidades e acompanhe o resultado do negócio inteiro." },
+        { title: "Plano sob medida", text: "Usuários e unidades definidos de acordo com o tamanho da sua rede." },
+      ],
+    },
+    financeiro: {
+      name: "Financeiro",
+      menu: "Fluxo de caixa, DRE e pagamentos pelo Asaas",
+      hero: ["Veja onde está", "o dinheiro."],
+      description:
+        "Fluxo de caixa, DRE e pagamentos por Pix, boleto e cartão pelo Asaas, registrados no financeiro. No FORX Clínica, também as receitas de atendimentos e a taxa de falta.",
+      panel: ["Fluxo de caixa", "DRE", "Pix, boleto e cartão pelo Asaas", "Taxa de falta (Clínica)"],
+      features: [
+        { title: "Fluxo de caixa e DRE", text: "Entradas, saídas e resultado do negócio organizados num só lugar." },
+        { title: "Pagamentos integrados", text: "A cobrança gerada pelo Asaas fica registrada no financeiro quando o cliente paga." },
+        { title: "Receitas de atendimentos", text: "No FORX Clínica, o financeiro registra as receitas de atendimentos e a taxa de falta." },
+      ],
+    },
+    relatorios: {
+      name: "Relatórios",
+      menu: "Indicadores para decidir com números reais",
+      hero: ["Decisões com", "números reais."],
+      description:
+        "Relatórios e indicadores para ver quais serviços e clientes trazem mais receita e para onde o negócio está indo.",
+      panel: ["Indicadores do negócio", "Serviços que mais faturam", "Clientes que mais trazem receita", "Resultado da recuperação de clientes"],
+      features: [
+        { title: "Indicadores do negócio", text: "Os principais números da operação reunidos para acompanhar o dia a dia." },
+        { title: "Receita por serviço e cliente", text: "Descubra o que dá mais resultado e onde vale investir." },
+        { title: "Resultado da recuperação", text: "Veja quantos clientes voltaram e quanta receita foi recuperada." },
+      ],
+    },
+    configuracoes: {
+      name: "Configurações",
+      menu: "Serviços, horários e equipe do seu jeito",
+      hero: ["O sistema do jeito", "do seu negócio."],
+      description:
+        "Cadastre seus serviços, horários e equipe, e ajuste o sistema à rotina do seu negócio. A FORX faz a implantação e acompanha com você.",
+      panel: ["Serviços e horários", "Equipe e usuários", "Link de agendamento", "Implantação feita pela FORX"],
+      features: [
+        { title: "Serviços e horários", text: "Cadastre o que você oferece e quando atende." },
+        { title: "Equipe e acessos", text: "Cada pessoa da equipe com o seu usuário. A quantidade de usuários depende do plano." },
+        { title: "Implantação com a FORX", text: "A FORX configura o sistema com você e acompanha os primeiros passos." },
+      ],
+    },
+  },
+  en: {
+    crm: {
+      name: "CRM",
+      menu: "Customers, history and contacts in one place",
+      hero: ["All your customers", "in one place."],
+      description:
+        "Customer records (or patients, in FORX Clinic) with contacts, appointment history and everything agreed so far. Your whole team reads and updates the same record.",
+      panel: ["A complete record for each customer", "Appointment history", "Payments created from the record", "Your team with the same information"],
+      features: [
+        { title: "Customer record", text: "Contact details, notes and history stay together, with no spreadsheets or loose notes." },
+        { title: "Appointment history", text: "See when the customer came and what was done before each new appointment." },
+        { title: "Charge from the record", text: "Create a Pix, boleto or card charge through Asaas straight from the customer record." },
+      ],
+    },
+    recuperacao: {
+      name: "Recovery",
+      menu: "Bring back customers who stopped coming",
+      hero: ["Bring back", "customers who stopped coming."],
+      description:
+        "Many customers simply stop coming back, and nobody notices in time. Customer Recovery finds who went quiet, invites them back on WhatsApp and shows the results.",
+      panel: ["Customers who stopped coming", "Sorted by risk and value", "WhatsApp campaigns", "Recovered revenue"],
+      features: [
+        { title: "Who went quiet, in time", text: "The system finds customers who stopped coming before they become lost customers." },
+        { title: "Priority where it matters", text: "Customers are sorted by risk and value, so your team knows where to start." },
+        { title: "Visible results", text: "WhatsApp campaigns invite customers back, and the system shows how many returned and how much revenue was recovered." },
+      ],
+    },
+    oportunidades: {
+      name: "Opportunities",
+      menu: "Sales pipeline from first contact to close",
+      hero: ["No quote", "forgotten."],
+      description:
+        "In FORX Pro, contacts and quotes become opportunities in a sales pipeline, so you can follow every deal until it closes.",
+      panel: ["Sales pipeline", "Each deal at a stage", "Quotes followed up", "Available in FORX Pro"],
+      features: [
+        { title: "Sales pipeline", text: "See which stage each deal is at, from first contact to close." },
+        { title: "Quotes followed up", text: "Contacts and quotes stay recorded and visible to the team, so nothing slips." },
+        { title: "Linked to the CRM", text: "Each opportunity is linked to the customer record, with the full history." },
+      ],
+    },
+    whatsapp: {
+      name: "WhatsApp",
+      menu: "Reminders, payments and campaigns on WhatsApp",
+      hero: ["WhatsApp working", "for your business."],
+      description:
+        "Appointment reminders, confirmations, payment links with due-date reminders and campaigns to bring customers back, all sent on WhatsApp.",
+      panel: ["Automatic appointment reminders", "Appointment confirmation", "Payment links with due-date reminders", "Recovery campaigns"],
+      features: [
+        { title: "Reminders and confirmation", text: "Customers get the appointment reminder on WhatsApp and confirm, which helps reduce no-shows." },
+        { title: "Payments on WhatsApp", text: "The payment link arrives on WhatsApp, with a due-date reminder." },
+        { title: "Come-back campaigns", text: "Customers who stopped coming get a message inviting them to book again." },
+      ],
+    },
+    reputacao: {
+      name: "Reputation",
+      menu: "Satisfaction surveys and Google reviews",
+      hero: ["More reviews", "on Google."],
+      description:
+        "Good reviews attract new customers, but almost nobody remembers to leave one. After the appointment, the customer gets a satisfaction survey and an invitation to review you on Google.",
+      panel: ["Satisfaction survey", "Invitation to review on Google", "Unhappy customers become team tasks"],
+      features: [
+        { title: "Satisfaction survey", text: "After the appointment, the customer tells you how it went." },
+        { title: "Review invitation", text: "Happy customers are invited to leave a review on Google." },
+        { title: "No unhappy customer forgotten", text: "Customers who weren't satisfied become a recovery task for your team." },
+      ],
+    },
+    agenda: {
+      name: "Booking",
+      menu: "Booking link, approval and reminder",
+      hero: ["Booking open", "24 hours a day."],
+      description:
+        "Customers request a time through your business link at any hour, you approve it and they get the reminder on WhatsApp. In FORX Clinic, the schedule is by professional and room.",
+      panel: ["Booking by link", "Appointment approval", "Automatic WhatsApp reminder", "Schedule by professional and room (Clinic)"],
+      features: [
+        { title: "Booking by link", text: "Customers pick a time through the link, even after hours or while you are busy." },
+        { title: "You approve", text: "Every booking request goes through you before it enters the schedule." },
+        { title: "Reminder and confirmation", text: "The customer gets the reminder on WhatsApp and confirms the time." },
+      ],
+    },
+    "lista-de-espera": {
+      name: "Waiting list",
+      menu: "Who to call when a slot opens",
+      hero: ["An open slot", "doesn't stay empty."],
+      description:
+        "Customers who want a time that is already taken join the waiting list. When someone cancels, you already know who to call.",
+      panel: ["Customers waiting for a slot", "An organized queue", "Who to call on a cancellation", "Linked to the schedule"],
+      features: [
+        { title: "An organized queue", text: "Customers who want a taken slot are recorded, in order." },
+        { title: "Slots filled", text: "When someone cancels, you already know who can take the time." },
+        { title: "Next to the schedule", text: "The waiting list sits next to the schedule, in the same system." },
+      ],
+    },
+    automacoes: {
+      name: "Automations",
+      menu: "Reminders and messages that happen on their own",
+      hero: ["Repetitive tasks", "on autopilot."],
+      description:
+        "Reminders, after-appointment messages, due-date reminders and campaigns happen on their own, without anyone having to remember to send them.",
+      panel: ["Appointment reminders", "Post-appointment survey", "Due-date reminders", "Recovery campaigns"],
+      features: [
+        { title: "Less manual work", text: "Messages your team used to send one by one now go out automatically." },
+        { title: "Nothing forgotten", text: "Reminders and payment notices go out at the right time, every day." },
+        { title: "Team focused on customers", text: "With the repetitive work automated, there is more time to care for customers." },
+      ],
+    },
+    unidades: {
+      name: "Locations",
+      menu: "Chains, franchises and multiple locations",
+      hero: ["Many locations,", "one management."],
+      description:
+        "For chains, franchises and businesses with more than one address: follow each location and the business as a whole, in the same system.",
+      panel: ["Each location with its own operation", "A view of the whole business", "Custom users and locations", "For chains and franchises"],
+      features: [
+        { title: "Separate locations", text: "Each location with its own schedule, customers and numbers." },
+        { title: "The whole picture", text: "Compare locations and follow the results of the entire business." },
+        { title: "Custom plan", text: "Users and locations set according to the size of your chain." },
+      ],
+    },
+    financeiro: {
+      name: "Finances",
+      menu: "Cash flow, P&L and payments through Asaas",
+      hero: ["See where", "the money is."],
+      description:
+        "Cash flow, P&L and Pix, boleto and card payments through Asaas, recorded in your finances. In FORX Clinic, appointment revenue and the no-show fee too.",
+      panel: ["Cash flow", "P&L statement", "Pix, boleto and card through Asaas", "No-show fee (Clinic)"],
+      features: [
+        { title: "Cash flow and P&L", text: "Income, expenses and business results organized in one place." },
+        { title: "Integrated payments", text: "A charge created through Asaas is recorded in your finances when the customer pays." },
+        { title: "Appointment revenue", text: "In FORX Clinic, finances record appointment revenue and the no-show fee." },
+      ],
+    },
+    relatorios: {
+      name: "Reports",
+      menu: "Indicators to decide with real numbers",
+      hero: ["Decisions based on", "real numbers."],
+      description:
+        "Reports and indicators showing which services and customers bring in the most revenue and where the business is heading.",
+      panel: ["Business indicators", "Top-earning services", "Customers who bring the most revenue", "Customer recovery results"],
+      features: [
+        { title: "Business indicators", text: "The key numbers of your operation together, to follow day by day." },
+        { title: "Revenue by service and customer", text: "Find out what works best and where it is worth investing." },
+        { title: "Recovery results", text: "See how many customers came back and how much revenue was recovered." },
+      ],
+    },
+    configuracoes: {
+      name: "Settings",
+      menu: "Services, hours and team your way",
+      hero: ["The system shaped", "around your business."],
+      description:
+        "Add your services, hours and team, and adjust the system to your business routine. FORX handles the setup and follows up with you.",
+      panel: ["Services and hours", "Team and users", "Booking link", "Setup done by FORX"],
+      features: [
+        { title: "Services and hours", text: "Add what you offer and when you work." },
+        { title: "Team and access", text: "Each team member with their own user. The number of users depends on the plan." },
+        { title: "Setup with FORX", text: "FORX sets up the system with you and follows your first steps." },
+      ],
+    },
+  },
+  es: {
+    crm: {
+      name: "CRM",
+      menu: "Clientes, historial y contactos en un solo lugar",
+      hero: ["Todos tus clientes", "en un solo lugar."],
+      description:
+        "Registro de clientes (o pacientes, en FORX Clínica) con contactos, historial de atenciones y todo lo acordado. Tu equipo consulta y actualiza la misma ficha.",
+      panel: ["Ficha completa de cada cliente", "Historial de atenciones", "Cobros generados en la ficha", "Equipo con la misma información"],
+      features: [
+        { title: "Ficha del cliente", text: "Datos de contacto, observaciones e historial quedan juntos, sin hojas de cálculo ni notas sueltas." },
+        { title: "Historial de atenciones", text: "Mira cuándo vino el cliente y qué se hizo antes de cada nueva atención." },
+        { title: "Cobro desde la ficha", text: "Genera el cobro por Pix, boleto o tarjeta con Asaas directamente en la ficha del cliente." },
+      ],
+    },
+    recuperacao: {
+      name: "Recuperación",
+      menu: "Trae de vuelta a quien dejó de volver",
+      hero: ["Trae de vuelta", "a quien dejó de volver."],
+      description:
+        "Muchos clientes simplemente dejan de volver y nadie se da cuenta a tiempo. La Recuperación de Clientes identifica a quien desapareció, lo invita a volver por WhatsApp y muestra el resultado.",
+      panel: ["Clientes que dejaron de volver", "Clasificados por riesgo y valor", "Campañas por WhatsApp", "Ingresos recuperados"],
+      features: [
+        { title: "Quién desapareció, a tiempo", text: "El sistema identifica a los clientes que dejaron de volver antes de que se pierdan." },
+        { title: "Prioridad donde importa", text: "Los clientes se clasifican por riesgo y valor, para que el equipo sepa por dónde empezar." },
+        { title: "Resultados a la vista", text: "Las campañas por WhatsApp invitan al cliente a volver, y el sistema muestra cuántos volvieron y cuántos ingresos se recuperaron." },
+      ],
+    },
+    oportunidades: {
+      name: "Oportunidades",
+      menu: "Embudo de ventas del primer contacto al cierre",
+      hero: ["Ningún presupuesto", "olvidado."],
+      description:
+        "En FORX Pro, contactos y presupuestos se convierten en oportunidades en un embudo de ventas, para seguir cada negociación hasta el cierre.",
+      panel: ["Embudo de ventas", "Cada negociación en una etapa", "Presupuestos con seguimiento", "Disponible en FORX Pro"],
+      features: [
+        { title: "Embudo de ventas", text: "Mira en qué etapa está cada negociación, del primer contacto al cierre." },
+        { title: "Presupuestos con seguimiento", text: "Contactos y presupuestos quedan registrados y visibles para el equipo, sin olvidos." },
+        { title: "Conectado al CRM", text: "Cada oportunidad queda vinculada a la ficha del cliente, con todo el historial." },
+      ],
+    },
+    whatsapp: {
+      name: "WhatsApp",
+      menu: "Recordatorios, cobros y campañas por WhatsApp",
+      hero: ["WhatsApp trabajando", "para tu negocio."],
+      description:
+        "Recordatorios de citas, confirmaciones, cobros con recordatorio de vencimiento y campañas para traer clientes de vuelta, enviados por WhatsApp.",
+      panel: ["Recordatorios automáticos de citas", "Confirmación de la cita", "Cobro con recordatorio de vencimiento", "Campañas de recuperación"],
+      features: [
+        { title: "Recordatorios y confirmación", text: "El cliente recibe el recordatorio de la cita por WhatsApp y confirma, lo que ayuda a reducir ausencias." },
+        { title: "Cobros por WhatsApp", text: "El enlace de pago llega por WhatsApp, con recordatorio de vencimiento." },
+        { title: "Campañas de regreso", text: "Quien dejó de volver recibe un mensaje para agendar de nuevo." },
+      ],
+    },
+    reputacao: {
+      name: "Reputación",
+      menu: "Encuesta de satisfacción y reseñas en Google",
+      hero: ["Más reseñas", "en Google."],
+      description:
+        "Las buenas reseñas atraen clientes nuevos, pero casi nadie se acuerda de dejarlas. Después de la atención, el cliente recibe una encuesta de satisfacción y la invitación a reseñar en Google.",
+      panel: ["Encuesta de satisfacción", "Invitación a reseñar en Google", "Insatisfechos se vuelven tareas del equipo"],
+      features: [
+        { title: "Encuesta de satisfacción", text: "Después de la atención, el cliente cuenta cómo fue su experiencia." },
+        { title: "Invitación a reseñar", text: "Quien quedó contento recibe la invitación para dejar una reseña en Google." },
+        { title: "Ningún insatisfecho olvidado", text: "Quien no quedó satisfecho se convierte en una tarea de recuperación para tu equipo." },
+      ],
+    },
+    agenda: {
+      name: "Agenda",
+      menu: "Agenda por enlace, aprobación y recordatorio",
+      hero: ["Agenda abierta", "las 24 horas."],
+      description:
+        "El cliente pide la cita por el enlace de tu negocio a cualquier hora, tú apruebas y él recibe el recordatorio por WhatsApp. En FORX Clínica, la agenda es por profesional y sala.",
+      panel: ["Agenda por enlace", "Aprobación de la cita", "Recordatorio automático por WhatsApp", "Agenda por profesional y sala (Clínica)"],
+      features: [
+        { title: "Agenda por enlace", text: "El cliente elige la hora por el enlace, incluso fuera del horario o mientras atiendes." },
+        { title: "Tú apruebas", text: "Cada pedido de cita pasa por ti antes de entrar en la agenda." },
+        { title: "Recordatorio y confirmación", text: "El cliente recibe el recordatorio por WhatsApp y confirma la cita." },
+      ],
+    },
+    "lista-de-espera": {
+      name: "Lista de espera",
+      menu: "A quién llamar cuando se libera una cita",
+      hero: ["Una cita libre", "no queda vacía."],
+      description:
+        "Quien quiere una hora que ya está ocupada entra en la lista de espera. Cuando alguien cancela, ya sabes a quién llamar.",
+      panel: ["Clientes esperando una cita", "Fila organizada", "A quién llamar si alguien cancela", "Conectada a la agenda"],
+      features: [
+        { title: "Fila organizada", text: "Los clientes que quieren una hora ocupada quedan registrados, en orden." },
+        { title: "Cita aprovechada", text: "Cuando alguien cancela, ya sabes quién puede ocupar la hora." },
+        { title: "Junto a la agenda", text: "La lista de espera está al lado de la agenda, en el mismo sistema." },
+      ],
+    },
+    automacoes: {
+      name: "Automatizaciones",
+      menu: "Recordatorios y mensajes que se envían solos",
+      hero: ["Tareas repetitivas", "en automático."],
+      description:
+        "Recordatorios, mensajes después de la atención, recordatorios de vencimiento y campañas se envían solos, sin que nadie tenga que acordarse.",
+      panel: ["Recordatorios de citas", "Encuesta después de la atención", "Recordatorio de vencimiento", "Campañas de recuperación"],
+      features: [
+        { title: "Menos trabajo manual", text: "Los mensajes que el equipo enviaba uno por uno ahora salen automáticamente." },
+        { title: "Nada olvidado", text: "Recordatorios y cobros salen a la hora correcta, todos los días." },
+        { title: "Equipo en la atención", text: "Con lo repetitivo en automático, queda tiempo para cuidar a los clientes." },
+      ],
+    },
+    unidades: {
+      name: "Gestión de Unidades",
+      menu: "Redes, franquicias y varias unidades",
+      hero: ["Varias unidades,", "una sola gestión."],
+      description:
+        "Para redes, franquicias y negocios con más de una dirección: sigue cada unidad y el negocio en su conjunto, en el mismo sistema.",
+      panel: ["Cada unidad con su operación", "Visión del negocio completo", "Usuarios y unidades a medida", "Para redes y franquicias"],
+      features: [
+        { title: "Unidades separadas", text: "Cada unidad con su agenda, sus clientes y sus números." },
+        { title: "Visión del conjunto", text: "Compara las unidades y sigue el resultado de todo el negocio." },
+        { title: "Plan a medida", text: "Usuarios y unidades definidos según el tamaño de tu red." },
+      ],
+    },
+    financeiro: {
+      name: "Finanzas",
+      menu: "Flujo de caja, estado de resultados y pagos con Asaas",
+      hero: ["Mira dónde está", "el dinero."],
+      description:
+        "Flujo de caja, estado de resultados y pagos por Pix, boleto y tarjeta con Asaas, registrados en las finanzas. En FORX Clínica, también los ingresos por atenciones y la tarifa por ausencia.",
+      panel: ["Flujo de caja", "Estado de resultados", "Pix, boleto y tarjeta con Asaas", "Tarifa por ausencia (Clínica)"],
+      features: [
+        { title: "Flujo de caja y resultados", text: "Entradas, salidas y resultado del negocio organizados en un solo lugar." },
+        { title: "Pagos integrados", text: "El cobro generado con Asaas queda registrado en las finanzas cuando el cliente paga." },
+        { title: "Ingresos por atenciones", text: "En FORX Clínica, las finanzas registran los ingresos por atenciones y la tarifa por ausencia." },
+      ],
+    },
+    relatorios: {
+      name: "Informes",
+      menu: "Indicadores para decidir con números reales",
+      hero: ["Decisiones con", "números reales."],
+      description:
+        "Informes e indicadores para ver qué servicios y clientes generan más ingresos y hacia dónde va el negocio.",
+      panel: ["Indicadores del negocio", "Servicios que más facturan", "Clientes que más ingresos generan", "Resultado de la recuperación de clientes"],
+      features: [
+        { title: "Indicadores del negocio", text: "Los principales números de la operación reunidos para seguir el día a día." },
+        { title: "Ingresos por servicio y cliente", text: "Descubre qué da más resultado y dónde vale la pena invertir." },
+        { title: "Resultado de la recuperación", text: "Mira cuántos clientes volvieron y cuántos ingresos se recuperaron." },
+      ],
+    },
+    configuracoes: {
+      name: "Configuración",
+      menu: "Servicios, horarios y equipo a tu manera",
+      hero: ["El sistema a la medida", "de tu negocio."],
+      description:
+        "Registra tus servicios, horarios y equipo, y ajusta el sistema a la rutina de tu negocio. FORX hace la implementación y te acompaña.",
+      panel: ["Servicios y horarios", "Equipo y usuarios", "Enlace de agenda", "Implementación hecha por FORX"],
+      features: [
+        { title: "Servicios y horarios", text: "Registra lo que ofreces y cuándo atiendes." },
+        { title: "Equipo y accesos", text: "Cada persona del equipo con su usuario. La cantidad de usuarios depende del plan." },
+        { title: "Implementación con FORX", text: "FORX configura el sistema contigo y acompaña los primeros pasos." },
+      ],
+    },
+  },
+};
+
+export type SystemModule = ModuleText & { slug: ModuleSlug; icon: LucideIcon; group: ModuleGroup; href: string };
+
+/** Módulos do idioma, na ordem do menu do CRM. */
+export function getModules(lang: Locale): SystemModule[] {
+  return MODULE_SLUGS.map((slug) => ({
+    slug,
+    ...BASE[slug],
+    ...TEXT[lang][slug],
+    href: `/sistema-forx/${slug}`,
+  }));
+}
+
+export function isModuleSlug(value: string): value is ModuleSlug {
+  return (MODULE_SLUGS as readonly string[]).includes(value);
+}

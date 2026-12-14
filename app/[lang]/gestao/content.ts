@@ -95,7 +95,7 @@ const text: Dict<Record<GestaoSlug, PageText>> = {
         description:
           "Estruturação de processos internos, rotinas e indicadores para empresas que querem mais controle, menos retrabalho e uma operação preparada para crescer.",
       },
-      eyebrow: "FORX DIGITAL / GESTÃO DE PROCESSOS",
+      eyebrow: "GESTÃO DE PROCESSOS",
       hero: {
         before: "Uma empresa organizada",
         highlight: "cresce com",
@@ -164,7 +164,7 @@ const text: Dict<Record<GestaoSlug, PageText>> = {
         description:
           "Implantação de CRM e organização do funil comercial para acompanhar contatos, oportunidades e clientes, sem perder vendas por falta de retorno.",
       },
-      eyebrow: "FORX DIGITAL / CRM E RELACIONAMENTO",
+      eyebrow: "CRM E RELACIONAMENTO",
       hero: {
         before: "Nenhum cliente",
         highlight: "esquecido.",
@@ -234,7 +234,7 @@ const text: Dict<Record<GestaoSlug, PageText>> = {
         description:
           "Automação de tarefas, avisos e fluxos de trabalho para empresas que querem ganhar tempo, reduzir erros e atender clientes com mais agilidade.",
       },
-      eyebrow: "FORX DIGITAL / AUTOMAÇÃO",
+      eyebrow: "AUTOMAÇÃO",
       hero: {
         before: "Deixe as tarefas",
         highlight: "repetitivas",
@@ -308,7 +308,7 @@ const text: Dict<Record<GestaoSlug, PageText>> = {
         description:
           "We structure internal processes, routines and metrics for businesses that want more control, less rework and an operation ready to grow.",
       },
-      eyebrow: "FORX DIGITAL / PROCESS MANAGEMENT",
+      eyebrow: "PROCESS MANAGEMENT",
       hero: {
         before: "An organized company",
         highlight: "grows with",
@@ -377,7 +377,7 @@ const text: Dict<Record<GestaoSlug, PageText>> = {
         description:
           "CRM implementation and sales pipeline organization to track contacts, opportunities and customers, without losing sales for lack of follow-up.",
       },
-      eyebrow: "FORX DIGITAL / CRM AND RELATIONSHIPS",
+      eyebrow: "CRM AND RELATIONSHIPS",
       hero: {
         before: "No customer",
         highlight: "forgotten.",
@@ -447,7 +447,7 @@ const text: Dict<Record<GestaoSlug, PageText>> = {
         description:
           "Automation of tasks, notifications and workflows for businesses that want to save time, reduce errors and serve customers faster.",
       },
-      eyebrow: "FORX DIGITAL / AUTOMATION",
+      eyebrow: "AUTOMATION",
       hero: {
         before: "Leave the",
         highlight: "repetitive tasks",
@@ -521,7 +521,7 @@ const text: Dict<Record<GestaoSlug, PageText>> = {
         description:
           "Estructuración de procesos internos, rutinas e indicadores para empresas que quieren más control, menos retrabajo y una operación preparada para crecer.",
       },
-      eyebrow: "FORX DIGITAL / GESTIÓN DE PROCESOS",
+      eyebrow: "GESTIÓN DE PROCESOS",
       hero: {
         before: "Una empresa organizada",
         highlight: "crece con",
@@ -590,7 +590,7 @@ const text: Dict<Record<GestaoSlug, PageText>> = {
         description:
           "Implementación de CRM y organización del embudo comercial para seguir contactos, oportunidades y clientes, sin perder ventas por falta de respuesta.",
       },
-      eyebrow: "FORX DIGITAL / CRM Y RELACIÓN",
+      eyebrow: "CRM Y RELACIÓN",
       hero: {
         before: "Ningún cliente",
         highlight: "olvidado.",
@@ -660,7 +660,7 @@ const text: Dict<Record<GestaoSlug, PageText>> = {
         description:
           "Automatización de tareas, avisos y flujos de trabajo para empresas que quieren ganar tiempo, reducir errores y atender a los clientes con más agilidad.",
       },
-      eyebrow: "FORX DIGITAL / AUTOMATIZACIÓN",
+      eyebrow: "AUTOMATIZACIÓN",
       hero: {
         before: "Deja las tareas",
         highlight: "repetitivas",

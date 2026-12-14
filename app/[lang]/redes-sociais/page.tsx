@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { ImagePlus } from "lucide-react";
 import { CalendarDays, Palette, PenLine } from "lucide-react";
 
 import MegaMenu from "@/app/components/MegaMenu";
 import WhatsAppFloat from "@/app/components/WhatsAppFloat";
-import Scenes from "@/app/components/scenes/Scenes";
+import SplitHero, { HeroPanel } from "@/app/components/scenes/SplitHero";
 import SmallFooter from "@/app/components/scenes/SmallFooter";
 import { BlockHead, CtaGlow, SceneEffectsRoot } from "@/app/components/scenes/blocks";
 import { FeatureCards, StepCards } from "@/app/components/scenes/cards";
@@ -22,6 +23,7 @@ const TEXT: Dict<{
   eyebrow: string;
   hero: [string, string];
   lead: string;
+  heroNote: string;
   benefitsLabel: string;
   benefitsTitle: [string, string];
   benefitsLead: string;
@@ -40,6 +42,7 @@ const TEXT: Dict<{
     name: "Conteúdo para redes sociais",
     description: "Produção de conteúdo para Instagram e Facebook: artes alinhadas à sua marca, legendas com chamadas para ação e calendário de publicações.",
     eyebrow: "REDES SOCIAIS",
+    heroNote: "Você aprova cada post antes de publicar.",
     hero: ["Perfil parado também", "afasta clientes."],
     lead: "Antes de chamar no WhatsApp, o cliente olha o seu Instagram. A FORX cria conteúdo para o seu negócio parecer ativo, profissional e fácil de escolher.",
     benefitsLabel: "O QUE A FORX PRODUZ",
@@ -69,6 +72,7 @@ const TEXT: Dict<{
     name: "Social media content",
     description: "Content for Instagram and Facebook: branded graphics, captions with calls to action, and a posting calendar.",
     eyebrow: "SOCIAL MEDIA",
+    heroNote: "You approve every post before it goes live.",
     hero: ["An inactive profile", "can lose customers."],
     lead: "Before messaging you, customers often check your Instagram. FORX creates content that makes your business look active, professional, and easy to choose.",
     benefitsLabel: "WHAT FORX CREATES",
@@ -98,6 +102,7 @@ const TEXT: Dict<{
     name: "Contenido para redes sociales",
     description: "Contenido para Instagram y Facebook: diseños alineados con tu marca, textos con llamadas a la acción y calendario de publicaciones.",
     eyebrow: "REDES SOCIALES",
+    heroNote: "Apruebas cada publicación antes de publicarla.",
     hero: ["Un perfil inactivo", "también aleja clientes."],
     lead: "Antes de escribirte por WhatsApp, el cliente mira tu Instagram. FORX crea contenido para que tu negocio parezca activo, profesional y fácil de elegir.",
     benefitsLabel: "QUÉ PRODUCE FORX",
@@ -146,13 +151,20 @@ export default async function RedesSociaisPage() {
         ])}
       />
       <MegaMenu />
-      <Scenes
-        compact
+      <SplitHero
         eyebrow={t.eyebrow}
-        heroTitle={[{ text: t.hero[0] }, { br: true }, { text: t.hero[1], hl: true }]}
+        title={{ before: t.hero[0], highlight: t.hero[1] }}
         description={t.lead}
-        primary={{ label: t.ctaButton, href: "#contato" }}
-        secondary={{ label: t.benefitsLabel, href: "#conteudo" }}
+        primary={{ label: t.ctaButton, whatsapp: { source: "redes_sociais_hero", message: t.whatsapp } }}
+        note={t.heroNote}
+        aside={
+          <HeroPanel
+            icon={<ImagePlus size={22} aria-hidden="true" />}
+            title={t.name}
+            subtitle="Instagram · Facebook"
+            items={t.cards.map((card) => card.title)}
+          />
+        }
       />
 
       <SceneEffectsRoot className={`${s.scenes} ${s.rest}`}>

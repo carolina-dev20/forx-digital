@@ -20,6 +20,7 @@ import WhatsAppFloat from "../WhatsAppFloat";
 import WhatsAppLink from "../WhatsAppLink";
 import SmallFooter from "../scenes/SmallFooter";
 import { BlockHead, CtaGlow, FaqList, SceneEffectsRoot, d } from "../scenes/blocks";
+import SplitHero from "../scenes/SplitHero";
 import s from "../scenes/scenes.module.css";
 import BrandMockup from "./BrandMockup";
 import { IDV_FAQS, IDV_INCLUDED, IDV_MESSAGE, IDV_PROBLEMS, IDV_RESULTS, IDV_STEPS } from "./data";
@@ -61,39 +62,20 @@ export default function IdentidadeContent() {
       <MegaMenu />
 
       <SceneEffectsRoot className={`${s.scenes} ${s.rest}`}>
-        {/* 1. HERO */}
-        <section
-          className="relative overflow-hidden px-5 pb-16 pt-12 sm:px-10 md:pb-24 md:pt-20 lg:px-16"
-          style={{
-            background:
-              "radial-gradient(ellipse 80% 70% at 50% 0%, rgba(167,139,250,0.55), rgba(237,230,255,0.6) 45%, #fff 80%)",
-          }}
-        >
-          <div className="mx-auto grid max-w-[1180px] items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
-            <div>
-              <p className="text-xs font-semibold tracking-[0.18em] text-[#3b0764]">IDENTIDADE VISUAL</p>
-              <h1 className="mt-4 text-[34px] font-normal leading-[1.08] tracking-[-0.035em] text-[#1a1238] sm:text-[46px] lg:text-[54px]">
-                Como uma identidade visual forte <span className="text-[#4c1d95]">gera mais clientes</span>
-              </h1>
-              <p className="mt-5 max-w-xl text-[17px] leading-7 text-[#3d3558]">
-                Antes de chamar no WhatsApp, o cliente olha seu Instagram, seu site e seu Google. Se a marca parece
-                amadora, ele vai para o concorrente. A FORX cria uma marca que passa confiança e trabalha por você em
-                todos esses lugares.
-              </p>
-              <div className="mt-8">
-                <WhatsButton source="idv-hero">Quero uma marca profissional</WhatsButton>
-              </div>
-            </div>
-
-            <div className="mx-auto w-full max-w-[380px]">
-              <BrandMockup
-                variant="com"
-                src={DEPOIS_IMG}
-                alt="Exemplo de perfil de Instagram com identidade visual: logo, cores e posts no mesmo padrão (marca fictícia)."
-              />
-            </div>
-          </div>
-        </section>
+        {/* 1. TOPO (padrão do site) */}
+        <SplitHero
+          eyebrow="IDENTIDADE VISUAL"
+          title={{ before: "Como uma identidade visual forte", highlight: "gera mais clientes" }}
+          description="Antes de chamar no WhatsApp, o cliente olha seu Instagram, seu site e seu Google. Se a marca parece amadora, ele vai para o concorrente. A FORX cria uma marca que passa confiança e trabalha por você em todos esses lugares."
+          primary={{ label: "Quero uma marca profissional", whatsapp: { source: "idv-hero", message: IDV_MESSAGE } }}
+          aside={
+            <BrandMockup
+              variant="com"
+              src={DEPOIS_IMG}
+              alt="Exemplo de perfil de Instagram com identidade visual: logo, cores e posts no mesmo padrão (marca fictícia)."
+            />
+          }
+        />
 
         {/* 2. O PROBLEMA */}
         <section className={s.block} data-tone="light">

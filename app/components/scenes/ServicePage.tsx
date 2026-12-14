@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
@@ -8,7 +8,8 @@ import { CheckCircle2, X, type LucideIcon } from "lucide-react";
 
 import MegaMenu from "../MegaMenu";
 import WhatsAppFloat from "../WhatsAppFloat";
-import Scenes, { type Segment } from "./Scenes";
+import type { Segment } from "./Scenes";
+import SplitHero, { HeroPanel } from "./SplitHero";
 import {
   BlockHead,
   CardDot,
@@ -19,6 +20,7 @@ import {
   twoLines,
   useSceneEffects,
 } from "./blocks";
+import { FeatureCards } from "./cards";
 import s from "./scenes.module.css";
 import SmallFooter from "./SmallFooter";
 import { useHref, useT } from "../LangProvider";
@@ -29,45 +31,45 @@ const DEFAULTS = {
   pt: {
     primary: "Descubra os benefícios",
     secondary: "Veja a diferença",
-    benefitsLabel: "02 / BENEFÍCIOS",
+    benefitsLabel: "BENEFÍCIOS",
     talk: "Falar com a FORX",
-    comparisonLabel: "03 / ANTES E DEPOIS",
+    comparisonLabel: "ANTES E DEPOIS",
     comparisonTitle: ["Veja a diferença", "na rotina da sua empresa."] as [string, string],
     comparisonLead: "Clique nos botões para comparar os dois cenários.",
-    solutionsLabel: "04 / SOLUÇÃO",
-    faqLabel: "05 / DÚVIDAS FREQUENTES",
+    solutionsLabel: "SOLUÇÃO",
+    faqLabel: "PERGUNTAS FREQUENTES",
     faqTitle: ["Perguntas que", "merecem respostas."] as [string, string],
-    relatedLabel: "06 / GESTÃO FORX",
+    relatedLabel: "GESTÃO FORX",
     relatedTitle: ["Soluções que", "funcionam melhor juntas."] as [string, string],
     ctaLabel: "VAMOS CONVERSAR?",
   },
   en: {
     primary: "See the benefits",
     secondary: "See the difference",
-    benefitsLabel: "02 / BENEFITS",
+    benefitsLabel: "BENEFITS",
     talk: "Talk to FORX",
-    comparisonLabel: "03 / BEFORE AND AFTER",
+    comparisonLabel: "BEFORE AND AFTER",
     comparisonTitle: ["See the difference", "in your company's routine."] as [string, string],
     comparisonLead: "Click the buttons to compare the two scenarios.",
-    solutionsLabel: "04 / SOLUTION",
-    faqLabel: "05 / FREQUENTLY ASKED QUESTIONS",
+    solutionsLabel: "SOLUTION",
+    faqLabel: "FREQUENTLY ASKED QUESTIONS",
     faqTitle: ["Questions that", "deserve answers."] as [string, string],
-    relatedLabel: "06 / FORX MANAGEMENT",
+    relatedLabel: "FORX MANAGEMENT",
     relatedTitle: ["Solutions that", "work better together."] as [string, string],
     ctaLabel: "SHALL WE TALK?",
   },
   es: {
     primary: "Descubre los beneficios",
     secondary: "Mira la diferencia",
-    benefitsLabel: "02 / BENEFICIOS",
+    benefitsLabel: "BENEFICIOS",
     talk: "Hablar con FORX",
-    comparisonLabel: "03 / ANTES Y DESPUÉS",
+    comparisonLabel: "ANTES Y DESPUÉS",
     comparisonTitle: ["Mira la diferencia", "en la rutina de tu empresa."] as [string, string],
     comparisonLead: "Haz clic en los botones para comparar los dos escenarios.",
-    solutionsLabel: "04 / SOLUCIÓN",
-    faqLabel: "05 / PREGUNTAS FRECUENTES",
+    solutionsLabel: "SOLUCIÓN",
+    faqLabel: "PREGUNTAS FRECUENTES",
     faqTitle: ["Preguntas que", "merecen respuestas."] as [string, string],
-    relatedLabel: "06 / GESTIÓN FORX",
+    relatedLabel: "GESTIÓN FORX",
     relatedTitle: ["Soluciones que", "funcionan mejor juntas."] as [string, string],
     ctaLabel: "¿HABLAMOS?",
   },
@@ -125,10 +127,13 @@ export default function ServicePage({
   content,
   ui = {},
   related = [],
+  aside,
 }: {
   content: ServiceContent;
   ui?: ServiceUi;
   related?: RelatedItem[];
+  /** Ilustração do topo; sem ela, um cartão com os benefícios. */
+  aside?: ReactNode;
 }) {
   const [comparison, setComparison] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -152,45 +157,45 @@ export default function ServicePage({
     <main className={s.main}>
       <MegaMenu />
 
-      {/* TOPO + FRASE + PAINEL (animados com a rolagem) */}
-      <Scenes
+      {/* TOPO (padrão do site) */}
+      <SplitHero
         eyebrow={content.eyebrow}
-        heroTitle={[
-          { text: content.hero.before },
-          { br: true },
-          { text: content.hero.highlight, hl: true },
-          { text: " " + content.hero.after },
-        ]}
+        title={{ before: content.hero.before, highlight: content.hero.highlight, after: content.hero.after }}
         description={content.hero.description}
-        primary={{
-          label: ui.primary ?? t.primary,
-          href: `#${benefitsId}`,
-        }}
-        secondary={{ label: ui.secondary ?? t.secondary, href: "#comparacao" }}
-        mock={content.mock}
-        badge={content.badge}
-        statement={{
-          text: [
-            { text: `${content.intro.titleBefore} ` },
-            { text: content.intro.titleHighlight, hl: true },
-            { br: true },
-            { text: " " + content.intro.description },
-          ],
-        }}
-        split={{
-          id: benefitsId,
-          label: ui.benefitsLabel ?? t.benefitsLabel,
-          title: twoLines(content.benefitsTitle.before, content.benefitsTitle.highlight),
-          items: content.benefits,
-          icon: content.icon,
-        }}
-        navCta={{ label: t.talk, whatsapp: whatsapp("flutuante") }}
+        primary={{ label: ui.ctaButton ?? t.talk, whatsapp: whatsapp("hero") }}
+        secondary={{ label: ui.primary ?? t.primary, href: `#${benefitsId}` }}
+        aside={
+          aside ?? (
+            <HeroPanel
+              icon={<content.icon size={22} aria-hidden="true" />}
+              title={content.mock.title}
+              items={content.benefits.map((item) => item.title)}
+              badge={content.badge}
+            />
+          )
+        }
       />
 
       <div ref={rootRef}>
         <div className={`${s.scenes} ${s.rest}`}>
+          {/* BENEFÍCIOS */}
+          <section id={benefitsId} className={`${s.block} scroll-mt-20`} data-tone="light">
+            <BlockHead
+              label={ui.benefitsLabel ?? t.benefitsLabel}
+              title={twoLines(content.benefitsTitle.before, content.benefitsTitle.highlight)}
+              lead={content.intro.description}
+            />
+            <FeatureCards
+              columns={4}
+              items={content.benefits.map((item) => {
+                const Icon = item.icon;
+                return { icon: <Icon size={20} aria-hidden="true" />, title: item.title, text: item.description };
+              })}
+            />
+          </section>
+
           {/* COMPARAÇÃO */}
-          <section id="comparacao" className={s.block} data-tone="light">
+          <section id="comparacao" className={`${s.block} scroll-mt-20`} data-tone="light">
             <BlockHead
               label={ui.comparisonLabel ?? t.comparisonLabel}
               title={
@@ -246,7 +251,7 @@ export default function ServicePage({
           </section>
 
           {/* SOLUÇÕES / ENTREGAS */}
-          <section id={ui.solutionsId} className={s.block} data-tone="light">
+          <section id={ui.solutionsId} className={`${s.block} scroll-mt-20`} data-tone="light">
             <BlockHead
               label={ui.solutionsLabel ?? t.solutionsLabel}
               title={twoLines(
@@ -255,27 +260,18 @@ export default function ServicePage({
               )}
             />
 
-            <div className={s.grid}>
-              {content.deliverables.map((item, index) => {
+            <FeatureCards
+              columns={2}
+              items={content.deliverables.map((item) => {
                 const Icon = item.icon;
-                return (
-                  <div
-                    key={item.title}
-                    className={`${s.cell} ${s.fade}`}
-                    data-fade
-                    style={d(0.08 * (index % 2))}
-                  >
-                    <div className={s.cellTop}>
-                      <span>{String(index + 1).padStart(2, "0")}</span>
-                      <Icon size={22} aria-hidden="true" />
-                    </div>
-                    <span className={s.tag}>{item.tag}</span>
-                    <h3>{item.title}</h3>
-                    <p>{item.description}</p>
-                  </div>
-                );
+                return {
+                  icon: <Icon size={20} aria-hidden="true" />,
+                  title: item.title,
+                  text: item.description,
+                  footer: item.tag,
+                };
               })}
-            </div>
+            />
           </section>
 
           {/* PERGUNTAS FREQUENTES */}

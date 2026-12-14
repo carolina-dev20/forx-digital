@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { CalendarCheck } from "lucide-react";
 
 import MegaMenu from "@/app/components/MegaMenu";
 import WhatsAppFloat from "@/app/components/WhatsAppFloat";
 import SystemCard from "@/app/components/cases/SystemCard";
 import SistemaFaturamento from "@/app/components/SistemaFaturamento";
 import SistemaProdutos from "@/app/components/SistemaProdutos";
-import Scenes from "@/app/components/scenes/Scenes";
+import SplitHero, { HeroPanel } from "@/app/components/scenes/SplitHero";
 import SmallFooter from "@/app/components/scenes/SmallFooter";
 import { CtaGlow, SceneEffectsRoot } from "@/app/components/scenes/blocks";
 import s from "@/app/components/scenes/scenes.module.css";
@@ -23,6 +24,7 @@ const TEXT: Dict<{
   hero: [string, string];
   lead: string;
   note?: string;
+  panel: string[];
   primary: string;
   secondary: string;
   ctaLabel: string;
@@ -40,6 +42,7 @@ const TEXT: Dict<{
     hero: ["Transforme oportunidades", "em clientes."],
     lead: "Centralize seus contatos, organize seu processo comercial e acompanhe cada negociação em um só lugar. Converta cliques em leads, leads em oportunidades e oportunidades em vendas.",
     note: "Mais controle. Mais conversões. Mais resultados.",
+    panel: ["Agenda online pelo link", "Lembretes automáticos no WhatsApp", "Pagamentos por Pix, boleto e cartão", "CRM e relatórios"],
     primary: "Pedir uma demonstração",
     secondary: "Veja como funciona",
     ctaLabel: "VAMOS CONVERSAR?",
@@ -57,6 +60,7 @@ const TEXT: Dict<{
     hero: ["Turn opportunities", "into customers."],
     lead: "Centralize your contacts, organize your sales process, and track every deal in one place. Turn clicks into leads, leads into opportunities, and opportunities into sales.",
     note: "More control. More conversions. More results.",
+    panel: ["Online booking by link", "Automatic WhatsApp reminders", "Pix, boleto and card payments", "CRM and reports"],
     primary: "Request a demo",
     secondary: "See how it works",
     ctaLabel: "SHALL WE TALK?",
@@ -74,6 +78,7 @@ const TEXT: Dict<{
     hero: ["Convierte oportunidades", "en clientes."],
     lead: "Centraliza tus contactos, organiza tu proceso comercial y sigue cada negociación en un solo lugar. Convierte clics en leads, leads en oportunidades y oportunidades en ventas.",
     note: "Más control. Más conversiones. Más resultados.",
+    panel: ["Agenda online por enlace", "Recordatorios automáticos por WhatsApp", "Pagos por Pix, boleto y tarjeta", "CRM e informes"],
     primary: "Pedir una demostración",
     secondary: "Mira cómo funciona",
     ctaLabel: "¿HABLAMOS?",
@@ -106,14 +111,21 @@ export default async function SistemaForxPage() {
 
       <MegaMenu />
 
-      <Scenes
-        compact
+      <SplitHero
         eyebrow={t.eyebrow}
-        heroTitle={[{ text: t.hero[0] }, { br: true }, { text: t.hero[1], hl: true }]}
+        title={{ before: t.hero[0], highlight: t.hero[1] }}
         description={t.lead}
-        note={t.note}
         primary={{ label: t.primary, whatsapp: { source: "sistema_hero", message: t.whatsapp } }}
-        secondary={{ label: t.secondary, href: "#como-funciona", icon: "down" }}
+        secondary={{ label: t.secondary, href: "#como-funciona" }}
+        note={t.note}
+        aside={
+          <HeroPanel
+            icon={<CalendarCheck size={22} aria-hidden="true" />}
+            title={t.name}
+            items={t.panel}
+            badge="FORX Pro · FORX Clínica"
+          />
+        }
       />
 
       <SceneEffectsRoot className={`${s.scenes} ${s.rest}`}>

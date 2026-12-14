@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 
 import { localizePath, locales } from "./i18n";
 import { SITE_URL, languageAlternates } from "./seo";
+import { MODULE_SLUGS } from "@/data/modulos";
 
 type Entry = {
   path: string;
@@ -20,6 +21,12 @@ const pages: Entry[] = [
   { path: "/trafego-pago", changeFrequency: "monthly", priority: 0.8 },
   { path: "/redes-sociais", changeFrequency: "monthly", priority: 0.8 },
   { path: "/sistema-forx", changeFrequency: "monthly", priority: 0.8 },
+  // Uma página por módulo do Sistema FORX (data/modulos.ts).
+  ...MODULE_SLUGS.map((slug) => ({
+    path: `/sistema-forx/${slug}`,
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
+  })),
   { path: "/cases", changeFrequency: "monthly", priority: 0.8 },
   { path: "/precos", changeFrequency: "monthly", priority: 0.8 },
   { path: "/privacidade", changeFrequency: "yearly", priority: 0.3 },

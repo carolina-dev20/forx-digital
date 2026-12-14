@@ -5,7 +5,7 @@ import { ArrowUpRight, Check } from "lucide-react";
 import DeviceMockup from "@/app/components/DeviceMockup";
 import WhatsAppFloat from "@/app/components/WhatsAppFloat";
 import WhatsAppLink from "@/app/components/WhatsAppLink";
-import Scenes from "@/app/components/scenes/Scenes";
+import SplitHero, { HeroPanel } from "@/app/components/scenes/SplitHero";
 import SmallFooter from "@/app/components/scenes/SmallFooter";
 import { BlockHead, FaqList, SceneEffectsRoot, d } from "@/app/components/scenes/blocks";
 import s from "@/app/components/scenes/scenes.module.css";
@@ -38,14 +38,29 @@ export default function LpContent({ slug }: { slug: string }) {
         </div>
       </header>
 
-      <Scenes
-        compact
+      <SplitHero
         eyebrow={nicho.eyebrow}
-        heroTitle={[{ text: nicho.heroTitle[0] }, { br: true }, { text: nicho.heroTitle[1], hl: true }]}
+        title={{ before: nicho.heroTitle[0], highlight: nicho.heroTitle[1] }}
         description={nicho.heroDescription}
         primary={{ label: "Falar no WhatsApp", whatsapp: whatsapp("hero") }}
         secondary={{ label: "Pedir análise grátis", whatsapp: analise("analise_hero") }}
-        footnote={{ text: `A partir de R$ ${nicho.plano.preco}/mês · Atendimento 100% online`, href: "#plano" }}
+        note={
+          <a href="#plano" className="underline underline-offset-4 hover:text-[#3b0764]">
+            A partir de R$ {nicho.plano.preco}/mês · Atendimento 100% online
+          </a>
+        }
+        aside={
+          caso ? (
+            <DeviceMockup desktop={caso.imagens.desktop} mobile={caso.imagens.mobile} />
+          ) : (
+            <HeroPanel
+              icon={<Check size={22} aria-hidden="true" />}
+              title={nicho.plano.nome}
+              items={nicho.plano.inclui.slice(0, 5)}
+              badge={`A partir de R$ ${nicho.plano.preco}/mês`}
+            />
+          )
+        }
       />
 
       <SceneEffectsRoot className={`${s.scenes} ${s.rest}`}>

@@ -9,6 +9,7 @@ import WhatsAppFloat from "../WhatsAppFloat";
 import WhatsAppLink from "../WhatsAppLink";
 import SmallFooter from "../scenes/SmallFooter";
 import { BlockHead, CtaGlow, FaqList, SceneEffectsRoot, d } from "../scenes/blocks";
+import SplitHero, { HeroHighlight } from "../scenes/SplitHero";
 import s from "../scenes/scenes.module.css";
 import { getCases } from "@/data/cases";
 import { GMN_INCLUDED, GMN_MESSAGE, GMN_PRICE, GMN_STEPS, gmnFaqsAnswered } from "./data";
@@ -66,45 +67,21 @@ export default function GmnContent() {
       <MegaMenu />
 
       <SceneEffectsRoot className={`${s.scenes} ${s.rest}`}>
-        {/* a) HERO */}
-        <section
-          className="relative overflow-hidden px-5 pb-16 pt-12 sm:px-10 md:pb-24 md:pt-20 lg:px-16"
-          style={{
-            background:
-              "radial-gradient(ellipse 80% 70% at 50% 0%, rgba(167,139,250,0.55), rgba(237,230,255,0.6) 45%, #fff 80%)",
-          }}
+        {/* a) TOPO (padrão do site) */}
+        <SplitHero
+          eyebrow="GOOGLE MEU NEGÓCIO"
+          title={{ before: "Eu coloco sua empresa no Google Maps.", highlight: "Você só atende os clientes." }}
+          description="Configuração completa do seu Perfil da Empresa no Google, com fotos, serviços, horários e botão de WhatsApp. Para qualquer negócio local: lojas, restaurantes, clínicas, salões, oficinas e prestadores de serviço."
+          primary={{ label: "Quero aparecer no Google", whatsapp: { source: "gmn-hero", message: GMN_MESSAGE } }}
+          note="Diagnóstico gratuito do seu perfil em até 24h. Sem compromisso."
+          aside={<ProfileMockup labels={MOCKUP_LABELS} />}
         >
-          <div className="mx-auto grid max-w-[1180px] items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
-            <div>
-              <p className="text-xs font-semibold tracking-[0.18em] text-[#3b0764]">GOOGLE MEU NEGÓCIO</p>
-              <h1 className="mt-4 text-[34px] font-normal leading-[1.08] tracking-[-0.035em] text-[#1a1238] sm:text-[46px] lg:text-[54px]">
-                Eu coloco sua empresa no Google Maps.{" "}
-                <span className="text-[#4c1d95]">Você só atende os clientes.</span>
-              </h1>
-              <p className="mt-5 max-w-xl text-[17px] leading-7 text-[#3d3558]">
-                Configuração completa do seu Perfil da Empresa no Google, com fotos, serviços, horários e botão de
-                WhatsApp. Para qualquer negócio local: lojas, restaurantes, clínicas, salões, oficinas e prestadores de serviço.
-              </p>
-
-              <div className="mt-7 inline-flex flex-col rounded-2xl border border-[#3b0764]/15 bg-white/80 px-5 py-4">
-                <p className="text-[#1a1238]">
-                  <span className="text-[38px] font-semibold tracking-[-0.03em]">R$ {GMN_PRICE}</span>
-                  <span className="text-base font-medium">/mês</span>
-                </p>
-                <p className="text-sm text-[#5b5375]">Plano Básico · Google Meu Negócio + landing page inclusos</p>
-              </div>
-
-              <div className="mt-7 flex flex-col items-start gap-3">
-                <WhatsButton source="gmn-hero">Quero aparecer no Google</WhatsButton>
-                <p className="text-sm text-[#5b5375]">Diagnóstico gratuito do seu perfil em até 24h. Sem compromisso.</p>
-              </div>
-            </div>
-
-            <div className="mx-auto w-full max-w-[400px]">
-              <ProfileMockup labels={MOCKUP_LABELS} />
-            </div>
-          </div>
-        </section>
+          <HeroHighlight
+            value={`R$ ${GMN_PRICE}`}
+            suffix="/mês"
+            caption="Plano Básico · Google Meu Negócio + landing page inclusos"
+          />
+        </SplitHero>
 
         {/* b) ANTES × DEPOIS */}
         <section className={s.block} data-tone="light">
