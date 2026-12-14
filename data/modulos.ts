@@ -156,15 +156,15 @@ const TEXT: Dict<Record<ModuleSlug, ModuleText>> = {
     },
     "lista-de-espera": {
       name: "Lista de espera",
-      menu: "Quem chamar quando abrir um horário",
-      hero: ["Horário vago", "não fica parado."],
+      menu: "Vaga aberta, cliente avisado no WhatsApp",
+      hero: ["Alguém desmarcou?", "Quem está esperando fica sabendo."],
       description:
-        "Quem quer um horário que já está ocupado entra na lista de espera. Quando alguém desmarca, você já sabe quem chamar.",
-      panel: ["Clientes aguardando horário", "Fila organizada", "Quem chamar na desistência", "Ligada à agenda"],
+        "Quando o horário que o cliente quer está ocupado, ele entra na lista de espera com o serviço, o profissional e os dias e horários que prefere. Se alguém desmarcar, o sistema avisa pelo WhatsApp quem está esperando aquela vaga.",
+      panel: ["Preferência de dia e horário", "Separada por serviço e profissional", "Aviso automático no WhatsApp", "Ligada à agenda"],
       features: [
-        { title: "Fila organizada", text: "Os clientes que querem um horário ocupado ficam registrados, em ordem." },
-        { title: "Vaga aproveitada", text: "Quando alguém desmarca, você já sabe quem pode ocupar o horário." },
-        { title: "Junto da agenda", text: "A lista de espera fica ao lado da agenda, no mesmo sistema." },
+        { title: "Preferências do cliente", text: "O cliente informa os dias e horários que prefere, para ser avisado só das vagas que servem para ele." },
+        { title: "Por serviço e profissional", text: "A lista é separada por serviço e por profissional, então o aviso vai para quem espera exatamente aquele atendimento." },
+        { title: "Aviso automático no WhatsApp", text: "Quando alguém desmarca, o sistema avisa pelo WhatsApp quem está na lista, sem a equipe precisar ligar um por um." },
       ],
     },
     automacoes: {
@@ -314,15 +314,15 @@ const TEXT: Dict<Record<ModuleSlug, ModuleText>> = {
     },
     "lista-de-espera": {
       name: "Waiting list",
-      menu: "Who to call when a slot opens",
-      hero: ["An open slot", "doesn't stay empty."],
+      menu: "Slot opens, customer notified on WhatsApp",
+      hero: ["Someone cancelled?", "Whoever is waiting finds out."],
       description:
-        "Customers who want a time that is already taken join the waiting list. When someone cancels, you already know who to call.",
-      panel: ["Customers waiting for a slot", "An organized queue", "Who to call on a cancellation", "Linked to the schedule"],
+        "When the time a customer wants is taken, they join the waiting list with the service, the professional and the days and times they prefer. If someone cancels, the system notifies the people waiting for that slot on WhatsApp.",
+      panel: ["Preferred days and times", "By service and professional", "Automatic WhatsApp notice", "Linked to the schedule"],
       features: [
-        { title: "An organized queue", text: "Customers who want a taken slot are recorded, in order." },
-        { title: "Slots filled", text: "When someone cancels, you already know who can take the time." },
-        { title: "Next to the schedule", text: "The waiting list sits next to the schedule, in the same system." },
+        { title: "Customer preferences", text: "Customers choose the days and times they prefer, so they are only notified about slots that work for them." },
+        { title: "By service and professional", text: "The list is split by service and professional, so the notice goes to whoever is waiting for exactly that appointment." },
+        { title: "Automatic WhatsApp notice", text: "When someone cancels, the system notifies the people on the list on WhatsApp, without your team calling one by one." },
       ],
     },
     automacoes: {
@@ -472,15 +472,15 @@ const TEXT: Dict<Record<ModuleSlug, ModuleText>> = {
     },
     "lista-de-espera": {
       name: "Lista de espera",
-      menu: "A quién llamar cuando se libera una cita",
-      hero: ["Una cita libre", "no queda vacía."],
+      menu: "Cita libre, cliente avisado por WhatsApp",
+      hero: ["¿Alguien canceló?", "Quien está esperando se entera."],
       description:
-        "Quien quiere una hora que ya está ocupada entra en la lista de espera. Cuando alguien cancela, ya sabes a quién llamar.",
-      panel: ["Clientes esperando una cita", "Fila organizada", "A quién llamar si alguien cancela", "Conectada a la agenda"],
+        "Cuando la hora que el cliente quiere está ocupada, entra en la lista de espera con el servicio, el profesional y los días y horarios que prefiere. Si alguien cancela, el sistema avisa por WhatsApp a quien espera esa cita.",
+      panel: ["Preferencia de día y horario", "Separada por servicio y profesional", "Aviso automático por WhatsApp", "Conectada a la agenda"],
       features: [
-        { title: "Fila organizada", text: "Los clientes que quieren una hora ocupada quedan registrados, en orden." },
-        { title: "Cita aprovechada", text: "Cuando alguien cancela, ya sabes quién puede ocupar la hora." },
-        { title: "Junto a la agenda", text: "La lista de espera está al lado de la agenda, en el mismo sistema." },
+        { title: "Preferencias del cliente", text: "El cliente indica los días y horarios que prefiere, para recibir aviso solo de las citas que le sirven." },
+        { title: "Por servicio y profesional", text: "La lista está separada por servicio y por profesional, así el aviso llega a quien espera exactamente esa atención." },
+        { title: "Aviso automático por WhatsApp", text: "Cuando alguien cancela, el sistema avisa por WhatsApp a quienes están en la lista, sin que el equipo tenga que llamar uno por uno." },
       ],
     },
     automacoes: {
