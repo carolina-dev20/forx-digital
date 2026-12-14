@@ -180,8 +180,17 @@ const TEXT: Dict<{
   },
 };
 
-/** showPageLink: botão para /sistema-forx (desligado na própria página do sistema). */
-export default function SistemaProdutos({ showPageLink = true }: { showPageLink?: boolean }) {
+/**
+ * showPageLink: botão para /sistema-forx (desligado na própria página do sistema).
+ * message: mensagem do WhatsApp para os dois produtos (a home usa a mensagem dela).
+ */
+export default function SistemaProdutos({
+  showPageLink = true,
+  message,
+}: {
+  showPageLink?: boolean;
+  message?: string;
+}) {
   const lang = useLang();
   const href = useHref();
   const t = TEXT[lang];
@@ -235,7 +244,7 @@ export default function SistemaProdutos({ showPageLink = true }: { showPageLink?
             <div className="mt-auto pt-7">
               <WhatsAppLink
                 source={`sistema_${slug}`}
-                message={p.message}
+                message={message ?? p.message}
                 className="inline-flex items-center gap-2 rounded-full bg-[#1a1238] px-5 py-3 text-sm font-semibold text-white! transition-colors hover:bg-[#3b0764]"
               >
                 {p.cta}

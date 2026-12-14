@@ -7,7 +7,7 @@ import { BlockHead, d } from "../scenes/blocks";
 import s from "../scenes/scenes.module.css";
 import { useLang } from "../LangProvider";
 import WhatsAppLink from "../WhatsAppLink";
-import type { Dict } from "../../i18n";
+import { HOME_WHATSAPP_MESSAGE, type Dict } from "../../i18n";
 import ProfileMockup from "./ProfileMockup";
 
 /** Página do serviço (só em português, destino dos anúncios). */
@@ -33,7 +33,7 @@ const TEXT: Dict<{
     badge: "A partir de R$ 195/mês · Plano Básico",
     primary: "Ver como funciona",
     secondary: "Falar no WhatsApp",
-    message: "Oi! Vim pelo site e quero aparecer no Google Meu Negócio.",
+    message: HOME_WHATSAPP_MESSAGE.pt,
     mockupName: "Sua Empresa",
     mockup: {
       call: "Ligar",
@@ -54,7 +54,7 @@ const TEXT: Dict<{
     badge: "From R$ 195/month · Basic plan",
     primary: "See how it works",
     secondary: "Chat on WhatsApp",
-    message: "Hi! I came from the website and I want to show up on Google Business Profile.",
+    message: HOME_WHATSAPP_MESSAGE.en,
     mockupName: "Your Business",
     mockup: {
       call: "Call",
@@ -75,7 +75,7 @@ const TEXT: Dict<{
     badge: "Desde R$ 195/mes · Plan Básico",
     primary: "Ver cómo funciona",
     secondary: "Hablar por WhatsApp",
-    message: "¡Hola! Vengo del sitio web y quiero aparecer en el Perfil de Empresa de Google.",
+    message: HOME_WHATSAPP_MESSAGE.es,
     mockupName: "Tu Empresa",
     mockup: {
       call: "Llamar",

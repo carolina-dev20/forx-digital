@@ -2,26 +2,34 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
+import { Phone } from "lucide-react";
+
+import { PHONE_TEL } from "@/app/i18n";
+import { trackCall } from "@/app/lib/track";
 
 import {
   getPageWhatsAppMessage,
   subscribePageWhatsAppMessage,
 } from "@/app/lib/page-whatsapp";
 
+import { GMN_MESSAGE } from "./gmn/data";
 import { useT } from "./LangProvider";
 import WhatsAppLink from "./WhatsAppLink";
 
 const TEXT = {
   pt: {
     label: "💬 Falar no WhatsApp",
+    call: "Ligar",
     message: "Oi! Vim pelo site e quero falar com a FORX pelo WhatsApp.",
   },
   en: {
     label: "💬 Chat on WhatsApp",
+    call: "Call",
     message: "Hi! I came from the website and I want to talk to FORX on WhatsApp.",
   },
   es: {
     label: "💬 Hablar por WhatsApp",
+    call: "Llamar",
     message: "¡Hola! Vengo del sitio web y quiero hablar con FORX por WhatsApp.",
   },
 };
@@ -30,7 +38,7 @@ const TEXT = {
 const PAGE_OVERRIDES: Record<string, { source: string; message: string }> = {
   "/google-meu-negocio": {
     source: "gmn-sticky",
-    message: "Oi! Vim pela página do Google Meu Negócio e quero meu diagnóstico gratuito.",
+    message: GMN_MESSAGE,
   },
   "/identidade-visual": {
     source: "idv-sticky",
@@ -42,7 +50,8 @@ const PAGE_OVERRIDES: Record<string, { source: string; message: string }> = {
 const SHOW_AFTER_PX = 300;
 
 /**
- * Barra fixa de WhatsApp no rodapé da tela, só no celular (abaixo de md).
+ * Barra fixa de WhatsApp no rodapé da tela, só no celular (abaixo de md),
+ * com um botão menor "Ligar" ao lado (tel:, mede click_call).
  * - Aparece depois de rolar 300px.
  * - Some enquanto um formulário de contato ([data-lead-form]) está visível.
  * - Respeita a área segura do iPhone; o body tem espaço reservado embaixo
@@ -97,14 +106,27 @@ export default function StickyWhatsApp() {
       style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}
       aria-hidden={!show}
     >
-      <WhatsAppLink
-        source={override?.source ?? "sticky_mobile"}
-        message={override?.message ?? pageMessage ?? t.message}
-        tabIndex={show ? undefined : -1}
-        className="flex h-14 w-full items-center justify-center rounded-full bg-[#7942E8] text-base font-semibold text-white shadow-[0_10px_30px_rgba(26,18,56,0.3)] transition-colors hover:bg-[#6934D4]"
-      >
-        {t.label}
-      </WhatsAppLink>
+      <div className="flex gap-2">
+        <WhatsAppLink
+          source={override?.source ?? "sticky_mobile"}
+          message={override?.message ?? pageMessage ?? t.message}
+          tabIndex={show ? undefined : -1}
+          className="flex h-14 min-w-0 flex-1 items-center justify-center rounded-full bg-[#7942E8] text-base font-semibold text-white shadow-[0_10px_30px_rgba(26,18,56,0.3)] transition-colors hover:bg-[#6934D4]"
+        >
+          {t.label}
+        </WhatsAppLink>
+        {/* Para quem prefere ligar */}
+        <a
+          href={PHONE_TEL}
+          data-cta={`${override?.source ?? "sticky_mobile"}_ligar`}
+          onClick={() => trackCall(`${override?.source ?? "sticky_mobile"}_ligar`)}
+          tabIndex={show ? undefined : -1}
+          className="flex h-14 shrink-0 items-center justify-center gap-1.5 rounded-full border border-[#7942E8]/30 bg-white px-5 text-sm font-semibold text-[#3b0764] shadow-[0_10px_30px_rgba(26,18,56,0.18)] transition-colors hover:bg-[#f3eefe]"
+        >
+          <Phone size={16} aria-hidden="true" />
+          {t.call}
+        </a>
+      </div>
     </div>
   );
 }

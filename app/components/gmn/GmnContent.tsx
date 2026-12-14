@@ -4,18 +4,17 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Check, MessageCircle, X } from "lucide-react";
 
 import DeviceMockup from "../DeviceMockup";
-import MegaMenu from "../MegaMenu";
 import WhatsAppFloat from "../WhatsAppFloat";
 import WhatsAppLink from "../WhatsAppLink";
-import SmallFooter from "../scenes/SmallFooter";
 import { BlockHead, CtaGlow, FaqList, SceneEffectsRoot, d } from "../scenes/blocks";
 import SplitHero, { HeroHighlight } from "../scenes/SplitHero";
 import s from "../scenes/scenes.module.css";
 import { getCases } from "@/data/cases";
+import { PHONE_DISPLAY } from "@/app/i18n";
 import { GMN_INCLUDED, GMN_MESSAGE, GMN_PRICE, GMN_STEPS, gmnFaqsAnswered } from "./data";
+import { GmnFooter, GmnHeader } from "./GmnChrome";
 import ProfileMockup from "./ProfileMockup";
 
-const PHONE_DISPLAY = "(11) 99488-0312";
 
 /** Botão de WhatsApp desta página (mesma mensagem curta em todos). */
 function WhatsButton({ source, children, className }: { source: string; children: React.ReactNode; className?: string }) {
@@ -56,15 +55,15 @@ const MOCKUP_LABELS = {
   category: "Empresa local",
 };
 
-/** Landing page do Google Meu Negócio (destino dos anúncios), com o menu do site. */
+/** Landing page do Google Meu Negócio (destino dos anúncios): sem menu, só logo e WhatsApp. */
 export default function GmnContent() {
   const cleide = getCases("pt").find((c) => c.slug === "cleide-beauty-salao");
   const faqs = gmnFaqsAnswered();
 
   return (
     <main className={s.main}>
-      {/* MENU COMPLETO DO SITE (o logo leva para a página principal) */}
-      <MegaMenu />
+      {/* TOPO MÍNIMO: logo (sem link) + WhatsApp, sem menu para não tirar a atenção */}
+      <GmnHeader />
 
       <SceneEffectsRoot className={`${s.scenes} ${s.rest}`}>
         {/* a) TOPO (padrão do site) */}
@@ -73,7 +72,13 @@ export default function GmnContent() {
           title={{ before: "Eu coloco sua empresa no Google Maps.", highlight: "Você só atende os clientes." }}
           description="Configuração completa do seu Perfil da Empresa no Google, com fotos, serviços, horários e botão de WhatsApp. Para qualquer negócio local: lojas, restaurantes, clínicas, salões, oficinas e prestadores de serviço."
           primary={{ label: "Quero aparecer no Google", whatsapp: { source: "gmn-hero", message: GMN_MESSAGE } }}
-          note="Diagnóstico gratuito do seu perfil em até 24h. Sem compromisso."
+          note={
+            <>
+              Diagnóstico gratuito do seu perfil em até 24h. Sem compromisso.
+              <br />
+              Respondo em até 1h em horário comercial.
+            </>
+          }
           aside={<ProfileMockup labels={MOCKUP_LABELS} />}
         >
           <HeroHighlight
@@ -205,7 +210,8 @@ export default function GmnContent() {
         </div>
       </SceneEffectsRoot>
 
-      <SmallFooter />
+      {/* RODAPÉ MÍNIMO: logo, WhatsApp, telefone e Política de Privacidade */}
+      <GmnFooter />
 
       <WhatsAppFloat source="gmn-flutuante" message={GMN_MESSAGE} />
     </main>

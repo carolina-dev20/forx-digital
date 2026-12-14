@@ -8,7 +8,7 @@ import { d } from "./scenes/blocks";
 import s from "./scenes/scenes.module.css";
 import { useLang } from "./LangProvider";
 import WhatsAppLink from "./WhatsAppLink";
-import type { Dict } from "../i18n";
+import { HOME_WHATSAPP_MESSAGE, type Dict } from "../i18n";
 
 /**
  * TODO_CONTEUDO: preencher data/founder.ts (nome, cargo, 2 linhas e a foto
@@ -26,19 +26,19 @@ const TEXT: Dict<{
     label: "QUEM CUIDA DO SEU PROJETO",
     photoOf: (name) => `Foto de ${name}`,
     button: "Falar comigo no WhatsApp",
-    message: "Oi! Vim pelo site e quero falar com você sobre o meu projeto.",
+    message: HOME_WHATSAPP_MESSAGE.pt,
   },
   en: {
     label: "WHO TAKES CARE OF YOUR PROJECT",
     photoOf: (name) => `Photo of ${name}`,
     button: "Talk to me on WhatsApp",
-    message: "Hi! I came from the website and I want to talk to you about my project.",
+    message: HOME_WHATSAPP_MESSAGE.en,
   },
   es: {
     label: "QUIÉN CUIDA TU PROYECTO",
     photoOf: (name) => `Foto de ${name}`,
     button: "Hablar conmigo por WhatsApp",
-    message: "¡Hola! Vengo del sitio web y quiero hablar contigo sobre mi proyecto.",
+    message: HOME_WHATSAPP_MESSAGE.es,
   },
 };
 

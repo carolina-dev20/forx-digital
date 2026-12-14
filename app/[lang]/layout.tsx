@@ -6,6 +6,7 @@ import CookieConsent from "@/app/components/CookieConsent";
 import Analytics from "@/app/components/analytics/Analytics";
 import LangProvider from "@/app/components/LangProvider";
 import StickyWhatsApp from "@/app/components/StickyWhatsApp";
+import WhatsAppModal from "@/app/components/WhatsAppModal";
 import "@/app/globals.css";
 import { hasLocale, htmlLang, locales, ogLocale, type Dict } from "@/app/i18n";
 import { SITE_NAME, SITE_URL } from "@/app/seo";
@@ -123,6 +124,7 @@ export default async function RootLayout({
           */}
           <Analytics />
           <StickyWhatsApp />
+          <WhatsAppModal />
           <CookieConsent />
         </LangProvider>
       </body>

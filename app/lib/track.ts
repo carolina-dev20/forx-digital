@@ -139,3 +139,21 @@ export function trackWhatsAppClick(source: string) {
   }
   trackLead(source);
 }
+
+/**
+ * Clique em botão de ligar (tel:): envia click_call ao GA4.
+ * Não conta como lead do WhatsApp (ads_conversion_Contact_1 fica só para o WhatsApp).
+ */
+export function trackCall(source: string) {
+  try {
+    if (typeof window !== "undefined" && typeof window.gtag === "function" && GA4_ID) {
+      window.gtag("event", "click_call", {
+        cta: source,
+        page_path: window.location.pathname,
+        transport_type: "beacon",
+      });
+    }
+  } catch {
+    // Falha de medição não pode impedir a ligação.
+  }
+}

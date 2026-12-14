@@ -24,7 +24,7 @@ import {
 } from "@/app/components/scenes/blocks";
 import s from "@/app/components/scenes/scenes.module.css";
 import { useLang } from "@/app/components/LangProvider";
-import type { Dict } from "@/app/i18n";
+import { HOME_WHATSAPP_MESSAGE, type Dict } from "@/app/i18n";
 import { homeFaqs } from "./home-faqs";
 
 // ==========================================
@@ -183,7 +183,7 @@ const TEXT: Dict<{
       description: "Site, Google Meu Negócio, anúncios e agenda online integrada ao CRM com lembretes no WhatsApp, tudo em um só plano mensal.",
       note: "Você atende, a FORX traz os clientes e organiza o resto.",
       primary: "Quero mais clientes",
-      primaryMsg: "Oi! Vim pelo site e quero mais clientes para o meu negócio.",
+      primaryMsg: HOME_WHATSAPP_MESSAGE.pt,
       secondary: "Análise grátis do meu Google",
       footnote: "Planos a partir de R$ 195/mês · Atendimento 100% online",
     },
@@ -199,7 +199,7 @@ const TEXT: Dict<{
       lead: "Conte um pouco sobre sua empresa e o que você precisa melhorar. Vamos conversar sobre as possibilidades.",
       area: "Atendimento 100% online, para empresas de qualquer lugar",
       whatsapp: "Conversar com um especialista",
-      whatsappMsg: "Oi! Vim pelo site e quero conversar sobre o meu negócio.",
+      whatsappMsg: HOME_WHATSAPP_MESSAGE.pt,
     },
   },
   en: {
@@ -208,7 +208,7 @@ const TEXT: Dict<{
       description: "Website, Google Business Profile, ads and online booking integrated with a CRM and WhatsApp reminders, all in one monthly plan.",
       note: "You serve your customers, FORX brings them in and organizes the rest.",
       primary: "I want more customers",
-      primaryMsg: "Hi! I came from the website and I want more customers for my business.",
+      primaryMsg: HOME_WHATSAPP_MESSAGE.en,
       secondary: "Free review of my Google profile",
       footnote: "Plans from R$ 195/month · 100% online service",
     },
@@ -224,7 +224,7 @@ const TEXT: Dict<{
       lead: "Tell us a little about your company and what you need to improve. Let's talk about the possibilities.",
       area: "100% online service, for businesses anywhere",
       whatsapp: "Talk to a specialist",
-      whatsappMsg: "Hi! I came from the website and I want to talk about my business.",
+      whatsappMsg: HOME_WHATSAPP_MESSAGE.en,
     },
   },
   es: {
@@ -233,7 +233,7 @@ const TEXT: Dict<{
       description: "Sitio web, Perfil de Empresa en Google, anuncios y agenda online integrada al CRM con recordatorios por WhatsApp, todo en un solo plan mensual.",
       note: "Tú atiendes, FORX trae los clientes y organiza el resto.",
       primary: "Quiero más clientes",
-      primaryMsg: "¡Hola! Vengo del sitio web y quiero más clientes para mi negocio.",
+      primaryMsg: HOME_WHATSAPP_MESSAGE.es,
       secondary: "Análisis gratis de mi Google",
       footnote: "Planes desde R$ 195/mes · Atención 100% online",
     },
@@ -249,7 +249,7 @@ const TEXT: Dict<{
       lead: "Cuéntanos un poco sobre tu empresa y lo que necesitas mejorar. Hablemos de las posibilidades.",
       area: "Atención 100% online, para empresas de cualquier lugar",
       whatsapp: "Hablar con un especialista",
-      whatsappMsg: "¡Hola! Vengo del sitio web y quiero hablar sobre mi negocio.",
+      whatsappMsg: HOME_WHATSAPP_MESSAGE.es,
     },
   },
 };
@@ -257,13 +257,13 @@ const TEXT: Dict<{
 /** Mensagens do WhatsApp dos botões que antes levavam ao formulário. */
 const MSG: Dict<{ secondary: string }> = {
   pt: {
-    secondary: "Oi! Vim pelo site e quero uma análise grátis do meu Google.",
+    secondary: HOME_WHATSAPP_MESSAGE.pt,
   },
   en: {
-    secondary: "Hi! I came from the website and I want a free review of my Google profile.",
+    secondary: HOME_WHATSAPP_MESSAGE.en,
   },
   es: {
-    secondary: "¡Hola! Vengo del sitio web y quiero un análisis gratis de mi Google.",
+    secondary: HOME_WHATSAPP_MESSAGE.es,
   },
 };
 
@@ -340,7 +340,7 @@ export default function HomeContent() {
           <QuemCuida />
 
           {/* SISTEMA FORX: CRM nas versões FORX Pro e FORX Clínica */}
-          <SistemaProdutos />
+          <SistemaProdutos message={HOME_WHATSAPP_MESSAGE[lang]} />
 
           {/* AVALIAÇÕES NO GOOGLE (não aparece enquanto data/depoimentos.ts estiver vazio) */}
           <Depoimentos />
@@ -391,7 +391,7 @@ export default function HomeContent() {
       </div>
 
       {/* WHATSAPP FLUTUANTE */}
-      <WhatsAppFloat />
+      <WhatsAppFloat message={HOME_WHATSAPP_MESSAGE[lang]} />
     </main>
   );
 }

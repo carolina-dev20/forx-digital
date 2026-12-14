@@ -6,6 +6,7 @@ import CookieConsent from "./CookieConsent";
 import LangProvider from "./LangProvider";
 import NotFoundContent from "./NotFoundContent";
 import StickyWhatsApp from "./StickyWhatsApp";
+import WhatsAppModal from "./WhatsAppModal";
 import Analytics from "./analytics/Analytics";
 import { defaultLocale, hasLocale, htmlLang, type Locale } from "../i18n";
 
@@ -37,6 +38,7 @@ export default function NotFoundShell() {
       <NotFoundContent />
       <Analytics />
       <StickyWhatsApp />
+      <WhatsAppModal />
       <CookieConsent />
     </LangProvider>
   );

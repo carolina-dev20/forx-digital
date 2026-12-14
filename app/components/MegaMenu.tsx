@@ -12,7 +12,8 @@ import {
   X,
 } from "lucide-react";
 
-import type { Dict } from "../i18n";
+import { HOME_WHATSAPP_MESSAGE, stripLocale, type Dict } from "../i18n";
+import { usePathname } from "next/navigation";
 import { MODULE_GROUPS, getModules, type ModuleGroup } from "@/data/modulos";
 import WhatsAppLink from "./WhatsAppLink";
 import LanguageSwitcher from "./LanguageSwitcher";
@@ -284,6 +285,8 @@ export default function MegaMenu() {
   const lang = useLang();
   const href = useHref();
   const t = UI[lang];
+  // Na home, o botão do topo usa a mesma mensagem pronta dos outros botões da página.
+  const whatsappMessage = stripLocale(usePathname() || "/") === "/" ? HOME_WHATSAPP_MESSAGE[lang] : t.whatsapp;
   const menuData = MENU[lang];
   const menuItems = ITEMS[lang];
   // Módulos do Sistema FORX, agrupados como no menu do CRM.
@@ -431,7 +434,7 @@ export default function MegaMenu() {
 
           <WhatsAppLink
             source="header_iniciar_projeto"
-            message={t.whatsapp}
+            message={whatsappMessage}
             className="inline-flex items-center gap-2 rounded-full bg-[#7942E8] px-5 py-3 text-sm font-semibold text-white transition-all hover:bg-[#6934D4] hover:shadow-[0_0_24px_rgba(121,66,232,0.45)]"
           >
             {t.start}
@@ -733,7 +736,7 @@ export default function MegaMenu() {
               {/* CTA MOBILE - WHATSAPP */}
               <WhatsAppLink
                 source="header_mobile_iniciar_projeto"
-                message={t.whatsapp}
+                message={whatsappMessage}
                 onClick={closeMenus}
                 className="mt-7 flex items-center justify-center gap-2 rounded-full bg-[#7942E8] px-6 py-4 text-sm font-semibold text-white transition-all hover:bg-[#6934D4]"
               >

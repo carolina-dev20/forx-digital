@@ -5,7 +5,8 @@ import Link from "next/link";
 import { useHref, useLang } from "./LangProvider";
 import WhatsAppLink from "./WhatsAppLink";
 import s from "./scenes/scenes.module.css";
-import type { Dict } from "../i18n";
+import { HOME_WHATSAPP_MESSAGE, stripLocale, type Dict } from "../i18n";
+import { usePathname } from "next/navigation";
 import { INSTAGRAM } from "../seo";
 
 const TEXT: Dict<{
@@ -99,6 +100,8 @@ export default function SiteFooter() {
   const lang = useLang();
   const href = useHref();
   const t = TEXT[lang];
+  // Na home, todos os botões usam a mesma mensagem pronta.
+  const isHome = stripLocale(usePathname() || "/") === "/";
 
   return (
     <footer className={`${s.scenes} ${s.footBig}`}>
@@ -132,12 +135,12 @@ export default function SiteFooter() {
             <h3>{t.contact}</h3>
             <ul>
               <li>
-                <WhatsAppLink source="footer_orcamento" message={t.quoteMsg}>
+                <WhatsAppLink source="footer_orcamento" message={isHome ? HOME_WHATSAPP_MESSAGE[lang] : t.quoteMsg}>
                   {t.quote}
                 </WhatsAppLink>
               </li>
               <li>
-                <WhatsAppLink source="footer" message={t.whatsappMsg}>
+                <WhatsAppLink source="footer" message={isHome ? HOME_WHATSAPP_MESSAGE[lang] : t.whatsappMsg}>
                   WhatsApp ↗
                 </WhatsAppLink>
               </li>
