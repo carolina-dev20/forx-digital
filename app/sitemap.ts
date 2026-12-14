@@ -17,6 +17,8 @@ const pages: Entry[] = [
     changeFrequency: "monthly" as const,
     priority: 0.8,
   })),
+  { path: "/trafego-pago", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/redes-sociais", changeFrequency: "monthly", priority: 0.8 },
   { path: "/sistema-forx", changeFrequency: "monthly", priority: 0.8 },
   { path: "/cases", changeFrequency: "monthly", priority: 0.8 },
   { path: "/precos", changeFrequency: "monthly", priority: 0.8 },

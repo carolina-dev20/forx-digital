@@ -74,7 +74,7 @@ const TEXT: Dict<{
         name: "FORX Clínica",
         tagline: "Mais tempo para cuidar. Menos tempo com a administração.",
         description: "Gestão para clínicas e consultórios: pacientes, agenda de atendimentos e financeiro.",
-        audience: "Clínicas médicas e odontológicas, consultórios, estética e terapias.",
+        audience: "Clínicas médicas e odontológicas, consultórios, psicólogos, estética, terapias e estúdios de fitness, yoga e pilates.",
         features: [
           "Cadastro de pacientes e histórico de atendimentos",
           "Agenda por profissional e sala, com confirmação",
@@ -119,7 +119,7 @@ const TEXT: Dict<{
         name: "FORX Clinic",
         tagline: "More time to care. Less time on admin.",
         description: "Management for clinics and practices: patients, appointment schedule and finances.",
-        audience: "Medical and dental clinics, private practices, aesthetics and therapies.",
+        audience: "Medical and dental clinics, private practices, psychologists, aesthetics, therapies, and fitness, yoga and Pilates studios.",
         features: [
           "Patient records and appointment history",
           "Schedule by professional and room, with confirmation",
@@ -164,7 +164,7 @@ const TEXT: Dict<{
         name: "FORX Clínica",
         tagline: "Más tiempo para cuidar. Menos tiempo con la administración.",
         description: "Gestión para clínicas y consultorios: pacientes, agenda de atenciones y finanzas.",
-        audience: "Clínicas médicas y odontológicas, consultorios, estética y terapias.",
+        audience: "Clínicas médicas y odontológicas, consultorios, psicólogos, estética, terapias y estudios de fitness, yoga y pilates.",
         features: [
           "Registro de pacientes e historial de atenciones",
           "Agenda por profesional y sala, con confirmación",
@@ -201,7 +201,8 @@ export default function SistemaProdutos({ showPageLink = true }: { showPageLink?
         {t.produtos.map(({ slug, icon: Icon, ...p }, index) => (
           <article
             key={slug}
-            className={`${s.fade} flex flex-col rounded-[22px] border border-[var(--panel-line)] bg-[var(--card)] p-6 sm:p-8`}
+            id={slug === "pro" ? "forx-pro" : "forx-clinica"}
+            className={`${s.fade} scroll-mt-24 flex flex-col rounded-[22px] border border-[var(--panel-line)] bg-[var(--card)] p-6 sm:p-8`}
             data-fade
             style={d(0.08 * index)}
           >

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import MegaMenu from "@/app/components/MegaMenu";
+import WhatsAppFloat from "@/app/components/WhatsAppFloat";
 import Scenes from "@/app/components/scenes/Scenes";
 import SmallFooter from "@/app/components/scenes/SmallFooter";
 import { SceneEffectsRoot } from "@/app/components/scenes/blocks";
@@ -69,6 +70,8 @@ export default async function PrivacidadePage() {
       </SceneEffectsRoot>
 
       <SmallFooter />
+
+      <WhatsAppFloat />
     </main>
   );
 }

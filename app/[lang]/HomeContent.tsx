@@ -40,8 +40,8 @@ const serviceBase = [
   // aliases: âncoras dos serviços antigos, para links e sitelinks já publicados continuarem funcionando.
   { id: "criacao-de-sites", aliases: ["desenvolvimento-software"], number: "01", icon: MonitorSmartphone, href: "/criacao-de-sites" },
   { id: "google-meu-negocio", number: "02", icon: MapPin, href: "#presenca-google" },
-  { id: "trafego-pago", aliases: ["marketing-digital"], number: "03", icon: Target, href: "#contato" },
-  { id: "redes-sociais", number: "04", icon: ImagePlus, href: "#contato" },
+  { id: "trafego-pago", aliases: ["marketing-digital"], number: "03", icon: Target, href: "/trafego-pago" },
+  { id: "redes-sociais", number: "04", icon: ImagePlus, href: "/redes-sociais" },
   {
     id: "sistema-forx",
     aliases: ["gestao-processos", "relacionamento-clientes", "automacao"],
@@ -255,21 +255,15 @@ const TEXT: Dict<{
 };
 
 /** Mensagens do WhatsApp dos botões que antes levavam ao formulário. */
-const MSG: Dict<{ secondary: string; traffic: string; social: string }> = {
+const MSG: Dict<{ secondary: string }> = {
   pt: {
     secondary: "Oi! Vim pelo site e quero uma análise grátis do meu Google.",
-    traffic: "Oi! Vim pelo site e quero saber sobre anúncios no Google e no Instagram.",
-    social: "Oi! Vim pelo site e quero saber sobre a produção de conteúdo para redes sociais.",
   },
   en: {
     secondary: "Hi! I came from the website and I want a free review of my Google profile.",
-    traffic: "Hi! I came from the website and I want to know about Google and Instagram ads.",
-    social: "Hi! I came from the website and I want to know about social media content.",
   },
   es: {
     secondary: "¡Hola! Vengo del sitio web y quiero un análisis gratis de mi Google.",
-    traffic: "¡Hola! Vengo del sitio web y quiero saber sobre anuncios en Google e Instagram.",
-    social: "¡Hola! Vengo del sitio web y quiero saber sobre la creación de contenido para redes sociales.",
   },
 };
 
@@ -289,9 +283,6 @@ export default function HomeContent() {
   const services: ShowcaseService[] = serviceBase.map((base, index) => ({
     ...base,
     ...SERVICE_TEXT[lang][index],
-    // Tráfego pago e redes sociais não têm página própria: o botão abre o WhatsApp direto.
-    ...(base.id === "trafego-pago" ? { whatsapp: { source: "servicos_trafego", message: msg.traffic } } : {}),
-    ...(base.id === "redes-sociais" ? { whatsapp: { source: "servicos_redes_sociais", message: msg.social } } : {}),
   }));
 
   return (

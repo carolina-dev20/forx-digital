@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 
 import MegaMenu from "@/app/components/MegaMenu";
 import PricingSection from "@/app/components/PricingSection";
+import WhatsAppFloat from "@/app/components/WhatsAppFloat";
 import Scenes from "@/app/components/scenes/Scenes";
 import SmallFooter from "@/app/components/scenes/SmallFooter";
-import { BlockHead, FaqList, SceneEffectsRoot } from "@/app/components/scenes/blocks";
+import { BlockHead, CtaGlow, FaqList, SceneEffectsRoot } from "@/app/components/scenes/blocks";
 import s from "@/app/components/scenes/scenes.module.css";
 import { getLang } from "@/app/i18n-server";
 import type { Dict } from "@/app/i18n";
@@ -22,6 +23,11 @@ const TEXT: Dict<{
   lead: string;
   faqLabel: string;
   faqTitle: string;
+  ctaLabel: string;
+  ctaTitle: [string, string];
+  ctaText: string;
+  ctaButton: string;
+  whatsapp: string;
 }> = {
   pt: {
     title: "Preços e Planos: Site, Sistema e Tráfego",
@@ -33,6 +39,11 @@ const TEXT: Dict<{
     lead: "Compare site, sistema e tráfego pago em cada plano e descubra quais soluções fazem sentido para o momento da sua empresa.",
     faqLabel: "PERGUNTAS FREQUENTES",
     faqTitle: "Dúvidas sobre os planos",
+    ctaLabel: "AINDA NA DÚVIDA?",
+    ctaTitle: ["A gente ajuda a escolher", "o plano certo."],
+    ctaText: "Conte como é o seu negócio e a FORX indica o plano que faz sentido para o seu momento, sem compromisso.",
+    ctaButton: "Me ajude a escolher",
+    whatsapp: "Oi! Vim pela página de preços e quero ajuda para escolher o plano certo.",
   },
   en: {
     title: "Pricing and Plans: Website, System and Ads",
@@ -44,6 +55,11 @@ const TEXT: Dict<{
     lead: "Compare website, system and paid ads in each plan and find the solutions that make sense for where your company is right now.",
     faqLabel: "FAQ",
     faqTitle: "Questions about the plans",
+    ctaLabel: "STILL UNSURE?",
+    ctaTitle: ["We'll help you pick", "the right plan."],
+    ctaText: "Tell us about your business and FORX will recommend the plan that fits where you are now, with no commitment.",
+    ctaButton: "Help me choose",
+    whatsapp: "Hi! I came from the pricing page and I'd like help choosing the right plan.",
   },
   es: {
     title: "Precios y Planes: Sitio Web, Sistema y Publicidad",
@@ -55,6 +71,11 @@ const TEXT: Dict<{
     lead: "Compara sitio web, sistema y publicidad pagada en cada plan y descubre qué soluciones tienen sentido para el momento de tu empresa.",
     faqLabel: "PREGUNTAS FRECUENTES",
     faqTitle: "Dudas sobre los planes",
+    ctaLabel: "¿AÚN CON DUDAS?",
+    ctaTitle: ["Te ayudamos a elegir", "el plan correcto."],
+    ctaText: "Cuéntanos cómo es tu negocio y FORX te indica el plan que tiene sentido para tu momento, sin compromiso.",
+    ctaButton: "Ayúdame a elegir",
+    whatsapp: "¡Hola! Vengo de la página de precios y quiero ayuda para elegir el plan correcto.",
   },
 };
 
@@ -99,9 +120,19 @@ export default async function PrecosPage() {
             <FaqList faqs={faqs} />
           </section>
         )}
+
+        {/* CHAMADA FINAL */}
+        <CtaGlow
+          label={t.ctaLabel}
+          title={[{ text: t.ctaTitle[0] }, { br: true }, { text: ` ${t.ctaTitle[1]}` }]}
+          text={t.ctaText}
+          button={{ label: t.ctaButton, whatsapp: { source: "precos_final", message: t.whatsapp } }}
+        />
       </SceneEffectsRoot>
 
       <SmallFooter />
+
+      <WhatsAppFloat source="precos_flutuante" message={t.whatsapp} />
     </main>
   );
 }

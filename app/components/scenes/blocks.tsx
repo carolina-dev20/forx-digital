@@ -173,7 +173,12 @@ export function BlockHead({
 }
 
 /** Lista de perguntas frequentes (linhas finas, + que gira e vira ×). */
-export function FaqList({ faqs }: { faqs: { question: string; answer: string }[] }) {
+export function FaqList({
+  faqs,
+}: {
+  /** extra: complemento opcional após a resposta (ex.: um link). */
+  faqs: { question: string; answer: string; extra?: ReactNode }[];
+}) {
   const [active, setActive] = useState<number | null>(null);
 
   return (
@@ -210,7 +215,10 @@ export function FaqList({ faqs }: { faqs: { question: string; answer: string }[]
                   transition={{ duration: 0.35, ease: EASE }}
                   className={s.faqAnswer}
                 >
-                  <p>{faq.answer}</p>
+                  <p>
+                    {faq.answer}
+                    {faq.extra}
+                  </p>
                 </motion.div>
               )}
             </AnimatePresence>

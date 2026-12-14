@@ -1,24 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Check, ChevronDown, MessageCircle, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, MessageCircle, X } from "lucide-react";
 
 import DeviceMockup from "../DeviceMockup";
 import MegaMenu from "../MegaMenu";
 import WhatsAppFloat from "../WhatsAppFloat";
 import WhatsAppLink from "../WhatsAppLink";
 import SmallFooter from "../scenes/SmallFooter";
-import { BlockHead, SceneEffectsRoot, d } from "../scenes/blocks";
+import { BlockHead, CtaGlow, FaqList, SceneEffectsRoot, d } from "../scenes/blocks";
 import s from "../scenes/scenes.module.css";
 import { getCases } from "@/data/cases";
 import { GMN_INCLUDED, GMN_MESSAGE, GMN_PRICE, GMN_STEPS, gmnFaqsAnswered } from "./data";
 import ProfileMockup from "./ProfileMockup";
-
-/**
- * TODO_CONTEUDO: gerar o QR Code do WhatsApp em /public/whatsapp-qr.svg
- * (link https://wa.me/5511994880312 com a mensagem GMN_MESSAGE) e trocar para true.
- */
-const SHOW_QR = false;
 
 const PHONE_DISPLAY = "(11) 99488-0312";
 
@@ -217,57 +211,21 @@ export default function GmnContent() {
           </ol>
         </section>
 
-        {/* f) FAQ (details/summary: acessível sem JavaScript) */}
+        {/* f) PERGUNTAS FREQUENTES */}
         <section className={s.block} data-tone="light">
           <BlockHead label="PERGUNTAS FREQUENTES" title={[{ text: "Dúvidas comuns." }]} />
-          <div className="mt-10 max-w-3xl divide-y divide-[var(--panel-line)] border-y border-[var(--panel-line)]">
-            {faqs.map((faq) => (
-              <details key={faq.question} className="group py-1">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-[17px] text-[var(--fg)] [&::-webkit-details-marker]:hidden">
-                  {faq.question}
-                  <ChevronDown
-                    size={20}
-                    className="shrink-0 text-[var(--hl)] transition-transform group-open:rotate-180"
-                    aria-hidden="true"
-                  />
-                </summary>
-                <p className="pb-5 text-[15px] leading-7 text-[var(--fg-2)]">{faq.answer}</p>
-              </details>
-            ))}
-          </div>
+          <FaqList faqs={faqs} />
         </section>
 
-        {/* g) CHAMADA FINAL */}
-        <section id="contato" className={`${s.block} scroll-mt-20`} data-tone="light">
-          <BlockHead
+        {/* g) CHAMADA FINAL (sem formulário: o contato é direto pelo WhatsApp, converte mais) */}
+        <div id="contato" className="scroll-mt-20">
+          <CtaGlow
             label="DIAGNÓSTICO GRATUITO"
-            title={[{ text: "Vamos colocar sua empresa no mapa?" }]}
-            lead="Me chama no WhatsApp. Eu analiso seu perfil e te respondo, sem compromisso."
+            title={[{ text: "Vamos colocar sua" }, { br: true }, { text: " empresa no mapa?", hl: true }]}
+            text={`Me chama no WhatsApp ou no ${PHONE_DISPLAY}. Eu analiso seu perfil e te respondo, sem compromisso.`}
+            button={{ label: "Quero meu diagnóstico grátis", whatsapp: { source: "gmn-final", message: GMN_MESSAGE } }}
           />
-          {/* Sem formulário: o contato é direto pelo WhatsApp (converte mais). */}
-          <div className="mt-10">
-            <div className={`${s.fade} flex flex-col items-start gap-5`} data-fade style={d(0.1)}>
-              <WhatsButton source="gmn-final">Quero meu diagnóstico grátis</WhatsButton>
-
-              {/* Computador: número e QR Code para quem não usa o WhatsApp Web. */}
-              <div className="hidden lg:block">
-                <p className="text-sm text-[var(--fg-2)]">
-                  Ou chame no número <strong className="text-[var(--fg)]">{PHONE_DISPLAY}</strong>
-                </p>
-                {SHOW_QR && (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src="/whatsapp-qr.svg"
-                    alt={`QR Code para abrir o WhatsApp da FORX no celular (${PHONE_DISPLAY})`}
-                    width={160}
-                    height={160}
-                    className="mt-4 rounded-xl border border-[var(--panel-line)] bg-white p-2"
-                  />
-                )}
-              </div>
-            </div>
-          </div>
-        </section>
+        </div>
       </SceneEffectsRoot>
 
       <SmallFooter />

@@ -114,8 +114,8 @@ const MENU: Dict<Record<MenuKey, MenuSection>> = {
         { label: "Sites e landing pages", href: "/criacao-de-sites", description: "Sites institucionais e landing pages" },
         { label: "Google Meu Negócio", href: "/google-meu-negocio", description: "Apareça no Google Maps · a partir de R$ 195/mês" },
         { label: "Identidade visual", href: "/identidade-visual", description: "Uma marca que passa confiança e vende mais" },
-        { label: "Tráfego pago", href: "/#trafego-pago", description: "Anúncios no Google e na Meta" },
-        { label: "Redes sociais", href: "/#conteudo-redes-sociais", description: "Conteúdo para postar no Instagram e Facebook" },
+        { label: "Tráfego pago", href: "/trafego-pago", description: "Google, Meta, Microsoft, TikTok e LinkedIn Ads" },
+        { label: "Redes sociais", href: "/redes-sociais", description: "Conteúdo para postar no Instagram e Facebook" },
       ],
     },
     cases: {
@@ -132,6 +132,8 @@ const MENU: Dict<Record<MenuKey, MenuSection>> = {
       subtitle: "Agenda online e lembretes automáticos no WhatsApp.",
       links: [
         { label: "Visão geral", href: "/sistema-forx", description: "Para negócios com horário marcado" },
+        { label: "FORX Pro", href: "/sistema-forx#forx-pro", description: "Gestão para comércio e serviços" },
+        { label: "FORX Clínica", href: "/sistema-forx#forx-clinica", description: "Gestão para clínicas, consultórios e estúdios" },
         { label: "Mais faturamento", href: "/sistema-forx#faturamento", description: "Como o sistema ajuda a faturar mais" },
         { label: "Como funciona", href: "/sistema-forx#como-funciona", description: "Agenda pelo link, aprovação e lembrete" },
         { label: "Fale com a FORX", href: "/#contato", description: "Peça uma demonstração do sistema", whatsapp: { source: "menu_sistema_demo", message: "Oi! Vim pelo site e quero uma demonstração do Sistema FORX." } },
@@ -145,8 +147,8 @@ const MENU: Dict<Record<MenuKey, MenuSection>> = {
       links: [
         { label: "Websites and landing pages", href: "/criacao-de-sites", description: "Business websites and landing pages" },
         { label: "Google Business Profile", href: "/#presenca-google", description: "More visibility in searches" },
-        { label: "Paid ads", href: "/#trafego-pago", description: "Ads on Google and Meta" },
-        { label: "Social media", href: "/#conteudo-redes-sociais", description: "Content to post on Instagram and Facebook" },
+        { label: "Paid ads", href: "/trafego-pago", description: "Google, Meta, Microsoft, TikTok and LinkedIn Ads" },
+        { label: "Social media", href: "/redes-sociais", description: "Content to post on Instagram and Facebook" },
       ],
     },
     cases: {
@@ -163,6 +165,8 @@ const MENU: Dict<Record<MenuKey, MenuSection>> = {
       subtitle: "Online booking and automatic WhatsApp reminders.",
       links: [
         { label: "Overview", href: "/sistema-forx", description: "For appointment-based businesses" },
+        { label: "FORX Pro", href: "/sistema-forx#forx-pro", description: "Management for retail and service businesses" },
+        { label: "FORX Clinic", href: "/sistema-forx#forx-clinica", description: "Management for clinics, practices and studios" },
         { label: "More revenue", href: "/sistema-forx#faturamento", description: "How the system helps you earn more" },
         { label: "How it works", href: "/sistema-forx#como-funciona", description: "Booking link, approval and reminder" },
         { label: "Talk to FORX", href: "/#contato", description: "Ask for a demo of the system", whatsapp: { source: "menu_sistema_demo", message: "Hi! I came from the website and I want a demo of the FORX System." } },
@@ -176,8 +180,8 @@ const MENU: Dict<Record<MenuKey, MenuSection>> = {
       links: [
         { label: "Sitios web y landing pages", href: "/criacao-de-sites", description: "Sitios institucionales y landing pages" },
         { label: "Perfil de Empresa en Google", href: "/#presenca-google", description: "Más visibilidad en las búsquedas" },
-        { label: "Publicidad pagada", href: "/#trafego-pago", description: "Anuncios en Google y Meta" },
-        { label: "Redes sociales", href: "/#conteudo-redes-sociais", description: "Contenido para publicar en Instagram y Facebook" },
+        { label: "Publicidad pagada", href: "/trafego-pago", description: "Google, Meta, Microsoft, TikTok y LinkedIn Ads" },
+        { label: "Redes sociales", href: "/redes-sociais", description: "Contenido para publicar en Instagram y Facebook" },
       ],
     },
     cases: {
@@ -194,6 +198,8 @@ const MENU: Dict<Record<MenuKey, MenuSection>> = {
       subtitle: "Agenda online y recordatorios automáticos por WhatsApp.",
       links: [
         { label: "Visión general", href: "/sistema-forx", description: "Para negocios con cita previa" },
+        { label: "FORX Pro", href: "/sistema-forx#forx-pro", description: "Gestión para comercios y servicios" },
+        { label: "FORX Clínica", href: "/sistema-forx#forx-clinica", description: "Gestión para clínicas, consultorios y estudios" },
         { label: "Más facturación", href: "/sistema-forx#faturamento", description: "Cómo el sistema ayuda a facturar más" },
         { label: "Cómo funciona", href: "/sistema-forx#como-funciona", description: "Agenda por enlace, aprobación y recordatorio" },
         { label: "Habla con FORX", href: "/#contato", description: "Pide una demostración del sistema", whatsapp: { source: "menu_sistema_demo", message: "¡Hola! Vengo del sitio web y quiero una demostración del Sistema FORX." } },
@@ -403,67 +409,61 @@ export default function MegaMenu() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.22 }}
-            className="absolute left-0 right-0 top-full hidden border-b border-black/10 bg-white text-[#151515] shadow-[0_25px_55px_rgba(0,0,0,0.12)] xl:block"
+            className="absolute left-0 right-0 top-full hidden px-4 pt-3 xl:block"
           >
-            <div className="mx-auto grid max-w-[1400px] gap-12 px-10 py-11 lg:grid-cols-[0.85fr_2fr] lg:px-16">
-
-              {/* DESCRIÇÃO */}
+            <div className="mx-auto grid max-w-[1400px] gap-7 rounded-[22px] border border-black/[0.08] bg-white p-6 text-[#151515] shadow-[0_24px_60px_rgba(0,0,0,0.16)] lg:grid-cols-[minmax(250px,0.78fr)_minmax(0,1.6fr)] lg:p-8">
               <div>
-                <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#3b0764]">
-                  FORX DIGITAL / EXPLORE
-                </span>
-
-                <h3 className="mt-5 max-w-[300px] text-[24px] font-medium leading-[1.2] tracking-[-0.04em]">
-                  {menuData[activeMenu].title}
-                </h3>
-
-                <p className="mt-4 max-w-[300px] text-sm leading-7 text-black/45">
-                  {menuData[activeMenu].subtitle}
-                </p>
+                <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#3b0764]">FORX DIGITAL / EXPLORE</span>
+                <div className="mb-5">
+                  <h3 className="text-[20px] font-semibold leading-tight tracking-[-0.035em]">{menuData[activeMenu].title}</h3>
+                  <p className="mt-2 text-sm text-black/50">{menuData[activeMenu].subtitle}</p>
+                </div>
+                {activeMenu === "sistema" && (
+                  <div className="grid gap-2">
+                    {menuData.sistema.links.filter((link) => link.href.includes("#forx-")).map((link) => (
+                      <MenuItemLink
+                        key={link.label}
+                        link={link}
+                        onClick={closeMenus}
+                        className="group flex items-center gap-3 rounded-xl border border-black/[0.08] bg-[#F8F7FA] px-4 py-3.5 transition-colors hover:border-[#7942E8]/30 hover:bg-[#7942E8]/[0.04]"
+                      >
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#7942E8]/10 text-[#7942E8]"><ArrowUpRight size={15} /></span>
+                        <span className="min-w-0">
+                          <span className="block text-sm font-semibold text-[#1a1238]">{link.label}</span>
+                          {link.description && <span className="mt-1 block text-xs leading-5 text-black/50">{link.description}</span>}
+                        </span>
+                      </MenuItemLink>
+                    ))}
+                  </div>
+                )}
               </div>
 
-              {/* LINKS HORIZONTAIS */}
-              <div className={`grid grid-cols-2 gap-4 ${menuData[activeMenu].links.length > 4 ? "xl:grid-cols-5" : "xl:grid-cols-4"}`}>
-                {menuData[activeMenu].links.map((link, index) => (
-                  <motion.div
-                    key={`${activeMenu}-${link.label}`}
-                    initial={{ opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{
-                      duration: 0.3,
-                      delay: index * 0.045,
-                    }}
-                  >
-                  <MenuItemLink
-                    link={link}
-                    onClick={closeMenus}
-                    className="group flex h-full min-h-[150px] flex-col justify-between rounded-[20px] border border-black/10 bg-[#F7F7F7] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#3b0764]/35 hover:bg-[#3b0764]/[0.06]"
-                  >
-                    <ArrowUpRight
-                      size={20}
-                      className="ml-auto text-black/35 transition-colors group-hover:text-[#3b0764]"
-                    />
-
-                    <div>
-                      <h4 className="text-[15px] font-semibold tracking-[-0.025em]">
-                        {link.label}
-                      </h4>
-
-                      {link.description && (
-                        <p className="mt-2 text-xs leading-5 text-black/45">
-                          {link.description}
-                        </p>
-                      )}
-                    </div>
-                  </MenuItemLink>
-                  </motion.div>
-                ))}
+              <div className="grid grid-cols-1 gap-x-8 border-t border-black/[0.08] pt-4 sm:grid-cols-2 lg:border-l lg:border-t-0 lg:pl-7 lg:pt-0">
+                  {menuData[activeMenu].links.filter((link) => activeMenu !== "sistema" || !link.href.includes("#forx-")).map((link, index) => (
+                    <motion.div
+                      key={`${activeMenu}-${link.label}`}
+                      initial={{ opacity: 0, y: 12 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.3, delay: index * 0.045 }}
+                    >
+                      <MenuItemLink
+                        link={link}
+                        onClick={closeMenus}
+                        className="group flex min-h-[58px] items-center gap-3 border-b border-black/[0.08] py-3 text-left transition-colors hover:text-[#7942E8]"
+                      >
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-black/[0.045] text-black/55 transition-colors group-hover:bg-[#7942E8]/10 group-hover:text-[#7942E8]"><ArrowUpRight size={15} /></span>
+                        <span className="min-w-0">
+                          <span className="block text-[14px] font-medium leading-snug">{link.label}</span>
+                          {link.description && <span className="mt-1 block line-clamp-1 text-xs text-black/45">{link.description}</span>}
+                        </span>
+                      </MenuItemLink>
+                    </motion.div>
+                  ))}
               </div>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
-
       {/* MENU MOBILE */}
       <AnimatePresence>
         {mobileOpen && (

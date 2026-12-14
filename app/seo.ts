@@ -79,9 +79,9 @@ const ORG_DESCRIPTION: Dict<string> = {
 };
 
 const ORG_TOPICS: Dict<string[]> = {
-  pt: ["Criação de sites", "Landing pages", "Google Meu Negócio", "SEO local", "Identidade visual", "Google Ads", "Meta Ads", "Agenda online", "CRM", "Lembretes automáticos no WhatsApp"],
-  en: ["Website design", "Landing pages", "Google Business Profile", "Local SEO", "Brand identity", "Google Ads", "Meta Ads", "Online booking", "CRM", "Automatic WhatsApp reminders"],
-  es: ["Creación de sitios web", "Landing pages", "Perfil de Empresa en Google", "SEO local", "Identidad visual", "Google Ads", "Meta Ads", "Agenda online", "CRM", "Recordatorios automáticos por WhatsApp"],
+  pt: ["Criação de sites", "Landing pages", "Google Meu Negócio", "SEO local", "Identidade visual", "Google Ads", "Meta Ads", "Conteúdo para redes sociais", "Agenda online", "CRM", "Lembretes automáticos no WhatsApp"],
+  en: ["Website design", "Landing pages", "Google Business Profile", "Local SEO", "Brand identity", "Google Ads", "Meta Ads", "Social media content", "Online booking", "CRM", "Automatic WhatsApp reminders"],
+  es: ["Creación de sitios web", "Landing pages", "Perfil de Empresa en Google", "SEO local", "Identidad visual", "Google Ads", "Meta Ads", "Contenido para redes sociales", "Agenda online", "CRM", "Recordatorios automáticos por WhatsApp"],
 };
 
 /** Serviços com página própria (Google Meu Negócio e Identidade visual só existem em português). */
@@ -91,18 +91,24 @@ const SERVICES: Dict<[string, string][]> = {
     ["Criação de sites e landing pages", "/criacao-de-sites"],
     ["Google Meu Negócio", "/google-meu-negocio"],
     ["Identidade visual", "/identidade-visual"],
+    ["Tráfego pago: Google Ads, Meta Ads e outras plataformas", "/trafego-pago"],
+    ["Conteúdo para redes sociais", "/redes-sociais"],
     ["Sistema FORX: agenda online, CRM e lembretes no WhatsApp", "/sistema-forx"],
   ],
   en: [
     ["Websites and landing pages", "/en/criacao-de-sites"],
     ["Google Business Profile", "/google-meu-negocio"],
     ["Brand identity", "/identidade-visual"],
+    ["Paid advertising: Google Ads, Meta Ads and more", "/en/trafego-pago"],
+    ["Social media content", "/en/redes-sociais"],
     ["FORX System: online booking, CRM and WhatsApp reminders", "/en/sistema-forx"],
   ],
   es: [
     ["Sitios web y landing pages", "/es/criacao-de-sites"],
     ["Perfil de Empresa en Google", "/google-meu-negocio"],
     ["Identidad visual", "/identidade-visual"],
+    ["Publicidad digital: Google Ads, Meta Ads y más", "/es/trafego-pago"],
+    ["Contenido para redes sociales", "/es/redes-sociais"],
     ["Sistema FORX: agenda online, CRM y recordatorios por WhatsApp", "/es/sistema-forx"],
   ],
 };

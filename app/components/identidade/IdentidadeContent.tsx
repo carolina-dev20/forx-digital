@@ -4,7 +4,6 @@ import Link from "next/link";
 import {
   ArrowRight,
   Check,
-  ChevronDown,
   Fingerprint,
   Images,
   LayoutGrid,
@@ -20,7 +19,7 @@ import MegaMenu from "../MegaMenu";
 import WhatsAppFloat from "../WhatsAppFloat";
 import WhatsAppLink from "../WhatsAppLink";
 import SmallFooter from "../scenes/SmallFooter";
-import { BlockHead, SceneEffectsRoot, d } from "../scenes/blocks";
+import { BlockHead, CtaGlow, FaqList, SceneEffectsRoot, d } from "../scenes/blocks";
 import s from "../scenes/scenes.module.css";
 import BrandMockup from "./BrandMockup";
 import { IDV_FAQS, IDV_INCLUDED, IDV_MESSAGE, IDV_PROBLEMS, IDV_RESULTS, IDV_STEPS } from "./data";
@@ -225,53 +224,41 @@ export default function IdentidadeContent() {
           </ol>
         </section>
 
-        {/* 7. FAQ (details/summary: acordeão acessível, funciona sem JavaScript) */}
+        {/* 7. PERGUNTAS FREQUENTES */}
         <section className={s.block} data-tone="light">
           <BlockHead label="PERGUNTAS FREQUENTES" title={[{ text: "Dúvidas comuns." }]} />
-          <div className="mt-10 max-w-3xl divide-y divide-[var(--panel-line)] border-y border-[var(--panel-line)]">
-            {IDV_FAQS.map((faq) => (
-              <details key={faq.question} className="group py-1">
-                <summary
-                  className={`flex cursor-pointer list-none items-center justify-between gap-4 rounded-md py-5 text-[17px] text-[var(--fg)] [&::-webkit-details-marker]:hidden ${FOCUS}`}
-                >
-                  {faq.question}
-                  <ChevronDown
-                    size={20}
-                    className="shrink-0 text-[var(--hl)] transition-transform group-open:rotate-180"
-                    aria-hidden="true"
-                  />
-                </summary>
-                <p className="pb-5 text-[15px] leading-7 text-[var(--fg-2)]">
-                  {faq.answer}
-                  {faq.question === "Já vem com site?" && (
-                    <>
-                      {" "}
-                      <Link
-                        href="/precos"
-                        className={`inline-flex items-center gap-1 font-semibold text-[#3b0764]! ${FOCUS}`}
-                        style={{ textDecoration: "underline", textUnderlineOffset: "4px" }}
-                      >
-                        Ver planos <ArrowRight size={14} aria-hidden="true" />
-                      </Link>
-                    </>
-                  )}
-                </p>
-              </details>
-            ))}
-          </div>
+          <FaqList
+            faqs={IDV_FAQS.map((faq) =>
+              faq.question === "Já vem com site?"
+                ? {
+                    ...faq,
+                    extra: (
+                      <>
+                        {" "}
+                        <Link
+                          href="/precos"
+                          className={`inline-flex items-center gap-1 font-semibold text-[#3b0764]! ${FOCUS}`}
+                          style={{ textDecoration: "underline", textUnderlineOffset: "4px" }}
+                        >
+                          Ver planos <ArrowRight size={14} aria-hidden="true" />
+                        </Link>
+                      </>
+                    ),
+                  }
+                : faq
+            )}
+          />
         </section>
 
         {/* 8. CHAMADA FINAL */}
-        <section id="contato" className={`${s.block} scroll-mt-20`} data-tone="light">
-          <BlockHead
+        <div id="contato" className="scroll-mt-20">
+          <CtaGlow
             label="VAMOS CONVERSAR"
-            title={[{ text: "Sua marca pode vender mais do que vende hoje." }]}
-            lead="Chama no WhatsApp e conta sobre o seu negócio. A conversa é sem compromisso."
+            title={[{ text: "Sua marca pode vender" }, { br: true }, { text: " mais do que vende hoje.", hl: true }]}
+            text="Chama no WhatsApp e conta sobre o seu negócio. A conversa é sem compromisso."
+            button={{ label: "Quero uma marca que vende", whatsapp: { source: "idv-final", message: IDV_MESSAGE } }}
           />
-          <div className={`${s.fade} mt-10`} data-fade style={d(0.1)}>
-            <WhatsButton source="idv-final">Quero uma marca que vende</WhatsButton>
-          </div>
-        </section>
+        </div>
       </SceneEffectsRoot>
 
       <SmallFooter />

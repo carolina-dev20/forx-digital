@@ -7,6 +7,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { CheckCircle2, X, type LucideIcon } from "lucide-react";
 
 import MegaMenu from "../MegaMenu";
+import WhatsAppFloat from "../WhatsAppFloat";
 import Scenes, { type Segment } from "./Scenes";
 import {
   BlockHead,
@@ -334,6 +335,9 @@ export default function ServicePage({
         {/* RODAPÉ */}
         <SmallFooter />
       </div>
+
+      {/* WHATSAPP FLUTUANTE */}
+      <WhatsAppFloat {...whatsapp("flutuante")} />
     </main>
   );
 }
