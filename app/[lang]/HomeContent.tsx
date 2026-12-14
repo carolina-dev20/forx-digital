@@ -180,7 +180,7 @@ const TEXT: Dict<{
   pt: {
     hero: {
       title: ["Mais clientes.", " Agenda cheia.", " Zero bagunça."],
-      description: "Site, Google Meu Negócio, anúncios e agenda online com lembretes no WhatsApp, tudo em um só plano mensal.",
+      description: "Site, Google Meu Negócio, anúncios e agenda online integrada ao CRM com lembretes no WhatsApp, tudo em um só plano mensal.",
       note: "Você atende, a FORX traz os clientes e organiza o resto.",
       primary: "Quero mais clientes",
       primaryMsg: "Oi! Vim pelo site e quero mais clientes para o meu negócio.",
@@ -205,7 +205,7 @@ const TEXT: Dict<{
   en: {
     hero: {
       title: ["More customers.", " A full schedule.", " Zero mess."],
-      description: "Website, Google Business Profile, ads and online booking with WhatsApp reminders, all in one monthly plan.",
+      description: "Website, Google Business Profile, ads and online booking integrated with a CRM and WhatsApp reminders, all in one monthly plan.",
       note: "You serve your customers, FORX brings them in and organizes the rest.",
       primary: "I want more customers",
       primaryMsg: "Hi! I came from the website and I want more customers for my business.",
@@ -230,7 +230,7 @@ const TEXT: Dict<{
   es: {
     hero: {
       title: ["Más clientes.", " Agenda llena.", " Cero desorden."],
-      description: "Sitio web, Perfil de Empresa en Google, anuncios y agenda online con recordatorios por WhatsApp, todo en un solo plan mensual.",
+      description: "Sitio web, Perfil de Empresa en Google, anuncios y agenda online integrada al CRM con recordatorios por WhatsApp, todo en un solo plan mensual.",
       note: "Tú atiendes, FORX trae los clientes y organiza el resto.",
       primary: "Quiero más clientes",
       primaryMsg: "¡Hola! Vengo del sitio web y quiero más clientes para mi negocio.",
@@ -324,6 +324,9 @@ export default function HomeContent() {
           services={services}
         />
         <div className={`${s.scenes} ${s.rest}`}>
+          {/* GOOGLE MEU NEGÓCIO (logo abaixo de O que fazemos; leva para /google-meu-negocio) */}
+          <GmnHome />
+
           {/* IDENTIDADE VISUAL (leva para /identidade-visual) */}
           <IdentidadeHome />
 
@@ -335,9 +338,6 @@ export default function HomeContent() {
 
           {/* QUEM CUIDA DO SEU PROJETO (oculta até ser preenchida) */}
           <QuemCuida />
-
-          {/* GOOGLE MEU NEGÓCIO (leva para /google-meu-negocio) */}
-          <GmnHome />
 
           {/* SISTEMA FORX: CRM nas versões FORX Pro e FORX Clínica */}
           <SistemaProdutos />

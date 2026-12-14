@@ -5,8 +5,10 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import {
   ArrowUpRight,
+  BriefcaseBusiness,
   ChevronDown,
   Menu,
+  Stethoscope,
   X,
 } from "lucide-react";
 
@@ -50,6 +52,51 @@ function MenuItemLink({
     <Link href={href(link.href)} onClick={onClick} className={className}>
       {children}
     </Link>
+  );
+}
+
+/**
+ * Ilustração (HTML/CSS) dos cartões FORX Pro e FORX Clínica no menu.
+ * Pro: mini funil de vendas. Clínica: mini agenda com horários marcados.
+ */
+function ProductArt({ kind }: { kind: "pro" | "clinica" }) {
+  const pro = kind === "pro";
+  const Icon = pro ? BriefcaseBusiness : Stethoscope;
+
+  return (
+    <span
+      aria-hidden="true"
+      className={`relative flex h-[72px] shrink-0 items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br ${
+        pro ? "from-[#efe7ff] to-[#d6c4ff]" : "from-[#f6ecff] to-[#f5c9e4]"
+      }`}
+    >
+      {pro ? (
+        /* Funil: três colunas de cartões, como um quadro de vendas */
+        <span className="absolute inset-x-2.5 inset-y-2 grid grid-cols-3 gap-1 opacity-90">
+          {[3, 2, 1].map((count, col) => (
+            <span key={col} className="flex flex-col gap-1 rounded-md bg-white/45 p-1">
+              {Array.from({ length: count }).map((_, i) => (
+                <span key={i} className={`h-1.5 rounded-[2px] ${col === 2 ? "bg-[#7942E8]/70" : "bg-white"}`} />
+              ))}
+            </span>
+          ))}
+        </span>
+      ) : (
+        /* Agenda: grade de horários com alguns marcados */
+        <span className="absolute inset-x-2.5 inset-y-2 grid grid-cols-4 grid-rows-3 gap-1 opacity-90">
+          {Array.from({ length: 12 }).map((_, i) => (
+            <span
+              key={i}
+              className={`rounded-[4px] ${[1, 6, 8].includes(i) ? "bg-[#7942E8]/70" : i === 4 ? "bg-[#e86bb0]/60" : "bg-white/70"}`}
+            />
+          ))}
+        </span>
+      )}
+
+      <span className="relative flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#7942E8] shadow-[0_8px_20px_rgba(59,7,100,0.25)] transition-transform duration-300 group-hover:scale-110">
+        <Icon size={15} strokeWidth={1.8} />
+      </span>
+    </span>
   );
 }
 
@@ -133,7 +180,7 @@ const MENU: Dict<Record<MenuKey, MenuSection>> = {
       subtitle: "Agenda online e lembretes automáticos no WhatsApp.",
       links: [
         { label: "Visão geral", href: "/sistema-forx", description: "Para negócios com horário marcado" },
-        { label: "FORX Pro", href: "/sistema-forx#forx-pro", description: "Gestão para comércio e serviços" },
+        { label: "FORX Pro", href: "/sistema-forx#forx-pro", description: "Gestão para comércio e prestadores de serviços" },
         { label: "FORX Clínica", href: "/sistema-forx#forx-clinica", description: "Gestão para clínicas, consultórios e estúdios" },
         { label: "Mais faturamento", href: "/sistema-forx#faturamento", description: "Como o sistema ajuda a faturar mais" },
         { label: "Como funciona", href: "/sistema-forx#como-funciona", description: "Agenda pelo link, aprovação e lembrete" },
@@ -166,7 +213,7 @@ const MENU: Dict<Record<MenuKey, MenuSection>> = {
       subtitle: "Online booking and automatic WhatsApp reminders.",
       links: [
         { label: "Overview", href: "/sistema-forx", description: "For appointment-based businesses" },
-        { label: "FORX Pro", href: "/sistema-forx#forx-pro", description: "Management for retail and service businesses" },
+        { label: "FORX Pro", href: "/sistema-forx#forx-pro", description: "Management for retail and service providers" },
         { label: "FORX Clinic", href: "/sistema-forx#forx-clinica", description: "Management for clinics, practices and studios" },
         { label: "More revenue", href: "/sistema-forx#faturamento", description: "How the system helps you earn more" },
         { label: "How it works", href: "/sistema-forx#como-funciona", description: "Booking link, approval and reminder" },
@@ -199,7 +246,7 @@ const MENU: Dict<Record<MenuKey, MenuSection>> = {
       subtitle: "Agenda online y recordatorios automáticos por WhatsApp.",
       links: [
         { label: "Visión general", href: "/sistema-forx", description: "Para negocios con cita previa" },
-        { label: "FORX Pro", href: "/sistema-forx#forx-pro", description: "Gestión para comercios y servicios" },
+        { label: "FORX Pro", href: "/sistema-forx#forx-pro", description: "Gestión para comercios y prestadores de servicios" },
         { label: "FORX Clínica", href: "/sistema-forx#forx-clinica", description: "Gestión para clínicas, consultorios y estudios" },
         { label: "Más facturación", href: "/sistema-forx#faturamento", description: "Cómo el sistema ayuda a facturar más" },
         { label: "Cómo funciona", href: "/sistema-forx#como-funciona", description: "Agenda por enlace, aprobación y recordatorio" },
@@ -419,7 +466,13 @@ export default function MegaMenu() {
             transition={{ duration: 0.22 }}
             className="absolute left-0 right-0 top-full hidden px-4 pt-3 xl:block"
           >
-            <div className="mx-auto grid max-w-[1400px] gap-7 rounded-[22px] border border-black/[0.08] bg-white p-6 text-[#151515] shadow-[0_24px_60px_rgba(0,0,0,0.16)] lg:grid-cols-[minmax(250px,0.78fr)_minmax(0,1.6fr)] lg:p-8">
+            <div
+              className={`mx-auto grid max-w-[1400px] gap-7 rounded-[22px] border border-black/[0.08] bg-white p-6 text-[#151515] shadow-[0_24px_60px_rgba(0,0,0,0.16)] lg:p-8 ${
+                activeMenu === "sistema"
+                  ? "lg:grid-cols-[minmax(340px,0.95fr)_minmax(0,1.6fr)]"
+                  : "lg:grid-cols-[minmax(250px,0.78fr)_minmax(0,1.6fr)]"
+              }`}
+            >
               <div>
                 <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#3b0764]">FORX DIGITAL / EXPLORE</span>
                 <div className="mb-5">
@@ -427,36 +480,25 @@ export default function MegaMenu() {
                   <p className="mt-2 text-sm text-black/50">{menuData[activeMenu].subtitle}</p>
                 </div>
                 {activeMenu === "sistema" && (
-                  <div className="grid gap-2">
+                  /* FORX PRO E FORX CLÍNICA: quadrados lado a lado, com ilustração */
+                  <div className="grid grid-cols-2 gap-3">
                     {menuData.sistema.links.filter((link) => link.href.includes("#forx-")).map((link) => (
                       <MenuItemLink
                         key={link.label}
                         link={link}
                         onClick={closeMenus}
-                        className="group flex items-center gap-3 rounded-xl border border-black/[0.08] bg-[#F8F7FA] px-4 py-3.5 transition-colors hover:border-[#7942E8]/30 hover:bg-[#7942E8]/[0.04]"
+                        className="group flex flex-col rounded-2xl border border-black/[0.08] bg-[#F8F7FA] p-2.5 transition-[border-color,box-shadow,translate] duration-300 hover:-translate-y-0.5 hover:border-[#7942E8]/35 hover:shadow-[0_14px_30px_-16px_rgba(59,7,100,0.45)]"
                       >
-                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#7942E8]/10 text-[#7942E8]"><ArrowUpRight size={15} /></span>
-                        <span className="min-w-0">
-                          <span className="block text-sm font-semibold text-[#1a1238]">{link.label}</span>
-                          {link.description && <span className="mt-1 block text-xs leading-5 text-black/50">{link.description}</span>}
+                        <ProductArt kind={link.href.includes("clinica") ? "clinica" : "pro"} />
+                        <span className="mt-3 flex items-center justify-between gap-2 px-1">
+                          <span className="text-[15px] font-semibold text-[#1a1238]">{link.label}</span>
+                          <ArrowUpRight size={15} className="shrink-0 text-black/30 transition-colors group-hover:text-[#7942E8]" />
                         </span>
+                        {link.description && (
+                          <span className="mt-1 line-clamp-2 px-1 text-xs leading-[1.45] text-black/50">{link.description}</span>
+                        )}
                       </MenuItemLink>
                     ))}
-
-                    {/* Atalhos da página do sistema */}
-                    <div className="mt-3 grid gap-0.5">
-                      {menuData.sistema.links.filter((link) => !link.href.includes("#forx-")).map((link) => (
-                        <MenuItemLink
-                          key={link.label}
-                          link={link}
-                          onClick={closeMenus}
-                          className="group flex items-center justify-between rounded-lg px-2 py-2 text-[13px] font-medium text-black/60 transition-colors hover:bg-[#7942E8]/[0.05] hover:text-[#7942E8]"
-                        >
-                          {link.label}
-                          <ArrowUpRight size={14} className="text-black/30 group-hover:text-[#7942E8]" />
-                        </MenuItemLink>
-                      ))}
-                    </div>
                   </div>
                 )}
               </div>
@@ -587,7 +629,30 @@ export default function MegaMenu() {
                               />
                             </Link>
 
-                            {menuData[item.key].links.map((link) => (
+                            {/* Sistema: FORX Pro e FORX Clínica lado a lado, como no desktop */}
+                            {item.key === "sistema" && (
+                              <div className="grid grid-cols-2 gap-2">
+                                {menuData.sistema.links.filter((link) => link.href.includes("#forx-")).map((link) => (
+                                  <MenuItemLink
+                                    key={link.label}
+                                    link={link}
+                                    onClick={closeMenus}
+                                    className="flex flex-col rounded-xl bg-white/5 p-2"
+                                  >
+                                    <ProductArt kind={link.href.includes("clinica") ? "clinica" : "pro"} />
+                                    <span className="mt-2.5 flex items-center justify-between gap-1 px-1 text-sm font-medium text-white">
+                                      {link.label}
+                                      <ArrowUpRight size={14} className="shrink-0 text-[#B99AFF]" />
+                                    </span>
+                                    {link.description && (
+                                      <span className="mt-1 px-1 pb-1 text-[11px] leading-[1.4] text-white/50">{link.description}</span>
+                                    )}
+                                  </MenuItemLink>
+                                ))}
+                              </div>
+                            )}
+
+                            {item.key !== "sistema" && menuData[item.key].links.map((link) => (
                               <MenuItemLink
                                 key={link.label}
                                 link={link}

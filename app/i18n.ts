@@ -13,7 +13,10 @@ export const defaultLocale: Locale = "pt";
 /** Texto em cada idioma. */
 export type Dict<T> = Record<Locale, T>;
 
-export const hasLocale = (value: string): value is Locale =>
+/** Cookie com o idioma escolhido no seletor (vale mais que a localização). */
+export const LANG_COOKIE = "forx_lang";
+
+export const hasLocale =(value: string): value is Locale =>
   (locales as readonly string[]).includes(value);
 
 /** Valor do atributo lang do <html> e do hreflang. */

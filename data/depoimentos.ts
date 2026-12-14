@@ -36,6 +36,14 @@ export const GOOGLE_RESUMO: { total: number; porNota: [number, number, number, n
 
 export const depoimentos: Depoimento[] = [
   {
+    nome: "karine santos",
+    texto:
+      "Trabalho sério e muito rápido! Ela realmente cumpre o que promete. Minha agenda vive lotada",
+    estrelas: 5,
+    data: "2026-12-14",
+    cor: "#1e88e5",
+  },
+  {
     nome: "Carolina Hissa",
     texto:
       "Excelente profissional e muito dedicada. os sites ficam incríveis e muito funcionais, indico de olhos fechados.",

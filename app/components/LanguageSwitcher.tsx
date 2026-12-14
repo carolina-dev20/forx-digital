@@ -5,7 +5,12 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { Check, ChevronDown, Globe } from "lucide-react";
 
-import { htmlLang, localeName, localizePath, locales, stripLocale } from "../i18n";
+import { LANG_COOKIE, htmlLang, localeName, localizePath, locales, stripLocale } from "../i18n";
+
+/** Guarda a escolha: o proxy deixa de trocar o idioma pela localização. */
+function rememberLang(lang: string) {
+  document.cookie = `${LANG_COOKIE}=${lang}; path=/; max-age=31536000; samesite=lax`;
+}
 
 /** Páginas que existem só em português. */
 const PT_ONLY = ["/google-meu-negocio", "/identidade-visual", "/lp"];
@@ -71,7 +76,10 @@ export default function LanguageSwitcher({
                 aria-current={active ? "true" : undefined}
                 aria-label={localeName[lang]}
                 title={localeName[lang]}
-                onClick={onNavigate}
+                onClick={() => {
+                  rememberLang(lang);
+                  onNavigate?.();
+                }}
                 className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded px-1.5 py-1 uppercase tracking-[0.08em] transition-colors ${
                   active ? "text-white" : "text-white/45 hover:text-white"
                 }`}
@@ -127,6 +135,7 @@ export default function LanguageSwitcher({
                     lang={htmlLang[lang]}
                     aria-current={active ? "true" : undefined}
                     onClick={() => {
+                      rememberLang(lang);
                       setOpen(false);
                       onNavigate?.();
                     }}

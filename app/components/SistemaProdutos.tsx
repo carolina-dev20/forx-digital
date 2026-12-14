@@ -55,7 +55,7 @@ const TEXT: Dict<{
         icon: BriefcaseBusiness,
         name: "FORX Pro",
         tagline: "Sua empresa no controle, do primeiro contato ao caixa.",
-        description: "Gestão para comércio e serviços: clientes, vendas, agenda e financeiro num só lugar.",
+        description: "Gestão para comércio e prestadores de serviços: clientes, vendas, agenda e financeiro num só lugar.",
         audience: "Oficinas, funilarias, lava-rápidos, lojas, salões de cabeleireiro, nail designers e prestadores de serviço.",
         features: [
           "Clientes e funil de vendas",
@@ -100,7 +100,7 @@ const TEXT: Dict<{
         icon: BriefcaseBusiness,
         name: "FORX Pro",
         tagline: "Your business under control, from first contact to cash flow.",
-        description: "Management for retail and services: customers, sales, schedule and finances in one place.",
+        description: "Management for retail and service providers: customers, sales, schedule and finances in one place.",
         audience: "Auto repair and body shops, car washes, stores, hair salons, nail designers and service providers.",
         features: [
           "Customers and sales pipeline",
@@ -145,7 +145,7 @@ const TEXT: Dict<{
         icon: BriefcaseBusiness,
         name: "FORX Pro",
         tagline: "Tu empresa bajo control, del primer contacto a la caja.",
-        description: "Gestión para comercio y servicios: clientes, ventas, agenda y finanzas en un solo lugar.",
+        description: "Gestión para comercio y prestadores de servicios: clientes, ventas, agenda y finanzas en un solo lugar.",
         audience: "Talleres mecánicos y de chapa, lavaderos de autos, tiendas, peluquerías, manicuristas y prestadores de servicios.",
         features: [
           "Clientes y embudo de ventas",
