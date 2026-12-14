@@ -161,6 +161,7 @@ const MENU: Dict<Record<MenuKey, MenuSection>> = {
       subtitle: "Tecnologia e estratégia para crescer no digital.",
       links: [
         { label: "Sites e landing pages", href: "/criacao-de-sites", description: "Sites institucionais e landing pages" },
+        { label: "Catálogo de produtos", href: "/catalogo-de-produtos", description: "Vitrine com painel para editar produtos e preços" },
         { label: "Google Meu Negócio", href: "/google-meu-negocio", description: "Apareça no Google Maps · a partir de R$ 195/mês" },
         { label: "Identidade visual", href: "/identidade-visual", description: "Uma marca que passa confiança e vende mais" },
         { label: "Tráfego pago", href: "/trafego-pago", description: "Google, Meta, Microsoft, TikTok e LinkedIn Ads" },
@@ -196,6 +197,7 @@ const MENU: Dict<Record<MenuKey, MenuSection>> = {
       links: [
         { label: "Websites and landing pages", href: "/criacao-de-sites", description: "Business websites and landing pages" },
         { label: "Google Business Profile", href: "/#presenca-google", description: "More visibility in searches" },
+        { label: "Product catalog", href: "/catalogo-de-produtos", description: "Showcase with a panel to edit products and prices" },
         { label: "Paid ads", href: "/trafego-pago", description: "Google, Meta, Microsoft, TikTok and LinkedIn Ads" },
         { label: "Social media", href: "/redes-sociais", description: "Content to post on Instagram and Facebook" },
       ],
@@ -229,6 +231,7 @@ const MENU: Dict<Record<MenuKey, MenuSection>> = {
       links: [
         { label: "Sitios web y landing pages", href: "/criacao-de-sites", description: "Sitios institucionales y landing pages" },
         { label: "Perfil de Empresa en Google", href: "/#presenca-google", description: "Más visibilidad en las búsquedas" },
+        { label: "Catálogo de productos", href: "/catalogo-de-produtos", description: "Vitrina con panel para editar productos y precios" },
         { label: "Publicidad pagada", href: "/trafego-pago", description: "Google, Meta, Microsoft, TikTok y LinkedIn Ads" },
         { label: "Redes sociales", href: "/redes-sociais", description: "Contenido para publicar en Instagram y Facebook" },
       ],

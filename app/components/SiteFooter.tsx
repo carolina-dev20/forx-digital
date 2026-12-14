@@ -35,6 +35,7 @@ const TEXT: Dict<{
       ["Criação de Sites", "/criacao-de-sites"],
       ["Google Meu Negócio", "/google-meu-negocio"],
       ["Identidade Visual", "/identidade-visual"],
+      ["Catálogo de Produtos", "/catalogo-de-produtos"],
       ["Tráfego Pago", "/trafego-pago"],
       ["Redes Sociais", "/redes-sociais"],
       ["Sistema FORX", "/sistema-forx"],
@@ -57,6 +58,7 @@ const TEXT: Dict<{
     links: [
       ["Services", "/#servicos"],
       ["Website Design", "/criacao-de-sites"],
+      ["Product Catalog", "/catalogo-de-produtos"],
       ["Paid Advertising", "/trafego-pago"],
       ["Social Media", "/redes-sociais"],
       ["FORX System", "/sistema-forx"],
@@ -79,6 +81,7 @@ const TEXT: Dict<{
     links: [
       ["Servicios", "/#servicos"],
       ["Creación de Sitios Web", "/criacao-de-sites"],
+      ["Catálogo de Productos", "/catalogo-de-produtos"],
       ["Publicidad Digital", "/trafego-pago"],
       ["Redes Sociales", "/redes-sociais"],
       ["Sistema FORX", "/sistema-forx"],
