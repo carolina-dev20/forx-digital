@@ -68,24 +68,24 @@ function ProductArt({ kind }: { kind: "pro" | "clinica" }) {
   return (
     <span
       aria-hidden="true"
-      className={`relative flex h-[72px] shrink-0 items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br ${
+      className={`relative flex h-[52px] shrink-0 items-center justify-center overflow-hidden rounded-lg bg-gradient-to-br ${
         pro ? "from-[#efe7ff] to-[#d6c4ff]" : "from-[#f6ecff] to-[#f5c9e4]"
       }`}
     >
       {pro ? (
         /* Funil: três colunas de cartões, como um quadro de vendas */
-        <span className="absolute inset-x-2.5 inset-y-2 grid grid-cols-3 gap-1 opacity-90">
+        <span className="absolute inset-x-2 inset-y-1.5 grid grid-cols-3 gap-1 opacity-90">
           {[3, 2, 1].map((count, col) => (
             <span key={col} className="flex flex-col gap-1 rounded-md bg-white/45 p-1">
               {Array.from({ length: count }).map((_, i) => (
-                <span key={i} className={`h-1.5 rounded-[2px] ${col === 2 ? "bg-[#7942E8]/70" : "bg-white"}`} />
+                <span key={i} className={`h-1 rounded-[2px] ${col === 2 ? "bg-[#7942E8]/70" : "bg-white"}`} />
               ))}
             </span>
           ))}
         </span>
       ) : (
         /* Agenda: grade de horários com alguns marcados */
-        <span className="absolute inset-x-2.5 inset-y-2 grid grid-cols-4 grid-rows-3 gap-1 opacity-90">
+        <span className="absolute inset-x-2 inset-y-1.5 grid grid-cols-4 grid-rows-3 gap-0.5 opacity-90">
           {Array.from({ length: 12 }).map((_, i) => (
             <span
               key={i}
@@ -95,8 +95,8 @@ function ProductArt({ kind }: { kind: "pro" | "clinica" }) {
         </span>
       )}
 
-      <span className="relative flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#7942E8] shadow-[0_8px_20px_rgba(59,7,100,0.25)] transition-transform duration-300 group-hover:scale-110">
-        <Icon size={15} strokeWidth={1.8} />
+      <span className="relative flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#7942E8] shadow-[0_8px_20px_rgba(59,7,100,0.25)] transition-transform duration-300 group-hover:scale-110">
+        <Icon size={13} strokeWidth={1.8} />
       </span>
     </span>
   );
@@ -484,7 +484,7 @@ export default function MegaMenu() {
             <div
               className={`mx-auto grid max-w-[1400px] gap-7 rounded-[22px] border border-black/[0.08] bg-white p-6 text-[#151515] shadow-[0_24px_60px_rgba(0,0,0,0.16)] lg:px-8 lg:py-6 ${
                 activeMenu === "sistema"
-                  ? "lg:grid-cols-[minmax(340px,0.95fr)_minmax(0,1.6fr)]"
+                  ? "lg:grid-cols-[290px_minmax(0,1fr)]"
                   : "lg:grid-cols-[minmax(250px,0.78fr)_minmax(0,1.6fr)]"
               }`}
             >
@@ -502,15 +502,15 @@ export default function MegaMenu() {
                         key={link.label}
                         link={link}
                         onClick={closeMenus}
-                        className="group flex flex-col rounded-2xl border border-black/[0.08] bg-[#F8F7FA] p-2.5 transition-[border-color,box-shadow,translate] duration-300 hover:-translate-y-0.5 hover:border-[#7942E8]/35 hover:shadow-[0_14px_30px_-16px_rgba(59,7,100,0.45)]"
+                        className="group flex min-w-0 flex-col rounded-xl border border-black/[0.08] bg-[#F8F7FA] p-2 transition-[border-color,box-shadow,translate] duration-300 hover:-translate-y-0.5 hover:border-[#7942E8]/35 hover:shadow-[0_14px_30px_-16px_rgba(59,7,100,0.45)]"
                       >
                         <ProductArt kind={link.href.includes("clinica") ? "clinica" : "pro"} />
-                        <span className="mt-3 flex items-center justify-between gap-2 px-1">
-                          <span className="text-[15px] font-semibold text-[#1a1238]">{link.label}</span>
-                          <ArrowUpRight size={15} className="shrink-0 text-black/30 transition-colors group-hover:text-[#7942E8]" />
+                        <span className="mt-2 flex items-center justify-between gap-2 px-1">
+                          <span className="text-sm font-semibold text-[#1a1238]">{link.label}</span>
+                          <ArrowUpRight size={14} className="shrink-0 text-black/30 transition-colors group-hover:text-[#7942E8]" />
                         </span>
                         {link.description && (
-                          <span className="mt-1 truncate px-1 text-xs leading-[1.45] text-black/50">{link.description}</span>
+                          <span className="mt-0.5 line-clamp-2 px-1 text-[11px] leading-[1.4] text-black/50">{link.description}</span>
                         )}
                       </MenuItemLink>
                     ))}
@@ -524,6 +524,7 @@ export default function MegaMenu() {
                   {moduleGroups.map(({ group, label, items }, groupIndex) => (
                     <motion.div
                       key={group}
+                      className="min-w-0"
                       initial={{ opacity: 0, y: 12 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.3, delay: groupIndex * 0.06 }}
