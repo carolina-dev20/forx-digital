@@ -8,6 +8,7 @@ import {
   BriefcaseBusiness,
   ChevronDown,
   Menu,
+  ShoppingBag,
   Stethoscope,
   X,
 } from "lucide-react";
@@ -101,6 +102,13 @@ function ProductArt({ kind }: { kind: "pro" | "clinica" }) {
   );
 }
 
+/** Catálogo de produtos no menu do Sistema FORX (lista RELACIONAMENTO). */
+const CATALOG_ITEM: Dict<{ slug: string; icon: typeof ShoppingBag; name: string; menu: string; href: string }> = {
+  pt: { slug: "catalogo", icon: ShoppingBag, name: "Catálogo de produtos", menu: "Vitrine com painel para editar produtos e preços", href: "/catalogo-de-produtos" },
+  en: { slug: "catalogo", icon: ShoppingBag, name: "Product catalog", menu: "Showcase with a panel to edit products and prices", href: "/catalogo-de-produtos" },
+  es: { slug: "catalogo", icon: ShoppingBag, name: "Catálogo de productos", menu: "Vitrina con panel para editar productos y precios", href: "/catalogo-de-produtos" },
+};
+
 type MenuSection = {
   title: string;
   subtitle: string;
@@ -161,7 +169,6 @@ const MENU: Dict<Record<MenuKey, MenuSection>> = {
       subtitle: "Tecnologia e estratégia para crescer no digital.",
       links: [
         { label: "Sites e landing pages", href: "/criacao-de-sites", description: "Sites institucionais e landing pages" },
-        { label: "Catálogo de produtos", href: "/catalogo-de-produtos", description: "Vitrine com painel para editar produtos e preços" },
         { label: "Google Meu Negócio", href: "/google-meu-negocio", description: "Apareça no Google Maps · a partir de R$ 195/mês" },
         { label: "Identidade visual", href: "/identidade-visual", description: "Uma marca que passa confiança e vende mais" },
         { label: "Tráfego pago", href: "/trafego-pago", description: "Google, Meta, Microsoft, TikTok e LinkedIn Ads" },
@@ -197,7 +204,6 @@ const MENU: Dict<Record<MenuKey, MenuSection>> = {
       links: [
         { label: "Websites and landing pages", href: "/criacao-de-sites", description: "Business websites and landing pages" },
         { label: "Google Business Profile", href: "/#presenca-google", description: "More visibility in searches" },
-        { label: "Product catalog", href: "/catalogo-de-produtos", description: "Showcase with a panel to edit products and prices" },
         { label: "Paid ads", href: "/trafego-pago", description: "Google, Meta, Microsoft, TikTok and LinkedIn Ads" },
         { label: "Social media", href: "/redes-sociais", description: "Content to post on Instagram and Facebook" },
       ],
@@ -231,7 +237,6 @@ const MENU: Dict<Record<MenuKey, MenuSection>> = {
       links: [
         { label: "Sitios web y landing pages", href: "/criacao-de-sites", description: "Sitios institucionales y landing pages" },
         { label: "Perfil de Empresa en Google", href: "/#presenca-google", description: "Más visibilidad en las búsquedas" },
-        { label: "Catálogo de productos", href: "/catalogo-de-produtos", description: "Vitrina con panel para editar productos y precios" },
         { label: "Publicidad pagada", href: "/trafego-pago", description: "Google, Meta, Microsoft, TikTok y LinkedIn Ads" },
         { label: "Redes sociales", href: "/redes-sociais", description: "Contenido para publicar en Instagram y Facebook" },
       ],
@@ -297,7 +302,11 @@ export default function MegaMenu() {
   const moduleGroups = (["relacionamento", "operacao", "gestao"] as ModuleGroup[]).map((group) => ({
     group,
     label: MODULE_GROUPS[lang][group],
-    items: modules.filter((m) => m.group === group),
+    items: [
+      ...modules.filter((m) => m.group === group),
+      // Catálogo de produtos: página própria, listada junto com Relacionamento.
+      ...(group === "relacionamento" ? [CATALOG_ITEM[lang]] : []),
+    ],
   }));
 
   useEffect(() => {
@@ -473,7 +482,7 @@ export default function MegaMenu() {
             className="absolute left-0 right-0 top-full hidden px-4 pt-3 xl:block"
           >
             <div
-              className={`mx-auto grid max-w-[1400px] gap-7 rounded-[22px] border border-black/[0.08] bg-white p-6 text-[#151515] shadow-[0_24px_60px_rgba(0,0,0,0.16)] lg:p-8 ${
+              className={`mx-auto grid max-w-[1400px] gap-7 rounded-[22px] border border-black/[0.08] bg-white p-6 text-[#151515] shadow-[0_24px_60px_rgba(0,0,0,0.16)] lg:px-8 lg:py-6 ${
                 activeMenu === "sistema"
                   ? "lg:grid-cols-[minmax(340px,0.95fr)_minmax(0,1.6fr)]"
                   : "lg:grid-cols-[minmax(250px,0.78fr)_minmax(0,1.6fr)]"
@@ -501,7 +510,7 @@ export default function MegaMenu() {
                           <ArrowUpRight size={15} className="shrink-0 text-black/30 transition-colors group-hover:text-[#7942E8]" />
                         </span>
                         {link.description && (
-                          <span className="mt-1 line-clamp-2 px-1 text-xs leading-[1.45] text-black/50">{link.description}</span>
+                          <span className="mt-1 truncate px-1 text-xs leading-[1.45] text-black/50">{link.description}</span>
                         )}
                       </MenuItemLink>
                     ))}
@@ -511,7 +520,7 @@ export default function MegaMenu() {
 
               {activeMenu === "sistema" ? (
                 /* MÓDULOS DO SISTEMA FORX (mesmos grupos do CRM) */
-                <div className="grid gap-x-6 gap-y-5 border-t border-black/[0.08] pt-4 sm:grid-cols-3 lg:border-l lg:border-t-0 lg:pl-7 lg:pt-0">
+                <div className="grid gap-x-6 gap-y-4 border-t border-black/[0.08] pt-4 sm:grid-cols-3 lg:border-l lg:border-t-0 lg:pl-7 lg:pt-0">
                   {moduleGroups.map(({ group, label, items }, groupIndex) => (
                     <motion.div
                       key={group}
@@ -528,12 +537,12 @@ export default function MegaMenu() {
                               <Link
                                 href={href(item.href)}
                                 onClick={closeMenus}
-                                className="group flex items-start gap-3 rounded-lg px-2 py-2 transition-colors hover:bg-[#7942E8]/[0.05]"
+                                className="group flex items-start gap-3 rounded-lg px-2 py-1.5 transition-colors hover:bg-[#7942E8]/[0.05]"
                               >
                                 <Icon size={17} className="mt-0.5 shrink-0 text-black/45 transition-colors group-hover:text-[#7942E8]" />
                                 <span className="min-w-0">
                                   <span className="block text-[14px] font-medium leading-snug text-[#151515] group-hover:text-[#7942E8]">{item.name}</span>
-                                  <span className="mt-0.5 block line-clamp-1 text-xs text-black/45">{item.menu}</span>
+                                  <span className="mt-0.5 block truncate text-xs text-black/45">{item.menu}</span>
                                 </span>
                               </Link>
                             </li>
