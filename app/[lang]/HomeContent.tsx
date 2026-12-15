@@ -9,7 +9,6 @@ import GmnHome from "@/app/components/gmn/GmnHome";
 import IdentidadeHome from "@/app/components/identidade/IdentidadeHome";
 import RedesSociaisHome from "@/app/components/RedesSociaisHome";
 import HomePortfolio from "@/app/components/HomePortfolio";
-import QuemCuida from "@/app/components/QuemCuida";
 import SistemaProdutos from "@/app/components/SistemaProdutos";
 import Depoimentos from "@/app/components/Depoimentos";
 import WhatsAppFloat from "@/app/components/WhatsAppFloat";
@@ -335,9 +334,6 @@ export default function HomeContent() {
 
           {/* PORTFÓLIO */}
           <HomePortfolio />
-
-          {/* QUEM CUIDA DO SEU PROJETO (oculta até ser preenchida) */}
-          <QuemCuida />
 
           {/* SISTEMA FORX: CRM nas versões FORX Pro e FORX Clínica */}
           <SistemaProdutos message={HOME_WHATSAPP_MESSAGE[lang]} />

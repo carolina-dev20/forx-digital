@@ -55,6 +55,11 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
 
+  images: {
+    // 75 é o padrão do site; 90 só nas fotos da equipe (rostos pedem mais nitidez).
+    qualities: [75, 90],
+  },
+
   // Não anuncia a tecnologia do servidor (cabeçalho X-Powered-By).
   poweredByHeader: false,
 

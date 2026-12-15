@@ -20,7 +20,7 @@ import WhatsAppLink from "./WhatsAppLink";
 import LanguageSwitcher from "./LanguageSwitcher";
 import { useHref, useLang } from "./LangProvider";
 
-type MenuKey = "servicos" | "cases" | "sistema";
+type MenuKey = "servicos" | "cases" | "equipe" | "sistema";
 
 type MenuLink = {
   label: string;
@@ -184,6 +184,13 @@ const MENU: Dict<Record<MenuKey, MenuSection>> = {
         { label: "Todos os cases", href: "/cases", description: "Explore nosso portfólio" },
       ],
     },
+    equipe: {
+      title: "Conheça nossa equipe",
+      subtitle: "Pessoas que acompanham cada projeto de perto e transformam boas ideias em experiências digitais.",
+      links: [
+        { label: "Conheça nossa equipe", href: "/equipe", description: "Veja quem está por trás dos projetos da FORX." },
+      ],
+    },
     sistema: {
       title: "Sistema FORX",
       subtitle: "Agenda online e lembretes automáticos no WhatsApp.",
@@ -215,6 +222,13 @@ const MENU: Dict<Record<MenuKey, MenuSection>> = {
         { label: "Cleide Beauty Salão", href: "/cases#cleide-beauty-salao", description: "Website for a beauty salon" },
         { label: "Larissa Barbosa", href: "/cases#larissa-barbosa", description: "Online presence for a beauty professional" },
         { label: "All case studies", href: "/cases", description: "Explore our portfolio" },
+      ],
+    },
+    equipe: {
+      title: "Meet our team",
+      subtitle: "People who stay close to every project and turn good ideas into digital experiences.",
+      links: [
+        { label: "Meet our team", href: "/equipe", description: "Meet the people behind FORX projects." },
       ],
     },
     sistema: {
@@ -250,6 +264,13 @@ const MENU: Dict<Record<MenuKey, MenuSection>> = {
         { label: "Todos los casos", href: "/cases", description: "Explora nuestro portafolio" },
       ],
     },
+    equipe: {
+      title: "Conoce a nuestro equipo",
+      subtitle: "Personas que acompañan cada proyecto de cerca y transforman buenas ideas en experiencias digitales.",
+      links: [
+        { label: "Conoce a nuestro equipo", href: "/equipe", description: "Conoce a las personas detrás de los proyectos FORX." },
+      ],
+    },
     sistema: {
       title: "Sistema FORX",
       subtitle: "Agenda online y recordatorios automáticos por WhatsApp.",
@@ -269,16 +290,19 @@ const ITEMS: Dict<{ key: MenuKey; label: string; href: string }[]> = {
   pt: [
     { key: "servicos", label: "Serviços", href: "/#servicos" },
     { key: "cases", label: "Cases", href: "/cases" },
+    { key: "equipe", label: "Equipe", href: "/equipe" },
     { key: "sistema", label: "Sistema FORX", href: "/sistema-forx" },
   ],
   en: [
     { key: "servicos", label: "Services", href: "/#servicos" },
     { key: "cases", label: "Case studies", href: "/cases" },
+    { key: "equipe", label: "Team", href: "/equipe" },
     { key: "sistema", label: "FORX System", href: "/sistema-forx" },
   ],
   es: [
     { key: "servicos", label: "Servicios", href: "/#servicos" },
     { key: "cases", label: "Casos", href: "/cases" },
+    { key: "equipe", label: "Equipo", href: "/equipe" },
     { key: "sistema", label: "Sistema FORX", href: "/sistema-forx" },
   ],
 };
@@ -377,7 +401,14 @@ export default function MegaMenu() {
               aria-controls="forx-mega-menu"
               onMouseEnter={() => setActiveMenu(item.key)}
               onFocus={() => setActiveMenu(item.key)}
-              onClick={closeMenus}
+              onClick={(event) => {
+                if (item.key === "equipe") {
+                  event.preventDefault();
+                  setActiveMenu((current) => current === "equipe" ? null : "equipe");
+                } else {
+                  closeMenus();
+                }
+              }}
               className={`group relative flex items-center gap-1.5 py-7 text-sm font-medium transition-colors duration-200 ${
                 activeMenu === item.key
                   ? "text-white"
@@ -633,17 +664,31 @@ export default function MegaMenu() {
                           className="overflow-hidden"
                         >
                           <div className="space-y-2 pb-5">
-                            <Link
-                              href={href(item.href)}
-                              onClick={closeMenus}
-                              className="flex items-center justify-between rounded-xl border border-[#7942E8]/40 px-4 py-4 text-sm font-medium text-white"
-                            >
-                              {t.see(item.label)}
-                              <ArrowUpRight
-                                size={15}
-                                className="text-[#B99AFF]"
-                              />
-                            </Link>
+                            {item.key !== "equipe" && (
+                              <Link
+                                href={href(item.href)}
+                                onClick={closeMenus}
+                                className="flex items-center justify-between rounded-xl border border-[#7942E8]/40 px-4 py-4 text-sm font-medium text-white"
+                              >
+                                {t.see(item.label)}
+                                <ArrowUpRight
+                                  size={15}
+                                  className="text-[#B99AFF]"
+                                />
+                              </Link>
+                            )}
+
+                            {item.key === "equipe" && menuData.equipe.links.map((link) => (
+                              <MenuItemLink
+                                key={link.label}
+                                link={link}
+                                onClick={closeMenus}
+                                className="block rounded-xl border border-white/10 px-4 py-3 text-sm text-white/80"
+                              >
+                                <span className="block font-medium text-white">{link.label}</span>
+                                {link.description && <span className="mt-1 block text-xs text-white/50">{link.description}</span>}
+                              </MenuItemLink>
+                            ))}
 
                             {/* Sistema: FORX Pro e FORX Clínica lado a lado, como no desktop */}
                             {item.key === "sistema" && (
