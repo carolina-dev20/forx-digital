@@ -66,10 +66,10 @@
 
 @media (min-width: 640px) {
   .stage {
-    --card-w: 360px;
-    --card-h: 505px;
-    --vis-h: 190px;
-    --spread: 250px;
+    --card-w: 330px;
+    --card-h: 480px;
+    --vis-h: 170px;
+    --spread: 230px;
     --rot: 30deg;
     --depth: 160px;
     perspective: 1400px;
@@ -78,12 +78,12 @@
 
 @media (min-width: 1024px) {
   .stage {
-    --card-w: 420px;
-    --card-h: 520px;
-    --vis-h: 212px;
-    --spread: 340px;
+    --card-w: 370px;
+    --card-h: 480px;
+    --vis-h: 180px;
+    --spread: 300px;
     --rot: 34deg;
-    --depth: 210px;
+    --depth: 190px;
     perspective: 1600px;
   }
 }
@@ -269,7 +269,7 @@
 
 @media (min-width: 1024px) {
   .title {
-    font-size: 25px;
+    font-size: 23px;
   }
 }
 
