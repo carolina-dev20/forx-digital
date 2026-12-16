@@ -12,7 +12,8 @@ import s from "../scenes/scenes.module.css";
 import { getCases } from "@/data/cases";
 import { PHONE_DISPLAY } from "@/app/i18n";
 import { GMN_INCLUDED, GMN_MESSAGE, GMN_PRICE, GMN_STEPS, gmnFaqsAnswered } from "./data";
-import { GmnFooter, GmnHeader } from "./GmnChrome";
+import MegaMenu from "../MegaMenu";
+import SiteFooter from "../SiteFooter";
 import ProfileMockup from "./ProfileMockup";
 
 
@@ -55,15 +56,15 @@ const MOCKUP_LABELS = {
   category: "Empresa local",
 };
 
-/** Landing page do Google Meu Negócio (destino dos anúncios): sem menu, só logo e WhatsApp. */
+/** Landing page do Google Meu Negócio (destino dos anúncios), com o menu e o rodapé do site. */
 export default function GmnContent() {
   const cleide = getCases("pt").find((c) => c.slug === "cleide-beauty-salao");
   const faqs = gmnFaqsAnswered();
 
   return (
     <main className={s.main}>
-      {/* TOPO MÍNIMO: logo (sem link) + WhatsApp, sem menu para não tirar a atenção */}
-      <GmnHeader />
+      {/* MENU DO SITE (o mesmo das outras páginas) */}
+      <MegaMenu />
 
       <SceneEffectsRoot className={`${s.scenes} ${s.rest}`}>
         {/* a) TOPO (padrão do site) */}
@@ -210,8 +211,8 @@ export default function GmnContent() {
         </div>
       </SceneEffectsRoot>
 
-      {/* RODAPÉ MÍNIMO: logo, WhatsApp, telefone e Política de Privacidade */}
-      <GmnFooter />
+      {/* RODAPÉ (o mesmo de todas as páginas) */}
+      <SiteFooter />
 
       <WhatsAppFloat source="gmn-flutuante" message={GMN_MESSAGE} />
     </main>
