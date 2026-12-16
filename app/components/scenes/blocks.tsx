@@ -149,19 +149,16 @@ export function SceneEffectsRoot({
 }
 
 export function BlockHead({
-  label,
   title,
   lead,
 }: {
-  label: string;
+  /** Rótulo acima do título: o site não mostra mais esses rótulos (mantido só por compatibilidade). */
+  label?: string;
   title: Segment[];
   lead?: ReactNode;
 }) {
   return (
     <div className={s.blockHead}>
-      <span className={`${s.label} ${s.fade}`} data-fade>
-        {label}
-      </span>
       <RevealTitle segments={title} />
       {lead && (
         <p className={`${s.lead} ${s.fade}`} data-fade style={d(0.1)}>
@@ -231,12 +228,12 @@ export function FaqList({
 
 /** Chamada final: fundo branco com brilho roxo que cresce com a rolagem. */
 export function CtaGlow({
-  label,
   title,
   text,
   button,
 }: {
-  label: string;
+  /** Rótulo acima do título: o site não mostra mais esses rótulos (mantido só por compatibilidade). */
+  label?: string;
   title: Segment[];
   text: string;
   button: ButtonTarget;
@@ -244,9 +241,6 @@ export function CtaGlow({
   return (
     <section className={`${s.scenes} ${s.cta}`} data-glow>
       <div className={s.ctaInner}>
-        <span className={`${s.label} ${s.fade}`} data-fade>
-          {label}
-        </span>
         <RevealTitle className={s.ctaTitle} segments={title} />
         <p className={`${s.ctaText} ${s.fade}`} data-fade style={d(0.1)}>
           {text}

@@ -57,7 +57,6 @@ function HeroAction({ button, primary }: { button: HeroButton; primary: boolean 
 }
 
 export default function SplitHero({
-  eyebrow,
   title,
   description,
   children,
@@ -66,7 +65,8 @@ export default function SplitHero({
   note,
   aside,
 }: {
-  eyebrow: string;
+  /** Rótulo acima do título: o site não mostra mais esses rótulos (mantido só por compatibilidade). */
+  eyebrow?: string;
   /** Título: trecho normal + trecho em destaque roxo (+ final opcional). */
   title: { before: string; highlight: string; after?: string };
   description: ReactNode;
@@ -89,8 +89,7 @@ export default function SplitHero({
     >
       <div className="mx-auto grid max-w-[1180px] items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
         <div>
-          <p className="text-xs font-semibold tracking-[0.18em] text-[#3b0764]">{eyebrow}</p>
-          <h1 className="mt-4 text-[34px] font-normal leading-[1.08] tracking-[-0.035em] text-[#1a1238] sm:text-[46px] lg:text-[54px]">
+          <h1 className="text-[34px] font-normal leading-[1.08] tracking-[-0.035em] text-[#1a1238] sm:text-[46px] lg:text-[54px]">
             {title.before} <span className="text-[#4c1d95]">{title.highlight}</span>
             {title.after ? ` ${title.after}` : null}
           </h1>

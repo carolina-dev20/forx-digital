@@ -21,8 +21,8 @@ import { useHref, useLang } from "./LangProvider";
 import type { Dict } from "../i18n";
 
 const TEXT: Dict<{
-  label: string;
   title: [string, string];
+  lead: string;
   visit: string;
   visitSr: (client: string) => string;
   maps: string;
@@ -33,8 +33,8 @@ const TEXT: Dict<{
   localLabel: string;
 }> = {
   pt: {
-    label: "PORTFÓLIO",
-    title: ["Projetos que já ", "colocamos no ar."],
+    title: ["Negócios que agora são ", "vistos, encontrados e escolhidos."],
+    lead: "Transformamos presença digital em oportunidades reais de lucro.",
     visit: "Ver site",
     visitSr: (client) => ` de ${client} (abre em nova aba)`,
     maps: "Ver no Google",
@@ -45,8 +45,8 @@ const TEXT: Dict<{
     localLabel: "aparece na busca local",
   },
   en: {
-    label: "PORTFOLIO",
-    title: ["Projects we have ", "already launched."],
+    title: ["Businesses that are now ", "seen, found and chosen."],
+    lead: "We turn online presence into real opportunities for profit.",
     visit: "Visit website",
     visitSr: (client) => ` of ${client} (opens in a new tab)`,
     maps: "See on Google",
@@ -57,8 +57,8 @@ const TEXT: Dict<{
     localLabel: "shows up in local search",
   },
   es: {
-    label: "PORTAFOLIO",
-    title: ["Proyectos que ya ", "pusimos en línea."],
+    title: ["Negocios que ahora son ", "vistos, encontrados y elegidos."],
+    lead: "Transformamos la presencia digital en oportunidades reales de ganancia.",
     visit: "Ver sitio",
     visitSr: (client) => ` de ${client} (se abre en una nueva pestaña)`,
     maps: "Ver en Google",
@@ -93,8 +93,8 @@ export default function HomePortfolio() {
   return (
     <section id="portfolio" className={`${s.block} scroll-mt-20`} data-tone="light">
       <BlockHead
-        label={t.label}
         title={[{ text: t.title[0] }, { text: t.title[1], hl: true }]}
+        lead={t.lead}
       />
 
       {/* Centralizado na página: compensa o recuo da seção (linha vertical à esquerda) no computador. */}

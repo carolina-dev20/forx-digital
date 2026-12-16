@@ -324,7 +324,7 @@ export type SceneItem = {
 };
 
 export type ScenesProps = {
-  /** Linha pequena acima do título (opcional). */
+  /** Linha pequena acima do título: o site não mostra mais esses rótulos (mantido só por compatibilidade). */
   eyebrow?: string;
   /** Título principal, já dividido (use { hl: true } no trecho em destaque). */
   heroTitle: Segment[];
@@ -346,7 +346,8 @@ export type ScenesProps = {
   /** Painel escuro dividido (opcional). */
   split?: {
     id?: string;
-    label: string;
+    /** Rótulo acima do título: não é mais exibido. */
+    label?: string;
     title: Segment[];
     items: SceneItem[];
     icon: LucideIcon;
@@ -360,7 +361,6 @@ export type ScenesProps = {
 };
 
 export default function Scenes({
-  eyebrow,
   heroTitle,
   description,
   note,
@@ -586,12 +586,6 @@ export default function Scenes({
         className={`${s.hero} ${compact ? s.compact : ""} ${mock ? "" : s.solo}`}
       >
         <div>
-          {eyebrow && (
-            <span className={`${s.eyebrow} ${s.fu}`} style={d(0.1)}>
-              {eyebrow}
-            </span>
-          )}
-
           <h1 ref={h1Ref} className={s.h1} aria-label={plain(heroTitle)}>
             <span aria-hidden="true">
               <SplitText segments={heroTitle} />
@@ -730,7 +724,6 @@ export default function Scenes({
         <section ref={splitRef} id={split.id} className={s.split}>
           <div className={s.l}>
             <div className={s.lhead}>
-              <span className={s.label}>{split.label}</span>
               <h2 ref={h2Ref} className={s.h2} aria-label={plain(split.title)}>
                 <span aria-hidden="true">
                   <SplitText segments={split.title} />

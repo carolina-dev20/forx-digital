@@ -99,7 +99,6 @@ const SLIDE_TEXT: Dict<SlideText[]> = {
 };
 
 const TEXT: Dict<{
-  label: string;
   title: [string, string];
   lead: string;
   explore: string;
@@ -122,7 +121,6 @@ const TEXT: Dict<{
   };
 }> = {
   pt: {
-    label: "O que fazemos",
     title: ["Do primeiro contato à gestão completa do seu negócio.", "Tecnologia que conecta tudo."],
     lead: "Sites, Google, anúncios, sistemas e automações trabalhando juntos, em um só lugar.",
     explore: "Explorar solução",
@@ -145,7 +143,6 @@ const TEXT: Dict<{
     },
   },
   en: {
-    label: "What we do",
     title: ["From first contact to running your whole business.", "Technology that connects everything."],
     lead: "Websites, Google, ads, systems and automations working together, in one place.",
     explore: "Explore solution",
@@ -168,7 +165,6 @@ const TEXT: Dict<{
     },
   },
   es: {
-    label: "Lo que hacemos",
     title: ["Del primer contacto a la gestión completa de tu negocio.", "Tecnología que lo conecta todo."],
     lead: "Sitios web, Google, anuncios, sistemas y automatizaciones trabajando juntos, en un solo lugar.",
     explore: "Explorar solución",
@@ -504,14 +500,7 @@ export default function ServicesCoverflow({ id = "servicos" }: { id?: string }) 
       <div className="relative mx-auto max-w-7xl px-6 pt-[clamp(72px,12vh,128px)] pb-[clamp(64px,10vh,112px)]">
         {/* CABEÇALHO */}
         <div className="text-center">
-          <span
-            data-fade
-            className={`${s.fade} block text-xs font-semibold uppercase tracking-[0.16em] text-[#3b0764]`}
-            style={delay(1)}
-          >
-            {t.label}
-          </span>
-          <h2 data-fade className={`${s.fade} ${s.h2} mx-auto max-w-[20em]`} style={delay(2)}>
+          <h2 data-fade className={`${s.fade} ${s.h2} mx-auto mt-0! max-w-[20em]`} style={delay(1)}>
             {t.title[0]}
             <br />
             <span className={c.gradient}>{t.title[1]}</span>

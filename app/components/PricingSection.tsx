@@ -123,7 +123,6 @@ const UI: Dict<{
   onRequest: string;
   onRequestNote: string;
   perMonth: string;
-  eyebrow: string;
   title: string;
   plansLabel: string;
   whatsIncluded: string;
@@ -146,7 +145,6 @@ const UI: Dict<{
     onRequest: "Sob proposta",
     onRequestNote: "Conforme sua operação",
     perMonth: "/mês",
-    eyebrow: "Comparativo dos planos",
     title: "Site, sistema e tráfego em um só lugar.",
     plansLabel: "Planos FORX",
     whatsIncluded: "O que está incluso",
@@ -169,7 +167,6 @@ const UI: Dict<{
     onRequest: "Custom quote",
     onRequestNote: "Based on your operation",
     perMonth: "/month",
-    eyebrow: "Plan comparison",
     title: "Website, system and ads in one place.",
     plansLabel: "FORX plans",
     whatsIncluded: "What's included",
@@ -192,7 +189,6 @@ const UI: Dict<{
     onRequest: "Bajo propuesta",
     onRequestNote: "Según tu operación",
     perMonth: "/mes",
-    eyebrow: "Comparativo de planes",
     title: "Sitio web, sistema y publicidad en un solo lugar.",
     plansLabel: "Planes FORX",
     whatsIncluded: "Qué incluye",
@@ -307,10 +303,7 @@ export default function PricingSection() {
       <div className="relative z-10 mx-auto w-full max-w-[1240px] px-4 pb-16 pt-12 sm:px-8 sm:pt-14 lg:px-10 lg:pt-16">
         {/* TÍTULO */}
         <div data-fade className={`${sc.fade} mb-8 text-center`}>
-          <span className="text-[11px] uppercase tracking-[0.2em] text-[#3b0764]">
-            {t.eyebrow}
-          </span>
-          <h2 className="mt-2 text-2xl font-medium tracking-tight text-[#1a1238] sm:text-3xl">
+          <h2 className="text-2xl font-medium tracking-tight text-[#1a1238] sm:text-3xl">
             {t.title}
           </h2>
         </div>
