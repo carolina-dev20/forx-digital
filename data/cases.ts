@@ -68,10 +68,20 @@ export type Case = {
   metricas?: CaseMetric[];
   depoimento?: CaseTestimonial;
   imagens: { desktop: CaseImage; mobile: CaseImage };
+  /** Prints do Google (Perfil da Empresa e busca local), quando a FORX também cuidou do Google Meu Negócio. */
+  google?: CaseGoogle;
   url: string;
   planoRelacionado?: CasePlan;
   status: CaseStatus;
 };
+
+export type CaseGoogle = {
+  perfil: CaseImage & { legenda: string };
+  busca: CaseImage & { legenda: string };
+};
+
+/** Textos dos prints do Google em cada idioma. */
+type CaseGoogleText = { perfil: string; perfilAlt: string; busca: string; buscaAlt: string };
 
 /** Partes do case que mudam com o idioma. */
 type CaseText = Pick<
@@ -82,10 +92,12 @@ type CaseText = Pick<
   subtitulo: string;
   altDesktop: string;
   altMobile: string;
+  google?: CaseGoogleText;
 };
 
-type CaseSource = Omit<Case, keyof CaseText | "imagens"> & {
+type CaseSource = Omit<Case, keyof CaseText | "imagens" | "google"> & {
   imagens: { desktop: Omit<CaseImage, "alt">; mobile: Omit<CaseImage, "alt"> };
+  google?: { perfil: Omit<CaseImage, "alt">; busca: Omit<CaseImage, "alt"> };
   texto: Dict<CaseText>;
 };
 
@@ -95,8 +107,13 @@ const sources: CaseSource[] = [
     cliente: "Cleide Beauty Salão",
     cidade: "Guarulhos/SP",
     imagens: {
-      desktop: { src: "/projetos/cleide-desktop.png", width: 1465, height: 676 },
-      mobile: { src: "/projetos/cleide-mobile.png", width: 290, height: 618 },
+      desktop: { src: "/projetos/cleide-site.png", width: 1690, height: 872 },
+      mobile: { src: "/projetos/cleide-site-mobile.png", width: 390, height: 832 },
+    },
+    // Prints de dez/2026: Perfil da Empresa no Google e o salão na busca local (sem os concorrentes).
+    google: {
+      perfil: { src: "/projetos/cleide-google-perfil.png", width: 510, height: 642 },
+      busca: { src: "/projetos/cleide-busca-google.png", width: 362, height: 250 },
     },
     url: "https://cleidebeautysalao.com.br/",
     // TODO: confirmar com a cliente — plano mais próximo do escopo (landing page + SEO local) na tabela de /precos
@@ -106,14 +123,15 @@ const sources: CaseSource[] = [
     texto: {
       pt: {
         segmento: "Salão de beleza",
-        tipoProjeto: "Landing page com SEO local",
-        subtitulo: "Site para salão de beleza",
-        tags: ["Landing page", "SEO local", "Agendamento", "WhatsApp"],
+        tipoProjeto: "Site e Google Meu Negócio",
+        subtitulo: "Site e Google Meu Negócio para salão de beleza",
+        tags: ["Site", "Google Meu Negócio", "SEO local", "WhatsApp"],
         // TODO: confirmar com a cliente
         antes:
           "Só tinha presença no Instagram e não aparecia quando alguém buscava salão em Guarulhos no Google.",
         oQueFizemos: [
           "Landing page com os serviços e informações do salão",
+          "Perfil no Google Meu Negócio com endereço, telefone, horário e link para o site",
           "SEO local para buscas de beleza em Guarulhos",
           "Acesso direto ao agendamento",
           "Contato pelo WhatsApp em um toque",
@@ -122,16 +140,28 @@ const sources: CaseSource[] = [
           "O salão passou a ter uma presença digital própria, com os serviços apresentados com clareza, estrutura para ser encontrado por quem busca beleza em Guarulhos e um caminho simples entre conhecer o salão e chamar no WhatsApp.",
         altDesktop: "Site do Cleide Beauty Salão na versão para computador",
         altMobile: "Site do Cleide Beauty Salão na versão para celular",
+        // Números públicos do Perfil da Empresa no Google (print de dez/2026).
+        metricas: [
+          { valor: "5,0", legenda: "nota no Google", fonte: "Perfil da Empresa no Google, dez/2026" },
+          { valor: "5", legenda: "avaliações no Google", fonte: "Perfil da Empresa no Google, dez/2026" },
+        ],
+        google: {
+          perfil: "Perfil no Google Meu Negócio, com nota 5,0, endereço, horário e link para o site.",
+          perfilAlt: "Perfil do Cleide Beauty Salão no Google, com nota 5,0, endereço, telefone e horário",
+          busca: "Aparece na busca do Google por “salão de beleza no Jardim São João”.",
+          buscaAlt: "Cleide Beauty Salão no resultado da busca por salão de beleza no Jardim São João",
+        },
       },
       en: {
         segmento: "Beauty salon",
-        tipoProjeto: "Landing page with local SEO",
-        subtitulo: "Website for a beauty salon",
-        tags: ["Landing page", "Local SEO", "Booking", "WhatsApp"],
+        tipoProjeto: "Website and Google Business Profile",
+        subtitulo: "Website and Google Business Profile for a beauty salon",
+        tags: ["Website", "Google Business Profile", "Local SEO", "WhatsApp"],
         antes:
           "The salon was only on Instagram and did not show up when people searched Google for a salon in Guarulhos.",
         oQueFizemos: [
           "Landing page with the salon's services and information",
+          "Google Business Profile with address, phone, opening hours and a link to the website",
           "Local SEO for beauty searches in Guarulhos",
           "Direct access to booking",
           "One-tap WhatsApp contact",
@@ -140,16 +170,28 @@ const sources: CaseSource[] = [
           "The salon now has its own online presence, with services presented clearly, a structure to be found by people looking for beauty services in Guarulhos and a simple path from discovering the salon to messaging on WhatsApp.",
         altDesktop: "Cleide Beauty Salão website on desktop",
         altMobile: "Cleide Beauty Salão website on mobile",
+        // Números públicos do Perfil da Empresa no Google (print de dez/2026).
+        metricas: [
+          { valor: "5.0", legenda: "rating on Google", fonte: "Google Business Profile, Dec 2026" },
+          { valor: "5", legenda: "Google reviews", fonte: "Google Business Profile, Dec 2026" },
+        ],
+        google: {
+          perfil: "Google Business Profile with a 5.0 rating, address, opening hours and a link to the website.",
+          perfilAlt: "Cleide Beauty Salão profile on Google, with a 5.0 rating, address, phone and opening hours",
+          busca: "Shows up on Google for “beauty salon in Jardim São João”.",
+          buscaAlt: "Cleide Beauty Salão in the Google results for a beauty salon in Jardim São João",
+        },
       },
       es: {
         segmento: "Salón de belleza",
-        tipoProjeto: "Landing page con SEO local",
-        subtitulo: "Sitio web para salón de belleza",
-        tags: ["Landing page", "SEO local", "Reservas", "WhatsApp"],
+        tipoProjeto: "Sitio web y Perfil de Empresa en Google",
+        subtitulo: "Sitio web y Perfil de Empresa en Google para salón de belleza",
+        tags: ["Sitio web", "Perfil de Empresa en Google", "SEO local", "WhatsApp"],
         antes:
           "Solo tenía presencia en Instagram y no aparecía cuando alguien buscaba un salón en Guarulhos en Google.",
         oQueFizemos: [
           "Landing page con los servicios e información del salón",
+          "Perfil de Empresa en Google con dirección, teléfono, horario y enlace al sitio web",
           "SEO local para búsquedas de belleza en Guarulhos",
           "Acceso directo a la agenda",
           "Contacto por WhatsApp con un toque",
@@ -158,6 +200,17 @@ const sources: CaseSource[] = [
           "El salón pasó a tener una presencia digital propia, con los servicios presentados con claridad, una estructura para ser encontrado por quien busca belleza en Guarulhos y un camino simple entre conocer el salón y escribir por WhatsApp.",
         altDesktop: "Sitio web de Cleide Beauty Salão en la versión para computadora",
         altMobile: "Sitio web de Cleide Beauty Salão en la versión para celular",
+        // Números públicos do Perfil da Empresa no Google (print de dez/2026).
+        metricas: [
+          { valor: "5,0", legenda: "nota en Google", fonte: "Perfil de Empresa en Google, dic/2026" },
+          { valor: "5", legenda: "reseñas en Google", fonte: "Perfil de Empresa en Google, dic/2026" },
+        ],
+        google: {
+          perfil: "Perfil de Empresa en Google con nota 5,0, dirección, horario y enlace al sitio web.",
+          perfilAlt: "Perfil de Cleide Beauty Salão en Google, con nota 5,0, dirección, teléfono y horario",
+          busca: "Aparece en Google al buscar “salón de belleza en Jardim São João”.",
+          buscaAlt: "Cleide Beauty Salão en los resultados de búsqueda de salón de belleza en Jardim São João",
+        },
       },
     },
   },
@@ -237,8 +290,8 @@ const sources: CaseSource[] = [
 
 /** Cases no idioma pedido, já com os textos no lugar. */
 export function getCases(lang: Locale): (Case & { subtitulo: string })[] {
-  return sources.map(({ texto, imagens, ...base }) => {
-    const { altDesktop, altMobile, ...text } = texto[lang];
+  return sources.map(({ texto, imagens, google, ...base }) => {
+    const { altDesktop, altMobile, google: googleText, ...text } = texto[lang];
     return {
       ...base,
       ...text,
@@ -246,6 +299,13 @@ export function getCases(lang: Locale): (Case & { subtitulo: string })[] {
         desktop: { ...imagens.desktop, alt: altDesktop },
         mobile: { ...imagens.mobile, alt: altMobile },
       },
+      google:
+        google && googleText
+          ? {
+              perfil: { ...google.perfil, alt: googleText.perfilAlt, legenda: googleText.perfil },
+              busca: { ...google.busca, alt: googleText.buscaAlt, legenda: googleText.busca },
+            }
+          : undefined,
     };
   });
 }
