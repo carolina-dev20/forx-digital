@@ -7,16 +7,26 @@
  */
 import {
   Building2,
+  CalendarClock,
   CalendarDays,
   ChartColumn,
+  Coins,
+  Gift,
   Hourglass,
+  MessageCircle,
   MessageSquare,
+  QrCode,
   RotateCcw,
   Settings,
+  ShieldCheck,
+  Smartphone,
   Star,
   Target,
+  TicketPercent,
+  UserPlus,
   Users,
   Wallet,
+  WalletCards,
   Zap,
   type LucideIcon,
 } from "lucide-react";
@@ -36,12 +46,13 @@ export const MODULE_SLUGS = [
   "financeiro",
   "relatorios",
   "configuracoes",
+  "forx-wallet",
 ] as const;
 
 export type ModuleSlug = (typeof MODULE_SLUGS)[number];
 export type ModuleGroup = "relacionamento" | "operacao" | "gestao";
 
-const BASE: Record<ModuleSlug, { icon: LucideIcon; group: ModuleGroup }> = {
+const BASE: Record<ModuleSlug, { icon: LucideIcon; group: ModuleGroup; featureIcons?: LucideIcon[] }> = {
   crm: { icon: Users, group: "relacionamento" },
   recuperacao: { icon: RotateCcw, group: "relacionamento" },
   oportunidades: { icon: Target, group: "relacionamento" },
@@ -54,6 +65,12 @@ const BASE: Record<ModuleSlug, { icon: LucideIcon; group: ModuleGroup }> = {
   financeiro: { icon: Wallet, group: "gestao" },
   relatorios: { icon: ChartColumn, group: "gestao" },
   configuracoes: { icon: Settings, group: "gestao" },
+  // FORX Wallet: um ícone por destaque, na ordem de features.
+  "forx-wallet": {
+    icon: WalletCards,
+    group: "relacionamento",
+    featureIcons: [QrCode, Gift, Coins, TicketPercent, UserPlus, CalendarClock, ShieldCheck, MessageCircle, ChartColumn, Smartphone],
+  },
 };
 
 export const MODULE_GROUPS: Dict<Record<ModuleGroup, string>> = {
@@ -72,6 +89,8 @@ type ModuleText = {
   /** Destaques do cartão ao lado do título. */
   panel: string[];
   features: { title: string; text: string }[];
+  /** Texto de apoio opcional, abaixo do título dos destaques. */
+  support?: string;
 };
 
 const TEXT: Dict<Record<ModuleSlug, ModuleText>> = {
@@ -232,6 +251,30 @@ const TEXT: Dict<Record<ModuleSlug, ModuleText>> = {
         { title: "Mensagens do seu jeito", text: "Edite os textos dos lembretes e das mensagens automáticas do WhatsApp com a linguagem do seu negócio." },
       ],
     },
+    "forx-wallet": {
+      // Regras do texto: sem Apple Wallet/iPhone; cashback é crédito promocional (não dinheiro, saldo bancário ou conta);
+      // sem números de resultado; sem cartão de crédito; sem informações clínicas.
+      name: "FORX Wallet",
+      menu: "Cartão digital do cliente com pontos, cupons e cashback",
+      hero: ["A carteira digital do seu cliente,", "com a marca da sua empresa."],
+      description:
+        "Seu cliente recebe um cartão digital com a marca da sua empresa e um QR Code. Pelo celular ele acompanha os pontos, as recompensas, os cupons, o cashback, os agendamentos e os documentos, sem precisar baixar nenhum aplicativo.",
+      panel: ["Cartão digital com QR Code", "Pontos, cashback e cupons", "Sem baixar aplicativo", "Google Wallet no Android"],
+      features: [
+        { title: "Cartão digital com QR Code", text: "O cliente apresenta no balcão e a equipe encontra o cadastro na hora." },
+        { title: "Pontos e recompensas", text: "O programa de fidelidade, com o saldo de pontos sempre atualizado." },
+        { title: "Cashback", text: "Crédito promocional em reais, usado como desconto em novas compras." },
+        { title: "Cupons e bônus", text: "Bônus na primeira compra e no retorno, além de cupons de campanha e de aniversário." },
+        { title: "Indique e ganhe", text: "O cliente indica amigos e ganha quando a indicação vira compra." },
+        { title: "Agendamentos e documentos", text: "O cliente vê os próximos horários e os documentos que a empresa liberou." },
+        { title: "Acesso seguro", text: "As informações pessoais só aparecem depois de um código enviado pelo WhatsApp do cliente." },
+        { title: "Mensagens automáticas", text: "Boas-vindas, aviso de bônus e lembrete de pontos que vão vencer." },
+        { title: "Relatórios", text: "Mostram quantas vendas vieram de cupons, resgates e indicações." },
+        { title: "Google Wallet", text: "O cliente pode guardar o cartão na carteira do celular Android." },
+      ],
+      support:
+        "O FORX Wallet usa o mesmo cadastro de clientes do Sistema FORX: não existe cadastro separado. A empresa escolhe as cores, o logo e o que aparece na carteira.",
+    },
   },
   en: {
     crm: {
@@ -389,6 +432,28 @@ const TEXT: Dict<Record<ModuleSlug, ModuleText>> = {
         { title: "Team and permissions", text: "Each team member with their own user and access only to what they need. The number of users depends on the plan." },
         { title: "Messages your way", text: "Edit the text of reminders and automatic WhatsApp messages in your business's own voice." },
       ],
+    },
+    "forx-wallet": {
+      name: "FORX Wallet",
+      menu: "Your customer's digital card with points, coupons and cashback",
+      hero: ["Your customer's digital wallet,", "with your company's brand."],
+      description:
+        "Your customer gets a digital card with your company's brand and a QR code. On their phone, they can follow their points, rewards, coupons, cashback, bookings and documents, with no app to download.",
+      panel: ["Digital card with QR code", "Points, cashback and coupons", "No app to download", "Google Wallet on Android"],
+      features: [
+        { title: "Digital card with QR code", text: "The customer shows it at the counter and the team finds their record right away." },
+        { title: "Points and rewards", text: "Your loyalty program, with the points balance always up to date." },
+        { title: "Cashback", text: "Promotional credit in reais, used as a discount on new purchases." },
+        { title: "Coupons and bonuses", text: "A bonus on the first purchase and on return visits, plus campaign and birthday coupons." },
+        { title: "Refer and earn", text: "The customer refers friends and earns when the referral turns into a purchase." },
+        { title: "Bookings and documents", text: "The customer sees upcoming appointments and the documents the business has shared." },
+        { title: "Secure access", text: "Personal information only appears after a code sent to the customer's WhatsApp." },
+        { title: "Automatic messages", text: "Welcome messages, bonus notices and reminders about points that are about to expire." },
+        { title: "Reports", text: "See how many sales came from coupons, redemptions and referrals." },
+        { title: "Google Wallet", text: "The customer can save the card to the wallet on their Android phone." },
+      ],
+      support:
+        "FORX Wallet uses the same customer records as the FORX System: there is no separate sign-up. The business chooses the colors, the logo and what appears in the wallet.",
     },
   },
   es: {
@@ -548,10 +613,38 @@ const TEXT: Dict<Record<ModuleSlug, ModuleText>> = {
         { title: "Mensajes a tu manera", text: "Edita los textos de los recordatorios y de los mensajes automáticos de WhatsApp con el tono de tu negocio." },
       ],
     },
+    "forx-wallet": {
+      name: "FORX Wallet",
+      menu: "Tarjeta digital del cliente con puntos, cupones y cashback",
+      hero: ["La billetera digital de tu cliente,", "con la marca de tu empresa."],
+      description:
+        "Tu cliente recibe una tarjeta digital con la marca de tu empresa y un código QR. Desde el celular sigue sus puntos, recompensas, cupones, cashback, citas y documentos, sin descargar ninguna aplicación.",
+      panel: ["Tarjeta digital con código QR", "Puntos, cashback y cupones", "Sin descargar aplicaciones", "Google Wallet en Android"],
+      features: [
+        { title: "Tarjeta digital con código QR", text: "El cliente la muestra en el mostrador y el equipo encuentra su registro al instante." },
+        { title: "Puntos y recompensas", text: "El programa de fidelidad, con el saldo de puntos siempre actualizado." },
+        { title: "Cashback", text: "Crédito promocional en reales, usado como descuento en nuevas compras." },
+        { title: "Cupones y bonos", text: "Bono en la primera compra y en el regreso, además de cupones de campaña y de cumpleaños." },
+        { title: "Recomienda y gana", text: "El cliente recomienda a sus amigos y gana cuando la recomendación se convierte en compra." },
+        { title: "Citas y documentos", text: "El cliente ve sus próximos horarios y los documentos que la empresa ha liberado." },
+        { title: "Acceso seguro", text: "La información personal solo aparece después de un código enviado al WhatsApp del cliente." },
+        { title: "Mensajes automáticos", text: "Bienvenida, aviso de bonos y recordatorio de puntos por vencer." },
+        { title: "Informes", text: "Muestran cuántas ventas vinieron de cupones, canjes y recomendaciones." },
+        { title: "Google Wallet", text: "El cliente puede guardar la tarjeta en la billetera de su celular Android." },
+      ],
+      support:
+        "FORX Wallet usa el mismo registro de clientes del Sistema FORX: no hay un registro aparte. La empresa elige los colores, el logo y lo que aparece en la billetera.",
+    },
   },
 };
 
-export type SystemModule = ModuleText & { slug: ModuleSlug; icon: LucideIcon; group: ModuleGroup; href: string };
+export type SystemModule = ModuleText & {
+  slug: ModuleSlug;
+  icon: LucideIcon;
+  group: ModuleGroup;
+  featureIcons?: LucideIcon[];
+  href: string;
+};
 
 /** Módulos do idioma, na ordem do menu do CRM. */
 export function getModules(lang: Locale): SystemModule[] {

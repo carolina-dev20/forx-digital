@@ -18,6 +18,13 @@ import { MODULE_GROUPS, MODULE_SLUGS, getModules, isModuleSlug } from "@/data/mo
 /** Página de cada módulo do Sistema FORX: /sistema-forx/crm, /sistema-forx/agenda... */
 type Props = { params: Promise<{ modulo: string }> };
 
+/**
+ * Sem validação de "navegação instantânea" (o mesmo das landing pages /lp): a página lê o
+ * módulo da URL fora de <Suspense>, mas todos os módulos já são pré-gerados no build
+ * (generateStaticParams), então a página inteira é estática e não espera dados.
+ */
+export const instant = false;
+
 export async function generateStaticParams() {
   return MODULE_SLUGS.map((modulo) => ({ modulo }));
 }
@@ -157,13 +164,22 @@ export default async function ModuloPage({ params }: Props) {
       <SceneEffectsRoot className={`${s.scenes} ${s.rest}`}>
         {/* O QUE O MÓDULO FAZ */}
         <section className={s.block} data-tone="light">
-          <BlockHead label={t.featuresLabel} title={[{ text: t.featuresTitle(current.name) }]} />
+          <BlockHead
+            label={t.featuresLabel}
+            title={[{ text: t.featuresTitle(current.name) }]}
+            lead={current.support}
+          />
           <FeatureCards
-            items={current.features.map((feature) => ({
-              icon: <Icon size={20} aria-hidden="true" />,
-              title: feature.title,
-              text: feature.text,
-            }))}
+            // 3 destaques: 3 colunas; listas maiores que não fecham em 3 (ex.: 10): 2 colunas.
+            columns={current.features.length % 3 === 0 ? 3 : 2}
+            items={current.features.map((feature, index) => {
+              const FeatureIcon = current.featureIcons?.[index] ?? Icon;
+              return {
+                icon: <FeatureIcon size={20} aria-hidden="true" />,
+                title: feature.title,
+                text: feature.text,
+              };
+            })}
           />
         </section>
 

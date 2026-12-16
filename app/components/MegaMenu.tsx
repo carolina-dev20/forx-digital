@@ -327,9 +327,11 @@ export default function MegaMenu() {
     group,
     label: MODULE_GROUPS[lang][group],
     items: [
-      ...modules.filter((m) => m.group === group),
+      ...modules.filter((m) => m.group === group && m.slug !== "forx-wallet"),
       // Catálogo de produtos: página própria, listada junto com Relacionamento.
       ...(group === "relacionamento" ? [CATALOG_ITEM[lang]] : []),
+      // FORX Wallet: no fim da lista de Relacionamento, depois do catálogo.
+      ...modules.filter((m) => m.group === group && m.slug === "forx-wallet"),
     ],
   }));
 
