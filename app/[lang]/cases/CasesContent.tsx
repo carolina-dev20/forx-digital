@@ -5,10 +5,10 @@ import Link from "next/link";
 import { Check, Globe, Wallet } from "lucide-react";
 
 import { getCases } from "@/data/cases";
-import CaseCard from "@/app/components/cases/CaseCard";
+import PortfolioCard from "@/app/components/cases/PortfolioCard";
 import MegaMenu from "@/app/components/MegaMenu";
 import WhatsAppFloat from "@/app/components/WhatsAppFloat";
-import DeviceMockup from "@/app/components/DeviceMockup";
+import CaseVisual from "@/app/components/cases/CaseVisual";
 import SplitHero from "@/app/components/scenes/SplitHero";
 import SmallFooter from "@/app/components/scenes/SmallFooter";
 import {
@@ -28,7 +28,6 @@ type Related = { slug: string; href: string; icon: typeof Globe; label: string; 
 
 const TEXT: Dict<{
   whatsapp: string;
-  eyebrow: string;
   hero: [string, string, string];
   description: string;
   casesLabel: string;
@@ -48,13 +47,12 @@ const TEXT: Dict<{
 }> = {
   pt: {
     whatsapp: "Olá! Conheci os cases da FORX Digital pelo site e gostaria de solicitar um orçamento.",
-    eyebrow: "CASES FORX",
-    hero: ["Negócios que agora", "aparecem no Google", " e recebem contato pelo WhatsApp."],
-    description: "Veja o que fizemos para cada cliente, em quanto tempo e quanto custa um projeto parecido.",
+    hero: ["Negócios que agora são", "vistos, encontrados e escolhidos.", ""],
+    description: "Transformamos presença digital em oportunidades reais de lucro. Veja o que fizemos para cada cliente e quanto custa um projeto parecido.",
     casesLabel: "CASES",
     casesButton: "Ver os cases",
-    casesTitle: ["Antes e depois", "de cada negócio."],
-    casesLead: "O problema de cada cliente, o que fizemos e o que mudou.",
+    casesTitle: ["Projetos que já", "estão no ar."],
+    casesLead: "Veja o site e o perfil no Google de cada cliente.",
     includedLabel: "O QUE VEM NO SEU PROJETO",
     includedTitle: ["Tudo o que", "vem no pacote."],
     included: [
@@ -78,13 +76,12 @@ const TEXT: Dict<{
   },
   en: {
     whatsapp: "Hi! I saw FORX Digital's case studies on the website and I would like to request a quote.",
-    eyebrow: "FORX CASE STUDIES",
-    hero: ["Businesses that now", "show up on Google", " and get contacted on WhatsApp."],
-    description: "See what we did for each client, how long it took and how much a similar project costs.",
+    hero: ["Businesses that are now", "seen, found and chosen.", ""],
+    description: "We turn online presence into real opportunities for profit. See what we did for each client and how much a similar project costs.",
     casesLabel: "CASE STUDIES",
     casesButton: "See the case studies",
-    casesTitle: ["Before and after", "for each business."],
-    casesLead: "Each client's problem, what we did and what changed.",
+    casesTitle: ["Projects that are", "already live."],
+    casesLead: "See each client's website and Google profile.",
     includedLabel: "WHAT COMES WITH YOUR PROJECT",
     includedTitle: ["Everything that", "comes in the package."],
     included: [
@@ -108,13 +105,12 @@ const TEXT: Dict<{
   },
   es: {
     whatsapp: "¡Hola! Conocí los casos de FORX Digital por el sitio web y me gustaría solicitar un presupuesto.",
-    eyebrow: "CASOS FORX",
-    hero: ["Negocios que ahora", "aparecen en Google", " y reciben contactos por WhatsApp."],
-    description: "Mira lo que hicimos para cada cliente, en cuánto tiempo y cuánto cuesta un proyecto similar.",
+    hero: ["Negocios que ahora son", "vistos, encontrados y elegidos.", ""],
+    description: "Transformamos la presencia digital en oportunidades reales de ganancia. Mira lo que hicimos para cada cliente y cuánto cuesta un proyecto similar.",
     casesLabel: "CASOS",
     casesButton: "Ver los casos",
-    casesTitle: ["Antes y después", "de cada negocio."],
-    casesLead: "El problema de cada cliente, lo que hicimos y lo que cambió.",
+    casesTitle: ["Proyectos que ya", "están publicados."],
+    casesLead: "Mira el sitio y el perfil en Google de cada cliente.",
     includedLabel: "QUÉ INCLUYE TU PROYECTO",
     includedTitle: ["Todo lo que", "viene en el paquete."],
     included: [
@@ -153,13 +149,16 @@ export default function CasesContent() {
 
       {/* TOPO (padrão do site) */}
       <SplitHero
-        eyebrow={t.eyebrow}
         title={{ before: t.hero[0], highlight: t.hero[1], after: t.hero[2].trim() || undefined }}
         description={t.description}
         primary={{ label: t.ctaButton, whatsapp: { source: "cases_hero", message: t.whatsapp } }}
         secondary={{ label: t.casesButton, href: "#cases" }}
         aside={
-          cases[0] && <DeviceMockup desktop={cases[0].imagens.desktop} mobile={cases[0].imagens.mobile} />
+          cases[0] && (
+            <div className="flex justify-center">
+              <CaseVisual item={cases[0]} size="lg" />
+            </div>
+          )
         }
       />
 
@@ -174,11 +173,10 @@ export default function CasesContent() {
                 lead={t.casesLead}
               />
 
-              <div className="mt-[6vh] grid gap-6">
+              {/* Mesmo card do portfólio da home, centralizado na página. */}
+              <div className="relative mx-auto mt-10 grid max-w-[960px]! gap-5 lg:-left-[3.1vw]">
                 {cases.map((item, index) => (
-                  <div key={item.slug} className={s.fade} data-fade style={d(0)}>
-                    <CaseCard item={item} index={index} />
-                  </div>
+                  <PortfolioCard key={item.slug} item={item} index={index} onCasesPage />
                 ))}
               </div>
             </div>
