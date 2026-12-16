@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 
-import { CalendarCheck, ImagePlus, MapPin, MonitorSmartphone, Target } from "lucide-react";
+import { MapPin } from "lucide-react";
 
 import MegaMenu from "@/app/components/MegaMenu";
 import GmnHome from "@/app/components/gmn/GmnHome";
@@ -11,9 +11,10 @@ import RedesSociaisHome from "@/app/components/RedesSociaisHome";
 import HomePortfolio from "@/app/components/HomePortfolio";
 import SistemaProdutos from "@/app/components/SistemaProdutos";
 import Depoimentos from "@/app/components/Depoimentos";
+import TeamSection from "@/app/components/TeamSection";
 import WhatsAppFloat from "@/app/components/WhatsAppFloat";
 import SiteFooter from "@/app/components/SiteFooter";
-import ServicesShowcase, { type ShowcaseService } from "@/app/components/ServicesShowcase";
+import ServicesCoverflow from "@/app/components/ServicesCoverflow";
 import Scenes, { DotButton } from "@/app/components/scenes/Scenes";
 import {
   BlockHead,
@@ -27,152 +28,11 @@ import { HOME_WHATSAPP_MESSAGE, type Dict } from "@/app/i18n";
 import { homeFaqs } from "./home-faqs";
 
 // ==========================================
-// SERVIÇOS
-// ==========================================
-
-/**
- * Dados fixos de cada serviço (ícone, âncora e link); os textos ficam em SERVICE_TEXT.
- * Os 5 serviços principais. Gestão, CRM, automação e software deixaram de ser
- * serviços avulsos na home (as páginas /gestao/* continuam no ar, só sem link aqui).
- */
-const serviceBase = [
-  // aliases: âncoras dos serviços antigos, para links e sitelinks já publicados continuarem funcionando.
-  { id: "criacao-de-sites", aliases: ["desenvolvimento-software"], number: "01", icon: MonitorSmartphone, href: "/criacao-de-sites" },
-  { id: "google-meu-negocio", number: "02", icon: MapPin, href: "#presenca-google" },
-  { id: "trafego-pago", aliases: ["marketing-digital"], number: "03", icon: Target, href: "/trafego-pago" },
-  { id: "redes-sociais", number: "04", icon: ImagePlus, href: "/redes-sociais" },
-  {
-    id: "sistema-forx",
-    aliases: ["gestao-processos", "relacionamento-clientes", "automacao"],
-    number: "05",
-    icon: CalendarCheck,
-    href: "/sistema-forx",
-  },
-];
-
-type ServiceText = { tab: string; title: string; description: string; tags: string[] };
-
-const SERVICE_TEXT: Dict<ServiceText[]> = {
-  pt: [
-    {
-      tab: "Sites",
-      title: "Sites e landing pages",
-      description:
-        "Sites institucionais e landing pages profissionais, responsivos e preparados para o Google, que fortalecem sua presença no mercado.",
-      tags: ["Institucionais", "Landing pages", "SEO"],
-    },
-    {
-      tab: "Google",
-      title: "Google Meu Negócio",
-      description:
-        "Criamos ou organizamos o Perfil da Empresa no Google para o seu negócio ser encontrado por quem pesquisa na sua região, com informações completas que passam confiança.",
-      tags: ["Perfil da Empresa", "Google Maps", "Busca local"],
-    },
-    {
-      tab: "Anúncios",
-      title: "Tráfego pago no Google e na Meta",
-      description:
-        "Campanhas no Google Ads e na Meta (Instagram e Facebook) para atrair clientes da sua região de forma consistente.",
-      tags: ["Google Ads", "Meta Ads", "Campanhas locais"],
-    },
-    {
-      tab: "Redes sociais",
-      title: "Conteúdo para redes sociais",
-      description:
-        "Criamos os posts do seu negócio para Instagram e Facebook: artes, legendas e calendário de publicações, com a identidade da sua marca e foco em atrair clientes da sua região.",
-      tags: ["Artes para posts", "Legendas", "Calendário de publicações"],
-    },
-    {
-      tab: "Sistema FORX",
-      title: "Sistema FORX",
-      description:
-        "Agenda online pelo link do seu negócio, lembretes automáticos no WhatsApp e CRM para acompanhar seus clientes, tudo em um só lugar.",
-      tags: ["Agenda online", "Lembretes no WhatsApp", "CRM"],
-    },
-  ],
-  en: [
-    {
-      tab: "Websites",
-      title: "Websites and landing pages",
-      description:
-        "Professional business websites and landing pages, responsive and ready for Google, that strengthen your market presence.",
-      tags: ["Business websites", "Landing pages", "SEO"],
-    },
-    {
-      tab: "Google",
-      title: "Google Business Profile",
-      description:
-        "We create or organize your Google Business Profile so people searching in your area can find your business, with complete information that inspires trust.",
-      tags: ["Business Profile", "Google Maps", "Local search"],
-    },
-    {
-      tab: "Ads",
-      title: "Paid ads on Google and Meta",
-      description:
-        "Google Ads and Meta (Instagram and Facebook) campaigns to attract customers in your area consistently.",
-      tags: ["Google Ads", "Meta Ads", "Local campaigns"],
-    },
-    {
-      tab: "Social media",
-      title: "Social media content",
-      description:
-        "We create your business's posts for Instagram and Facebook: graphics, captions and a posting calendar, with your brand identity and a focus on attracting customers in your area.",
-      tags: ["Post graphics", "Captions", "Posting calendar"],
-    },
-    {
-      tab: "FORX System",
-      title: "FORX System",
-      description:
-        "Online booking through your business link, automatic WhatsApp reminders and a CRM to keep track of your customers, all in one place.",
-      tags: ["Online booking", "WhatsApp reminders", "CRM"],
-    },
-  ],
-  es: [
-    {
-      tab: "Sitios web",
-      title: "Sitios web y landing pages",
-      description:
-        "Sitios institucionales y landing pages profesionales, adaptables a cualquier pantalla y preparados para Google, que fortalecen tu presencia en el mercado.",
-      tags: ["Institucionales", "Landing pages", "SEO"],
-    },
-    {
-      tab: "Google",
-      title: "Perfil de Empresa en Google",
-      description:
-        "Creamos u organizamos el Perfil de Empresa en Google para que quien busca en tu zona encuentre tu negocio, con información completa que transmite confianza.",
-      tags: ["Perfil de Empresa", "Google Maps", "Búsqueda local"],
-    },
-    {
-      tab: "Anuncios",
-      title: "Publicidad pagada en Google y Meta",
-      description:
-        "Campañas en Google Ads y Meta (Instagram y Facebook) para atraer clientes de tu zona de forma constante.",
-      tags: ["Google Ads", "Meta Ads", "Campañas locales"],
-    },
-    {
-      tab: "Redes sociales",
-      title: "Contenido para redes sociales",
-      description:
-        "Creamos las publicaciones de tu negocio para Instagram y Facebook: diseños, textos y calendario de publicaciones, con la identidad de tu marca y el foco en atraer clientes de tu zona.",
-      tags: ["Diseños para posts", "Textos", "Calendario de publicaciones"],
-    },
-    {
-      tab: "Sistema FORX",
-      title: "Sistema FORX",
-      description:
-        "Agenda online por el enlace de tu negocio, recordatorios automáticos por WhatsApp y CRM para seguir a tus clientes, todo en un solo lugar.",
-      tags: ["Agenda online", "Recordatorios por WhatsApp", "CRM"],
-    },
-  ],
-};
-
-// ==========================================
 // TEXTOS DA PÁGINA
 // ==========================================
 
 const TEXT: Dict<{
   hero: { title: [string, string, string]; description: string; note: string; primary: string; primaryMsg: string; secondary: string; footnote: string };
-  services: { label: string; title: [string, string] };
   faq: { label: string; title: string; lead: string };
   contact: { label: string; title: string; lead: string; area: string; whatsapp: string; whatsappMsg: string };
 }> = {
@@ -186,7 +46,6 @@ const TEXT: Dict<{
       secondary: "Análise grátis do meu Google",
       footnote: "Planos a partir de R$ 195/mês · Atendimento 100% online",
     },
-    services: { label: "O que fazemos", title: ["Tudo para o seu negócio", "ser encontrado e lotar a agenda."] },
     faq: {
       label: "PERGUNTAS FREQUENTES",
       title: "Ainda tem dúvidas?",
@@ -211,7 +70,6 @@ const TEXT: Dict<{
       secondary: "Free review of my Google profile",
       footnote: "Plans from R$ 195/month · 100% online service",
     },
-    services: { label: "What we do", title: ["Everything your business needs", "to be found and fill its schedule."] },
     faq: {
       label: "FREQUENTLY ASKED QUESTIONS",
       title: "Still have questions?",
@@ -236,7 +94,6 @@ const TEXT: Dict<{
       secondary: "Análisis gratis de mi Google",
       footnote: "Planes desde R$ 195/mes · Atención 100% online",
     },
-    services: { label: "Lo que hacemos", title: ["Todo para que tu negocio", "sea encontrado y llene su agenda."] },
     faq: {
       label: "PREGUNTAS FRECUENTES",
       title: "¿Todavía tienes dudas?",
@@ -279,10 +136,6 @@ export default function HomeContent() {
   const faqs = homeFaqs[lang];
 
   const msg = MSG[lang];
-  const services: ShowcaseService[] = serviceBase.map((base, index) => ({
-    ...base,
-    ...SERVICE_TEXT[lang][index],
-  }));
 
   return (
     <main className={s.main}>
@@ -315,15 +168,21 @@ export default function HomeContent() {
       </div>
 
       <div ref={rootRef}>
-        {/* O QUE FAZEMOS: abas com um card por serviço */}
-        <ServicesShowcase
-          id="servicos"
-          label={t.services.label}
-          title={t.services.title}
-          services={services}
-        />
+        {/* O QUE FAZEMOS: carrossel 3D com um card por serviço */}
+        <ServicesCoverflow id="servicos" />
+
+        {/* Depois de O que fazemos: Portfólio > Avaliações no Google > Quem somos > Google Meu Negócio */}
         <div className={`${s.scenes} ${s.rest}`}>
-          {/* GOOGLE MEU NEGÓCIO (logo abaixo de O que fazemos; leva para /google-meu-negocio) */}
+          {/* PORTFÓLIO: projetos que já fazemos */}
+          <HomePortfolio />
+
+          {/* AVALIAÇÕES NO GOOGLE (não aparece enquanto data/depoimentos.ts estiver vazio) */}
+          <Depoimentos />
+
+          {/* QUEM SOMOS: a equipe (a mesma seção da página /equipe) */}
+          <TeamSection />
+
+          {/* GOOGLE MEU NEGÓCIO (leva para /google-meu-negocio) */}
           <GmnHome />
 
           {/* IDENTIDADE VISUAL (leva para /identidade-visual) */}
@@ -332,14 +191,8 @@ export default function HomeContent() {
           {/* REDES SOCIAIS (conteúdo para postagem) */}
           <RedesSociaisHome />
 
-          {/* PORTFÓLIO */}
-          <HomePortfolio />
-
           {/* SISTEMA FORX: CRM nas versões FORX Pro e FORX Clínica */}
           <SistemaProdutos message={HOME_WHATSAPP_MESSAGE[lang]} />
-
-          {/* AVALIAÇÕES NO GOOGLE (não aparece enquanto data/depoimentos.ts estiver vazio) */}
-          <Depoimentos />
 
           {/* PERGUNTAS FREQUENTES */}
           <section className={s.block} data-tone="light">
