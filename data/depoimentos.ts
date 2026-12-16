@@ -59,13 +59,6 @@ export const depoimentos: Depoimento[] = [
     foto: "/depoimentos/gustavo.png",
   },
   {
-    nome: "Camila Correia de oliveira",
-    texto: "Muito bom, excelente atendimento.",
-    estrelas: 5,
-    data: "2026-11-21",
-    foto: "/depoimentos/camila.png",
-  },
-  {
     nome: "Juliana Jesus",
     estrelas: 5,
     data: "2026-11-21",
