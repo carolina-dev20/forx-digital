@@ -14,24 +14,23 @@ export default function CaseVisual({ item, size = "sm" }: { item: Case; size?: "
 
   return (
     <div
-      className={`relative w-full ${item.google ? "pb-20 sm:pb-16" : ""}`}
+      className={`relative w-full ${item.google ? (lg ? "pb-36" : "pb-28") : ""}`}
       style={{ maxWidth: siteW }}
     >
       {/* Print do site */}
-      <div className="overflow-hidden rounded-[14px] border border-[var(--panel-line)] bg-white shadow-[0_24px_50px_-28px_rgba(59,7,100,0.45)]">
+      {/* Proporção fixa: prints altos não aumentam o card (mostra o topo do site). */}
+      <div className="relative aspect-[16/10] overflow-hidden rounded-[14px] border border-[var(--panel-line)] bg-white shadow-[0_24px_50px_-28px_rgba(59,7,100,0.45)]">
         {item.imagens.desktop.src ? (
           <Image
             src={item.imagens.desktop.src}
             alt={item.imagens.desktop.alt}
-            width={item.imagens.desktop.width ?? 1600}
-            height={item.imagens.desktop.height ?? 1000}
+            fill
             sizes={`(min-width: 1024px) ${siteW}px, 90vw`}
-            className="h-auto w-full"
+            className="object-cover"
+            style={{ objectPosition: item.imagens.desktop.foco ?? "top" }}
           />
         ) : (
-          <div className="aspect-[16/10]">
-            <ImagePlaceholder label={item.imagens.desktop.alt} />
-          </div>
+          <ImagePlaceholder label={item.imagens.desktop.alt} />
         )}
       </div>
 

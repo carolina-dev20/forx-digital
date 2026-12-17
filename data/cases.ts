@@ -20,6 +20,8 @@ export type CaseImage = {
   /** Tamanho do print em pixels: a moldura usa essa proporção para não cortar a imagem. */
   width?: number;
   height?: number;
+  /** Parte do print que fica visível quando a moldura corta a imagem (CSS object-position). Padrão: topo. */
+  foco?: string;
 };
 
 export type CaseMetric = {
@@ -107,7 +109,7 @@ const sources: CaseSource[] = [
     cliente: "Cleide Beauty Salão",
     cidade: "Guarulhos/SP",
     imagens: {
-      desktop: { src: "/projetos/cleide-site-v2.png", width: 692, height: 767 },
+      desktop: { src: "/projetos/cleide-site-v2.png", width: 692, height: 767, foco: "center bottom" },
       mobile: { src: "/projetos/cleide-site-mobile.png", width: 390, height: 832 },
     },
     // Prints de dez/2026: Perfil da Empresa no Google e o salão na busca local (sem os concorrentes).
