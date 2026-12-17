@@ -173,8 +173,8 @@ export default function CasesContent() {
                 lead={t.casesLead}
               />
 
-              {/* Mesmo card do portfólio da home, centralizado na página. */}
-              <div className="relative mx-auto mt-10 grid max-w-[960px]! gap-5 lg:-left-[3.1vw]">
+              {/* Mesmo card do portfólio da home: carrossel lateral no celular, lado a lado no computador. */}
+              <div className="relative mx-auto mt-10 flex max-w-[800px]! snap-x snap-mandatory items-stretch gap-4 overflow-x-auto pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:-left-[3.1vw] lg:grid lg:grid-cols-2 lg:gap-6 lg:overflow-visible lg:pb-0">
                 {cases.map((item, index) => (
                   <PortfolioCard key={item.slug} item={item} index={index} onCasesPage />
                 ))}

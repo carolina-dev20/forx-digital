@@ -79,11 +79,12 @@ export type Case = {
 
 export type CaseGoogle = {
   perfil: CaseImage & { legenda: string };
-  busca: CaseImage & { legenda: string };
+  /** Print do negócio na busca local (opcional). */
+  busca?: CaseImage & { legenda: string };
 };
 
 /** Textos dos prints do Google em cada idioma. */
-type CaseGoogleText = { perfil: string; perfilAlt: string; busca: string; buscaAlt: string };
+type CaseGoogleText = { perfil: string; perfilAlt: string; busca?: string; buscaAlt?: string };
 
 /** Partes do case que mudam com o idioma. */
 type CaseText = Pick<
@@ -99,7 +100,7 @@ type CaseText = Pick<
 
 type CaseSource = Omit<Case, keyof CaseText | "imagens" | "google"> & {
   imagens: { desktop: Omit<CaseImage, "alt">; mobile: Omit<CaseImage, "alt"> };
-  google?: { perfil: Omit<CaseImage, "alt">; busca: Omit<CaseImage, "alt"> };
+  google?: { perfil: Omit<CaseImage, "alt">; busca?: Omit<CaseImage, "alt"> };
   texto: Dict<CaseText>;
 };
 
@@ -219,11 +220,15 @@ const sources: CaseSource[] = [
   {
     slug: "larissa-barbosa",
     cliente: "Larissa Barbosa",
-    // O site dela usa a marca "Larissa Barbosa · Beauty · Brows · Education" (não "Makeup Lab").
+    nomeComercial: "Make Up Lalab",
     cidade: "Guarulhos/SP",
     imagens: {
       desktop: { src: "/projetos/larissa-desktop.png", width: 1513, height: 646 },
       mobile: { src: "/projetos/larissa-mobile.png", width: 290, height: 626 },
+    },
+    // Print de dez/2026 do Perfil da Empresa no Google.
+    google: {
+      perfil: { src: "/projetos/larissa-google-perfil.png", width: 507, height: 431 },
     },
     url: "https://www.makeuplalab.com.br/",
     // TODO: confirmar com a cliente — plano mais próximo do escopo (site + SEO + tráfego pago) na tabela de /precos
@@ -249,6 +254,14 @@ const sources: CaseSource[] = [
           "Os serviços ganharam uma vitrine profissional, e a otimização para buscas e o Perfil da Empresa no Google criaram um caminho direto da pesquisa no Google até o contato pelo site ou WhatsApp. O tráfego pago complementou a estratégia com novas oportunidades de alcançar o público.",
         altDesktop: "Site da Larissa Barbosa na versão para computador",
         altMobile: "Site da Larissa Barbosa na versão para celular",
+        metricas: [
+          { valor: "5,0", legenda: "nota no Google", fonte: "Perfil da Empresa no Google, dez/2026" },
+          { valor: "4", legenda: "avaliações no Google", fonte: "Perfil da Empresa no Google, dez/2026" },
+        ],
+        google: {
+          perfil: "Perfil no Google como maquiadora em Guarulhos, com nota 5,0 e link para o site.",
+          perfilAlt: "Perfil da Larissa Barbosa no Google, maquiadora com nota 5,0 e 4 avaliações",
+        },
       },
       en: {
         segmento: "Makeup and eyebrow design",
@@ -267,6 +280,14 @@ const sources: CaseSource[] = [
           "Her services gained a professional showcase, and search optimization plus the Google Business Profile created a direct path from a Google search to a contact through the website or WhatsApp. Paid ads complemented the strategy with new ways to reach her audience.",
         altDesktop: "Larissa Barbosa website on desktop",
         altMobile: "Larissa Barbosa website on mobile",
+        metricas: [
+          { valor: "5.0", legenda: "rating on Google", fonte: "Google Business Profile, Dec 2026" },
+          { valor: "4", legenda: "Google reviews", fonte: "Google Business Profile, Dec 2026" },
+        ],
+        google: {
+          perfil: "Google profile as a make-up artist in Guarulhos, with a 5.0 rating and a link to the website.",
+          perfilAlt: "Larissa Barbosa profile on Google, make-up artist with a 5.0 rating and 4 reviews",
+        },
       },
       es: {
         segmento: "Maquillaje y diseño de cejas",
@@ -285,6 +306,14 @@ const sources: CaseSource[] = [
           "Los servicios ganaron una vitrina profesional, y la optimización para búsquedas y el Perfil de Empresa en Google crearon un camino directo desde la búsqueda en Google hasta el contacto por el sitio o WhatsApp. La publicidad pagada complementó la estrategia con nuevas oportunidades de llegar al público.",
         altDesktop: "Sitio web de Larissa Barbosa en la versión para computadora",
         altMobile: "Sitio web de Larissa Barbosa en la versión para celular",
+        metricas: [
+          { valor: "5,0", legenda: "nota en Google", fonte: "Perfil de Empresa en Google, dic/2026" },
+          { valor: "4", legenda: "reseñas en Google", fonte: "Perfil de Empresa en Google, dic/2026" },
+        ],
+        google: {
+          perfil: "Perfil en Google como maquilladora en Guarulhos, con nota 5,0 y enlace al sitio web.",
+          perfilAlt: "Perfil de Larissa Barbosa en Google, maquilladora con nota 5,0 y 4 reseñas",
+        },
       },
     },
   },
@@ -305,7 +334,9 @@ export function getCases(lang: Locale): (Case & { subtitulo: string })[] {
         google && googleText
           ? {
               perfil: { ...google.perfil, alt: googleText.perfilAlt, legenda: googleText.perfil },
-              busca: { ...google.busca, alt: googleText.buscaAlt, legenda: googleText.busca },
+              busca: google.busca
+                ? { ...google.busca, alt: googleText.buscaAlt ?? "", legenda: googleText.busca ?? "" }
+                : undefined,
             }
           : undefined,
     };

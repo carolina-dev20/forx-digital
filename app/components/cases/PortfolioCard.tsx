@@ -4,11 +4,11 @@ import Link from "next/link";
 import {
   ArrowUpRight,
   Check,
-  FileText,
   Globe,
   MapPin,
   MessageCircle,
   MessageSquare,
+  MonitorSmartphone,
   Search,
   Star,
   type LucideIcon,
@@ -95,16 +95,19 @@ export const PORTFOLIO_TEXT: Dict<{
 /** Ícone de cada número, na ordem de `metricas` (nota, avaliações...). */
 const METRIC_ICONS: LucideIcon[] = [Star, MessageSquare];
 
-const BUTTON =
-  "inline-flex min-h-9 items-center justify-center gap-1.5 rounded-full border border-[var(--panel-line)] bg-white px-3 flex-1 text-[13px] whitespace-nowrap sm:flex-none sm:px-3.5 font-medium text-[var(--fg)]! transition-colors duration-300 hover:border-[#3b0764] hover:bg-[#3b0764] hover:text-white! focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7942E8]";
+const PRIMARY =
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#14111c] px-5 text-[14px] font-medium text-white! transition-colors duration-300 hover:bg-[#3b0764] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7942E8]";
+
+const LINK =
+  "inline-flex min-h-11 items-center gap-1.5 text-[13.5px] font-medium text-[var(--fg-2)]! underline-offset-4 transition-colors hover:text-[#3b0764]! hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7942E8]";
 
 /** Busca do cliente no Google Maps (nome + cidade). */
 const mapsUrl = (client: string, city?: string) =>
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([client, city].filter(Boolean).join(" "))}`;
 
 /**
- * Card largo de um projeto (modelo do portfólio da home): nome, números e botões à esquerda;
- * print do site com o Perfil da Empresa no Google à direita.
+ * Card vertical de um projeto, no modelo dos cards de soluções (com fundo branco):
+ * número e etiqueta, print do site com o Perfil da Empresa no Google, nome, números e ações.
  * Na página de cases (onCasesPage), o card ganha a âncora do cliente e o botão de orçamento no WhatsApp.
  */
 export default function PortfolioCard({
@@ -130,73 +133,87 @@ export default function PortfolioCard({
       : []),
   ];
 
+  const tag = item.google ? "SITE + GOOGLE" : "SITE";
+  const TagIcon = item.google ? MapPin : MonitorSmartphone;
+
   return (
     <article
-      className={`${s.fade} grid scroll-mt-24 overflow-hidden rounded-[20px] border border-[var(--panel-line)] bg-white lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]`}
+      id={onCasesPage ? item.slug : undefined}
+      className={`${s.fade} flex w-[80%] shrink-0 snap-center scroll-mt-24 flex-col rounded-[24px] border border-[var(--panel-line)] bg-white p-4 shadow-[0_30px_60px_-40px_rgba(59,7,100,0.35)] max-lg:translate-none! max-lg:opacity-100! sm:w-[55%] sm:p-5 lg:w-auto`}
       data-fade
       style={d(0.08 * index)}
     >
-      {/* NOME, NÚMEROS E BOTÕES */}
-      <div className="flex flex-col p-5 sm:p-7">
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--hl)]">
-          {item.segmento}
-          {item.cidade && (
-            <span className="text-[var(--fg-2)]"> · {item.cidade}</span>
-          )}
-        </p>
-        <h3 className="mt-3 text-[clamp(24px,2.4vw,34px)] font-semibold leading-[1.05] tracking-[-0.04em] text-[var(--fg)]">
-          {item.cliente}
-        </h3>
-        <p className="mt-1.5 text-[14px] text-[var(--fg-2)]">
-          {item.subtitulo || item.tipoProjeto}
-        </p>
+      {/* NÚMERO E ETIQUETA */}
+      <div className="flex items-center justify-between gap-3">
+        <span className="text-[15px] font-semibold tracking-[0.12em] text-[#7942E8]">
+          {String(index + 1).padStart(2, "0")}
+        </span>
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--panel-line)] px-3 py-1.5 text-[12px] font-bold tracking-[0.04em] text-[var(--fg)]">
+          <TagIcon size={14} aria-hidden="true" />
+          {tag}
+        </span>
+      </div>
 
-        {/* MINI RESUMO DO CASE (só na página de cases) */}
-        {onCasesPage && (
-          <div className="mt-4 border-t border-[var(--panel-line)] pt-4">
-            <p className="text-[13.5px] leading-6 text-[var(--fg-2)]">
-              <strong className="font-semibold text-[var(--fg)]">{t.before}</strong> {item.antes}
-            </p>
-            <ul className="mt-3 flex flex-wrap gap-1.5" aria-label={t.done}>
-              {item.tags.map((tag) => (
-                <li
-                  key={tag}
-                  className="inline-flex items-center gap-1 rounded-full bg-[#f3eefc] px-2.5 py-1 text-[12px] font-medium text-[#3b0764]"
-                >
-                  <Check size={12} strokeWidth={2.5} aria-hidden="true" />
-                  {tag}
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
+      {/* SITE + PERFIL NO GOOGLE */}
+      <div className="mt-3 flex min-h-[210px] items-center sm:min-h-[270px] justify-center overflow-hidden rounded-[16px] border border-[var(--panel-line)] bg-[#f7f5fb] p-4">
+        <CaseVisual item={item} />
+      </div>
 
-        {stats.length > 0 && (
-          <ul className="mt-5 grid grid-cols-3 gap-x-3 gap-y-4 sm:gap-x-5">
-            {stats.map(({ icon: Icon, value, label }) => (
-              <li key={label} className="flex flex-col">
-                <Icon size={16} className="text-[#7942E8]" aria-hidden="true" />
-                <p className="mt-1.5 text-[clamp(20px,1.8vw,24px)] font-semibold leading-none tracking-[-0.03em] text-[var(--fg)]">
-                  {value}
-                </p>
-                <p className="mt-1 text-[9.5px] font-medium uppercase tracking-[0.1em] sm:text-[10px] sm:tracking-[0.14em] text-[var(--fg-2)]">
-                  {label}
-                </p>
+      {/* TEXTOS */}
+      <p className="mt-4 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[var(--fg-2)]">
+        {item.segmento}
+        {item.cidade && <> · {item.cidade}</>}
+      </p>
+      <h3 className="mt-2 text-[clamp(21px,1.8vw,25px)] font-semibold leading-[1.1] tracking-[-0.03em] text-[var(--fg)]">
+        {item.cliente}
+        {item.nomeComercial && <> - {item.nomeComercial}</>}
+      </h3>
+      <p className="mt-1.5 text-[14px] leading-[1.55] text-[var(--fg-2)]">
+        {item.subtitulo || item.tipoProjeto}
+      </p>
+
+      {/* MINI RESUMO DO CASE (só na página de cases) */}
+      {onCasesPage && (
+        <div className="mt-4">
+          <p className="text-[13.5px] leading-6 text-[var(--fg-2)]">
+            <strong className="font-semibold text-[var(--fg)]">{t.before}</strong> {item.antes}
+          </p>
+          <ul className="mt-3 flex flex-wrap gap-1.5" aria-label={t.done}>
+            {item.tags.map((tg) => (
+              <li
+                key={tg}
+                className="inline-flex items-center gap-1 rounded-full bg-[#f3eefc] px-2.5 py-1 text-[12px] font-medium text-[#3b0764]"
+              >
+                <Check size={12} strokeWidth={2.5} aria-hidden="true" />
+                {tg}
               </li>
             ))}
           </ul>
-        )}
+        </div>
+      )}
 
-        <div className="mt-5 flex flex-wrap gap-1.5 sm:gap-2">
-          <a
-            href={item.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={BUTTON}
-          >
-            <Globe size={15} className="hidden sm:block" aria-hidden="true" />
+      {stats.length > 0 && (
+        <ul className="mt-5 grid grid-cols-3 gap-x-3 border-t border-[var(--panel-line)] pt-4">
+          {stats.map(({ icon: Icon, value, label }) => (
+            <li key={label} className="flex flex-col">
+              <Icon size={15} className="text-[#7942E8]" aria-hidden="true" />
+              <p className="mt-1.5 text-[20px] font-semibold leading-none tracking-[-0.03em] text-[var(--fg)]">
+                {value}
+              </p>
+              <p className="mt-1 text-[9.5px] font-medium uppercase tracking-[0.1em] text-[var(--fg-2)]">
+                {label}
+              </p>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {/* AÇÕES: links + botão principal */}
+      <div className="mt-auto pt-5">
+        <div className="flex flex-wrap items-center gap-x-5">
+          <a href={item.url} target="_blank" rel="noopener noreferrer" className={LINK}>
+            <Globe size={14} aria-hidden="true" />
             {t.visit}
-            <ArrowUpRight size={14} aria-hidden="true" />
             <span className="sr-only">{t.visitSr(item.cliente)}</span>
           </a>
           {item.google && (
@@ -204,47 +221,32 @@ export default function PortfolioCard({
               href={mapsUrl(item.cliente, item.cidade)}
               target="_blank"
               rel="noopener noreferrer"
-              className={BUTTON}
+              className={LINK}
             >
-              <MapPin
-                size={15}
-                className="hidden sm:block"
-                aria-hidden="true"
-              />
+              <MapPin size={14} aria-hidden="true" />
               {t.maps}
               <span className="sr-only">{t.mapsSr(item.cliente)}</span>
             </a>
           )}
+        </div>
+        <div className="mt-2">
           {onCasesPage ? (
             <WhatsAppLink
               source={`case_${item.slug.replace(/-/g, "_")}`}
               message={t.quoteMsg(item.cliente)}
-              className={BUTTON}
+              className={PRIMARY}
             >
-              <MessageCircle
-                size={15}
-                className="hidden sm:block"
-                aria-hidden="true"
-              />
+              <MessageCircle size={16} aria-hidden="true" />
               {t.quote}
             </WhatsAppLink>
           ) : (
-            <Link href={href(`/cases#${item.slug}`)} className={BUTTON}>
-              <FileText
-                size={15}
-                className="hidden sm:block"
-                aria-hidden="true"
-              />
+            <Link href={href(`/cases#${item.slug}`)} className={PRIMARY}>
               {t.case}
+              <ArrowUpRight size={16} aria-hidden="true" />
               <span className="sr-only">{t.caseSr(item.cliente)}</span>
             </Link>
           )}
         </div>
-      </div>
-
-      {/* SITE + PERFIL NO GOOGLE */}
-      <div className="relative flex items-center justify-center border-t border-[var(--panel-line)] bg-[#f7f5fb] px-5 py-6 sm:px-7 lg:border-t-0 lg:border-l">
-        <CaseVisual item={item} />
       </div>
     </article>
   );

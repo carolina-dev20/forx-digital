@@ -19,8 +19,8 @@ export default function HomePortfolio() {
         lead={t.lead}
       />
 
-      {/* Centralizado na página: compensa o recuo da seção (linha vertical à esquerda) no computador. */}
-      <div className="relative mx-auto mt-10 grid max-w-[960px]! gap-5 lg:-left-[3.1vw]">
+      {/* Celular e tablet: carrossel lateral. Computador: cards lado a lado, centralizados (compensa o recuo da seção). */}
+      <div className="relative mx-auto mt-10 flex max-w-[800px]! snap-x snap-mandatory items-stretch gap-4 overflow-x-auto pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:-left-[3.1vw] lg:grid lg:grid-cols-2 lg:gap-6 lg:overflow-visible lg:pb-0">
         {cases.map((item, index) => (
           <PortfolioCard key={item.slug} item={item} index={index} />
         ))}
