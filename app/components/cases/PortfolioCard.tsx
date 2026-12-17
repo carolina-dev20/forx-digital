@@ -16,6 +16,7 @@ import {
 
 import type { Case } from "@/data/cases";
 import CaseVisual from "./CaseVisual";
+import { planName } from "../PricingSection";
 import WhatsAppLink from "../WhatsAppLink";
 import { d } from "../scenes/blocks";
 import s from "../scenes/scenes.module.css";
@@ -36,6 +37,11 @@ export const PORTFOLIO_TEXT: Dict<{
   quote: string;
   before: string;
   done: string;
+  after: string;
+  similar: (plan: string) => string;
+  from: string;
+  perMonth: string;
+  seePlans: string;
   quoteMsg: (client: string) => string;
 }> = {
   pt: {
@@ -52,6 +58,11 @@ export const PORTFOLIO_TEXT: Dict<{
     quote: "Quero um projeto assim",
     before: "Antes:",
     done: "O que fizemos",
+    after: "Depois",
+    similar: (plan) => `Projeto parecido: plano ${plan}`,
+    from: "a partir de",
+    perMonth: "/mês",
+    seePlans: "Ver planos",
     quoteMsg: (client) =>
       `Olá! Vi o case da ${client} no site da FORX e quero um projeto parecido para o meu negócio.`,
   },
@@ -69,6 +80,11 @@ export const PORTFOLIO_TEXT: Dict<{
     quote: "I want a project like this",
     before: "Before:",
     done: "What we did",
+    after: "After",
+    similar: (plan) => `Similar project: the ${plan} plan`,
+    from: "from",
+    perMonth: "/month",
+    seePlans: "See plans",
     quoteMsg: (client) =>
       `Hi! I saw the ${client} case study on the FORX website and I want a similar project for my business.`,
   },
@@ -87,6 +103,11 @@ export const PORTFOLIO_TEXT: Dict<{
     quote: "Quiero un proyecto así",
     before: "Antes:",
     done: "Lo que hicimos",
+    after: "Después",
+    similar: (plan) => `Proyecto similar: plan ${plan}`,
+    from: "desde",
+    perMonth: "/mes",
+    seePlans: "Ver planes",
     quoteMsg: (client) =>
       `¡Hola! Vi el caso de ${client} en el sitio de FORX y quiero un proyecto similar para mi negocio.`,
   },
@@ -172,15 +193,38 @@ export default function PortfolioCard({
         {item.subtitulo || item.tipoProjeto}
       </p>
 
-      {/* MINI RESUMO DO CASE: "Antes" só na página de cases; o que fizemos em todos os cards */}
-      {onCasesPage && (
-        <p className="mt-4 text-[13.5px] leading-6 text-[var(--fg-2)]">
-          <strong className="font-semibold text-[var(--fg)]">{t.before}</strong> {item.antes}
-        </p>
-      )}
-      {item.tags.length > 0 && (
-        <div className="mt-4">
-          <ul className="flex flex-wrap gap-1.5" aria-label={t.done}>
+      {onCasesPage ? (
+        /* PÁGINA DE CASES: card com mais detalhes (antes, o que fizemos, depois) */
+        <div className="mt-4 grid gap-4">
+          <p className="text-[13.5px] leading-6 text-[var(--fg-2)]">
+            <strong className="font-semibold text-[var(--fg)]">{t.before}</strong> {item.antes}
+          </p>
+          <div>
+            <p className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[var(--fg-2)]">
+              {t.done}
+            </p>
+            <ul className="mt-2.5 grid gap-2">
+              {item.oQueFizemos.map((step) => (
+                <li key={step} className="flex items-start gap-2.5 text-[13.5px] leading-5 text-[var(--fg)]">
+                  <span className="mt-px flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-[#f3eefc] text-[#7942E8]">
+                    <Check size={11} strokeWidth={3} aria-hidden="true" />
+                  </span>
+                  {step}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="rounded-[14px] bg-[#f7f5fb] p-4">
+            <p className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#7942E8]">
+              {t.after}
+            </p>
+            <p className="mt-1.5 text-[13.5px] leading-6 text-[var(--fg)]">{item.depois}</p>
+          </div>
+        </div>
+      ) : (
+        /* HOME: só as etiquetas do que foi feito */
+        item.tags.length > 0 && (
+          <ul className="mt-4 flex flex-wrap gap-1.5" aria-label={t.done}>
             {item.tags.map((tg) => (
               <li
                 key={tg}
@@ -191,7 +235,7 @@ export default function PortfolioCard({
               </li>
             ))}
           </ul>
-        </div>
+        )
       )}
 
       {stats.length > 0 && (
@@ -208,6 +252,24 @@ export default function PortfolioCard({
             </li>
           ))}
         </ul>
+      )}
+
+      {/* PREÇO (só na página de cases) */}
+      {onCasesPage && item.planoRelacionado && (
+        <p className="mt-5 text-[13.5px] leading-6 text-[var(--fg-2)]">
+          {t.similar(planName(lang, item.planoRelacionado.nome))}, {t.from}{" "}
+          <strong className="font-semibold text-[var(--fg)]">
+            R$ {item.planoRelacionado.precoAPartirDe}
+            {t.perMonth}
+          </strong>
+          .{" "}
+          <Link
+            href={href(item.planoRelacionado.link)}
+            className="font-medium text-[#7942E8]! underline underline-offset-4 hover:text-[#3b0764]!"
+          >
+            {t.seePlans}
+          </Link>
+        </p>
       )}
 
       {/* AÇÕES: links + botão principal */}

@@ -48,9 +48,6 @@ export default function CaseVisual({ item, size = "sm" }: { item: Case; size?: "
               sizes={`${gmbW}px`}
               className="object-cover object-left-top"
             />
-            <span className="absolute left-2 top-2 rounded-full bg-[#3b0764] px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.08em] text-white">
-              {item.segmento}
-            </span>
           </div>
         </figure>
       )}
