@@ -172,13 +172,15 @@ export default function PortfolioCard({
         {item.subtitulo || item.tipoProjeto}
       </p>
 
-      {/* MINI RESUMO DO CASE (só na página de cases) */}
+      {/* MINI RESUMO DO CASE: "Antes" só na página de cases; o que fizemos em todos os cards */}
       {onCasesPage && (
+        <p className="mt-4 text-[13.5px] leading-6 text-[var(--fg-2)]">
+          <strong className="font-semibold text-[var(--fg)]">{t.before}</strong> {item.antes}
+        </p>
+      )}
+      {item.tags.length > 0 && (
         <div className="mt-4">
-          <p className="text-[13.5px] leading-6 text-[var(--fg-2)]">
-            <strong className="font-semibold text-[var(--fg)]">{t.before}</strong> {item.antes}
-          </p>
-          <ul className="mt-3 flex flex-wrap gap-1.5" aria-label={t.done}>
+          <ul className="flex flex-wrap gap-1.5" aria-label={t.done}>
             {item.tags.map((tg) => (
               <li
                 key={tg}

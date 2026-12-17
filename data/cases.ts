@@ -240,7 +240,7 @@ const sources: CaseSource[] = [
         segmento: "Maquiagem e design de sobrancelhas",
         tipoProjeto: "Site institucional com SEO e tráfego pago",
         subtitulo: "Presença digital para profissional da beleza",
-        tags: ["Site institucional", "SEO", "Google", "Tráfego pago"],
+        tags: ["Site institucional", "SEO", "Google", "Tráfego pago", "Agendamento", "Cartão digital"],
         // TODO: confirmar com a cliente
         antes: "Não tinha site próprio e dependia só das redes sociais para ser encontrada.",
         oQueFizemos: [
@@ -249,6 +249,8 @@ const sources: CaseSource[] = [
           "Perfil da Empresa no Google",
           "Campanhas de tráfego pago",
           "Contato direto pelo WhatsApp",
+          "Agendamento online",
+          "Cartão digital",
         ],
         depois:
           "Os serviços ganharam uma vitrine profissional, e a otimização para buscas e o Perfil da Empresa no Google criaram um caminho direto da pesquisa no Google até o contato pelo site ou WhatsApp. O tráfego pago complementou a estratégia com novas oportunidades de alcançar o público.",
@@ -267,7 +269,7 @@ const sources: CaseSource[] = [
         segmento: "Makeup and eyebrow design",
         tipoProjeto: "Business website with SEO and paid ads",
         subtitulo: "Online presence for a beauty professional",
-        tags: ["Business website", "SEO", "Google", "Paid ads"],
+        tags: ["Business website", "SEO", "Google", "Paid ads", "Online booking", "Digital business card"],
         antes: "She had no website of her own and relied only on social media to be found.",
         oQueFizemos: [
           "Business website with her makeup services",
@@ -275,6 +277,8 @@ const sources: CaseSource[] = [
           "Google Business Profile",
           "Paid ad campaigns",
           "Direct WhatsApp contact",
+          "Online booking",
+          "Digital business card",
         ],
         depois:
           "Her services gained a professional showcase, and search optimization plus the Google Business Profile created a direct path from a Google search to a contact through the website or WhatsApp. Paid ads complemented the strategy with new ways to reach her audience.",
@@ -293,7 +297,7 @@ const sources: CaseSource[] = [
         segmento: "Maquillaje y diseño de cejas",
         tipoProjeto: "Sitio institucional con SEO y publicidad pagada",
         subtitulo: "Presencia digital para profesional de la belleza",
-        tags: ["Sitio institucional", "SEO", "Google", "Publicidad pagada"],
+        tags: ["Sitio institucional", "SEO", "Google", "Publicidad pagada", "Agenda online", "Tarjeta digital"],
         antes: "No tenía sitio web propio y dependía solo de las redes sociales para ser encontrada.",
         oQueFizemos: [
           "Sitio institucional con los servicios de maquillaje",
@@ -301,6 +305,8 @@ const sources: CaseSource[] = [
           "Perfil de Empresa en Google",
           "Campañas de publicidad pagada",
           "Contacto directo por WhatsApp",
+          "Agenda online",
+          "Tarjeta digital",
         ],
         depois:
           "Los servicios ganaron una vitrina profesional, y la optimización para búsquedas y el Perfil de Empresa en Google crearon un camino directo desde la búsqueda en Google hasta el contacto por el sitio o WhatsApp. La publicidad pagada complementó la estrategia con nuevas oportunidades de llegar al público.",
