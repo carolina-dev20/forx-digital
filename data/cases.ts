@@ -109,7 +109,7 @@ const sources: CaseSource[] = [
     cliente: "Cleide Beauty Salão",
     cidade: "Guarulhos/SP",
     imagens: {
-      desktop: { src: "/projetos/cleide-site-v2.png", width: 692, height: 767, foco: "center bottom" },
+      desktop: { src: "/projetos/cleide-site-v4.png", width: 864, height: 540 },
       mobile: { src: "/projetos/cleide-site-mobile.png", width: 390, height: 832 },
     },
     // Prints de dez/2026: Perfil da Empresa no Google e o salão na busca local (sem os concorrentes).
