@@ -15,7 +15,8 @@ import {
 } from "lucide-react";
 
 import type { Case } from "@/data/cases";
-import CaseVisual from "./CaseVisual";
+import Image from "next/image";
+import { ImagePlaceholder } from "../DeviceMockup";
 import { planName } from "../PricingSection";
 import WhatsAppLink from "../WhatsAppLink";
 import { d } from "../scenes/blocks";
@@ -117,10 +118,10 @@ export const PORTFOLIO_TEXT: Dict<{
 const METRIC_ICONS: LucideIcon[] = [Star, MessageSquare];
 
 const PRIMARY =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#14111c] px-5 text-[14px] font-medium text-white! transition-colors duration-300 hover:bg-[#3b0764] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7942E8]";
+  "inline-flex min-h-10 items-center justify-center gap-2 rounded-full bg-[#14111c] px-5 text-[14px] font-medium text-white! transition-colors duration-300 hover:bg-[#3b0764] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7942E8]";
 
 const LINK =
-  "inline-flex min-h-11 items-center gap-1.5 text-[13.5px] font-medium text-[var(--fg-2)]! underline-offset-4 transition-colors hover:text-[#3b0764]! hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7942E8]";
+  "inline-flex min-h-10 items-center gap-1.5 text-[13px] font-medium text-[var(--fg-2)]! underline-offset-4 transition-colors hover:text-[#3b0764]! hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7942E8]";
 
 /** Busca do cliente no Google Maps (nome + cidade). */
 const mapsUrl = (client: string, city?: string) =>
@@ -154,81 +155,128 @@ export default function PortfolioCard({
       : []),
   ];
 
+  const site = item.imagens.desktop;
+  const google = item.google?.perfil.src ? item.google.perfil : undefined;
   const tag = item.google ? "SITE + GOOGLE" : "SITE";
   const TagIcon = item.google ? MapPin : MonitorSmartphone;
 
   return (
     <article
       id={onCasesPage ? item.slug : undefined}
-      className={`${s.fade} flex w-[80%] shrink-0 snap-center scroll-mt-24 flex-col rounded-[24px] border border-[var(--panel-line)] bg-white p-4 shadow-[0_30px_60px_-40px_rgba(59,7,100,0.35)] max-lg:translate-none! max-lg:opacity-100! sm:w-[55%] sm:p-5 lg:w-auto`}
+      className={`${s.fade} flex scroll-mt-24 flex-col rounded-[28px] border border-[var(--panel-line)] bg-white shadow-[0_30px_60px_-40px_rgba(59,7,100,0.35)] max-lg:translate-none! max-lg:opacity-100! ${
+        onCasesPage
+          ? "w-full rounded-[22px] p-4 sm:p-5 lg:flex-row lg:gap-7"
+          : "w-[80%] shrink-0 snap-center p-5 sm:w-[55%] sm:p-6 lg:w-auto"
+      }`}
       data-fade
       style={d(0.08 * index)}
     >
+      {/* ESQUERDA (computador, só na página de cases): número, etiqueta e imagens */}
+      <div className={onCasesPage ? "lg:sticky lg:top-24 lg:w-[30%] lg:shrink-0 lg:self-start" : undefined}>
       {/* NÚMERO E ETIQUETA */}
       <div className="flex items-center justify-between gap-3">
-        <span className="text-[15px] font-semibold tracking-[0.12em] text-[#7942E8]">
+        <span className="text-[16px] font-semibold tracking-[0.14em] text-[#7942E8]">
           {String(index + 1).padStart(2, "0")}
         </span>
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--panel-line)] px-3 py-1.5 text-[12px] font-bold tracking-[0.04em] text-[var(--fg)]">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--panel-line)] px-3.5 py-2 text-[12px] font-bold tracking-[0.04em] text-[var(--fg)]">
           <TagIcon size={14} aria-hidden="true" />
           {tag}
         </span>
       </div>
 
-      {/* SITE + PERFIL NO GOOGLE */}
-      <div className="mt-3 flex min-h-[210px] items-center sm:min-h-[270px] justify-center overflow-hidden rounded-[16px] border border-[var(--panel-line)] bg-[#f7f5fb] p-4">
-        <CaseVisual item={item} />
+      {/* SITE + PERFIL NO GOOGLE: as duas fotos inteiras dentro do painel */}
+      <div className="relative mt-4 aspect-[16/9] overflow-hidden rounded-[20px] border border-[var(--panel-line)] bg-gradient-to-br from-[#f7f5fb] to-[#ece4fb]">
+        {/* Print do site: no alto, à esquerda (centralizado quando não há perfil no Google) */}
+        <div
+          className={`absolute top-[8%] aspect-[16/10] overflow-hidden rounded-[10px] bg-white shadow-[0_18px_36px_-18px_rgba(59,7,100,0.45)] ring-1 ring-black/5 ${
+            google ? "left-[5%] w-[70%]" : "left-[10%] w-[80%]"
+          }`}
+        >
+          {site.src ? (
+            <Image
+              src={site.src}
+              alt={site.alt}
+              fill
+              sizes="(min-width: 1024px) 300px, 60vw"
+              className="object-cover"
+              style={{ objectPosition: site.foco ?? "top" }}
+            />
+          ) : (
+            <ImagePlaceholder label={site.alt} />
+          )}
+        </div>
+
+        {/* Perfil da Empresa no Google: embaixo, à direita, por cima do site */}
+        {google && (
+          <figure className="absolute right-[5%] bottom-[7%] w-[40%] rounded-[10px] bg-white p-1 shadow-[0_18px_40px_-14px_rgba(20,4,40,0.45)] ring-1 ring-black/5">
+            <div className="relative aspect-[510/400] overflow-hidden rounded-[7px]">
+              <Image
+                src={google.src!}
+                alt={google.alt}
+                fill
+                sizes="(min-width: 1024px) 170px, 35vw"
+                className="object-cover object-left-top"
+              />
+            </div>
+          </figure>
+        )}
+      </div>
       </div>
 
+
+      {/* DIREITA (computador, só na página de cases): textos e ações */}
+      <div className={`flex flex-1 flex-col ${onCasesPage ? "lg:justify-center lg:py-2" : ""}`}>
       {/* TEXTOS */}
-      <p className="mt-4 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[var(--fg-2)]">
+      <p className={`mt-5 truncate text-[10.5px] ${onCasesPage ? "lg:mt-0" : ""} font-semibold uppercase tracking-[0.12em] text-[var(--fg-2)]`}>
         {item.segmento}
         {item.cidade && <> · {item.cidade}</>}
       </p>
-      <h3 className="mt-2 text-[clamp(21px,1.8vw,25px)] font-semibold leading-[1.1] tracking-[-0.03em] text-[var(--fg)]">
+      <h3 className="mt-1.5 text-[clamp(20px,1.7vw,23px)] font-semibold leading-[1.15] tracking-[-0.03em] text-[var(--fg)]">
         {item.cliente}
-        {item.nomeComercial && <> - {item.nomeComercial}</>}
+        {item.nomeComercial && (
+          <span className="font-normal text-[var(--fg-2)]"> - {item.nomeComercial}</span>
+        )}
       </h3>
-      <p className="mt-1.5 text-[14px] leading-[1.55] text-[var(--fg-2)]">
+      <p className="mt-1.5 text-[14px] leading-[1.5] text-[var(--fg-2)]">
         {item.subtitulo || item.tipoProjeto}
       </p>
 
       {onCasesPage ? (
         /* PÁGINA DE CASES: card com mais detalhes (antes, o que fizemos, depois) */
-        <div className="mt-4 grid gap-4">
-          <p className="text-[13.5px] leading-6 text-[var(--fg-2)]">
+        <div className="mt-3 grid gap-3">
+          <p className="text-[13px] leading-[1.55] text-[var(--fg-2)]">
             <strong className="font-semibold text-[var(--fg)]">{t.before}</strong> {item.antes}
           </p>
           <div>
             <p className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[var(--fg-2)]">
               {t.done}
             </p>
-            <ul className="mt-2.5 grid gap-2">
+            <ul className="mt-2 grid gap-x-5 gap-y-1.5 lg:grid-cols-2">
               {item.oQueFizemos.map((step) => (
-                <li key={step} className="flex items-start gap-2.5 text-[13.5px] leading-5 text-[var(--fg)]">
-                  <span className="mt-px flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-[#f3eefc] text-[#7942E8]">
-                    <Check size={11} strokeWidth={3} aria-hidden="true" />
+                <li key={step} className="flex items-start gap-2 text-[12.5px] leading-[1.45] text-[var(--fg)]">
+                  <span className="mt-px flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#f3eefc] text-[#7942E8]">
+                    <Check size={10} strokeWidth={3} aria-hidden="true" />
                   </span>
                   {step}
                 </li>
               ))}
             </ul>
           </div>
-          <div className="rounded-[14px] bg-[#f7f5fb] p-4">
+          <div className="rounded-[12px] bg-[#f7f5fb] px-4 py-3">
             <p className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#7942E8]">
               {t.after}
             </p>
-            <p className="mt-1.5 text-[13.5px] leading-6 text-[var(--fg)]">{item.depois}</p>
+            <p className="mt-1 text-[12.5px] leading-[1.55] text-[var(--fg)]">{item.depois}</p>
           </div>
         </div>
       ) : (
         /* HOME: só as etiquetas do que foi feito */
         item.tags.length > 0 && (
-          <ul className="mt-4 flex flex-wrap gap-1.5" aria-label={t.done}>
+          <ul className="mt-3 flex flex-wrap gap-1" aria-label={t.done}>
             {item.tags.map((tg) => (
               <li
                 key={tg}
-                className="inline-flex items-center gap-1 rounded-full bg-[#f3eefc] px-2.5 py-1 text-[12px] font-medium text-[#3b0764]"
+                className="inline-flex items-center gap-1 rounded-full bg-[#f3eefc] px-2 py-0.5 text-[11px] font-medium text-[#3b0764]"
               >
                 <Check size={12} strokeWidth={2.5} aria-hidden="true" />
                 {tg}
@@ -239,14 +287,14 @@ export default function PortfolioCard({
       )}
 
       {stats.length > 0 && (
-        <ul className="mt-5 grid grid-cols-3 gap-x-3 border-t border-[var(--panel-line)] pt-4">
+        <ul className="mt-4 grid grid-cols-3 gap-x-3 border-t border-[var(--panel-line)] pt-3">
           {stats.map(({ icon: Icon, value, label }) => (
             <li key={label} className="flex flex-col">
-              <Icon size={15} className="text-[#7942E8]" aria-hidden="true" />
-              <p className="mt-1.5 text-[20px] font-semibold leading-none tracking-[-0.03em] text-[var(--fg)]">
+              <Icon size={13} className="text-[#7942E8]" aria-hidden="true" />
+              <p className="mt-1 text-[16px] font-semibold leading-none tracking-[-0.03em] text-[var(--fg)]">
                 {value}
               </p>
-              <p className="mt-1 text-[9.5px] font-medium uppercase tracking-[0.1em] text-[var(--fg-2)]">
+              <p className="mt-0.5 text-[8.5px] font-medium uppercase leading-[1.3] tracking-[0.08em] text-[var(--fg-2)]">
                 {label}
               </p>
             </li>
@@ -272,45 +320,42 @@ export default function PortfolioCard({
         </p>
       )}
 
-      {/* AÇÕES: links + botão principal */}
-      <div className="mt-auto pt-5">
-        <div className="flex flex-wrap items-center gap-x-5">
-          <a href={item.url} target="_blank" rel="noopener noreferrer" className={LINK}>
-            <Globe size={14} aria-hidden="true" />
-            {t.visit}
-            <span className="sr-only">{t.visitSr(item.cliente)}</span>
+      {/* AÇÕES: botão principal + links, numa linha */}
+      <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-1 pt-5">
+        {onCasesPage ? (
+          <WhatsAppLink
+            source={`case_${item.slug.replace(/-/g, "_")}`}
+            message={t.quoteMsg(item.cliente)}
+            className={PRIMARY}
+          >
+            <MessageCircle size={15} aria-hidden="true" />
+            {t.quote}
+          </WhatsAppLink>
+        ) : (
+          <Link href={href(`/cases#${item.slug}`)} className={PRIMARY}>
+            {t.case}
+            <ArrowUpRight size={15} aria-hidden="true" />
+            <span className="sr-only">{t.caseSr(item.cliente)}</span>
+          </Link>
+        )}
+        <a href={item.url} target="_blank" rel="noopener noreferrer" className={LINK}>
+          <Globe size={14} aria-hidden="true" />
+          {t.visit}
+          <span className="sr-only">{t.visitSr(item.cliente)}</span>
+        </a>
+        {item.google && (
+          <a
+            href={mapsUrl(item.cliente, item.cidade)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={LINK}
+          >
+            <MapPin size={14} aria-hidden="true" />
+            {t.maps}
+            <span className="sr-only">{t.mapsSr(item.cliente)}</span>
           </a>
-          {item.google && (
-            <a
-              href={mapsUrl(item.cliente, item.cidade)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={LINK}
-            >
-              <MapPin size={14} aria-hidden="true" />
-              {t.maps}
-              <span className="sr-only">{t.mapsSr(item.cliente)}</span>
-            </a>
-          )}
-        </div>
-        <div className="mt-2">
-          {onCasesPage ? (
-            <WhatsAppLink
-              source={`case_${item.slug.replace(/-/g, "_")}`}
-              message={t.quoteMsg(item.cliente)}
-              className={PRIMARY}
-            >
-              <MessageCircle size={16} aria-hidden="true" />
-              {t.quote}
-            </WhatsAppLink>
-          ) : (
-            <Link href={href(`/cases#${item.slug}`)} className={PRIMARY}>
-              {t.case}
-              <ArrowUpRight size={16} aria-hidden="true" />
-              <span className="sr-only">{t.caseSr(item.cliente)}</span>
-            </Link>
-          )}
-        </div>
+        )}
+      </div>
       </div>
     </article>
   );

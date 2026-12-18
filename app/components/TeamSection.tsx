@@ -125,8 +125,8 @@ export default function TeamSection() {
     <section id="equipe" className={`${s.block} scroll-mt-20`} data-tone="light">
       <BlockHead label={t.label} title={[{ text: t.title }]} lead={t.lead} />
 
-      {/* Pessoas: foto grande, nome, cargo, o que fazem pelo cliente */}
-      <div className="mx-auto mt-12 grid max-w-5xl grid-cols-1 gap-6 md:grid-cols-2">
+      {/* Pessoas: foto à esquerda; nome, cargo e o que fazem pelo cliente à direita (empilha no celular) */}
+      <div className="mt-12 grid grid-cols-1 gap-5">
         {PEOPLE.map((person, index) => {
           const text = t.people[person.key];
           const who = person.name || `${person.role} · ${text.area}`;
@@ -134,16 +134,16 @@ export default function TeamSection() {
           return (
             <article
               key={person.key}
-              className={`${s.fade} flex flex-col overflow-hidden rounded-[24px] border border-[var(--panel-line)] bg-[var(--card)]`}
+              className={`${s.fade} flex flex-col overflow-hidden rounded-[24px] sm:flex-row border border-[var(--panel-line)] bg-[var(--card)]`}
               data-fade
               style={d(index * 0.1)}
             >
-              <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#eeeaf5] sm:aspect-[5/5]">
+              <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden bg-[#eeeaf5] sm:aspect-auto sm:min-h-[300px] sm:w-[40%] lg:w-[34%]">
                 <Image
                   src={person.src}
                   alt={t.photoAlt(who)}
                   fill
-                  sizes="(max-width: 767px) 100vw, 480px"
+                  sizes="(max-width: 639px) 100vw, 420px"
                   quality={90}
                   className={`object-cover ${person.position}`}
                 />
@@ -152,21 +152,21 @@ export default function TeamSection() {
                 </span>
               </div>
 
-              <div className="flex flex-1 flex-col p-6 sm:p-7">
+              <div className="flex flex-1 flex-col justify-center p-5 sm:p-7 lg:px-12">
                 {person.name ? (
                   <>
-                    <h3 className="text-[24px] font-medium tracking-[-0.02em] text-[var(--fg)]">{person.name}</h3>
+                    <h3 className="text-[21px] font-medium tracking-[-0.02em] text-[var(--fg)]">{person.name}</h3>
                     <p className="mt-1 text-sm font-semibold text-[var(--hl)]">
                       {person.role} · {text.area}
                     </p>
                   </>
                 ) : (
-                  <h3 className="text-[22px] font-medium tracking-[-0.02em] text-[var(--fg)]">{text.area}</h3>
+                  <h3 className="text-[20px] font-medium tracking-[-0.02em] text-[var(--fg)]">{text.area}</h3>
                 )}
 
-                <p className="mt-3 text-base leading-7 text-[var(--fg-2)]">{text.description}</p>
+                <p className="mt-2.5 text-[14.5px] leading-6 text-[var(--fg-2)]">{text.description}</p>
 
-                <div className="mt-auto pt-6">
+                <div className="pt-5">
                   <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--fg-2)]">
                     {t.withYouLabel}
                   </p>
@@ -174,7 +174,7 @@ export default function TeamSection() {
                     {text.withYou.map((item) => (
                       <li
                         key={item}
-                        className="rounded-full border border-[var(--panel-line)] bg-white px-3 py-1.5 text-sm text-[var(--fg)]"
+                        className="rounded-full border border-[var(--panel-line)] bg-white px-2.5 py-1 text-[13px] text-[var(--fg)]"
                       >
                         {item}
                       </li>
@@ -189,7 +189,7 @@ export default function TeamSection() {
 
       {/* Compromissos: o que o cliente pode esperar */}
       <div
-        className={`${s.fade} mx-auto mt-6 max-w-5xl rounded-[24px] border border-[var(--panel-line)] bg-[var(--card)] p-6 sm:p-8`}
+        className={`${s.fade} mt-5 rounded-[24px] border border-[var(--panel-line)] bg-[var(--card)] p-6 sm:p-8`}
         data-fade
         style={d(0.2)}
       >
