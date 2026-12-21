@@ -43,7 +43,6 @@ const UI: Dict<{
   ctaTitle: [string, string];
   ctaText: string;
   ctaButton: string;
-  whatsapp: (name: string) => string;
 }> = {
   pt: {
     system: "Sistema FORX",
@@ -59,7 +58,6 @@ const UI: Dict<{
     ctaTitle: ["Veja o Sistema FORX", "funcionando no seu negócio."],
     ctaText: "Peça uma demonstração pelo WhatsApp e descubra qual versão, FORX Pro ou FORX Clínica, combina com a sua rotina.",
     ctaButton: "Quero uma demonstração",
-    whatsapp: (name) => `Oi! Vim pelo site e quero uma demonstração do Sistema FORX (${name}).`,
   },
   en: {
     system: "FORX System",
@@ -75,7 +73,6 @@ const UI: Dict<{
     ctaTitle: ["See the FORX System", "working in your business."],
     ctaText: "Request a demo on WhatsApp and find out which edition, FORX Pro or FORX Clínica, fits your routine.",
     ctaButton: "I want a demo",
-    whatsapp: (name) => `Hi! I came from the website and I want a demo of the FORX System (${name}).`,
   },
   es: {
     system: "Sistema FORX",
@@ -91,7 +88,6 @@ const UI: Dict<{
     ctaTitle: ["Mira el Sistema FORX", "funcionando en tu negocio."],
     ctaText: "Pide una demostración por WhatsApp y descubre qué versión, FORX Pro o FORX Clínica, encaja con tu rutina.",
     ctaButton: "Quiero una demostración",
-    whatsapp: (name) => `¡Hola! Vengo del sitio web y quiero una demostración del Sistema FORX (${name}).`,
   },
 };
 
@@ -118,10 +114,7 @@ export default async function ModuloPage({ params }: Props) {
   const { lang, modules, current } = await getModule(params);
   const t = UI[lang];
   const Icon = current.icon;
-  const whatsapp = (place: string) => ({
-    source: `sistema_${current.slug.replace(/-/g, "_")}_${place}`,
-    message: t.whatsapp(current.name),
-  });
+  const whatsapp = (place: string) => ({ source: `sistema_${current.slug.replace(/-/g, "_")}_${place}` });
   const others = modules.filter((m) => m.slug !== current.slug);
 
   return (

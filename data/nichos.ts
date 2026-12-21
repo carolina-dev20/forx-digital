@@ -28,7 +28,6 @@ export type Nicho = {
   heroTitle: [string, string];
   heroDescription: string;
   /** Mensagem pronta dos botões de WhatsApp desta página. */
-  whatsappMessage: string;
   beneficios: { icon: LucideIcon; titulo: string; texto: string }[];
   /** Slug de um case real em data/cases.ts (sem case: o bloco não aparece). */
   caseSlug?: string;
@@ -68,7 +67,6 @@ export const nichos: Nicho[] = [
     heroTitle: ["Site + Google", "para salões de beleza."],
     heroDescription:
       "Seu salão encontrado por quem procura beleza na sua região, com os serviços bem apresentados e o contato pelo WhatsApp a um toque.",
-    whatsappMessage: "Oi! Vim pela página de salões e quero minha análise gratuita.",
     beneficios: [
       {
         icon: MapPin,
@@ -110,7 +108,6 @@ export const nichos: Nicho[] = [
     heroTitle: ["Site profissional", "com agenda online."],
     heroDescription:
       "Um site profissional para o seu consultório, com agenda pelo link e lembretes automáticos no WhatsApp para os seus pacientes.",
-    whatsappMessage: "Oi! Vim pela página para psicólogos e quero saber mais sobre o site com agenda online.",
     beneficios: [
       {
         icon: UserRoundCheck,

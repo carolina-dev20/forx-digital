@@ -35,7 +35,7 @@ import c from "./ServicesCoverflow.module.css";
 import s from "./scenes/scenes.module.css";
 import { useHref, useLang } from "./LangProvider";
 import WhatsAppLink from "./WhatsAppLink";
-import { HOME_WHATSAPP_MESSAGE, type Dict, type Locale } from "@/app/i18n";
+import { type Dict, type Locale } from "@/app/i18n";
 
 // ==========================================
 // DADOS
@@ -637,7 +637,7 @@ export default function ServicesCoverflow({ id = "servicos" }: { id?: string }) 
           <p className="text-center text-[22px] font-medium tracking-[-0.02em] text-[#0d0b13] sm:text-left sm:text-[26px]">
             {t.ctaTitle}
           </p>
-          <WhatsAppLink source="servicos_cta" message={HOME_WHATSAPP_MESSAGE[lang]} className={c.ctaButton}>
+          <WhatsAppLink source="servicos_cta" className={c.ctaButton}>
             {t.ctaButton}
             <ArrowRight size={16} aria-hidden="true" />
           </WhatsAppLink>

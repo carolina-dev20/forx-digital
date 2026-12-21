@@ -34,7 +34,6 @@ const TEXT: Dict<{
   ctaTitle: [string, string];
   ctaText: string;
   ctaButton: string;
-  whatsapp: string;
 }> = {
   pt: {
     title: "Tráfego Pago: Google Ads, Meta Ads e Microsoft Ads",
@@ -66,7 +65,6 @@ const TEXT: Dict<{
     ctaTitle: ["Encontre o canal", "certo para crescer."],
     ctaText: "Converse com a FORX sobre seus objetivos e descubra quais campanhas fazem sentido para o seu negócio.",
     ctaButton: "Quero anunciar",
-    whatsapp: "Oi! Vim pelo site e quero conversar sobre campanhas de tráfego pago para o meu negócio.",
   },
   en: {
     title: "Paid Advertising: Google Ads, Meta Ads and Microsoft Ads",
@@ -98,7 +96,6 @@ const TEXT: Dict<{
     ctaTitle: ["Find the right channel", "for your next step."],
     ctaText: "Talk to FORX about your goals and find out which campaigns make sense for your business.",
     ctaButton: "I want to advertise",
-    whatsapp: "Hi! I came from the website and want to discuss paid advertising campaigns for my business.",
   },
   es: {
     title: "Publicidad: Google Ads, Meta Ads y Microsoft Ads",
@@ -130,7 +127,6 @@ const TEXT: Dict<{
     ctaTitle: ["Encuentra el canal", "adecuado para crecer."],
     ctaText: "Conversa con FORX sobre tus objetivos y descubre qué campañas tienen sentido para tu negocio.",
     ctaButton: "Quiero anunciarme",
-    whatsapp: "¡Hola! Vengo del sitio y quiero conversar sobre campañas de publicidad para mi negocio.",
   },
 };
 
@@ -160,7 +156,7 @@ export default async function TrafegoPagoPage() {
         eyebrow={t.eyebrow}
         title={{ before: t.hero[0], highlight: t.hero[1] }}
         description={t.lead}
-        primary={{ label: t.ctaButton, whatsapp: { source: "trafego_pago_hero", message: t.whatsapp } }}
+        primary={{ label: t.ctaButton, whatsapp: { source: "trafego_pago_hero" } }}
         note={t.heroNote}
         aside={
           <HeroPanel
@@ -205,12 +201,12 @@ export default async function TrafegoPagoPage() {
             label={t.ctaLabel}
             title={[{ text: t.ctaTitle[0] }, { br: true }, { text: ` ${t.ctaTitle[1]}` }]}
             text={t.ctaText}
-            button={{ label: t.ctaButton, whatsapp: { source: "trafego_pago_campanhas", message: t.whatsapp } }}
+            button={{ label: t.ctaButton, whatsapp: { source: "trafego_pago_campanhas" } }}
           />
         </div>
       </SceneEffectsRoot>
       <SmallFooter />
-      <WhatsAppFloat source="trafego_pago_flutuante" message={t.whatsapp} />
+      <WhatsAppFloat source="trafego_pago_flutuante" />
     </main>
   );
 }

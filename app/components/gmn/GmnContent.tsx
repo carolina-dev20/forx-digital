@@ -11,7 +11,7 @@ import SplitHero, { HeroHighlight } from "../scenes/SplitHero";
 import s from "../scenes/scenes.module.css";
 import { getCases } from "@/data/cases";
 import { PHONE_DISPLAY } from "@/app/i18n";
-import { GMN_INCLUDED, GMN_MESSAGE, GMN_PRICE, GMN_STEPS, gmnFaqsAnswered } from "./data";
+import { GMN_INCLUDED, GMN_PRICE, GMN_STEPS, gmnFaqsAnswered } from "./data";
 import MegaMenu from "../MegaMenu";
 import SiteFooter from "../SiteFooter";
 import ProfileMockup from "./ProfileMockup";
@@ -22,7 +22,6 @@ function WhatsButton({ source, children, className }: { source: string; children
   return (
     <WhatsAppLink
       source={source}
-      message={GMN_MESSAGE}
       className={
         className ??
         "inline-flex items-center justify-center gap-2 rounded-full bg-[#7942E8] px-7 py-4 text-base font-semibold text-white! shadow-[0_10px_30px_rgba(121,66,232,0.3)] transition-colors hover:bg-[#6934D4]"
@@ -72,7 +71,7 @@ export default function GmnContent() {
           eyebrow="GOOGLE MEU NEGÓCIO"
           title={{ before: "Eu coloco sua empresa no Google Maps.", highlight: "Você só atende os clientes." }}
           description="Configuração completa do seu Perfil da Empresa no Google, com fotos, serviços, horários e botão de WhatsApp. Para qualquer negócio local: lojas, restaurantes, clínicas, salões, oficinas e prestadores de serviço."
-          primary={{ label: "Quero aparecer no Google", whatsapp: { source: "gmn-hero", message: GMN_MESSAGE } }}
+          primary={{ label: "Quero aparecer no Google", whatsapp: { source: "gmn-hero" } }}
           note={
             <>
               Diagnóstico gratuito do seu perfil em até 24h. Sem compromisso.
@@ -206,7 +205,7 @@ export default function GmnContent() {
             label="DIAGNÓSTICO GRATUITO"
             title={[{ text: "Vamos colocar sua" }, { br: true }, { text: " empresa no mapa?", hl: true }]}
             text={`Me chama no WhatsApp ou no ${PHONE_DISPLAY}. Eu analiso seu perfil e te respondo, sem compromisso.`}
-            button={{ label: "Quero meu diagnóstico grátis", whatsapp: { source: "gmn-final", message: GMN_MESSAGE } }}
+            button={{ label: "Quero meu diagnóstico grátis", whatsapp: { source: "gmn-final" } }}
           />
         </div>
       </SceneEffectsRoot>
@@ -214,7 +213,7 @@ export default function GmnContent() {
       {/* RODAPÉ (o mesmo de todas as páginas) */}
       <SiteFooter />
 
-      <WhatsAppFloat source="gmn-flutuante" message={GMN_MESSAGE} />
+      <WhatsAppFloat source="gmn-flutuante" />
     </main>
   );
 }

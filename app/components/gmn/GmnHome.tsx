@@ -7,7 +7,7 @@ import { BlockHead, d } from "../scenes/blocks";
 import s from "../scenes/scenes.module.css";
 import { useLang } from "../LangProvider";
 import WhatsAppLink from "../WhatsAppLink";
-import { HOME_WHATSAPP_MESSAGE, type Dict } from "../../i18n";
+import { type Dict } from "../../i18n";
 import ProfileMockup from "./ProfileMockup";
 
 /** Página do serviço (só em português, destino dos anúncios). */
@@ -21,7 +21,6 @@ const TEXT: Dict<{
   badge: string;
   primary: string;
   secondary: string;
-  message: string;
   mockup: Parameters<typeof ProfileMockup>[0]["labels"];
   mockupName: string;
 }> = {
@@ -33,7 +32,6 @@ const TEXT: Dict<{
     badge: "A partir de R$ 195/mês · Plano Básico",
     primary: "Ver como funciona",
     secondary: "Falar no WhatsApp",
-    message: HOME_WHATSAPP_MESSAGE.pt,
     mockupName: "Sua Empresa",
     mockup: {
       call: "Ligar",
@@ -54,7 +52,6 @@ const TEXT: Dict<{
     badge: "From R$ 195/month · Basic plan",
     primary: "See how it works",
     secondary: "Chat on WhatsApp",
-    message: HOME_WHATSAPP_MESSAGE.en,
     mockupName: "Your Business",
     mockup: {
       call: "Call",
@@ -75,7 +72,6 @@ const TEXT: Dict<{
     badge: "Desde R$ 195/mes · Plan Básico",
     primary: "Ver cómo funciona",
     secondary: "Hablar por WhatsApp",
-    message: HOME_WHATSAPP_MESSAGE.es,
     mockupName: "Tu Empresa",
     mockup: {
       call: "Llamar",
@@ -139,7 +135,6 @@ export default function GmnHome() {
             </Link>
             <WhatsAppLink
               source="home-gmn"
-              message={t.message}
               className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#3b0764]! hover:text-[#1a1238]!"
               style={{ textDecoration: "underline", textUnderlineOffset: "4px" }}
             >

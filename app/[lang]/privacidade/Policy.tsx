@@ -206,7 +206,7 @@ function PolicyPt() {
       <h2>11. Fale conosco</h2>
       <p>
         Para exercer seus direitos ou tirar dúvidas sobre privacidade, fale com a FORX Digital pelo{" "}
-        <WhatsAppLink source="privacidade" message="">
+        <WhatsAppLink source="privacidade">
           WhatsApp
         </WhatsAppLink>{" "}
         ou pelo{" "}
@@ -418,7 +418,7 @@ function PolicyEn() {
       <h2>11. Contact us</h2>
       <p>
         To exercise your rights or ask questions about privacy, contact FORX Digital on{" "}
-        <WhatsAppLink source="privacidade" message="">
+        <WhatsAppLink source="privacidade">
           WhatsApp
         </WhatsAppLink>{" "}
         or{" "}
@@ -633,7 +633,7 @@ function PolicyEs() {
       <h2>11. Contáctanos</h2>
       <p>
         Para ejercer tus derechos o resolver dudas sobre privacidad, habla con FORX Digital por{" "}
-        <WhatsAppLink source="privacidade" message="">
+        <WhatsAppLink source="privacidade">
           WhatsApp
         </WhatsAppLink>{" "}
         o por{" "}

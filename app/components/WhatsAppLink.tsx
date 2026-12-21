@@ -1,9 +1,11 @@
 "use client";
 
 import type { AnchorHTMLAttributes, MouseEvent, ReactNode } from "react";
+import { usePathname } from "next/navigation";
 
 import { whatsappUrl } from "@/app/i18n";
 import { trackWhatsAppClick } from "@/app/lib/track";
+import { pageWhatsAppMessage, planWhatsAppMessage } from "@/app/lib/whatsapp-message";
 import { utmSuffix } from "@/app/lib/utm";
 import { openWhatsAppModal } from "@/app/lib/whatsapp-modal";
 import { useLang } from "./LangProvider";
@@ -11,8 +13,11 @@ import { useLang } from "./LangProvider";
 export type WhatsAppTarget = {
   /** Origem única do botão para a medição, ex.: "hero_mais_clientes", "precos_growth". */
   source: string;
-  /** Mensagem pronta do WhatsApp ("" = abre a conversa sem texto). */
-  message: string;
+  /**
+   * Botão de plano: preço do plano (ex.: "195"), para a mensagem "Quero saber do plano de R$ 195".
+   * Sem ele, a mensagem é a da página (app/lib/whatsapp-message.ts).
+   */
+  plan?: string;
 };
 
 type WhatsAppLinkProps = WhatsAppTarget &
@@ -25,18 +30,21 @@ type WhatsAppLinkProps = WhatsAppTarget &
  *
  * - Abre em nova aba (a página do site continua aberta e a medição é enviada).
  * - No computador (≥ 1024px), abre o WhatsAppModal (QR Code, WhatsApp Web, número) em vez do wa.me.
+ * - Mensagem pronta curta, definida pela página ou pelo plano (app/lib/whatsapp-message.ts).
  * - No clique: envia click_whatsapp e registra o lead (trackWhatsAppClick) e, se a visita veio de um anúncio ou
  *   campanha com UTM, acrescenta a origem à mensagem, ex.: " (vim pelo Google)".
  */
 export default function WhatsAppLink({
   source,
-  message,
+  plan,
   children,
   onClick,
   onAuxClick,
   ...rest
 }: WhatsAppLinkProps) {
   const lang = useLang();
+  const pathname = usePathname();
+  const message = plan ? planWhatsAppMessage(lang, plan) : pageWhatsAppMessage(lang, pathname);
 
   /** Monta o endereço final e mede o clique; devolve a mensagem final. */
   function prepare(event: MouseEvent<HTMLAnchorElement>): string {

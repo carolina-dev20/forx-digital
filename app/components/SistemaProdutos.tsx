@@ -32,7 +32,6 @@ type Produto = {
   audience: string;
   features: string[];
   cta: string;
-  message: string;
 };
 
 const TEXT: Dict<{
@@ -66,7 +65,6 @@ const TEXT: Dict<{
           "Relatórios e indicadores do negócio",
         ],
         cta: "Quero conhecer o FORX Pro",
-        message: "Oi! Vim pelo site e quero conhecer o FORX Pro.",
       },
       {
         slug: "clinica",
@@ -84,7 +82,6 @@ const TEXT: Dict<{
           "Lembretes de consulta pelo WhatsApp",
         ],
         cta: "Quero conhecer o FORX Clínica",
-        message: "Oi! Vim pelo site e quero conhecer o FORX Clínica.",
       },
     ],
   },
@@ -111,7 +108,6 @@ const TEXT: Dict<{
           "Business reports and metrics",
         ],
         cta: "I want to know FORX Pro",
-        message: "Hi! I came from the website and I want to know FORX Pro.",
       },
       {
         slug: "clinica",
@@ -129,7 +125,6 @@ const TEXT: Dict<{
           "Appointment reminders via WhatsApp",
         ],
         cta: "I want to know FORX Clinic",
-        message: "Hi! I came from the website and I want to know FORX Clinic.",
       },
     ],
   },
@@ -156,7 +151,6 @@ const TEXT: Dict<{
           "Informes e indicadores del negocio",
         ],
         cta: "Quiero conocer FORX Pro",
-        message: "¡Hola! Vengo del sitio web y quiero conocer FORX Pro.",
       },
       {
         slug: "clinica",
@@ -174,7 +168,6 @@ const TEXT: Dict<{
           "Recordatorios de cita por WhatsApp",
         ],
         cta: "Quiero conocer FORX Clínica",
-        message: "¡Hola! Vengo del sitio web y quiero conocer FORX Clínica.",
       },
     ],
   },
@@ -182,14 +175,11 @@ const TEXT: Dict<{
 
 /**
  * showPageLink: botão para /sistema-forx (desligado na própria página do sistema).
- * message: mensagem do WhatsApp para os dois produtos (a home usa a mensagem dela).
  */
 export default function SistemaProdutos({
   showPageLink = true,
-  message,
 }: {
   showPageLink?: boolean;
-  message?: string;
 }) {
   const lang = useLang();
   const href = useHref();
@@ -244,7 +234,6 @@ export default function SistemaProdutos({
             <div className="mt-auto pt-7">
               <WhatsAppLink
                 source={`sistema_${slug}`}
-                message={message ?? p.message}
                 className="inline-flex items-center gap-2 rounded-full bg-[#1a1238] px-5 py-3 text-sm font-semibold text-white! transition-colors hover:bg-[#3b0764]"
               >
                 {p.cta}

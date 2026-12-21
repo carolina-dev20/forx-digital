@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { ArrowDown, Check, MessageCircle } from "lucide-react";
 
+import ContactNote from "../ContactNote";
 import WhatsAppLink, { type WhatsAppTarget } from "../WhatsAppLink";
 
 /**
@@ -100,9 +101,13 @@ export default function SplitHero({
           {(primary || secondary || note) && (
             <div className="mt-7 flex flex-col items-start gap-3">
               {(primary || secondary) && (
-                <div className="flex flex-wrap gap-3">
-                  {primary && <HeroAction button={primary} primary />}
-                  {secondary && <HeroAction button={secondary} primary={false} />}
+                // Botões + microtexto centralizado embaixo deles (quando há WhatsApp no topo).
+                <div className="inline-flex max-w-full flex-col gap-3">
+                  <div className="flex flex-wrap gap-3">
+                    {primary && <HeroAction button={primary} primary />}
+                    {secondary && <HeroAction button={secondary} primary={false} />}
+                  </div>
+                  {(primary?.whatsapp || secondary?.whatsapp) && <ContactNote />}
                 </div>
               )}
               {note && <p className="text-sm text-[#5b5375]">{note}</p>}

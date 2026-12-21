@@ -5,7 +5,6 @@ import { notFound } from "next/navigation";
 import CookieConsent from "@/app/components/CookieConsent";
 import Analytics from "@/app/components/analytics/Analytics";
 import LangProvider from "@/app/components/LangProvider";
-import StickyWhatsApp from "@/app/components/StickyWhatsApp";
 import WhatsAppModal from "@/app/components/WhatsAppModal";
 import "@/app/globals.css";
 import { hasLocale, htmlLang, locales, ogLocale, type Dict } from "@/app/i18n";
@@ -123,7 +122,6 @@ export default async function RootLayout({
               trackLead (app/lib/track.ts) no clique.
           */}
           <Analytics />
-          <StickyWhatsApp />
           <WhatsAppModal />
           <CookieConsent />
         </LangProvider>

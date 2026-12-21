@@ -13,6 +13,7 @@ import SistemaProdutos from "@/app/components/SistemaProdutos";
 import Depoimentos from "@/app/components/Depoimentos";
 import TeamSection from "@/app/components/TeamSection";
 import WhatsAppFloat from "@/app/components/WhatsAppFloat";
+import ContactNote from "@/app/components/ContactNote";
 import SiteFooter from "@/app/components/SiteFooter";
 import ServicesCoverflow from "@/app/components/ServicesCoverflow";
 import Scenes, { DotButton } from "@/app/components/scenes/Scenes";
@@ -24,7 +25,7 @@ import {
 } from "@/app/components/scenes/blocks";
 import s from "@/app/components/scenes/scenes.module.css";
 import { useLang } from "@/app/components/LangProvider";
-import { HOME_WHATSAPP_MESSAGE, type Dict } from "@/app/i18n";
+import { type Dict } from "@/app/i18n";
 import { homeFaqs } from "./home-faqs";
 
 // ==========================================
@@ -32,9 +33,9 @@ import { homeFaqs } from "./home-faqs";
 // ==========================================
 
 const TEXT: Dict<{
-  hero: { title: [string, string, string]; description: string; note: string; primary: string; primaryMsg: string; secondary: string; footnote: string };
+  hero: { title: [string, string, string]; description: string; note: string; primary: string; secondary: string; footnote: string };
   faq: { label: string; title: string; lead: string };
-  contact: { label: string; title: string; lead: string; area: string; whatsapp: string; whatsappMsg: string };
+  contact: { label: string; title: string; lead: string; area: string; whatsapp: string; };
 }> = {
   pt: {
     hero: {
@@ -42,7 +43,6 @@ const TEXT: Dict<{
       description: "Site, Google Meu Negócio, anúncios e agenda online integrada ao CRM com lembretes no WhatsApp, tudo em um só plano mensal.",
       note: "Você atende, a FORX traz os clientes e organiza o resto.",
       primary: "Quero mais clientes",
-      primaryMsg: HOME_WHATSAPP_MESSAGE.pt,
       secondary: "Análise grátis do meu Google",
       footnote: "Planos a partir de R$ 195/mês · Atendimento 100% online",
     },
@@ -57,7 +57,6 @@ const TEXT: Dict<{
       lead: "Conte um pouco sobre sua empresa e o que você precisa melhorar. Vamos conversar sobre as possibilidades.",
       area: "Atendimento 100% online, para empresas de qualquer lugar",
       whatsapp: "Conversar com um especialista",
-      whatsappMsg: HOME_WHATSAPP_MESSAGE.pt,
     },
   },
   en: {
@@ -66,7 +65,6 @@ const TEXT: Dict<{
       description: "Website, Google Business Profile, ads and online booking integrated with a CRM and WhatsApp reminders, all in one monthly plan.",
       note: "You serve your customers, FORX brings them in and organizes the rest.",
       primary: "I want more customers",
-      primaryMsg: HOME_WHATSAPP_MESSAGE.en,
       secondary: "Free review of my Google profile",
       footnote: "Plans from R$ 195/month · 100% online service",
     },
@@ -81,7 +79,6 @@ const TEXT: Dict<{
       lead: "Tell us a little about your company and what you need to improve. Let's talk about the possibilities.",
       area: "100% online service, for businesses anywhere",
       whatsapp: "Talk to a specialist",
-      whatsappMsg: HOME_WHATSAPP_MESSAGE.en,
     },
   },
   es: {
@@ -90,7 +87,6 @@ const TEXT: Dict<{
       description: "Sitio web, Perfil de Empresa en Google, anuncios y agenda online integrada al CRM con recordatorios por WhatsApp, todo en un solo plan mensual.",
       note: "Tú atiendes, FORX trae los clientes y organiza el resto.",
       primary: "Quiero más clientes",
-      primaryMsg: HOME_WHATSAPP_MESSAGE.es,
       secondary: "Análisis gratis de mi Google",
       footnote: "Planes desde R$ 195/mes · Atención 100% online",
     },
@@ -105,21 +101,7 @@ const TEXT: Dict<{
       lead: "Cuéntanos un poco sobre tu empresa y lo que necesitas mejorar. Hablemos de las posibilidades.",
       area: "Atención 100% online, para empresas de cualquier lugar",
       whatsapp: "Hablar con un especialista",
-      whatsappMsg: HOME_WHATSAPP_MESSAGE.es,
     },
-  },
-};
-
-/** Mensagens do WhatsApp dos botões que antes levavam ao formulário. */
-const MSG: Dict<{ secondary: string }> = {
-  pt: {
-    secondary: HOME_WHATSAPP_MESSAGE.pt,
-  },
-  en: {
-    secondary: HOME_WHATSAPP_MESSAGE.en,
-  },
-  es: {
-    secondary: HOME_WHATSAPP_MESSAGE.es,
   },
 };
 
@@ -134,8 +116,6 @@ export default function HomeContent() {
   const lang = useLang();
   const t = TEXT[lang];
   const faqs = homeFaqs[lang];
-
-  const msg = MSG[lang];
 
   return (
     <main className={s.main}>
@@ -156,11 +136,11 @@ export default function HomeContent() {
           note={t.hero.note}
           primary={{
             label: t.hero.primary,
-            whatsapp: { source: "hero_mais_clientes", message: t.hero.primaryMsg },
+            whatsapp: { source: "hero_mais_clientes" },
           }}
           secondary={{
             label: t.hero.secondary,
-            whatsapp: { source: "hero_analise_google", message: msg.secondary },
+            whatsapp: { source: "hero_analise_google" },
           }}
           footnote={{ text: t.hero.footnote, href: "/precos" }}
         />
@@ -192,7 +172,7 @@ export default function HomeContent() {
           <RedesSociaisHome />
 
           {/* SISTEMA FORX: CRM nas versões FORX Pro e FORX Clínica */}
-          <SistemaProdutos message={HOME_WHATSAPP_MESSAGE[lang]} />
+          <SistemaProdutos />
 
           {/* PERGUNTAS FREQUENTES */}
           <section className={s.block} data-tone="light">
@@ -223,13 +203,13 @@ export default function HomeContent() {
                 {t.contact.area}
               </div>
 
-              <div className={`${s.fade} mt-8`} data-fade style={d(0.2)}>
-                <DotButton
-                  large
-                  whatsapp={{ source: "contato_whatsapp", message: t.contact.whatsappMsg }}
-                >
-                  {t.contact.whatsapp}
-                </DotButton>
+              <div className={`${s.fade} mt-8 inline-flex max-w-full flex-col gap-4`} data-fade style={d(0.2)}>
+                <div className="flex flex-wrap items-center gap-3">
+                  <DotButton large whatsapp={{ source: "contato_whatsapp" }}>
+                    {t.contact.whatsapp}
+                  </DotButton>
+                </div>
+                <ContactNote />
               </div>
             </div>
           </section>
@@ -240,7 +220,7 @@ export default function HomeContent() {
       </div>
 
       {/* WHATSAPP FLUTUANTE */}
-      <WhatsAppFloat message={HOME_WHATSAPP_MESSAGE[lang]} />
+      <WhatsAppFloat />
     </main>
   );
 }

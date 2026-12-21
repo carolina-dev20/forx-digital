@@ -49,7 +49,7 @@ export type GestaoContent = {
   deliverablesTitle: { before: string; highlight: string };
   deliverables: (Item & { tag: string })[];
   faqs: { question: string; answer: string }[];
-  cta: { title: string; description: string; whatsappMessage: string };
+  cta: { title: string; description: string };
 };
 
 type Text = { title: string; description: string };
@@ -152,7 +152,6 @@ const text: Dict<Record<GestaoSlug, PageText>> = {
       cta: {
         title: "Vamos organizar a sua operação?",
         description: "Conte como sua empresa funciona hoje. Nós mostramos por onde começar para ganhar tempo, controle e previsibilidade.",
-        whatsappMessage: "Olá, FORX Digital! Quero organizar os processos internos da minha empresa.",
       },
     },
 
@@ -222,7 +221,6 @@ const text: Dict<Record<GestaoSlug, PageText>> = {
       cta: {
         title: "Pare de perder clientes por falta de retorno.",
         description: "Vamos organizar seu comercial para que cada contato seja acompanhado até o fechamento.",
-        whatsappMessage: "Olá, FORX Digital! Quero organizar meus clientes e vendas com um CRM.",
       },
     },
 
@@ -291,7 +289,6 @@ const text: Dict<Record<GestaoSlug, PageText>> = {
       cta: {
         title: "Quanto tempo sua equipe perde com tarefas repetitivas?",
         description: "Vamos identificar o que pode ser automatizado na sua empresa e devolver esse tempo para o que gera resultado.",
-        whatsappMessage: "Olá, FORX Digital! Quero automatizar tarefas e processos da minha empresa.",
       },
     },
   },
@@ -365,7 +362,6 @@ const text: Dict<Record<GestaoSlug, PageText>> = {
       cta: {
         title: "Shall we organize your operation?",
         description: "Tell us how your company works today. We will show you where to start to gain time, control and predictability.",
-        whatsappMessage: "Hi, FORX Digital! I want to organize my company's internal processes.",
       },
     },
 
@@ -435,7 +431,6 @@ const text: Dict<Record<GestaoSlug, PageText>> = {
       cta: {
         title: "Stop losing customers for lack of follow-up.",
         description: "Let's organize your sales so every contact is followed through to closing.",
-        whatsappMessage: "Hi, FORX Digital! I want to organize my customers and sales with a CRM.",
       },
     },
 
@@ -504,7 +499,6 @@ const text: Dict<Record<GestaoSlug, PageText>> = {
       cta: {
         title: "How much time does your team lose on repetitive tasks?",
         description: "Let's identify what can be automated in your company and give that time back to what brings results.",
-        whatsappMessage: "Hi, FORX Digital! I want to automate tasks and processes in my company.",
       },
     },
   },
@@ -578,7 +572,6 @@ const text: Dict<Record<GestaoSlug, PageText>> = {
       cta: {
         title: "¿Organizamos tu operación?",
         description: "Cuéntanos cómo funciona tu empresa hoy. Te mostramos por dónde empezar para ganar tiempo, control y previsibilidad.",
-        whatsappMessage: "¡Hola, FORX Digital! Quiero organizar los procesos internos de mi empresa.",
       },
     },
 
@@ -648,7 +641,6 @@ const text: Dict<Record<GestaoSlug, PageText>> = {
       cta: {
         title: "Deja de perder clientes por falta de respuesta.",
         description: "Organicemos tu área comercial para que cada contacto tenga seguimiento hasta el cierre.",
-        whatsappMessage: "¡Hola, FORX Digital! Quiero organizar mis clientes y ventas con un CRM.",
       },
     },
 
@@ -717,7 +709,6 @@ const text: Dict<Record<GestaoSlug, PageText>> = {
       cta: {
         title: "¿Cuánto tiempo pierde tu equipo en tareas repetitivas?",
         description: "Identifiquemos qué se puede automatizar en tu empresa y devolvamos ese tiempo a lo que da resultados.",
-        whatsappMessage: "¡Hola, FORX Digital! Quiero automatizar tareas y procesos de mi empresa.",
       },
     },
   },

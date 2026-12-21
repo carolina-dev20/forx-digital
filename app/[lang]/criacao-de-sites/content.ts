@@ -92,7 +92,6 @@ const text: Dict<CriacaoText> = {
     cta: {
       title: "Sua próxima grande ideia começa aqui.",
       description: "Vamos transformar a presença digital do seu negócio em uma experiência profissional e memorável.",
-      whatsappMessage: "Olá, FORX Digital! Gostaria de solicitar um orçamento para os serviços digitais.",
     },
   },
   en: {
@@ -160,7 +159,6 @@ const text: Dict<CriacaoText> = {
     cta: {
       title: "Your next big idea starts here.",
       description: "Let's turn your business's online presence into a professional and memorable experience.",
-      whatsappMessage: "Hi, FORX Digital! I would like to request a quote for your digital services.",
     },
   },
   es: {
@@ -228,7 +226,6 @@ const text: Dict<CriacaoText> = {
     cta: {
       title: "Tu próxima gran idea empieza aquí.",
       description: "Transformemos la presencia digital de tu negocio en una experiencia profesional y memorable.",
-      whatsappMessage: "¡Hola, FORX Digital! Me gustaría solicitar un presupuesto para los servicios digitales.",
     },
   },
 };

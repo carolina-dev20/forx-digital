@@ -32,7 +32,6 @@ const TEXT: Dict<{
   ctaTitle: [string, string];
   ctaText: string;
   ctaButton: string;
-  whatsapp: string;
 }> = {
   pt: {
     title: "Preços e Planos: Site, Sistema e Tráfego",
@@ -52,7 +51,6 @@ const TEXT: Dict<{
     ctaTitle: ["A gente ajuda a escolher", "o plano certo."],
     ctaText: "Conte como é o seu negócio e a FORX indica o plano que faz sentido para o seu momento, sem compromisso.",
     ctaButton: "Me ajude a escolher",
-    whatsapp: "Oi! Vim pela página de preços e quero ajuda para escolher o plano certo.",
   },
   en: {
     title: "Pricing and Plans: Website, System and Ads",
@@ -72,7 +70,6 @@ const TEXT: Dict<{
     ctaTitle: ["We'll help you pick", "the right plan."],
     ctaText: "Tell us about your business and FORX will recommend the plan that fits where you are now, with no commitment.",
     ctaButton: "Help me choose",
-    whatsapp: "Hi! I came from the pricing page and I'd like help choosing the right plan.",
   },
   es: {
     title: "Precios y Planes: Sitio Web, Sistema y Publicidad",
@@ -92,7 +89,6 @@ const TEXT: Dict<{
     ctaTitle: ["Te ayudamos a elegir", "el plan correcto."],
     ctaText: "Cuéntanos cómo es tu negocio y FORX te indica el plan que tiene sentido para tu momento, sin compromiso.",
     ctaButton: "Ayúdame a elegir",
-    whatsapp: "¡Hola! Vengo de la página de precios y quiero ayuda para elegir el plan correcto.",
   },
 };
 
@@ -124,7 +120,7 @@ export default async function PrecosPage() {
         title={{ before: t.hero[0], highlight: t.hero[1] }}
         description={t.lead}
         primary={{ label: t.seePlans, href: "#pricing" }}
-        secondary={{ label: t.ctaButton, whatsapp: { source: "precos_hero", message: t.whatsapp } }}
+        secondary={{ label: t.ctaButton, whatsapp: { source: "precos_hero" } }}
         aside={
           <HeroPanel
             icon={<Tag size={22} aria-hidden="true" />}
@@ -152,13 +148,13 @@ export default async function PrecosPage() {
           label={t.ctaLabel}
           title={[{ text: t.ctaTitle[0] }, { br: true }, { text: ` ${t.ctaTitle[1]}` }]}
           text={t.ctaText}
-          button={{ label: t.ctaButton, whatsapp: { source: "precos_final", message: t.whatsapp } }}
+          button={{ label: t.ctaButton, whatsapp: { source: "precos_final" } }}
         />
       </SceneEffectsRoot>
 
       <SmallFooter />
 
-      <WhatsAppFloat source="precos_flutuante" message={t.whatsapp} />
+      <WhatsAppFloat source="precos_flutuante" />
     </main>
   );
 }

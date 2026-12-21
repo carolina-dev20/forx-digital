@@ -38,7 +38,6 @@ const TEXT: Dict<{
   items: Item[];
   note: string;
   cta: string;
-  ctaMsg: string;
 }> = {
   pt: {
     label: "MAIS FATURAMENTO",
@@ -85,7 +84,6 @@ const TEXT: Dict<{
     ],
     note: "Os resultados dependem do seu negócio e de como a equipe usa o sistema. A FORX implanta e acompanha com você.",
     cta: "Quero ver o sistema funcionando",
-    ctaMsg: "Oi! Vim pela página do Sistema FORX e quero ver como ele pode aumentar o meu faturamento.",
   },
   en: {
     label: "MORE REVENUE",
@@ -132,7 +130,6 @@ const TEXT: Dict<{
     ],
     note: "Results depend on your business and on how your team uses the system. FORX sets it up and supports you along the way.",
     cta: "I want to see the system in action",
-    ctaMsg: "Hi! I came from the FORX System page and I want to see how it can increase my revenue.",
   },
   es: {
     label: "MÁS FACTURACIÓN",
@@ -179,7 +176,6 @@ const TEXT: Dict<{
     ],
     note: "Los resultados dependen de tu negocio y de cómo tu equipo usa el sistema. FORX lo implementa y te acompaña.",
     cta: "Quiero ver el sistema funcionando",
-    ctaMsg: "¡Hola! Vengo de la página del Sistema FORX y quiero ver cómo puede aumentar mi facturación.",
   },
 };
 
@@ -228,7 +224,6 @@ export default function SistemaFaturamento() {
         <p className="max-w-2xl text-sm leading-6 text-[var(--fg-2)]">{t.note}</p>
         <WhatsAppLink
           source="sistema_faturamento"
-          message={t.ctaMsg}
           className="inline-flex items-center gap-2 rounded-full bg-[#59168b] px-6 py-3.5 text-sm font-semibold text-white! transition-colors hover:bg-[#6e11b0]"
         >
           {t.cta}

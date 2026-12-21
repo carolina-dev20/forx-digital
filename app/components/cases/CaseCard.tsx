@@ -33,7 +33,6 @@ export const CASE_TEXT: Dict<{
   perMonth: string;
   seePlans: string;
   cta: string;
-  ctaMsg: (client: string) => string;
   live: string;
 }> = {
   pt: {
@@ -56,7 +55,6 @@ export const CASE_TEXT: Dict<{
     perMonth: "/mês",
     seePlans: "Ver planos",
     cta: "Quero um site assim no WhatsApp",
-    ctaMsg: (client) => `Olá! Vi o case da ${client} no site da FORX e quero um projeto parecido para o meu negócio.`,
     live: "Ver site no ar",
   },
   en: {
@@ -79,7 +77,6 @@ export const CASE_TEXT: Dict<{
     perMonth: "/month",
     seePlans: "See plans",
     cta: "I want a website like this on WhatsApp",
-    ctaMsg: (client) => `Hi! I saw the ${client} case study on the FORX website and I want a similar project for my business.`,
     live: "See the live website",
   },
   es: {
@@ -102,7 +99,6 @@ export const CASE_TEXT: Dict<{
     perMonth: "/mes",
     seePlans: "Ver planes",
     cta: "Quiero un sitio así por WhatsApp",
-    ctaMsg: (client) => `¡Hola! Vi el caso de ${client} en el sitio de FORX y quiero un proyecto similar para mi negocio.`,
     live: "Ver el sitio publicado",
   },
 };
@@ -359,10 +355,7 @@ export default function CaseCard({ item, index }: { item: Case; index: number })
           {/* 10. CTAs */}
           <div className="flex flex-wrap items-center gap-x-6 gap-y-4 border-t border-[var(--panel-line)] pt-6">
             <DotButton
-              whatsapp={{
-                source: `case_${item.slug.replace(/-/g, "_")}`,
-                message: t.ctaMsg(item.cliente),
-              }}
+              whatsapp={{ source: `case_${item.slug.replace(/-/g, "_")}` }}
             >
               {t.cta}
             </DotButton>

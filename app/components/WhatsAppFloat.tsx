@@ -1,49 +1,35 @@
 
 "use client";
 
-import { useEffect } from "react";
 import { motion, useReducedMotion } from "motion/react";
 
-import { setPageWhatsAppMessage } from "@/app/lib/page-whatsapp";
 import { useT } from "./LangProvider";
 import WhatsAppLink from "./WhatsAppLink";
 
 const TEXT = {
   pt: {
-    message: "Oi! Vim pelo site da FORX e quero conversar.",
     label: "Conversar com a FORX Digital pelo WhatsApp",
     tooltip: "Fale com a FORX",
   },
   en: {
-    message: "Hi! I came from the FORX website and I want to talk.",
     label: "Chat with FORX Digital on WhatsApp",
     tooltip: "Talk to FORX",
   },
   es: {
-    message: "¡Hola! Vengo del sitio de FORX y quiero conversar.",
     label: "Hablar con FORX Digital por WhatsApp",
     tooltip: "Habla con FORX",
   },
 };
 
-/** Botão redondo de WhatsApp (computador e tablet; no celular vale a barra fixa StickyWhatsApp). */
+/** Botão redondo de WhatsApp, no canto da tela (celular, tablet e computador). */
 export default function WhatsAppFloat({
   source = "flutuante",
-  message,
 }: {
   /** Origem do clique (medição); cada página de anúncio pode ter a sua. */
   source?: string;
-  /** Mensagem pronta; sem ela, usa a mensagem padrão do site. */
-  message?: string;
 } = {}) {
   const reduceMotion = useReducedMotion();
   const t = useT(TEXT);
-
-  // A barra fixa do celular usa a mesma mensagem desta página.
-  useEffect(() => {
-    setPageWhatsAppMessage(message ?? null);
-    return () => setPageWhatsAppMessage(null);
-  }, [message]);
 
   return (
     <motion.div
@@ -52,11 +38,10 @@ export default function WhatsAppFloat({
       transition={{ duration: 0.5, delay: 0.5 }}
       whileHover={reduceMotion ? undefined : { scale: 1.08 }}
       whileTap={{ scale: 0.96 }}
-      className="fixed bottom-8 right-8 z-[100] hidden md:block"
+      className="fixed right-5 bottom-[calc(1.25rem+env(safe-area-inset-bottom))] z-[100] md:right-8 md:bottom-8"
     >
     <WhatsAppLink
       source={source}
-      message={message ?? t.message}
       aria-label={t.label}
       className="group relative flex h-14 w-14 items-center justify-center rounded-full border border-white/20 bg-[#111111] text-white shadow-[0_8px_24px_rgba(0,0,0,0.35)] transition-shadow duration-300 hover:shadow-[0_0_28px_rgba(121,66,232,0.6)]"
     >

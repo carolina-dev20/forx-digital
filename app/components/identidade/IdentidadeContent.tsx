@@ -23,7 +23,7 @@ import { BlockHead, CtaGlow, FaqList, SceneEffectsRoot, d } from "../scenes/bloc
 import SplitHero from "../scenes/SplitHero";
 import s from "../scenes/scenes.module.css";
 import BrandMockup from "./BrandMockup";
-import { IDV_FAQS, IDV_INCLUDED, IDV_MESSAGE, IDV_PROBLEMS, IDV_RESULTS, IDV_STEPS } from "./data";
+import { IDV_FAQS, IDV_INCLUDED, IDV_PROBLEMS, IDV_RESULTS, IDV_STEPS } from "./data";
 
 /**
  * TODO_CONTEUDO: para usar um exemplo real no Antes × Depois, coloque as imagens em
@@ -39,7 +39,6 @@ function WhatsButton({ source, children }: { source: string; children: React.Rea
   return (
     <WhatsAppLink
       source={source}
-      message={IDV_MESSAGE}
       className={`inline-flex items-center justify-center gap-2 rounded-full bg-[#7942E8] px-7 py-4 text-base font-semibold text-white! shadow-[0_10px_30px_rgba(121,66,232,0.3)] transition-colors hover:bg-[#6934D4] ${FOCUS}`}
     >
       <MessageCircle size={18} aria-hidden="true" />
@@ -67,7 +66,7 @@ export default function IdentidadeContent() {
           eyebrow="IDENTIDADE VISUAL"
           title={{ before: "Como uma identidade visual forte", highlight: "gera mais clientes" }}
           description="Antes de chamar no WhatsApp, o cliente olha seu Instagram, seu site e seu Google. Se a marca parece amadora, ele vai para o concorrente. A FORX cria uma marca que passa confiança e trabalha por você em todos esses lugares."
-          primary={{ label: "Quero uma marca profissional", whatsapp: { source: "idv-hero", message: IDV_MESSAGE } }}
+          primary={{ label: "Quero uma marca profissional", whatsapp: { source: "idv-hero" } }}
           aside={
             <BrandMockup
               variant="com"
@@ -238,14 +237,14 @@ export default function IdentidadeContent() {
             label="VAMOS CONVERSAR"
             title={[{ text: "Sua marca pode vender" }, { br: true }, { text: " mais do que vende hoje.", hl: true }]}
             text="Chama no WhatsApp e conta sobre o seu negócio. A conversa é sem compromisso."
-            button={{ label: "Quero uma marca que vende", whatsapp: { source: "idv-final", message: IDV_MESSAGE } }}
+            button={{ label: "Quero uma marca que vende", whatsapp: { source: "idv-final" } }}
           />
         </div>
       </SceneEffectsRoot>
 
       <SmallFooter />
 
-      <WhatsAppFloat source="idv-flutuante" message={IDV_MESSAGE} />
+      <WhatsAppFloat source="idv-flutuante" />
     </main>
   );
 }

@@ -95,7 +95,7 @@ export type ServiceContent = {
   deliverablesTitle: { before: string; highlight: string };
   deliverables: (Item & { tag: string })[];
   faqs: { question: string; answer: string }[];
-  cta: { title: string; description: string; whatsappMessage: string };
+  cta: { title: string; description: string };
 };
 
 /** Textos de interface que mudam de uma página para outra. */
@@ -144,10 +144,7 @@ export default function ServicePage({
   // Origem para a medição a partir do endereço: "/en/gestao/crm" → "gestao_crm".
   const pageCta =
     stripLocale(usePathname() ?? "/").replace(/^\/|\/$/g, "").replace(/[/-]/g, "_") || "servico";
-  const whatsapp = (place: string) => ({
-    source: `${pageCta}_${place}`,
-    message: content.cta.whatsappMessage,
-  });
+  const whatsapp = (place: string) => ({ source: `${pageCta}_${place}` });
 
   const benefitsId = ui.benefitsId ?? "por-que";
   const side = comparison ? content.comparison.with : content.comparison.without;

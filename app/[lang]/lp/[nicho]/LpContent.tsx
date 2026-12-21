@@ -5,6 +5,7 @@ import { ArrowUpRight, Check } from "lucide-react";
 import DeviceMockup from "@/app/components/DeviceMockup";
 import WhatsAppFloat from "@/app/components/WhatsAppFloat";
 import WhatsAppLink from "@/app/components/WhatsAppLink";
+import ContactNote from "@/app/components/ContactNote";
 import SplitHero, { HeroPanel } from "@/app/components/scenes/SplitHero";
 import SmallFooter from "@/app/components/scenes/SmallFooter";
 import { BlockHead, FaqList, SceneEffectsRoot, d } from "@/app/components/scenes/blocks";
@@ -19,11 +20,8 @@ export default function LpContent({ slug }: { slug: string }) {
 
   const caso = nicho.caseSlug ? getCases("pt").find((c) => c.slug === nicho.caseSlug) : undefined;
   const source = `lp_${nicho.slug}`;
-  const whatsapp = (where: string) => ({ source: `${source}_${where}`, message: nicho.whatsappMessage });
-  const analise = (where: string) => ({
-    source: `${source}_${where}`,
-    message: "Oi! Vim pelo site e quero uma análise grátis da presença online do meu negócio.",
-  });
+  const whatsapp = (where: string) => ({ source: `${source}_${where}` });
+  const analise = whatsapp;
 
   return (
     <main className={s.main}>
@@ -150,6 +148,7 @@ export default function LpContent({ slug }: { slug: string }) {
             )}
             <WhatsAppLink
               {...whatsapp("plano")}
+              plan={nicho.plano.preco}
               className="mt-7 inline-flex items-center gap-2 rounded-full bg-[#59168b] px-6 py-3.5 text-sm font-semibold text-white! transition-colors hover:bg-[#6e11b0]"
             >
               Começar agora
@@ -165,14 +164,17 @@ export default function LpContent({ slug }: { slug: string }) {
             title={[{ text: "Peça sua análise grátis." }]}
             lead="Chame no WhatsApp e receba a análise do seu negócio, sem compromisso."
           />
-          <div className={`${s.fade} mt-8`} data-fade>
-            <WhatsAppLink
-              {...analise("analise")}
-              className="inline-flex items-center gap-2 rounded-full bg-[#59168b] px-6 py-3.5 text-sm font-semibold text-white! transition-colors hover:bg-[#6e11b0]"
-            >
-              Pedir análise grátis no WhatsApp
-              <ArrowUpRight size={16} aria-hidden="true" />
-            </WhatsAppLink>
+          <div className={`${s.fade} mt-8 inline-flex max-w-full flex-col gap-4`} data-fade>
+            <div className="flex flex-wrap items-center gap-3">
+              <WhatsAppLink
+                {...analise("analise")}
+                className="inline-flex items-center gap-2 rounded-full bg-[#59168b] px-6 py-3.5 text-sm font-semibold text-white! transition-colors hover:bg-[#6e11b0]"
+              >
+                Pedir análise grátis no WhatsApp
+                <ArrowUpRight size={16} aria-hidden="true" />
+              </WhatsAppLink>
+            </div>
+            <ContactNote />
           </div>
         </section>
 

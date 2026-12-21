@@ -5,8 +5,7 @@ import Link from "next/link";
 import { useHref, useLang } from "./LangProvider";
 import WhatsAppLink from "./WhatsAppLink";
 import s from "./scenes/scenes.module.css";
-import { HOME_WHATSAPP_MESSAGE, stripLocale, type Dict } from "../i18n";
-import { usePathname } from "next/navigation";
+import type { Dict } from "../i18n";
 import { INSTAGRAM } from "../seo";
 
 const TEXT: Dict<{
@@ -17,8 +16,6 @@ const TEXT: Dict<{
   /** [rótulo, endereço em português sem prefixo de idioma] */
   links: [string, string][];
   quote: string;
-  quoteMsg: string;
-  whatsappMsg: string;
   rights: string;
   privacy: string;
   design: string;
@@ -43,8 +40,6 @@ const TEXT: Dict<{
       ["Cases", "/cases"],
     ],
     quote: "Solicitar orçamento ↗",
-    quoteMsg: "Oi! Vim pelo site e quero um orçamento.",
-    whatsappMsg: "Oi! Vim pelo site e quero falar com a FORX.",
     rights: "© 2026 FORX Digital. Todos os direitos reservados.",
     privacy: "Política de Privacidade",
     design: "Design & desenvolvimento digital.",
@@ -66,8 +61,6 @@ const TEXT: Dict<{
       ["Case studies", "/cases"],
     ],
     quote: "Request a quote ↗",
-    quoteMsg: "Hi! I came from the website and I want a quote.",
-    whatsappMsg: "Hi! I came from the website and I want to talk to FORX.",
     rights: "© 2026 FORX Digital. All rights reserved.",
     privacy: "Privacy Policy",
     design: "Digital design & development.",
@@ -89,8 +82,6 @@ const TEXT: Dict<{
       ["Casos", "/cases"],
     ],
     quote: "Solicitar presupuesto ↗",
-    quoteMsg: "¡Hola! Vengo del sitio web y quiero un presupuesto.",
-    whatsappMsg: "¡Hola! Vengo del sitio web y quiero hablar con FORX.",
     rights: "© 2026 FORX Digital. Todos los derechos reservados.",
     privacy: "Política de Privacidad",
     design: "Diseño y desarrollo digital.",
@@ -103,8 +94,6 @@ export default function SiteFooter() {
   const lang = useLang();
   const href = useHref();
   const t = TEXT[lang];
-  // Na home, todos os botões usam a mesma mensagem pronta.
-  const isHome = stripLocale(usePathname() || "/") === "/";
 
   return (
     <footer className={`${s.scenes} ${s.footBig}`}>
@@ -138,12 +127,12 @@ export default function SiteFooter() {
             <h3>{t.contact}</h3>
             <ul>
               <li>
-                <WhatsAppLink source="footer_orcamento" message={isHome ? HOME_WHATSAPP_MESSAGE[lang] : t.quoteMsg}>
+                <WhatsAppLink source="footer_orcamento">
                   {t.quote}
                 </WhatsAppLink>
               </li>
               <li>
-                <WhatsAppLink source="footer" message={isHome ? HOME_WHATSAPP_MESSAGE[lang] : t.whatsappMsg}>
+                <WhatsAppLink source="footer">
                   WhatsApp ↗
                 </WhatsAppLink>
               </li>

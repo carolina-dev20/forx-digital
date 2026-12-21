@@ -116,8 +116,6 @@ const ROWS: Dict<ComparisonRow[]> = {
 };
 
 const UI: Dict<{
-  planMsg: (plan: string) => string;
-  generalMsg: string;
   included: string;
   notIncluded: string;
   onRequest: string;
@@ -138,8 +136,6 @@ const UI: Dict<{
   swipe: string;
 }> = {
   pt: {
-    planMsg: (plan) => `Oi! Vim pelo site e quero saber sobre o plano ${plan}.`,
-    generalMsg: "Oi! Vim pelo site e quero ajuda para escolher meu plano.",
     included: "Incluso",
     notIncluded: "Não incluso",
     onRequest: "Sob proposta",
@@ -160,8 +156,6 @@ const UI: Dict<{
     swipe: "Arraste a tabela para o lado para ver os 5 planos",
   },
   en: {
-    planMsg: (plan) => `Hi! I came from the website and I want to know about the ${plan} plan.`,
-    generalMsg: "Hi! I came from the website and I want help choosing my plan.",
     included: "Included",
     notIncluded: "Not included",
     onRequest: "Custom quote",
@@ -182,8 +176,6 @@ const UI: Dict<{
     swipe: "Swipe the table sideways to see all 5 plans",
   },
   es: {
-    planMsg: (plan) => `¡Hola! Vengo del sitio web y quiero saber sobre el plan ${plan}.`,
-    generalMsg: "¡Hola! Vengo del sitio web y quiero ayuda para elegir mi plan.",
     included: "Incluido",
     notIncluded: "No incluido",
     onRequest: "Bajo propuesta",
@@ -267,11 +259,10 @@ function PlanPrice({ price }: { price?: string }) {
 }
 
 function PlanButton({ plan, label }: { plan: Plan; label: string }) {
-  const t = useT(UI);
   return (
     <WhatsAppLink
       source={`precos_${plan.slug}`}
-      message={t.planMsg(plan.name)}
+      plan={plan.price}
       className={`flex min-h-10 w-full items-center justify-center gap-1.5 rounded-full px-2 text-center text-xs font-medium transition-all duration-300 sm:px-3 sm:text-[13px] ${
         plan.featured
           ? "bg-[#59168b] text-white! hover:bg-[#6e11b0] hover:shadow-[0_8px_22px_rgba(89,22,139,0.35)]"
@@ -455,7 +446,6 @@ export default function PricingSection() {
 
           <WhatsAppLink
             source="precos_ajuda"
-            message={t.generalMsg}
             className="mt-5 inline-flex items-center gap-3 rounded-full bg-[#59168b] px-7 py-3.5 text-sm font-semibold text-white! transition-all hover:-translate-y-0.5 hover:bg-[#6e11b0] hover:shadow-[0_0_30px_rgba(89,22,139,0.3)]"
           >
             {t.talk}

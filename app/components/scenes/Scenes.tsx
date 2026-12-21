@@ -13,6 +13,7 @@ import { ArrowDown, MousePointer2, Sparkles, type LucideIcon } from "lucide-reac
 
 import s from "./scenes.module.css";
 import { useHref } from "../LangProvider";
+import ContactNote from "../ContactNote";
 import WhatsAppLink, { type WhatsAppTarget } from "../WhatsAppLink";
 
 // ==========================================
@@ -653,6 +654,12 @@ export default function Scenes({
                   )}
                 </a>
               )}
+            </div>
+          )}
+
+          {(primary?.whatsapp || secondary?.whatsapp) && (
+            <div className={s.fu} style={d(1.35)}>
+              <ContactNote className="mt-4" />
             </div>
           )}
 

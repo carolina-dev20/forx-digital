@@ -21,7 +21,6 @@ const TEXT: Dict<{
   description: string;
   primary: string;
   secondary: string;
-  message: string;
   linksTitle: string;
   links: [string, string][];
 }> = {
@@ -31,7 +30,6 @@ const TEXT: Dict<{
     description: "O endereço pode ter mudado ou sido digitado errado. Fale com a gente pelo WhatsApp ou escolha um dos caminhos ao lado.",
     primary: "Falar com a FORX",
     secondary: "Ir para o início",
-    message: "Oi! Vim pelo site da FORX e quero conversar.",
     linksTitle: "Páginas mais procuradas",
     links: [
       ["Criação de sites", "/criacao-de-sites"],
@@ -47,7 +45,6 @@ const TEXT: Dict<{
     description: "The address may have changed or been mistyped. Talk to us on WhatsApp or pick one of the paths on the side.",
     primary: "Talk to FORX",
     secondary: "Go to the home page",
-    message: "Hi! I came from the FORX website and I want to talk.",
     linksTitle: "Most visited pages",
     links: [
       ["Website design", "/criacao-de-sites"],
@@ -63,7 +60,6 @@ const TEXT: Dict<{
     description: "La dirección puede haber cambiado o estar mal escrita. Háblanos por WhatsApp o elige uno de los caminos al lado.",
     primary: "Hablar con FORX",
     secondary: "Ir al inicio",
-    message: "¡Hola! Vengo del sitio de FORX y quiero conversar.",
     linksTitle: "Páginas más visitadas",
     links: [
       ["Creación de sitios web", "/criacao-de-sites"],
@@ -88,7 +84,7 @@ export default function NotFoundContent() {
         eyebrow={t.eyebrow}
         title={{ before: t.title[0], highlight: t.title[1] }}
         description={t.description}
-        primary={{ label: t.primary, whatsapp: { source: "404_whatsapp", message: t.message } }}
+        primary={{ label: t.primary, whatsapp: { source: "404_whatsapp" } }}
         secondary={{ label: t.secondary, href: href("/") }}
         aside={
           <nav
@@ -116,7 +112,7 @@ export default function NotFoundContent() {
 
       <SiteFooter />
 
-      <WhatsAppFloat source="404_flutuante" message={t.message} />
+      <WhatsAppFloat source="404_flutuante" />
     </main>
   );
 }

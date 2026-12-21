@@ -35,7 +35,6 @@ const TEXT: Dict<{
   ctaTitle: [string, string];
   ctaText: string;
   ctaButton: string;
-  whatsapp: string;
 }> = {
   pt: {
     title: "Conteúdo para Redes Sociais: Instagram e Facebook",
@@ -65,7 +64,6 @@ const TEXT: Dict<{
     ctaTitle: ["Seu perfil pode", "trabalhar por você."],
     ctaText: "Conte para a FORX sobre o seu negócio e vamos conversar sobre conteúdo para as suas redes sociais.",
     ctaButton: "Quero conteúdo para as minhas redes",
-    whatsapp: "Oi! Vim pelo site e quero conteúdo para as redes sociais do meu negócio.",
   },
   en: {
     title: "Social Media Content for Instagram and Facebook",
@@ -95,7 +93,6 @@ const TEXT: Dict<{
     ctaTitle: ["Your profile can", "work for you."],
     ctaText: "Tell FORX about your business and let's talk about content for your social media.",
     ctaButton: "I want social media content",
-    whatsapp: "Hi! I came from the website and want social media content for my business.",
   },
   es: {
     title: "Contenido para Redes Sociales: Instagram y Facebook",
@@ -125,7 +122,6 @@ const TEXT: Dict<{
     ctaTitle: ["Tu perfil puede", "trabajar por ti."],
     ctaText: "Cuéntale a FORX sobre tu negocio y conversemos sobre contenido para tus redes sociales.",
     ctaButton: "Quiero contenido para mis redes",
-    whatsapp: "¡Hola! Vengo del sitio y quiero contenido para las redes sociales de mi negocio.",
   },
 };
 
@@ -155,7 +151,7 @@ export default async function RedesSociaisPage() {
         eyebrow={t.eyebrow}
         title={{ before: t.hero[0], highlight: t.hero[1] }}
         description={t.lead}
-        primary={{ label: t.ctaButton, whatsapp: { source: "redes_sociais_hero", message: t.whatsapp } }}
+        primary={{ label: t.ctaButton, whatsapp: { source: "redes_sociais_hero" } }}
         note={t.heroNote}
         aside={
           <HeroPanel
@@ -195,12 +191,12 @@ export default async function RedesSociaisPage() {
             label={t.ctaLabel}
             title={[{ text: t.ctaTitle[0] }, { br: true }, { text: ` ${t.ctaTitle[1]}` }]}
             text={t.ctaText}
-            button={{ label: t.ctaButton, whatsapp: { source: "redes_sociais_conteudo", message: t.whatsapp } }}
+            button={{ label: t.ctaButton, whatsapp: { source: "redes_sociais_conteudo" } }}
           />
         </div>
       </SceneEffectsRoot>
       <SmallFooter />
-      <WhatsAppFloat source="redes_sociais_flutuante" message={t.whatsapp} />
+      <WhatsAppFloat source="redes_sociais_flutuante" />
     </main>
   );
 }

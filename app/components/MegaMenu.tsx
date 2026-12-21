@@ -13,8 +13,7 @@ import {
   X,
 } from "lucide-react";
 
-import { HOME_WHATSAPP_MESSAGE, stripLocale, type Dict } from "../i18n";
-import { usePathname } from "next/navigation";
+import type { Dict } from "../i18n";
 import { MODULE_GROUPS, getModules, type ModuleGroup } from "@/data/modulos";
 import WhatsAppLink from "./WhatsAppLink";
 import LanguageSwitcher from "./LanguageSwitcher";
@@ -27,7 +26,7 @@ type MenuLink = {
   href: string;
   description?: string;
   /** Se definido, o item abre o WhatsApp direto (com esta origem e mensagem) em vez de ir para href. */
-  whatsapp?: { source: string; message: string };
+  whatsapp?: { source: string };
 };
 
 /** Item do menu: link interno ou, quando tem `whatsapp`, botão direto para o WhatsApp. */
@@ -121,7 +120,6 @@ const platformLoginLink = `${
 }/login`;
 
 const UI: Dict<{
-  whatsapp: string;
   nav: string;
   pricing: string;
   login: string;
@@ -131,7 +129,6 @@ const UI: Dict<{
   see: (label: string) => string;
 }> = {
   pt: {
-    whatsapp: "Oi! Vim pelo site e quero iniciar um projeto com a FORX.",
     nav: "Navegação principal",
     pricing: "Preços e Planos",
     login: "Entrar",
@@ -141,7 +138,6 @@ const UI: Dict<{
     see: (label) => `Ver ${label.toLowerCase()}`,
   },
   en: {
-    whatsapp: "Hi! I came from the website and I want to start a project with FORX.",
     nav: "Main navigation",
     pricing: "Pricing",
     login: "Log in",
@@ -151,7 +147,6 @@ const UI: Dict<{
     see: (label) => `See ${label.toLowerCase()}`,
   },
   es: {
-    whatsapp: "¡Hola! Vengo del sitio web y quiero iniciar un proyecto con FORX.",
     nav: "Navegación principal",
     pricing: "Precios y Planes",
     login: "Entrar",
@@ -203,7 +198,7 @@ const MENU: Dict<Record<MenuKey, MenuSection>> = {
         { label: "FORX Clínica", href: "/sistema-forx#forx-clinica", description: "Gestão para clínicas, consultórios e estúdios" },
         { label: "Mais faturamento", href: "/sistema-forx#faturamento", description: "Como o sistema ajuda a faturar mais" },
         { label: "Como funciona", href: "/sistema-forx#como-funciona", description: "Agenda pelo link, aprovação e lembrete" },
-        { label: "Fale com a FORX", href: "/#contato", description: "Peça uma demonstração do sistema", whatsapp: { source: "menu_sistema_demo", message: "Oi! Vim pelo site e quero uma demonstração do Sistema FORX." } },
+        { label: "Fale com a FORX", href: "/#contato", description: "Peça uma demonstração do sistema", whatsapp: { source: "menu_sistema_demo" } },
       ],
     },
   },
@@ -246,7 +241,7 @@ const MENU: Dict<Record<MenuKey, MenuSection>> = {
         { label: "FORX Clinic", href: "/sistema-forx#forx-clinica", description: "Management for clinics, practices and studios" },
         { label: "More revenue", href: "/sistema-forx#faturamento", description: "How the system helps you earn more" },
         { label: "How it works", href: "/sistema-forx#como-funciona", description: "Booking link, approval and reminder" },
-        { label: "Talk to FORX", href: "/#contato", description: "Ask for a demo of the system", whatsapp: { source: "menu_sistema_demo", message: "Hi! I came from the website and I want a demo of the FORX System." } },
+        { label: "Talk to FORX", href: "/#contato", description: "Ask for a demo of the system", whatsapp: { source: "menu_sistema_demo" } },
       ],
     },
   },
@@ -289,7 +284,7 @@ const MENU: Dict<Record<MenuKey, MenuSection>> = {
         { label: "FORX Clínica", href: "/sistema-forx#forx-clinica", description: "Gestión para clínicas, consultorios y estudios" },
         { label: "Más facturación", href: "/sistema-forx#faturamento", description: "Cómo el sistema ayuda a facturar más" },
         { label: "Cómo funciona", href: "/sistema-forx#como-funciona", description: "Agenda por enlace, aprobación y recordatorio" },
-        { label: "Habla con FORX", href: "/#contato", description: "Pide una demostración del sistema", whatsapp: { source: "menu_sistema_demo", message: "¡Hola! Vengo del sitio web y quiero una demostración del Sistema FORX." } },
+        { label: "Habla con FORX", href: "/#contato", description: "Pide una demostración del sistema", whatsapp: { source: "menu_sistema_demo" } },
       ],
     },
   },
@@ -326,8 +321,6 @@ export default function MegaMenu() {
   const lang = useLang();
   const href = useHref();
   const t = UI[lang];
-  // Na home, o botão do topo usa a mesma mensagem pronta dos outros botões da página.
-  const whatsappMessage = stripLocale(usePathname() || "/") === "/" ? HOME_WHATSAPP_MESSAGE[lang] : t.whatsapp;
   const menuData = MENU[lang];
   const menuItems = ITEMS[lang];
   // Módulos do Sistema FORX, agrupados como no menu do CRM.
@@ -488,7 +481,6 @@ export default function MegaMenu() {
 
           <WhatsAppLink
             source="header_iniciar_projeto"
-            message={whatsappMessage}
             className="inline-flex items-center gap-2 rounded-full bg-[#7942E8] px-5 py-3 text-sm font-semibold text-white transition-all hover:bg-[#6934D4] hover:shadow-[0_0_24px_rgba(121,66,232,0.45)]"
           >
             {t.start}
@@ -805,7 +797,6 @@ export default function MegaMenu() {
               {/* CTA MOBILE - WHATSAPP */}
               <WhatsAppLink
                 source="header_mobile_iniciar_projeto"
-                message={whatsappMessage}
                 onClick={closeMenus}
                 className="mt-7 flex items-center justify-center gap-2 rounded-full bg-[#7942E8] px-6 py-4 text-sm font-semibold text-white transition-all hover:bg-[#6934D4]"
               >

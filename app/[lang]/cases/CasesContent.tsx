@@ -27,7 +27,6 @@ import { criacaoContent } from "../criacao-de-sites/content";
 type Related = { slug: string; href: string; icon: typeof Globe; label: string; tag: string; description?: string };
 
 const TEXT: Dict<{
-  whatsapp: string;
   hero: [string, string, string];
   description: string;
   casesLabel: string;
@@ -46,7 +45,6 @@ const TEXT: Dict<{
   ctaButton: string;
 }> = {
   pt: {
-    whatsapp: "Olá! Conheci os cases da FORX Digital pelo site e gostaria de solicitar um orçamento.",
     hero: ["Negócios que agora são", "vistos, encontrados e escolhidos.", ""],
     description: "Transformamos presença digital em oportunidades reais de lucro. Veja o que fizemos para cada cliente e quanto custa um projeto parecido.",
     casesLabel: "CASES",
@@ -75,7 +73,6 @@ const TEXT: Dict<{
     ctaButton: "Solicitar orçamento",
   },
   en: {
-    whatsapp: "Hi! I saw FORX Digital's case studies on the website and I would like to request a quote.",
     hero: ["Businesses that are now", "seen, found and chosen.", ""],
     description: "We turn online presence into real opportunities for profit. See what we did for each client and how much a similar project costs.",
     casesLabel: "CASE STUDIES",
@@ -104,7 +101,6 @@ const TEXT: Dict<{
     ctaButton: "Request a quote",
   },
   es: {
-    whatsapp: "¡Hola! Conocí los casos de FORX Digital por el sitio web y me gustaría solicitar un presupuesto.",
     hero: ["Negocios que ahora son", "vistos, encontrados y elegidos.", ""],
     description: "Transformamos la presencia digital en oportunidades reales de ganancia. Mira lo que hicimos para cada cliente y cuánto cuesta un proyecto similar.",
     casesLabel: "CASOS",
@@ -151,7 +147,7 @@ export default function CasesContent() {
       <SplitHero
         title={{ before: t.hero[0], highlight: t.hero[1], after: t.hero[2].trim() || undefined }}
         description={t.description}
-        primary={{ label: t.ctaButton, whatsapp: { source: "cases_hero", message: t.whatsapp } }}
+        primary={{ label: t.ctaButton, whatsapp: { source: "cases_hero" } }}
         secondary={{ label: t.casesButton, href: "#cases" }}
         aside={
           cases[0] && (
@@ -238,7 +234,7 @@ export default function CasesContent() {
           label={t.ctaLabel}
           title={twoLines(...t.ctaTitle)}
           text={t.ctaText}
-          button={{ label: t.ctaButton, whatsapp: { source: "cases_final", message: t.whatsapp } }}
+          button={{ label: t.ctaButton, whatsapp: { source: "cases_final" } }}
         />
 
         <SmallFooter />

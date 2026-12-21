@@ -11,6 +11,7 @@ import {
 import { AnimatePresence, motion } from "motion/react";
 import { Plus } from "lucide-react";
 
+import ContactNote from "../ContactNote";
 import {
   DotButton,
   HEADER,
@@ -246,9 +247,12 @@ export function CtaGlow({
           {text}
         </p>
         <div className={s.fade} data-fade style={d(0.2)}>
-          <DotButton href={button.href} large external={button.external} whatsapp={button.whatsapp}>
-            {button.label}
-          </DotButton>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <DotButton href={button.href} large external={button.external} whatsapp={button.whatsapp}>
+              {button.label}
+            </DotButton>
+          </div>
+          {button.whatsapp && <ContactNote className="mt-4" />}
         </div>
       </div>
     </section>

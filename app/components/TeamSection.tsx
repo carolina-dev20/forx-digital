@@ -6,6 +6,7 @@ import { Check, MessageCircle } from "lucide-react";
 import { type Dict } from "@/app/i18n";
 import { useLang } from "./LangProvider";
 import WhatsAppLink from "./WhatsAppLink";
+import ContactNote from "./ContactNote";
 import { BlockHead, d } from "./scenes/blocks";
 import s from "./scenes/scenes.module.css";
 
@@ -30,7 +31,6 @@ const TEXT: Dict<{
   promises: { title: string; text: string }[];
   ctaText: string;
   cta: string;
-  message: string;
 }> = {
   pt: {
     label: "NOSSO TIME",
@@ -58,7 +58,6 @@ const TEXT: Dict<{
     ],
     ctaText: "Quer conversar com a gente antes de decidir?",
     cta: "Falar com a equipe no WhatsApp",
-    message: "Oi! Vim pela página da equipe da FORX e quero conversar sobre um projeto.",
   },
   en: {
     label: "OUR TEAM",
@@ -86,7 +85,6 @@ const TEXT: Dict<{
     ],
     ctaText: "Want to talk to us before deciding?",
     cta: "Talk to the team on WhatsApp",
-    message: "Hi! I came from the FORX team page and I'd like to talk about a project.",
   },
   es: {
     label: "NUESTRO EQUIPO",
@@ -114,11 +112,14 @@ const TEXT: Dict<{
     ],
     ctaText: "¿Quieres hablar con nosotros antes de decidir?",
     cta: "Hablar con el equipo por WhatsApp",
-    message: "¡Hola! Vengo de la página del equipo de FORX y quiero hablar sobre un proyecto.",
   },
 };
 
-export default function TeamSection() {
+/**
+ * Equipe (home e /equipe). withNote: na página /equipe, esta é a chamada final da página,
+ * então ganha o microtexto embaixo do botão de WhatsApp.
+ */
+export default function TeamSection({ withNote = false }: { withNote?: boolean }) {
   const t = TEXT[useLang()];
 
   return (
@@ -210,14 +211,18 @@ export default function TeamSection() {
 
         <div className="mt-8 flex flex-col items-start gap-4 border-t border-[var(--panel-line)] pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-base font-medium text-[var(--fg)]">{t.ctaText}</p>
-          <WhatsAppLink
-            source="equipe"
-            message={t.message}
-            className="inline-flex items-center gap-2 rounded-full bg-[#1a1238] px-5 py-3 text-sm font-semibold text-white! transition-colors hover:bg-[#3b0764]"
-          >
-            <MessageCircle size={16} aria-hidden="true" />
-            {t.cta}
-          </WhatsAppLink>
+          <div className="inline-flex max-w-full flex-col gap-3">
+            <div className="flex flex-wrap items-center gap-3">
+              <WhatsAppLink
+                source="equipe"
+                className="inline-flex items-center gap-2 rounded-full bg-[#1a1238] px-5 py-3 text-sm font-semibold text-white! transition-colors hover:bg-[#3b0764]"
+              >
+                <MessageCircle size={16} aria-hidden="true" />
+                {t.cta}
+              </WhatsAppLink>
+            </div>
+            {withNote && <ContactNote />}
+          </div>
         </div>
       </div>
     </section>

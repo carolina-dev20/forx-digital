@@ -47,7 +47,6 @@ export const PORTFOLIO_TEXT: Dict<{
   from: string;
   perMonth: string;
   seePlans: string;
-  quoteMsg: (client: string) => string;
 }> = {
   pt: {
     title: ["Negócios que agora são ", "vistos, encontrados e escolhidos."],
@@ -70,8 +69,6 @@ export const PORTFOLIO_TEXT: Dict<{
     from: "a partir de",
     perMonth: "/mês",
     seePlans: "Ver planos",
-    quoteMsg: (client) =>
-      `Olá! Vi o case da ${client} no site da FORX e quero um projeto parecido para o meu negócio.`,
   },
   en: {
     title: ["Businesses that are now ", "seen, found and chosen."],
@@ -94,8 +91,6 @@ export const PORTFOLIO_TEXT: Dict<{
     from: "from",
     perMonth: "/month",
     seePlans: "See plans",
-    quoteMsg: (client) =>
-      `Hi! I saw the ${client} case study on the FORX website and I want a similar project for my business.`,
   },
   es: {
     title: ["Negocios que ahora son ", "vistos, encontrados y elegidos."],
@@ -119,8 +114,6 @@ export const PORTFOLIO_TEXT: Dict<{
     from: "desde",
     perMonth: "/mes",
     seePlans: "Ver planes",
-    quoteMsg: (client) =>
-      `¡Hola! Vi el caso de ${client} en el sitio de FORX y quiero un proyecto similar para mi negocio.`,
   },
 };
 
@@ -356,7 +349,6 @@ export default function PortfolioCard({
         {onCasesPage ? (
           <WhatsAppLink
             source={`case_${item.slug.replace(/-/g, "_")}`}
-            message={t.quoteMsg(item.cliente)}
             className={PRIMARY}
           >
             <MessageCircle size={15} aria-hidden="true" />

@@ -2,8 +2,6 @@
 
 export const IDV_PAGE = "/identidade-visual";
 
-/** Mensagem pronta de todos os botões de WhatsApp da página. */
-export const IDV_MESSAGE = "Olá! Vi a página de identidade visual e quero saber mais.";
 
 export const IDV_PROBLEMS = [
   {

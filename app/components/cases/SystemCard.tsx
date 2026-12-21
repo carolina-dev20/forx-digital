@@ -20,7 +20,6 @@ const TEXT: Dict<{
   shots: [string, string];
   steps: { title: string; text: string }[];
   cta: string;
-  ctaMsg: string;
 }> = {
   pt: {
     label: "Produto FORX",
@@ -35,7 +34,6 @@ const TEXT: Dict<{
       { title: "Lembrete no WhatsApp", text: "O cliente recebe um lembrete automático do horário." },
     ],
     cta: "Quero ver uma demonstração",
-    ctaMsg: "Olá! Quero ver uma demonstração do sistema de agendamento da FORX.",
   },
   en: {
     label: "FORX product",
@@ -50,7 +48,6 @@ const TEXT: Dict<{
       { title: "WhatsApp reminder", text: "The customer receives an automatic reminder of the appointment." },
     ],
     cta: "I want to see a demo",
-    ctaMsg: "Hi! I would like to see a demo of the FORX booking system.",
   },
   es: {
     label: "Producto FORX",
@@ -65,7 +62,6 @@ const TEXT: Dict<{
       { title: "Recordatorio por WhatsApp", text: "El cliente recibe un recordatorio automático de la cita." },
     ],
     cta: "Quiero ver una demostración",
-    ctaMsg: "¡Hola! Quiero ver una demostración del sistema de agenda de FORX.",
   },
 };
 
@@ -148,7 +144,7 @@ export default function SystemCard({ index }: { index?: number }) {
           </div>
 
           <div className="border-t border-[var(--panel-line)] pt-6">
-            <DotButton whatsapp={{ source: "case_sistema_forx", message: t.ctaMsg }}>
+            <DotButton whatsapp={{ source: "case_sistema_forx" }}>
               {t.cta}
             </DotButton>
           </div>

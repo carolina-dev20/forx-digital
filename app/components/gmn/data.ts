@@ -61,5 +61,3 @@ export const GMN_FAQS: { question: string; answer: string }[] = [
 
 export const gmnFaqsAnswered = () => GMN_FAQS.filter((faq) => faq.answer.trim() !== "");
 
-/** Mensagem pronta de todos os botões de WhatsApp da página /google-meu-negocio. */
-export const GMN_MESSAGE = "Oi! Quero o diagnóstico grátis do meu Google.";

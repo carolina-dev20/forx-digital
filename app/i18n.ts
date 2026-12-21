@@ -58,17 +58,11 @@ export function stripLocale(pathname: string): string {
   return pathname || "/";
 }
 
-/** Link do WhatsApp comercial com mensagem pronta. */
+/** Link do WhatsApp comercial com mensagem pronta (mensagens em app/lib/whatsapp-message.ts). */
 export const WHATSAPP_NUMBER = "5511994880312";
 export const whatsappUrl = (message?: string) =>
   `https://wa.me/${WHATSAPP_NUMBER}${message ? `?text=${encodeURIComponent(message)}` : ""}`;
 
-/** Mensagem pronta de todos os botões de WhatsApp da home. */
-export const HOME_WHATSAPP_MESSAGE: Dict<string> = {
-  pt: "Oi! Vim pelo site da FORX e quero mais clientes.",
-  en: "Hi! I came from the FORX website and I want more customers.",
-  es: "¡Hola! Vengo del sitio de FORX y quiero más clientes.",
-};
 
 /** Mesmo contato no WhatsApp Web (computador). */
 export const whatsappWebUrl = (message?: string) =>

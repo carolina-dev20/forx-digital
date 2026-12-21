@@ -41,7 +41,6 @@ const TEXT: Dict<{
   ctaTitle: [string, string];
   ctaText: string;
   ctaButton: string;
-  whatsapp: string;
 }> = {
   pt: {
     title: "Catálogo de produtos online com painel para editar",
@@ -80,7 +79,6 @@ const TEXT: Dict<{
     ctaTitle: ["Mostre seus produtos", "e receba pedidos no WhatsApp."],
     ctaText: "Converse com a FORX e veja como fica o catálogo para o seu negócio.",
     ctaButton: "Quero meu catálogo",
-    whatsapp: "Oi! Vim pelo site da FORX e quero um catálogo de produtos.",
   },
   en: {
     title: "Online product catalog with an editing panel",
@@ -119,7 +117,6 @@ const TEXT: Dict<{
     ctaTitle: ["Show your products", "and get orders on WhatsApp."],
     ctaText: "Talk to FORX and see how the catalog would look for your business.",
     ctaButton: "I want my catalog",
-    whatsapp: "Hi! I came from the FORX website and I want a product catalog.",
   },
   es: {
     title: "Catálogo de productos online con panel para editar",
@@ -158,7 +155,6 @@ const TEXT: Dict<{
     ctaTitle: ["Muestra tus productos", "y recibe pedidos por WhatsApp."],
     ctaText: "Habla con FORX y mira cómo quedaría el catálogo para tu negocio.",
     ctaButton: "Quiero mi catálogo",
-    whatsapp: "¡Hola! Vengo del sitio de FORX y quiero un catálogo de productos.",
   },
 };
 
@@ -188,7 +184,7 @@ export default async function CatalogoDeProdutosPage() {
         eyebrow={t.eyebrow}
         title={{ before: t.hero[0], highlight: t.hero[1] }}
         description={t.lead}
-        primary={{ label: t.ctaButton, whatsapp: { source: "catalogo_hero", message: t.whatsapp } }}
+        primary={{ label: t.ctaButton, whatsapp: { source: "catalogo_hero" } }}
         note={t.heroNote}
         aside={
           <HeroPanel
@@ -229,12 +225,12 @@ export default async function CatalogoDeProdutosPage() {
             label={t.ctaLabel}
             title={[{ text: t.ctaTitle[0] }, { br: true }, { text: ` ${t.ctaTitle[1]}` }]}
             text={t.ctaText}
-            button={{ label: t.ctaButton, whatsapp: { source: "catalogo_final", message: t.whatsapp } }}
+            button={{ label: t.ctaButton, whatsapp: { source: "catalogo_final" } }}
           />
         </div>
       </SceneEffectsRoot>
       <SmallFooter />
-      <WhatsAppFloat source="catalogo_flutuante" message={t.whatsapp} />
+      <WhatsAppFloat source="catalogo_flutuante" />
     </main>
   );
 }

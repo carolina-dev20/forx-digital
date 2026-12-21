@@ -31,7 +31,6 @@ const TEXT: Dict<{
   ctaTitle: [string, string];
   ctaText: string;
   ctaButton: string;
-  whatsapp: string;
 }> = {
   pt: {
     title: "Sistema FORX: CRM, Agenda Online e WhatsApp",
@@ -49,7 +48,6 @@ const TEXT: Dict<{
     ctaTitle: ["Veja o Sistema FORX", "funcionando no seu negócio."],
     ctaText: "Peça uma demonstração pelo WhatsApp e descubra qual versão, FORX Pro ou FORX Clínica, combina com a sua rotina.",
     ctaButton: "Quero uma demonstração",
-    whatsapp: "Oi! Vim pelo site e quero uma demonstração do Sistema FORX.",
   },
   en: {
     title: "FORX System: CRM, Online Booking and WhatsApp",
@@ -67,7 +65,6 @@ const TEXT: Dict<{
     ctaTitle: ["See the FORX System", "working in your business."],
     ctaText: "Request a demo on WhatsApp and find out which edition, FORX Pro or FORX Clínica, fits your routine.",
     ctaButton: "I want a demo",
-    whatsapp: "Hi! I came from the website and I want a demo of the FORX System.",
   },
   es: {
     title: "Sistema FORX: CRM, Agenda Online y WhatsApp",
@@ -85,7 +82,6 @@ const TEXT: Dict<{
     ctaTitle: ["Mira el Sistema FORX", "funcionando en tu negocio."],
     ctaText: "Pide una demostración por WhatsApp y descubre qué versión, FORX Pro o FORX Clínica, encaja con tu rutina.",
     ctaButton: "Quiero una demostración",
-    whatsapp: "¡Hola! Vengo del sitio web y quiero una demostración del Sistema FORX.",
   },
 };
 
@@ -115,7 +111,7 @@ export default async function SistemaForxPage() {
         eyebrow={t.eyebrow}
         title={{ before: t.hero[0], highlight: t.hero[1] }}
         description={t.lead}
-        primary={{ label: t.primary, whatsapp: { source: "sistema_hero", message: t.whatsapp } }}
+        primary={{ label: t.primary, whatsapp: { source: "sistema_hero" } }}
         secondary={{ label: t.secondary, href: "#como-funciona" }}
         note={t.note}
         aside={
@@ -147,13 +143,13 @@ export default async function SistemaForxPage() {
           label={t.ctaLabel}
           title={[{ text: t.ctaTitle[0] }, { br: true }, { text: ` ${t.ctaTitle[1]}` }]}
           text={t.ctaText}
-          button={{ label: t.ctaButton, whatsapp: { source: "sistema_final", message: t.whatsapp } }}
+          button={{ label: t.ctaButton, whatsapp: { source: "sistema_final" } }}
         />
       </SceneEffectsRoot>
 
       <SmallFooter />
 
-      <WhatsAppFloat source="sistema_flutuante" message={t.whatsapp} />
+      <WhatsAppFloat source="sistema_flutuante" />
     </main>
   );
 }
