@@ -324,8 +324,8 @@ const sources: CaseSource[] = [
     },
   },
   {
-    slug: "el-shaddai",
-    cliente: "EL SHADDAI",
+    slug: "el-shadday",
+    cliente: "EL SHADDAY",
     cidade: "São José dos Campos/SP",
     // Prints de dez/2026 (computador 1440×900 e celular 390×844).
     imagens: {
@@ -355,8 +355,8 @@ const sources: CaseSource[] = [
         ],
         depois:
           "A empresa passou a ter uma vitrine profissional, que mostra serviços, resultados em campo e depoimentos de clientes, e um caminho direto para o cliente pedir orçamento ou chamar no WhatsApp, inclusive em casos urgentes.",
-        altDesktop: "Landing page da EL SHADDAI na versão para computador",
-        altMobile: "Landing page da EL SHADDAI na versão para celular",
+        altDesktop: "Landing page da EL SHADDAY na versão para computador",
+        altMobile: "Landing page da EL SHADDAY na versão para celular",
       },
       en: {
         segmento: "Refrigeration and HVAC",
@@ -374,8 +374,8 @@ const sources: CaseSource[] = [
         ],
         depois:
           "The company now has a professional showcase, with its services, field results and client testimonials, and a direct path for customers to request a quote or message on WhatsApp, including for urgent cases.",
-        altDesktop: "EL SHADDAI landing page on desktop",
-        altMobile: "EL SHADDAI landing page on mobile",
+        altDesktop: "EL SHADDAY landing page on desktop",
+        altMobile: "EL SHADDAY landing page on mobile",
       },
       es: {
         segmento: "Refrigeración y climatización",
@@ -393,8 +393,8 @@ const sources: CaseSource[] = [
         ],
         depois:
           "La empresa pasó a tener una vitrina profesional, que muestra servicios, resultados en campo y testimonios de clientes, y un camino directo para que el cliente pida presupuesto o escriba por WhatsApp, incluso en casos urgentes.",
-        altDesktop: "Landing page de EL SHADDAI en la versión para computadora",
-        altMobile: "Landing page de EL SHADDAI en la versión para celular",
+        altDesktop: "Landing page de EL SHADDAY en la versión para computadora",
+        altMobile: "Landing page de EL SHADDAY en la versión para celular",
       },
     },
   },

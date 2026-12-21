@@ -176,7 +176,7 @@ const MENU: Dict<Record<MenuKey, MenuSection>> = {
       links: [
         { label: "Cleide Beauty Salão", href: "/cases#cleide-beauty-salao", description: "Site para salão de beleza" },
         { label: "Larissa Barbosa", href: "/cases#larissa-barbosa", description: "Presença digital para profissional da beleza" },
-        { label: "EL SHADDAI", href: "/cases#el-shaddai", description: "Landing page para refrigeração e ar-condicionado" },
+        { label: "EL SHADDAY", href: "/cases#el-shadday", description: "Landing page para refrigeração e ar-condicionado" },
         { label: "Julio Jorge Personal", href: "/cases#julio-jorge-personal", description: "Landing page e CRM de agendamentos com pagamentos" },
         { label: "Borracharia Corrêa", href: "/cases#borracharia-correa", description: "Landing page e Google Meu Negócio para borracharia" },
         { label: "Todos os cases", href: "/cases", description: "Explore nosso portfólio" },
@@ -219,7 +219,7 @@ const MENU: Dict<Record<MenuKey, MenuSection>> = {
       links: [
         { label: "Cleide Beauty Salão", href: "/cases#cleide-beauty-salao", description: "Website for a beauty salon" },
         { label: "Larissa Barbosa", href: "/cases#larissa-barbosa", description: "Online presence for a beauty professional" },
-        { label: "EL SHADDAI", href: "/cases#el-shaddai", description: "Landing page for refrigeration and HVAC" },
+        { label: "EL SHADDAY", href: "/cases#el-shadday", description: "Landing page for refrigeration and HVAC" },
         { label: "Julio Jorge Personal", href: "/cases#julio-jorge-personal", description: "Landing page and booking CRM with payments" },
         { label: "Borracharia Corrêa", href: "/cases#borracharia-correa", description: "Landing page and Google Business Profile for a tire shop" },
         { label: "All case studies", href: "/cases", description: "Explore our portfolio" },
@@ -262,7 +262,7 @@ const MENU: Dict<Record<MenuKey, MenuSection>> = {
       links: [
         { label: "Cleide Beauty Salão", href: "/cases#cleide-beauty-salao", description: "Sitio web para salón de belleza" },
         { label: "Larissa Barbosa", href: "/cases#larissa-barbosa", description: "Presencia digital para profesional de la belleza" },
-        { label: "EL SHADDAI", href: "/cases#el-shaddai", description: "Landing page para refrigeración y aire acondicionado" },
+        { label: "EL SHADDAY", href: "/cases#el-shadday", description: "Landing page para refrigeración y aire acondicionado" },
         { label: "Julio Jorge Personal", href: "/cases#julio-jorge-personal", description: "Landing page y CRM de agenda con pagos" },
         { label: "Borracharia Corrêa", href: "/cases#borracharia-correa", description: "Landing page y Perfil de Empresa en Google para gomería" },
         { label: "Todos los casos", href: "/cases", description: "Explora nuestro portafolio" },
