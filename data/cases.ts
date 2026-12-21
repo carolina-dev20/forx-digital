@@ -485,7 +485,10 @@ const sources: CaseSource[] = [
       desktop: { src: "/projetos/borracharia-correa-desktop.png", width: 1440, height: 900 },
       mobile: { src: "/projetos/borracharia-correa-mobile.png", width: 390, height: 844 },
     },
-    // TODO: print do Perfil da Empresa no Google (campo google), como no case da Cleide.
+    // Print de dez/2026 do Perfil da Empresa no Google.
+    google: {
+      perfil: { src: "/projetos/borracharia-correa-google-perfil.png", width: 490, height: 387 },
+    },
     url: "https://www.borrachariacorrea.com.br/",
     // TODO: confirmar com o cliente — plano mais próximo do escopo (landing page + Google Meu Negócio) na tabela de /precos
     planoRelacionado: { nome: "Básico", precoAPartirDe: "195", link: "/precos" },
@@ -516,6 +519,10 @@ const sources: CaseSource[] = [
           { valor: "4,6", legenda: "nota no Google", fonte: "Perfil da Empresa no Google, dez/2026" },
           { valor: "177", legenda: "avaliações no Google", fonte: "Perfil da Empresa no Google, dez/2026" },
         ],
+        google: {
+          perfil: "Perfil no Google como borracharia em Santa Maria, com nota 4,6 e 177 avaliações.",
+          perfilAlt: "Perfil da Borracharia Corrêa no Google, com nota 4,6 e 177 avaliações",
+        },
       },
       en: {
         segmento: "Tire repair shop",
@@ -539,6 +546,10 @@ const sources: CaseSource[] = [
           { valor: "4.6", legenda: "rating on Google", fonte: "Google Business Profile, Dec 2026" },
           { valor: "177", legenda: "Google reviews", fonte: "Google Business Profile, Dec 2026" },
         ],
+        google: {
+          perfil: "Google profile as a tire repair shop in Santa Maria, with a 4.6 rating and 177 reviews.",
+          perfilAlt: "Borracharia Corrêa profile on Google, with a 4.6 rating and 177 reviews",
+        },
       },
       es: {
         segmento: "Gomería",
@@ -562,6 +573,10 @@ const sources: CaseSource[] = [
           { valor: "4,6", legenda: "nota en Google", fonte: "Perfil de Empresa en Google, dic/2026" },
           { valor: "177", legenda: "reseñas en Google", fonte: "Perfil de Empresa en Google, dic/2026" },
         ],
+        google: {
+          perfil: "Perfil en Google como gomería en Santa Maria, con nota 4,6 y 177 reseñas.",
+          perfilAlt: "Perfil de Borracharia Corrêa en Google, con nota 4,6 y 177 reseñas",
+        },
       },
     },
   },
