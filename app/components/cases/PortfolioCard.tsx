@@ -1,9 +1,11 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import {
   ArrowUpRight,
   Check,
+  ChevronDown,
   Globe,
   MapPin,
   MessageCircle,
@@ -39,6 +41,8 @@ export const PORTFOLIO_TEXT: Dict<{
   before: string;
   done: string;
   after: string;
+  more: string;
+  less: string;
   similar: (plan: string) => string;
   from: string;
   perMonth: string;
@@ -60,6 +64,8 @@ export const PORTFOLIO_TEXT: Dict<{
     before: "Antes:",
     done: "O que fizemos",
     after: "Depois",
+    more: "Ver detalhes do projeto",
+    less: "Ocultar detalhes",
     similar: (plan) => `Projeto parecido: plano ${plan}`,
     from: "a partir de",
     perMonth: "/mês",
@@ -82,6 +88,8 @@ export const PORTFOLIO_TEXT: Dict<{
     before: "Before:",
     done: "What we did",
     after: "After",
+    more: "See project details",
+    less: "Hide details",
     similar: (plan) => `Similar project: the ${plan} plan`,
     from: "from",
     perMonth: "/month",
@@ -105,6 +113,8 @@ export const PORTFOLIO_TEXT: Dict<{
     before: "Antes:",
     done: "Lo que hicimos",
     after: "Después",
+    more: "Ver detalles del proyecto",
+    less: "Ocultar detalles",
     similar: (plan) => `Proyecto similar: plan ${plan}`,
     from: "desde",
     perMonth: "/mes",
@@ -144,6 +154,7 @@ export default function PortfolioCard({
   const lang = useLang();
   const href = useHref();
   const t = PORTFOLIO_TEXT[lang];
+  const [open, setOpen] = useState(false);
   const stats = [
     ...(item.metricas ?? []).map((m, i) => ({
       icon: METRIC_ICONS[i] ?? Star,
@@ -163,13 +174,14 @@ export default function PortfolioCard({
   return (
     <article
       id={onCasesPage ? item.slug : undefined}
-      className={`${s.fade} flex scroll-mt-24 flex-col rounded-[28px] border border-[var(--panel-line)] bg-white shadow-[0_30px_60px_-40px_rgba(59,7,100,0.35)] max-lg:translate-none! max-lg:opacity-100! ${
+      className={`flex min-w-0 scroll-mt-24 flex-col rounded-[28px] border border-[var(--panel-line)] bg-white shadow-[0_30px_60px_-40px_rgba(59,7,100,0.35)] ${
         onCasesPage
-          ? "w-full rounded-[22px] p-4 sm:p-5 lg:flex-row lg:gap-7"
-          : "w-[80%] shrink-0 snap-center p-5 sm:w-[55%] sm:p-6 lg:w-auto"
+          ? `${s.fade} w-full rounded-[22px] p-4 max-lg:translate-none! max-lg:opacity-100! sm:p-5 lg:flex-row lg:gap-7`
+          : "h-full w-full p-4 sm:p-6"
       }`}
-      data-fade
-      style={d(0.08 * index)}
+      // Home: o card fica dentro do carrossel 3D (HomePortfolio), que cuida da entrada.
+      data-fade={onCasesPage || undefined}
+      style={onCasesPage ? d(0.08 * index) : undefined}
     >
       {/* ESQUERDA (computador, só na página de cases): número, etiqueta e imagens */}
       <div className={onCasesPage ? "lg:sticky lg:top-24 lg:w-[30%] lg:shrink-0 lg:self-start" : undefined}>
@@ -247,6 +259,18 @@ export default function PortfolioCard({
           <p className="text-[13px] leading-[1.55] text-[var(--fg-2)]">
             <strong className="font-semibold text-[var(--fg)]">{t.before}</strong> {item.antes}
           </p>
+          {/* Celular: "O que fizemos" e "Depois" ficam recolhidos; no computador, sempre abertos */}
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            aria-controls={`${item.slug}-detalhes`}
+            className="inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-full border border-[var(--panel-line)] text-[13px] font-medium text-[#3b0764] lg:hidden"
+          >
+            {open ? t.less : t.more}
+            <ChevronDown size={15} className={`transition-transform ${open ? "rotate-180" : ""}`} aria-hidden="true" />
+          </button>
+          <div id={`${item.slug}-detalhes`} className={`${open ? "grid" : "hidden"} gap-3 lg:grid`}>
           <div>
             <p className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[var(--fg-2)]">
               {t.done}
@@ -267,6 +291,7 @@ export default function PortfolioCard({
               {t.after}
             </p>
             <p className="mt-1 text-[12.5px] leading-[1.55] text-[var(--fg)]">{item.depois}</p>
+          </div>
           </div>
         </div>
       ) : (

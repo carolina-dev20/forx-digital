@@ -323,6 +323,159 @@ const sources: CaseSource[] = [
       },
     },
   },
+  {
+    slug: "el-shaddai",
+    cliente: "EL SHADDAI",
+    cidade: "São José dos Campos/SP",
+    // Prints de dez/2026 (computador 1440×900 e celular 390×844).
+    imagens: {
+      desktop: { src: "/projetos/elshaddai-desktop.png", width: 1440, height: 900 },
+      mobile: { src: "/projetos/elshaddai-mobile.png", width: 390, height: 844 },
+    },
+    url: "https://elshaddaif.com.br/",
+    // TODO: confirmar com a cliente — plano mais próximo do escopo (landing page) na tabela de /precos
+    planoRelacionado: { nome: "Básico", precoAPartirDe: "195", link: "/precos" },
+    status: "concluído",
+    // prazoEntrega, metricas, depoimento: TODO confirmar com a cliente
+    texto: {
+      pt: {
+        segmento: "Refrigeração e climatização",
+        tipoProjeto: "Landing page",
+        subtitulo: "Landing page para empresa de refrigeração e ar-condicionado",
+        tags: ["Landing page", "Orçamento online", "WhatsApp", "SEO local"],
+        // TODO: confirmar com a cliente
+        antes:
+          "Não tinha um site próprio para apresentar os serviços e receber pedidos de orçamento de comércios e empresas da região.",
+        oQueFizemos: [
+          "Landing page com os serviços de câmaras frigoríficas, ar-condicionado e manutenção",
+          "Diagnóstico interativo de falhas no sistema de refrigeração",
+          "Formulário de orçamento com tipo de serviço e urgência do atendimento",
+          "Contato pelo WhatsApp com a central, o técnico e a vendedora",
+          "SEO local para São José dos Campos e o Vale do Paraíba",
+        ],
+        depois:
+          "A empresa passou a ter uma vitrine profissional, que mostra serviços, resultados em campo e depoimentos de clientes, e um caminho direto para o cliente pedir orçamento ou chamar no WhatsApp, inclusive em casos urgentes.",
+        altDesktop: "Landing page da EL SHADDAI na versão para computador",
+        altMobile: "Landing page da EL SHADDAI na versão para celular",
+      },
+      en: {
+        segmento: "Refrigeration and HVAC",
+        tipoProjeto: "Landing page",
+        subtitulo: "Landing page for a refrigeration and air conditioning company",
+        tags: ["Landing page", "Online quotes", "WhatsApp", "Local SEO"],
+        antes:
+          "The company had no website of its own to present its services and receive quote requests from local businesses.",
+        oQueFizemos: [
+          "Landing page with cold room, air conditioning and maintenance services",
+          "Interactive troubleshooting tool for refrigeration faults",
+          "Quote form with service type and urgency",
+          "WhatsApp contact with the main line, the technician and the sales rep",
+          "Local SEO for São José dos Campos and the Paraíba Valley",
+        ],
+        depois:
+          "The company now has a professional showcase, with its services, field results and client testimonials, and a direct path for customers to request a quote or message on WhatsApp, including for urgent cases.",
+        altDesktop: "EL SHADDAI landing page on desktop",
+        altMobile: "EL SHADDAI landing page on mobile",
+      },
+      es: {
+        segmento: "Refrigeración y climatización",
+        tipoProjeto: "Landing page",
+        subtitulo: "Landing page para empresa de refrigeración y aire acondicionado",
+        tags: ["Landing page", "Presupuesto online", "WhatsApp", "SEO local"],
+        antes:
+          "No tenía un sitio web propio para presentar sus servicios y recibir pedidos de presupuesto de comercios y empresas de la región.",
+        oQueFizemos: [
+          "Landing page con los servicios de cámaras frigoríficas, aire acondicionado y mantenimiento",
+          "Diagnóstico interactivo de fallas en el sistema de refrigeración",
+          "Formulario de presupuesto con tipo de servicio y urgencia de la atención",
+          "Contacto por WhatsApp con la central, el técnico y la vendedora",
+          "SEO local para São José dos Campos y el Valle del Paraíba",
+        ],
+        depois:
+          "La empresa pasó a tener una vitrina profesional, que muestra servicios, resultados en campo y testimonios de clientes, y un camino directo para que el cliente pida presupuesto o escriba por WhatsApp, incluso en casos urgentes.",
+        altDesktop: "Landing page de EL SHADDAI en la versión para computadora",
+        altMobile: "Landing page de EL SHADDAI en la versión para celular",
+      },
+    },
+  },
+  {
+    slug: "julio-jorge-personal",
+    cliente: "Julio Jorge Personal",
+    cidade: "São Paulo/SP",
+    // Prints de dez/2026 (computador 1440×900 e celular 390×844).
+    imagens: {
+      desktop: { src: "/projetos/juliojorge-desktop.png", width: 1440, height: 900 },
+      mobile: { src: "/projetos/juliojorge-mobile.png", width: 390, height: 844 },
+    },
+    url: "https://www.juliojpersonal.com.br/",
+    // TODO: confirmar com o cliente — plano mais próximo do escopo (landing page + agendamentos e pagamentos) na tabela de /precos
+    planoRelacionado: { nome: "Essencial", precoAPartirDe: "397", link: "/precos" },
+    status: "concluído",
+    // prazoEntrega, metricas, depoimento: TODO confirmar com o cliente
+    texto: {
+      pt: {
+        segmento: "Personal trainer",
+        tipoProjeto: "Landing page com sistema de agendamentos e pagamentos",
+        subtitulo: "Landing page com agendamentos e pagamentos para personal trainer",
+        tags: ["Landing page", "Agendamentos", "Pagamentos", "Orçamento online", "WhatsApp"],
+        // TODO: confirmar com o cliente
+        antes:
+          "Não tinha um site próprio para apresentar os planos de treino e organizar pedidos de orçamento, horários e pagamentos.",
+        oQueFizemos: [
+          "Landing page com objetivos de treino, planos e resultados de alunos",
+          "Sistema de agendamento de treinos",
+          "Pagamentos online dos planos e treinos",
+          "Orçamento sob medida por objetivo e por plano",
+          "Contato direto pelo WhatsApp e link para o Instagram",
+          "SEO para buscas de personal trainer em São Paulo",
+        ],
+        depois:
+          "O personal ganhou uma vitrine profissional, com os planos e as transformações dos alunos apresentados com clareza, e um caminho direto para o aluno pedir orçamento, agendar e pagar o treino ou chamar no WhatsApp.",
+        altDesktop: "Landing page do Julio Jorge Personal na versão para computador",
+        altMobile: "Landing page do Julio Jorge Personal na versão para celular",
+      },
+      en: {
+        segmento: "Personal trainer",
+        tipoProjeto: "Landing page with booking and payment system",
+        subtitulo: "Landing page with booking and payments for a personal trainer",
+        tags: ["Landing page", "Online booking", "Payments", "Online quotes", "WhatsApp"],
+        antes:
+          "He had no website of his own to present his training plans and organize quote requests, session times and payments.",
+        oQueFizemos: [
+          "Landing page with training goals, plans and client results",
+          "Session booking system",
+          "Online payments for plans and sessions",
+          "Custom quotes by goal and by plan",
+          "Direct WhatsApp contact and a link to Instagram",
+          "SEO for personal trainer searches in São Paulo",
+        ],
+        depois:
+          "The trainer gained a professional showcase, with his plans and his clients' transformations presented clearly, and a direct path for clients to request a quote, book and pay for a session or message on WhatsApp.",
+        altDesktop: "Julio Jorge Personal landing page on desktop",
+        altMobile: "Julio Jorge Personal landing page on mobile",
+      },
+      es: {
+        segmento: "Entrenador personal",
+        tipoProjeto: "Landing page con sistema de agenda y pagos",
+        subtitulo: "Landing page con agenda y pagos para entrenador personal",
+        tags: ["Landing page", "Agenda online", "Pagos", "Presupuesto online", "WhatsApp"],
+        antes:
+          "No tenía un sitio web propio para presentar sus planes de entrenamiento y organizar pedidos de presupuesto, horarios y pagos.",
+        oQueFizemos: [
+          "Landing page con objetivos de entrenamiento, planes y resultados de alumnos",
+          "Sistema de agenda de entrenamientos",
+          "Pagos online de los planes y entrenamientos",
+          "Presupuesto a medida por objetivo y por plan",
+          "Contacto directo por WhatsApp y enlace a Instagram",
+          "SEO para búsquedas de entrenador personal en São Paulo",
+        ],
+        depois:
+          "El entrenador ganó una vitrina profesional, con sus planes y las transformaciones de sus alumnos presentados con claridad, y un camino directo para que el alumno pida presupuesto, agende y pague el entrenamiento o escriba por WhatsApp.",
+        altDesktop: "Landing page de Julio Jorge Personal en la versión para computadora",
+        altMobile: "Landing page de Julio Jorge Personal en la versión para celular",
+      },
+    },
+  },
 ];
 
 /** Cases no idioma pedido, já com os textos no lugar. */

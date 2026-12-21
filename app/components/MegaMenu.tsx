@@ -181,6 +181,8 @@ const MENU: Dict<Record<MenuKey, MenuSection>> = {
       links: [
         { label: "Cleide Beauty Salão", href: "/cases#cleide-beauty-salao", description: "Site para salão de beleza" },
         { label: "Larissa Barbosa", href: "/cases#larissa-barbosa", description: "Presença digital para profissional da beleza" },
+        { label: "EL SHADDAI", href: "/cases#el-shaddai", description: "Landing page para refrigeração e ar-condicionado" },
+        { label: "Julio Jorge Personal", href: "/cases#julio-jorge-personal", description: "Landing page com agendamentos e pagamentos" },
         { label: "Todos os cases", href: "/cases", description: "Explore nosso portfólio" },
       ],
     },
@@ -221,6 +223,8 @@ const MENU: Dict<Record<MenuKey, MenuSection>> = {
       links: [
         { label: "Cleide Beauty Salão", href: "/cases#cleide-beauty-salao", description: "Website for a beauty salon" },
         { label: "Larissa Barbosa", href: "/cases#larissa-barbosa", description: "Online presence for a beauty professional" },
+        { label: "EL SHADDAI", href: "/cases#el-shaddai", description: "Landing page for refrigeration and HVAC" },
+        { label: "Julio Jorge Personal", href: "/cases#julio-jorge-personal", description: "Landing page with booking and payments" },
         { label: "All case studies", href: "/cases", description: "Explore our portfolio" },
       ],
     },
@@ -261,6 +265,8 @@ const MENU: Dict<Record<MenuKey, MenuSection>> = {
       links: [
         { label: "Cleide Beauty Salão", href: "/cases#cleide-beauty-salao", description: "Sitio web para salón de belleza" },
         { label: "Larissa Barbosa", href: "/cases#larissa-barbosa", description: "Presencia digital para profesional de la belleza" },
+        { label: "EL SHADDAI", href: "/cases#el-shaddai", description: "Landing page para refrigeración y aire acondicionado" },
+        { label: "Julio Jorge Personal", href: "/cases#julio-jorge-personal", description: "Landing page con agenda y pagos" },
         { label: "Todos los casos", href: "/cases", description: "Explora nuestro portafolio" },
       ],
     },

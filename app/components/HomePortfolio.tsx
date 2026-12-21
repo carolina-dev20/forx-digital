@@ -1,16 +1,149 @@
 "use client";
 
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type KeyboardEvent,
+  type MouseEvent,
+  type PointerEvent,
+} from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { getCases } from "@/data/cases";
+import type { Dict } from "@/app/i18n";
 import PortfolioCard, { PORTFOLIO_TEXT } from "./cases/PortfolioCard";
 import { BlockHead } from "./scenes/blocks";
 import s from "./scenes/scenes.module.css";
+import c from "./HomePortfolio.module.css";
 import { useLang } from "./LangProvider";
 
-/** Portfólio da home: um card largo por projeto (veja PortfolioCard). */
+const TEXT: Dict<{
+  carousel: string;
+  prev: string;
+  next: string;
+  slide: (i: number, n: number) => string;
+  goTo: (client: string) => string;
+}> = {
+  pt: {
+    carousel: "Projetos da FORX",
+    prev: "Projeto anterior",
+    next: "Próximo projeto",
+    slide: (i, n) => `Projeto ${i} de ${n}`,
+    goTo: (client) => `Ver o projeto ${client}`,
+  },
+  en: {
+    carousel: "FORX projects",
+    prev: "Previous project",
+    next: "Next project",
+    slide: (i, n) => `Project ${i} of ${n}`,
+    goTo: (client) => `Show the ${client} project`,
+  },
+  es: {
+    carousel: "Proyectos de FORX",
+    prev: "Proyecto anterior",
+    next: "Siguiente proyecto",
+    slide: (i, n) => `Proyecto ${i} de ${n}`,
+    goTo: (client) => `Ver el proyecto ${client}`,
+  },
+};
+
+/** Tempo de cada card no centro antes de passar para o próximo. */
+const AUTOPLAY_MS = 4500;
+const SWIPE_PX = 45;
+const pad = (i: number) => String(i).padStart(2, "0");
+
+/**
+ * Portfólio da home: carrossel 3D no modelo da seção de soluções (ServicesCoverflow),
+ * com um card por projeto (veja PortfolioCard). Passa sozinho e para enquanto a pessoa
+ * está com o mouse, o dedo ou o foco no carrossel; não passa com "reduzir movimento".
+ */
 export default function HomePortfolio() {
   const lang = useLang();
   const t = PORTFOLIO_TEXT[lang];
+  const tc = TEXT[lang];
   const cases = getCases(lang);
+  const n = cases.length;
+
+  const stageRef = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
+  const [on, setOn] = useState(false);
+  const paused = useRef(false);
+  const drag = useRef<{ x: number; y: number; id: number } | null>(null);
+  const swiped = useRef(false);
+
+  const go = useCallback((i: number) => setActive(((i % n) + n) % n), [n]);
+  const next = useCallback(() => setActive((a) => (a + 1) % n), [n]);
+  const prev = useCallback(() => setActive((a) => (a - 1 + n) % n), [n]);
+
+  // Entrada dos cards quando o carrossel aparece.
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setOn(true);
+          io.disconnect();
+        }
+      },
+      { threshold: 0.2 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  // Passa sozinho (depois da entrada, com a aba visível e sem interação).
+  useEffect(() => {
+    if (!on || n < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = window.setInterval(() => {
+      if (!paused.current && !document.hidden) next();
+    }, AUTOPLAY_MS);
+    return () => window.clearInterval(id);
+  }, [on, n, next, active]);
+
+  function onKeyDown(e: KeyboardEvent<HTMLDivElement>) {
+    if (e.key === "ArrowRight") {
+      e.preventDefault();
+      next();
+    } else if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      prev();
+    }
+  }
+
+  function onPointerDown(e: PointerEvent<HTMLDivElement>) {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    drag.current = { x: e.clientX, y: e.clientY, id: e.pointerId };
+    swiped.current = false;
+    if (e.pointerType !== "mouse") paused.current = true;
+  }
+
+  function onPointerUp(e: PointerEvent<HTMLDivElement>) {
+    const d = drag.current;
+    drag.current = null;
+    if (e.pointerType !== "mouse") paused.current = false;
+    if (!d || d.id !== e.pointerId) return;
+    const dx = e.clientX - d.x;
+    const dy = e.clientY - d.y;
+    if (Math.abs(dx) > SWIPE_PX && Math.abs(dx) > Math.abs(dy)) {
+      swiped.current = true;
+      if (dx < 0) next();
+      else prev();
+    }
+  }
+
+  // Depois de um swipe, o "click" que o navegador dispara não abre link nem troca de card.
+  function onClickCapture(e: MouseEvent<HTMLDivElement>) {
+    if (swiped.current) {
+      e.preventDefault();
+      e.stopPropagation();
+      swiped.current = false;
+    }
+  }
+
+  if (n === 0) return null;
 
   return (
     <section id="portfolio" className={`${s.block} scroll-mt-20`} data-tone="light">
@@ -19,11 +152,91 @@ export default function HomePortfolio() {
         lead={t.lead}
       />
 
-      {/* Celular e tablet: carrossel lateral. Computador: cards lado a lado, centralizados (compensa o recuo da seção). */}
-      <div className="relative mx-auto mt-10 flex max-w-[800px]! snap-x snap-mandatory items-stretch gap-4 overflow-x-auto pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:-left-[3.1vw] lg:grid lg:grid-cols-2 lg:gap-6 lg:overflow-visible lg:pb-0">
-        {cases.map((item, index) => (
-          <PortfolioCard key={item.slug} item={item} index={index} />
-        ))}
+      {/* overflow-x: os cards laterais não criam rolagem lateral na página (compensa o recuo da seção no computador) */}
+      <div
+        className={`${c.wrap} relative mt-10 overflow-x-clip py-4 lg:-left-[3.1vw]`}
+        onMouseEnter={() => (paused.current = true)}
+        onMouseLeave={() => (paused.current = false)}
+        onFocus={() => (paused.current = true)}
+        onBlur={() => (paused.current = false)}
+      >
+        <div
+          ref={stageRef}
+          role="region"
+          aria-roledescription="carousel"
+          aria-label={tc.carousel}
+          tabIndex={0}
+          onKeyDown={onKeyDown}
+          onPointerDown={onPointerDown}
+          onPointerUp={onPointerUp}
+          onPointerCancel={() => {
+            drag.current = null;
+            paused.current = false;
+          }}
+          onClickCapture={onClickCapture}
+          className={c.stage}
+          data-on={on || undefined}
+          data-few={n < 5 || undefined}
+        >
+          {cases.map((item, i) => {
+            let off = (((i - active) % n) + n) % n;
+            if (off > n / 2) off -= n;
+            const abs = Math.abs(off);
+            const isActive = off === 0;
+
+            return (
+              <div
+                key={item.slug}
+                role="group"
+                aria-roledescription="slide"
+                aria-label={`${tc.slide(i + 1, n)}: ${item.cliente}`}
+                aria-hidden={!isActive || undefined}
+                className={c.slide}
+                data-abs={abs}
+                data-active={isActive || undefined}
+                style={{ "--o": off, "--abs": abs, zIndex: 20 - abs } as CSSProperties}
+                onClick={isActive ? undefined : () => go(i)}
+              >
+                {/* inert: nos cards laterais, links e botões não recebem clique nem foco (o clique troca de card) */}
+                <div className={c.enter} style={{ "--d": `${0.15 + abs * 0.09}s` } as CSSProperties} inert={!isActive}>
+                  <PortfolioCard item={item} index={i} />
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Anúncio para leitores de tela */}
+        <p className="sr-only" aria-live="polite">
+          {tc.slide(active + 1, n)}: {cases[active].cliente}
+        </p>
+
+        {/* CONTROLES */}
+        <div className="mt-8 flex items-center justify-center gap-4 sm:mt-10 sm:gap-6">
+          <button type="button" onClick={prev} aria-label={tc.prev} className={c.arrow}>
+            <ChevronLeft size={20} aria-hidden="true" />
+          </button>
+
+          <div className="flex items-center gap-2" role="group" aria-label={tc.carousel}>
+            {cases.map((item, i) => (
+              <button
+                key={item.slug}
+                type="button"
+                onClick={() => go(i)}
+                aria-label={tc.goTo(item.cliente)}
+                aria-current={i === active || undefined}
+                className={c.dot}
+              />
+            ))}
+          </div>
+
+          <button type="button" onClick={next} aria-label={tc.next} className={c.arrow}>
+            <ChevronRight size={20} aria-hidden="true" />
+          </button>
+        </div>
+        <p className="mt-3 text-center text-xs font-medium tabular-nums tracking-[0.14em] text-[#8a8494]" aria-hidden="true">
+          {pad(active + 1)} / {pad(n)}
+        </p>
       </div>
     </section>
   );

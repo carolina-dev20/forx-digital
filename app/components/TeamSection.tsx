@@ -126,7 +126,7 @@ export default function TeamSection() {
       <BlockHead label={t.label} title={[{ text: t.title }]} lead={t.lead} />
 
       {/* Pessoas: foto à esquerda; nome, cargo e o que fazem pelo cliente à direita (empilha no celular) */}
-      <div className="mt-12 grid grid-cols-1 gap-5">
+      <div className="mt-12 grid grid-cols-[minmax(0,1fr)] gap-5 max-[820px]:relative max-[820px]:-left-2.5">
         {PEOPLE.map((person, index) => {
           const text = t.people[person.key];
           const who = person.name || `${person.role} · ${text.area}`;
@@ -138,7 +138,7 @@ export default function TeamSection() {
               data-fade
               style={d(index * 0.1)}
             >
-              <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden bg-[#eeeaf5] sm:aspect-auto sm:min-h-[300px] sm:w-[40%] lg:w-[34%]">
+              <div className="relative aspect-[16/11] w-full shrink-0 overflow-hidden bg-[#eeeaf5] sm:aspect-auto sm:min-h-[300px] sm:w-[40%] lg:w-[34%]">
                 <Image
                   src={person.src}
                   alt={t.photoAlt(who)}
@@ -152,10 +152,10 @@ export default function TeamSection() {
                 </span>
               </div>
 
-              <div className="flex flex-1 flex-col justify-center p-5 sm:p-7 lg:px-12">
+              <div className="flex flex-1 flex-col justify-center p-4 sm:p-7 lg:px-12">
                 {person.name ? (
                   <>
-                    <h3 className="text-[21px] font-medium tracking-[-0.02em] text-[var(--fg)]">{person.name}</h3>
+                    <h3 className="text-[19px] font-medium sm:text-[21px] tracking-[-0.02em] text-[var(--fg)]">{person.name}</h3>
                     <p className="mt-1 text-sm font-semibold text-[var(--hl)]">
                       {person.role} · {text.area}
                     </p>
@@ -164,17 +164,17 @@ export default function TeamSection() {
                   <h3 className="text-[20px] font-medium tracking-[-0.02em] text-[var(--fg)]">{text.area}</h3>
                 )}
 
-                <p className="mt-2.5 text-[14.5px] leading-6 text-[var(--fg-2)]">{text.description}</p>
+                <p className="mt-2 text-[13.5px] leading-[1.6] text-[var(--fg-2)] sm:text-[14.5px] sm:leading-6">{text.description}</p>
 
-                <div className="pt-5">
+                <div className="pt-4 sm:pt-5">
                   <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--fg-2)]">
                     {t.withYouLabel}
                   </p>
-                  <ul className="mt-3 flex flex-wrap gap-2">
+                  <ul className="mt-2.5 flex flex-wrap gap-1.5 sm:mt-3 sm:gap-2">
                     {text.withYou.map((item) => (
                       <li
                         key={item}
-                        className="rounded-full border border-[var(--panel-line)] bg-white px-2.5 py-1 text-[13px] text-[var(--fg)]"
+                        className="rounded-full border border-[var(--panel-line)] bg-white px-2.5 py-1 text-[12px] text-[var(--fg)] sm:text-[13px]"
                       >
                         {item}
                       </li>
@@ -189,7 +189,7 @@ export default function TeamSection() {
 
       {/* Compromissos: o que o cliente pode esperar */}
       <div
-        className={`${s.fade} mt-5 rounded-[24px] border border-[var(--panel-line)] bg-[var(--card)] p-6 sm:p-8`}
+        className={`${s.fade} mt-5 rounded-[24px] max-[820px]:relative max-[820px]:-left-2.5 border border-[var(--panel-line)] bg-[var(--card)] p-6 sm:p-8`}
         data-fade
         style={d(0.2)}
       >

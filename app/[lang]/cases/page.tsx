@@ -12,7 +12,7 @@ const META: Dict<{ title: string; description: string; crumb: string; collection
   pt: {
     title: "Cases: Sites e Presença Digital",
     description:
-      "Antes e depois de negócios atendidos pela FORX: sites com SEO local e presença no Google para o Cleide Beauty Salão e a Larissa Barbosa.",
+      "Antes e depois de negócios atendidos pela FORX: sites com SEO local e presença no Google para o Cleide Beauty Salão e a Larissa Barbosa, e landing pages para a EL SHADDAI e o Julio Jorge Personal.",
     crumb: "Cases",
     collection: "Cases da FORX Digital",
     site: "Site",
@@ -20,7 +20,7 @@ const META: Dict<{ title: string; description: string; crumb: string; collection
   en: {
     title: "Case Studies: Websites and Online Presence",
     description:
-      "Before and after for businesses served by FORX: websites with local SEO and Google presence for Cleide Beauty Salão and Larissa Barbosa.",
+      "Before and after for businesses served by FORX: websites with local SEO and Google presence for Cleide Beauty Salão and Larissa Barbosa, plus landing pages for EL SHADDAI and Julio Jorge Personal.",
     crumb: "Case studies",
     collection: "FORX Digital case studies",
     site: "Website",
@@ -28,7 +28,7 @@ const META: Dict<{ title: string; description: string; crumb: string; collection
   es: {
     title: "Casos: Sitios Web y Presencia Digital",
     description:
-      "Antes y después de negocios atendidos por FORX: sitios con SEO local y presencia en Google para Cleide Beauty Salão y Larissa Barbosa.",
+      "Antes y después de negocios atendidos por FORX: sitios con SEO local y presencia en Google para Cleide Beauty Salão y Larissa Barbosa, y landing pages para EL SHADDAI y Julio Jorge Personal.",
     crumb: "Casos",
     collection: "Casos de FORX Digital",
     site: "Sitio web",
