@@ -9,8 +9,8 @@
 
 .stage {
   /* celular */
-  --card-w: min(82vw, 340px);
-  --card-h: 600px;
+  --card-w: min(76vw, 290px);
+  --card-h: 506px;
   --spread: calc(var(--card-w) * 0.8);
   --rot: 24deg;
   --depth: 120px;

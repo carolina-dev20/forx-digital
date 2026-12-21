@@ -298,10 +298,11 @@ export default function PortfolioCard({
         /* HOME: só as etiquetas do que foi feito */
         item.tags.length > 0 && (
           <ul className="mt-3 flex flex-wrap gap-1" aria-label={t.done}>
-            {item.tags.map((tg) => (
+            {/* No celular, só as 3 primeiras etiquetas, para o card do carrossel ficar mais baixo. */}
+            {item.tags.map((tg, i) => (
               <li
                 key={tg}
-                className="inline-flex items-center gap-1 rounded-full bg-[#f3eefc] px-2 py-0.5 text-[11px] font-medium text-[#3b0764]"
+                className={`inline-flex items-center gap-1 rounded-full bg-[#f3eefc] px-2 py-0.5 text-[11px] font-medium text-[#3b0764] ${i >= 3 ? "max-sm:hidden" : ""}`}
               >
                 <Check size={12} strokeWidth={2.5} aria-hidden="true" />
                 {tg}
@@ -312,7 +313,8 @@ export default function PortfolioCard({
       )}
 
       {stats.length > 0 && (
-        <ul className="mt-4 grid grid-cols-3 gap-x-3 border-t border-[var(--panel-line)] pt-3">
+        // Home no celular: sem os números, para o card do carrossel ficar mais baixo.
+        <ul className={`mt-4 grid grid-cols-3 gap-x-3 border-t border-[var(--panel-line)] pt-3 ${onCasesPage ? "" : "max-sm:hidden"}`}>
           {stats.map(({ icon: Icon, value, label }) => (
             <li key={label} className="flex flex-col">
               <Icon size={13} className="text-[#7942E8]" aria-hidden="true" />
