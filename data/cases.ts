@@ -476,6 +476,95 @@ const sources: CaseSource[] = [
       },
     },
   },
+  {
+    slug: "borracharia-correa",
+    cliente: "Borracharia Corrêa",
+    cidade: "Santa Maria/RS",
+    // Prints de dez/2026 (computador 1440×900 e celular 390×844).
+    imagens: {
+      desktop: { src: "/projetos/borracharia-correa-desktop.png", width: 1440, height: 900 },
+      mobile: { src: "/projetos/borracharia-correa-mobile.png", width: 390, height: 844 },
+    },
+    // TODO: print do Perfil da Empresa no Google (campo google), como no case da Cleide.
+    url: "https://www.borrachariacorrea.com.br/",
+    // TODO: confirmar com o cliente — plano mais próximo do escopo (landing page + Google Meu Negócio) na tabela de /precos
+    planoRelacionado: { nome: "Básico", precoAPartirDe: "195", link: "/precos" },
+    status: "concluído",
+    // prazoEntrega, depoimento: TODO confirmar com o cliente
+    texto: {
+      pt: {
+        segmento: "Borracharia",
+        tipoProjeto: "Landing page e Google Meu Negócio",
+        subtitulo: "Landing page e Google Meu Negócio para borracharia",
+        tags: ["Landing page", "Google Meu Negócio", "SEO local", "WhatsApp"],
+        // TODO: confirmar com o cliente
+        antes:
+          "Não tinha um site próprio, e quem procurava borracharia em Santa Maria no Google não encontrava os serviços, os preços e o horário em um só lugar.",
+        oQueFizemos: [
+          "Landing page com os serviços, preços a partir de e tempo médio de cada um",
+          "Perfil no Google Meu Negócio com endereço, telefone, horário e link para o site",
+          "Avaliações do Google em destaque no site",
+          "SEO local para buscas de borracharia em Santa Maria",
+          "Contato pelo WhatsApp e rota no Google Maps em um toque",
+        ],
+        depois:
+          "A borracharia passou a ter uma presença digital própria, com serviços, preços e horário estendido apresentados com clareza, as avaliações dos clientes em destaque e um caminho rápido para quem tem um imprevisto na rua chamar no WhatsApp ou traçar a rota.",
+        altDesktop: "Landing page da Borracharia Corrêa na versão para computador",
+        altMobile: "Landing page da Borracharia Corrêa na versão para celular",
+        // Números públicos do Perfil da Empresa no Google (dez/2026).
+        metricas: [
+          { valor: "4,6", legenda: "nota no Google", fonte: "Perfil da Empresa no Google, dez/2026" },
+          { valor: "177", legenda: "avaliações no Google", fonte: "Perfil da Empresa no Google, dez/2026" },
+        ],
+      },
+      en: {
+        segmento: "Tire repair shop",
+        tipoProjeto: "Landing page and Google Business Profile",
+        subtitulo: "Landing page and Google Business Profile for a tire repair shop",
+        tags: ["Landing page", "Google Business Profile", "Local SEO", "WhatsApp"],
+        antes:
+          "The shop had no website of its own, and people searching Google for a tire repair shop in Santa Maria could not find its services, prices and opening hours in one place.",
+        oQueFizemos: [
+          "Landing page with the services, starting prices and average time for each",
+          "Google Business Profile with address, phone, opening hours and a link to the website",
+          "Google reviews featured on the website",
+          "Local SEO for tire repair searches in Santa Maria",
+          "One-tap WhatsApp contact and Google Maps directions",
+        ],
+        depois:
+          "The shop now has its own online presence, with services, prices and extended hours presented clearly, customer reviews featured and a quick path for anyone with a flat tire to message on WhatsApp or get directions.",
+        altDesktop: "Borracharia Corrêa landing page on desktop",
+        altMobile: "Borracharia Corrêa landing page on mobile",
+        metricas: [
+          { valor: "4.6", legenda: "rating on Google", fonte: "Google Business Profile, Dec 2026" },
+          { valor: "177", legenda: "Google reviews", fonte: "Google Business Profile, Dec 2026" },
+        ],
+      },
+      es: {
+        segmento: "Gomería",
+        tipoProjeto: "Landing page y Perfil de Empresa en Google",
+        subtitulo: "Landing page y Perfil de Empresa en Google para gomería",
+        tags: ["Landing page", "Perfil de Empresa en Google", "SEO local", "WhatsApp"],
+        antes:
+          "No tenía un sitio web propio, y quien buscaba una gomería en Santa Maria en Google no encontraba los servicios, los precios y el horario en un solo lugar.",
+        oQueFizemos: [
+          "Landing page con los servicios, precios desde y tiempo promedio de cada uno",
+          "Perfil de Empresa en Google con dirección, teléfono, horario y enlace al sitio web",
+          "Reseñas de Google destacadas en el sitio",
+          "SEO local para búsquedas de gomería en Santa Maria",
+          "Contacto por WhatsApp y ruta en Google Maps con un toque",
+        ],
+        depois:
+          "La gomería pasó a tener una presencia digital propia, con servicios, precios y horario extendido presentados con claridad, las reseñas de los clientes destacadas y un camino rápido para que quien tiene un imprevisto en la calle escriba por WhatsApp o trace la ruta.",
+        altDesktop: "Landing page de Borracharia Corrêa en la versión para computadora",
+        altMobile: "Landing page de Borracharia Corrêa en la versión para celular",
+        metricas: [
+          { valor: "4,6", legenda: "nota en Google", fonte: "Perfil de Empresa en Google, dic/2026" },
+          { valor: "177", legenda: "reseñas en Google", fonte: "Perfil de Empresa en Google, dic/2026" },
+        ],
+      },
+    },
+  },
 ];
 
 /** Cases no idioma pedido, já com os textos no lugar. */
