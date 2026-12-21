@@ -190,8 +190,14 @@ export default function PortfolioCard({
         <span className="text-[16px] font-semibold tracking-[0.14em] text-[#7942E8]">
           {String(index + 1).padStart(2, "0")}
         </span>
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--panel-line)] px-3.5 py-2 text-[12px] font-bold tracking-[0.04em] text-[var(--fg)]">
-          <TagIcon size={14} aria-hidden="true" />
+        <span
+          className={
+            onCasesPage
+              ? "inline-flex items-center gap-1.5 rounded-full border border-[var(--panel-line)] px-3.5 py-2 text-[12px] font-bold tracking-[0.04em] text-[var(--fg)]"
+              : "inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.1em] text-[var(--fg-2)]"
+          }
+        >
+          <TagIcon size={onCasesPage ? 14 : 13} aria-hidden="true" />
           {tag}
         </span>
       </div>
@@ -253,7 +259,7 @@ export default function PortfolioCard({
         {item.subtitulo || item.tipoProjeto}
       </p>
 
-      {onCasesPage ? (
+      {onCasesPage && (
         /* PÁGINA DE CASES: card com mais detalhes (antes, o que fizemos, depois) */
         <div className="mt-3 grid gap-3">
           <p className="text-[13px] leading-[1.55] text-[var(--fg-2)]">
@@ -294,27 +300,25 @@ export default function PortfolioCard({
           </div>
           </div>
         </div>
-      ) : (
-        /* HOME: só as etiquetas do que foi feito */
-        item.tags.length > 0 && (
-          <ul className="mt-3 flex flex-wrap gap-1" aria-label={t.done}>
-            {/* No celular, só as 3 primeiras etiquetas, para o card do carrossel ficar mais baixo. */}
-            {item.tags.map((tg, i) => (
-              <li
-                key={tg}
-                className={`inline-flex items-center gap-1 rounded-full bg-[#f3eefc] px-2 py-0.5 text-[11px] font-medium text-[#3b0764] ${i >= 3 ? "max-sm:hidden" : ""}`}
-              >
-                <Check size={12} strokeWidth={2.5} aria-hidden="true" />
-                {tg}
-              </li>
-            ))}
-          </ul>
-        )
       )}
 
-      {stats.length > 0 && (
-        // Home no celular: sem os números, para o card do carrossel ficar mais baixo.
-        <ul className={`mt-4 grid grid-cols-3 gap-x-3 border-t border-[var(--panel-line)] pt-3 ${onCasesPage ? "" : "max-sm:hidden"}`}>
+      {/* HOME: resultados em números, só os confirmados (sem ícones) */}
+      {!onCasesPage && item.metricas && item.metricas.length > 0 && (
+        <dl className="mt-4 flex gap-8 border-t border-[var(--panel-line)] pt-4">
+          {item.metricas.map((m) => (
+            <div key={m.legenda} className="flex flex-col-reverse">
+              <dt className="mt-1 text-[11px] leading-[1.3] text-[var(--fg-2)]">{m.legenda}</dt>
+              <dd className="text-[26px] font-semibold leading-none tracking-[-0.04em] text-[var(--fg)]">
+                {m.valor}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      )}
+
+      {/* PÁGINA DE CASES: números com ícones */}
+      {onCasesPage && stats.length > 0 && (
+        <ul className="mt-4 grid grid-cols-3 gap-x-3 border-t border-[var(--panel-line)] pt-3">
           {stats.map(({ icon: Icon, value, label }) => (
             <li key={label} className="flex flex-col">
               <Icon size={13} className="text-[#7942E8]" aria-hidden="true" />
@@ -370,7 +374,7 @@ export default function PortfolioCard({
           {t.visit}
           <span className="sr-only">{t.visitSr(item.cliente)}</span>
         </a>
-        {item.google && (
+        {onCasesPage && item.google && (
           <a
             href={mapsUrl(item.cliente, item.cidade)}
             target="_blank"

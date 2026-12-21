@@ -14,7 +14,7 @@
 .stage {
   /* celular */
   --card-w: min(76vw, 290px);
-  --card-h: 506px;
+  --card-h: 492px;
   --spread: calc(var(--card-w) * 0.8);
   --rot: 24deg;
   --depth: 120px;
@@ -38,7 +38,7 @@
 @media (min-width: 640px) {
   .stage {
     --card-w: 360px;
-    --card-h: 590px;
+    --card-h: 516px;
     --spread: 250px;
     --rot: 30deg;
     --depth: 160px;
@@ -49,7 +49,7 @@
 @media (min-width: 1024px) {
   .stage {
     --card-w: 390px;
-    --card-h: 590px;
+    --card-h: 516px;
     --spread: 320px;
     --rot: 34deg;
     --depth: 190px;

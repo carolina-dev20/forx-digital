@@ -408,23 +408,23 @@ const sources: CaseSource[] = [
       mobile: { src: "/projetos/juliojorge-mobile.png", width: 390, height: 844 },
     },
     url: "https://www.juliojpersonal.com.br/",
-    // TODO: confirmar com o cliente — plano mais próximo do escopo (landing page + agendamentos e pagamentos) na tabela de /precos
+    // TODO: confirmar com o cliente — plano mais próximo do escopo (landing page + CRM de agendamentos com pagamentos) na tabela de /precos
     planoRelacionado: { nome: "Essencial", precoAPartirDe: "397", link: "/precos" },
     status: "concluído",
     // prazoEntrega, metricas, depoimento: TODO confirmar com o cliente
     texto: {
       pt: {
         segmento: "Personal trainer",
-        tipoProjeto: "Landing page com sistema de agendamentos e pagamentos",
-        subtitulo: "Landing page com agendamentos e pagamentos para personal trainer",
-        tags: ["Landing page", "Agendamentos", "Pagamentos", "Orçamento online", "WhatsApp"],
+        tipoProjeto: "Landing page e CRM de agendamentos com pagamentos",
+        subtitulo: "Landing page e CRM de agendamentos com pagamentos para personal trainer",
+        tags: ["Landing page", "CRM", "Agendamentos", "Pagamentos", "WhatsApp"],
         // TODO: confirmar com o cliente
         antes:
           "Não tinha um site próprio para apresentar os planos de treino e organizar pedidos de orçamento, horários e pagamentos.",
         oQueFizemos: [
           "Landing page com objetivos de treino, planos e resultados de alunos",
-          "Sistema de agendamento de treinos",
-          "Pagamentos online dos planos e treinos",
+          "CRM para gerenciar alunos e agendamentos de treinos",
+          "Pagamentos online integrados aos agendamentos",
           "Orçamento sob medida por objetivo e por plano",
           "Contato direto pelo WhatsApp e link para o Instagram",
           "SEO para buscas de personal trainer em São Paulo",
@@ -436,15 +436,15 @@ const sources: CaseSource[] = [
       },
       en: {
         segmento: "Personal trainer",
-        tipoProjeto: "Landing page with booking and payment system",
-        subtitulo: "Landing page with booking and payments for a personal trainer",
-        tags: ["Landing page", "Online booking", "Payments", "Online quotes", "WhatsApp"],
+        tipoProjeto: "Landing page and booking CRM with payments",
+        subtitulo: "Landing page and booking CRM with payments for a personal trainer",
+        tags: ["Landing page", "CRM", "Online booking", "Payments", "WhatsApp"],
         antes:
           "He had no website of his own to present his training plans and organize quote requests, session times and payments.",
         oQueFizemos: [
           "Landing page with training goals, plans and client results",
-          "Session booking system",
-          "Online payments for plans and sessions",
+          "CRM to manage clients and session bookings",
+          "Online payments built into the bookings",
           "Custom quotes by goal and by plan",
           "Direct WhatsApp contact and a link to Instagram",
           "SEO for personal trainer searches in São Paulo",
@@ -456,15 +456,15 @@ const sources: CaseSource[] = [
       },
       es: {
         segmento: "Entrenador personal",
-        tipoProjeto: "Landing page con sistema de agenda y pagos",
-        subtitulo: "Landing page con agenda y pagos para entrenador personal",
-        tags: ["Landing page", "Agenda online", "Pagos", "Presupuesto online", "WhatsApp"],
+        tipoProjeto: "Landing page y CRM de agenda con pagos",
+        subtitulo: "Landing page y CRM de agenda con pagos para entrenador personal",
+        tags: ["Landing page", "CRM", "Agenda online", "Pagos", "WhatsApp"],
         antes:
           "No tenía un sitio web propio para presentar sus planes de entrenamiento y organizar pedidos de presupuesto, horarios y pagos.",
         oQueFizemos: [
           "Landing page con objetivos de entrenamiento, planes y resultados de alumnos",
-          "Sistema de agenda de entrenamientos",
-          "Pagos online de los planes y entrenamientos",
+          "CRM para gestionar alumnos y la agenda de entrenamientos",
+          "Pagos online integrados a la agenda",
           "Presupuesto a medida por objetivo y por plan",
           "Contacto directo por WhatsApp y enlace a Instagram",
           "SEO para búsquedas de entrenador personal en São Paulo",
