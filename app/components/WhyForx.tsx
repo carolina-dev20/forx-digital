@@ -1,7 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, Check, Compass, HeartHandshake, MessageCircle, TrendingUp, type LucideIcon } from "lucide-react";
+import {
+  ArrowRight,
+  Check,
+  Compass,
+  HeartHandshake,
+  MessageCircle,
+  Search,
+  Share2,
+  Sparkles,
+  TrendingUp,
+  type LucideIcon,
+} from "lucide-react";
 
 import { BlockHead, d } from "./scenes/blocks";
 import s from "./scenes/scenes.module.css";
@@ -10,6 +21,7 @@ import WhatsAppLink from "./WhatsAppLink";
 import { type Dict } from "../i18n";
 
 type Pillar = { word: string; title: string; text: string; points: [string, string, string] };
+type Channel = { name: string; text: string };
 
 // Sem números de resultado: só o que a FORX de fato entrega.
 const TEXT: Dict<{
@@ -17,6 +29,7 @@ const TEXT: Dict<{
   title: [string, string];
   lead: string;
   pillars: [Pillar, Pillar, Pillar];
+  visibility: { label: string; title: string; text: string; channels: [Channel, Channel, Channel] };
   primary: string;
   secondary: string;
 }> = {
@@ -44,6 +57,16 @@ const TEXT: Dict<{
         points: ["Atendimento direto no WhatsApp", "Tudo explicado sem termos técnicos", "Plano mensal com preço fixo"],
       },
     ],
+    visibility: {
+      label: "Visibilidade",
+      title: "Você aparecendo onde o cliente procura.",
+      text: "Trabalho para o seu negócio ser encontrado nas pesquisas do Google, nas respostas do ChatGPT e nas redes sociais.",
+      channels: [
+        { name: "Google", text: "SEO local e Google Meu Negócio" },
+        { name: "ChatGPT", text: "Informações claras para as buscas com IA" },
+        { name: "Redes sociais", text: "Perfil ativo e fácil de encontrar" },
+      ],
+    },
     primary: "Quero um diagnóstico grátis",
     secondary: "Ver planos",
   },
@@ -71,6 +94,16 @@ const TEXT: Dict<{
         points: ["Direct support on WhatsApp", "Everything explained without jargon", "Monthly plan with a fixed price"],
       },
     ],
+    visibility: {
+      label: "Visibility",
+      title: "You show up where customers are looking.",
+      text: "I work so your business is found in Google searches, in ChatGPT answers and on social media.",
+      channels: [
+        { name: "Google", text: "Local SEO and Google Business Profile" },
+        { name: "ChatGPT", text: "Clear information for AI searches" },
+        { name: "Social media", text: "An active profile that’s easy to find" },
+      ],
+    },
     primary: "I want a free assessment",
     secondary: "See plans",
   },
@@ -98,12 +131,23 @@ const TEXT: Dict<{
         points: ["Atención directa por WhatsApp", "Todo explicado sin términos técnicos", "Plan mensual con precio fijo"],
       },
     ],
+    visibility: {
+      label: "Visibilidad",
+      title: "Apareces donde el cliente busca.",
+      text: "Trabajo para que tu negocio sea encontrado en las búsquedas de Google, en las respuestas de ChatGPT y en las redes sociales.",
+      channels: [
+        { name: "Google", text: "SEO local y Perfil de Empresa en Google" },
+        { name: "ChatGPT", text: "Información clara para las búsquedas con IA" },
+        { name: "Redes sociales", text: "Perfil activo y fácil de encontrar" },
+      ],
+    },
     primary: "Quiero un diagnóstico gratis",
     secondary: "Ver planes",
   },
 };
 
 const ICONS: LucideIcon[] = [TrendingUp, Compass, HeartHandshake];
+const CHANNEL_ICONS: LucideIcon[] = [Search, Sparkles, Share2];
 
 /** Home: "Por que escolher a FORX Digital", com os três pilares (lucro, estratégias e cuidados). */
 export default function WhyForx() {
@@ -188,6 +232,46 @@ export default function WhyForx() {
           );
         })}
       </ol>
+
+      {/* VISIBILIDADE: Google, ChatGPT e redes sociais */}
+      <div
+        className={`${s.fade} relative isolate mt-5 overflow-hidden rounded-[28px] border border-[#2a1f4d] bg-[#140e2b] p-7 text-white shadow-[0_30px_70px_-30px_rgba(76,29,149,0.75)] sm:p-8 lg:mt-6 lg:grid lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-10`}
+        data-fade
+      >
+        <span aria-hidden="true" className="pointer-events-none absolute -bottom-32 -left-20 -z-10 h-72 w-72 rounded-full bg-[#7c3aed]/40 blur-3xl" />
+        <span aria-hidden="true" className="pointer-events-none absolute -top-28 right-10 -z-10 h-56 w-56 rounded-full bg-[#c026d3]/20 blur-3xl" />
+
+        <div>
+          <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-[11px] font-semibold tracking-[0.14em] text-[#c4b5fd] uppercase">
+            <Sparkles size={12} aria-hidden="true" />
+            {t.visibility.label}
+          </span>
+          <h3 className="mt-4 bg-gradient-to-r from-white to-[#c4b5fd] bg-clip-text text-[26px] leading-tight font-semibold tracking-[-0.03em] text-transparent sm:text-[32px]">
+            {t.visibility.title}
+          </h3>
+          <p className="mt-3 max-w-[34em] text-[15px] leading-6 text-white/70">{t.visibility.text}</p>
+        </div>
+
+        <ul className="mt-6 grid gap-3 sm:grid-cols-3 lg:mt-0">
+          {t.visibility.channels.map((channel, i) => {
+            const Icon = CHANNEL_ICONS[i];
+            return (
+              <li
+                key={channel.name}
+                className="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-4 transition-colors sm:block hover:border-[#a78bfa]/50 hover:bg-white/[0.07]"
+              >
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#a78bfa] to-[#7c3aed] shadow-[0_10px_24px_-8px_rgba(167,139,250,0.8)]">
+                  <Icon size={18} aria-hidden="true" />
+                </span>
+                <span className="block">
+                  <span className="block text-base font-semibold sm:mt-4">{channel.name}</span>
+                  <span className="mt-1 block text-[13px] leading-5 text-white/65">{channel.text}</span>
+                </span>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
 
       <div className={`${s.fade} mt-10 flex flex-wrap items-center gap-x-6 gap-y-4`} data-fade>
         <WhatsAppLink
