@@ -26,17 +26,16 @@ const TEXT: Dict<{
     tagline: "FORX Digital — Tecnologia, gestão e crescimento.",
     nav: "NAVEGAÇÃO",
     contact: "CONTATO",
-    // Google Meu Negócio e Identidade Visual só existem em português.
+    // Google Meu Negócio só existe em português.
     links: [
       ["Serviços", "/#servicos"],
       ["Criação de Sites", "/criacao-de-sites"],
       ["Google Meu Negócio", "/google-meu-negocio"],
-      ["Identidade Visual", "/identidade-visual"],
       ["Catálogo de Produtos", "/catalogo-de-produtos"],
       ["Tráfego Pago", "/trafego-pago"],
-      ["Redes Sociais", "/redes-sociais"],
       ["Sistema FORX", "/sistema-forx"],
       ["Preços e Planos", "/precos"],
+      ["Para empresas", "/empresas"],
       ["Cases", "/cases"],
     ],
     quote: "Solicitar orçamento ↗",
@@ -55,9 +54,9 @@ const TEXT: Dict<{
       ["Website Design", "/criacao-de-sites"],
       ["Product Catalog", "/catalogo-de-produtos"],
       ["Paid Advertising", "/trafego-pago"],
-      ["Social Media", "/redes-sociais"],
       ["FORX System", "/sistema-forx"],
       ["Pricing", "/precos"],
+      ["For companies", "/empresas"],
       ["Case studies", "/cases"],
     ],
     quote: "Request a quote ↗",
@@ -76,9 +75,9 @@ const TEXT: Dict<{
       ["Creación de Sitios Web", "/criacao-de-sites"],
       ["Catálogo de Productos", "/catalogo-de-produtos"],
       ["Publicidad Digital", "/trafego-pago"],
-      ["Redes Sociales", "/redes-sociais"],
       ["Sistema FORX", "/sistema-forx"],
       ["Precios y Planes", "/precos"],
+      ["Para empresas", "/empresas"],
       ["Casos", "/cases"],
     ],
     quote: "Solicitar presupuesto ↗",
@@ -115,7 +114,7 @@ export default function SiteFooter() {
               {t.links.map(([label, link]) => (
                 <li key={link}>
                   {/* Páginas só em português: mesmo endereço em todos os idiomas. */}
-                  <Link href={link === "/google-meu-negocio" || link === "/identidade-visual" ? link : href(link)}>
+                  <Link href={link === "/google-meu-negocio" ? link : href(link)}>
                     {label}
                   </Link>
                 </li>

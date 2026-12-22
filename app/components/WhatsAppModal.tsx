@@ -15,7 +15,7 @@ import { useLang, useT } from "./LangProvider";
 
 const TEXT = {
   pt: {
-    title: "Fale comigo no WhatsApp",
+    title: "Fale com a gente no WhatsApp",
     lead: "Escaneie o código com a câmera do celular ou continue pelo computador.",
     qr: "Aponte a câmera do celular",
     web: "Abrir WhatsApp Web",
@@ -27,7 +27,7 @@ const TEXT = {
     qrLabel: "QR Code para abrir a conversa no WhatsApp",
   },
   en: {
-    title: "Chat with me on WhatsApp",
+    title: "Chat with us on WhatsApp",
     lead: "Scan the code with your phone camera or continue on your computer.",
     qr: "Point your phone camera",
     web: "Open WhatsApp Web",
@@ -39,7 +39,7 @@ const TEXT = {
     qrLabel: "QR code to open the WhatsApp chat",
   },
   es: {
-    title: "Háblame por WhatsApp",
+    title: "Escríbenos por WhatsApp",
     lead: "Escanea el código con la cámara del celular o sigue desde la computadora.",
     qr: "Apunta la cámara del celular",
     web: "Abrir WhatsApp Web",

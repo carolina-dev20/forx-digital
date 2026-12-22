@@ -33,9 +33,9 @@ const TEXT: Dict<{
 }> = {
   pt: {
     label: "AVALIAÇÕES NO GOOGLE",
-    title: "Quem já trabalhou comigo conta como foi.",
+    title: "Quem já trabalhou com a gente conta como foi.",
     lead: (total, nota) =>
-      `${total} ${total === 1 ? "avaliação" : "avaliações"} no meu Perfil da Empresa no Google, com nota ${nota}.`,
+      `${total} ${total === 1 ? "avaliação" : "avaliações"} no nosso Perfil da Empresa no Google, com nota ${nota}.`,
     widget: "Avaliações do Google",
     count: (n) => `${n} ${n === 1 ? "avaliação" : "avaliações"}`,
     all: "Ver todas as avaliações",
@@ -48,9 +48,9 @@ const TEXT: Dict<{
   },
   en: {
     label: "GOOGLE REVIEWS",
-    title: "People who worked with me tell how it went.",
+    title: "People who worked with us tell how it went.",
     lead: (total, nota) =>
-      `${total} ${total === 1 ? "review" : "reviews"} on my Google Business Profile, rated ${nota}.`,
+      `${total} ${total === 1 ? "review" : "reviews"} on our Google Business Profile, rated ${nota}.`,
     widget: "Google reviews",
     count: (n) => `${n} ${n === 1 ? "review" : "reviews"}`,
     all: "See all reviews",
@@ -63,9 +63,9 @@ const TEXT: Dict<{
   },
   es: {
     label: "RESEÑAS EN GOOGLE",
-    title: "Quien ya trabajó conmigo cuenta cómo fue.",
+    title: "Quien ya trabajó con nosotros cuenta cómo fue.",
     lead: (total, nota) =>
-      `${total} ${total === 1 ? "reseña" : "reseñas"} en mi Perfil de Empresa en Google, con nota ${nota}.`,
+      `${total} ${total === 1 ? "reseña" : "reseñas"} en nuestro Perfil de Empresa en Google, con nota ${nota}.`,
     widget: "Reseñas de Google",
     count: (n) => `${n} ${n === 1 ? "reseña" : "reseñas"}`,
     all: "Ver todas las reseñas",

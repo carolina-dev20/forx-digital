@@ -31,6 +31,7 @@ const pages: Entry[] = [
   { path: "/cases", changeFrequency: "monthly", priority: 0.8 },
   { path: "/equipe", changeFrequency: "monthly", priority: 0.6 },
   { path: "/precos", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/empresas", changeFrequency: "monthly", priority: 0.9 },
   { path: "/privacidade", changeFrequency: "yearly", priority: 0.3 },
 ];
 

@@ -6,6 +6,7 @@ import { MapPin } from "lucide-react";
 
 import MegaMenu from "@/app/components/MegaMenu";
 import WhyForx from "@/app/components/WhyForx";
+import EmpresasStrip from "@/app/components/EmpresasStrip";
 import HomePortfolio from "@/app/components/HomePortfolio";
 import SistemaProdutos from "@/app/components/SistemaProdutos";
 import Depoimentos from "@/app/components/Depoimentos";
@@ -30,18 +31,18 @@ import { homeFaqs } from "./home-faqs";
 // ==========================================
 
 const TEXT: Dict<{
-  hero: { title: [string, string, string]; description: string; note: string; primary: string; secondary: string; footnote: string };
+  hero: { title: [string, string]; description: string; note: string; primary: string; secondary: string; footnote: string };
   faq: { label: string; title: string; lead: string };
   contact: { label: string; title: string; lead: string; area: string; whatsapp: string; };
 }> = {
   pt: {
     hero: {
-      title: ["Mais clientes.", " Agenda cheia.", " Zero bagunça."],
+      title: ["O sistema de crescimento completo", " para a sua empresa."],
       description: "Site, Google Meu Negócio, anúncios e agenda online integrada ao CRM com lembretes no WhatsApp, tudo em um só plano mensal.",
       note: "Você atende, a FORX traz os clientes e organiza o resto.",
       primary: "Quero mais clientes",
       secondary: "Análise grátis do meu Google",
-      footnote: "Planos a partir de R$ 195/mês · Atendimento 100% online",
+      footnote: "Atendimento 100% online",
     },
     faq: {
       label: "PERGUNTAS FREQUENTES",
@@ -58,12 +59,12 @@ const TEXT: Dict<{
   },
   en: {
     hero: {
-      title: ["More customers.", " A full schedule.", " Zero mess."],
+      title: ["The complete growth system", " for your business."],
       description: "Website, Google Business Profile, ads and online booking integrated with a CRM and WhatsApp reminders, all in one monthly plan.",
       note: "You serve your customers, FORX brings them in and organizes the rest.",
       primary: "I want more customers",
       secondary: "Free review of my Google profile",
-      footnote: "Plans from R$ 195/month · 100% online service",
+      footnote: "100% online service",
     },
     faq: {
       label: "FREQUENTLY ASKED QUESTIONS",
@@ -80,12 +81,12 @@ const TEXT: Dict<{
   },
   es: {
     hero: {
-      title: ["Más clientes.", " Agenda llena.", " Cero desorden."],
+      title: ["El sistema de crecimiento completo", " para tu empresa."],
       description: "Sitio web, Perfil de Empresa en Google, anuncios y agenda online integrada al CRM con recordatorios por WhatsApp, todo en un solo plan mensual.",
       note: "Tú atiendes, FORX trae los clientes y organiza el resto.",
       primary: "Quiero más clientes",
       secondary: "Análisis gratis de mi Google",
-      footnote: "Planes desde R$ 195/mes · Atención 100% online",
+      footnote: "Atención 100% online",
     },
     faq: {
       label: "PREGUNTAS FRECUENTES",
@@ -126,8 +127,6 @@ export default function HomeContent() {
             { text: t.hero.title[0] },
             { br: true },
             { text: t.hero.title[1], hl: true },
-            { br: true },
-            { text: t.hero.title[2] },
           ]}
           description={t.hero.description}
           note={t.hero.note}
@@ -139,7 +138,7 @@ export default function HomeContent() {
             label: t.hero.secondary,
             whatsapp: { source: "hero_analise_google" },
           }}
-          footnote={{ text: t.hero.footnote, href: "/precos" }}
+          footnote={{ text: t.hero.footnote }}
         />
 
       </div>
@@ -161,6 +160,9 @@ export default function HomeContent() {
 
           {/* POR QUE ESCOLHER A FORX DIGITAL: lucro, estratégias e cuidados */}
           <WhyForx />
+
+          {/* PARA EMPRESAS: faixa discreta para /empresas */}
+          <EmpresasStrip />
 
           {/* SISTEMA FORX: CRM nas versões FORX Pro e FORX Clínica */}
           <SistemaProdutos />

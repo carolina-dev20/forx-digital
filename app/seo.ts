@@ -73,46 +73,43 @@ export function pageMetadata({
 type Json = Record<string, unknown>;
 
 const ORG_DESCRIPTION: Dict<string> = {
-  pt: "Marketing, tecnologia e gestão para pequenos negócios: sites, Google Meu Negócio, identidade visual, anúncios e o Sistema FORX com agenda online, CRM e lembretes no WhatsApp. Atendimento 100% online.",
-  en: "Marketing, technology and management for small businesses: websites, Google Business Profile, brand identity, ads and the FORX System with online booking, CRM and WhatsApp reminders. 100% online service.",
-  es: "Marketing, tecnología y gestión para pequeños negocios: sitios web, Perfil de Empresa en Google, identidad visual, anuncios y el Sistema FORX con agenda online, CRM y recordatorios por WhatsApp. Atención 100% online.",
+  pt: "Marketing, tecnologia e gestão para pequenos negócios: sites, Google Meu Negócio, anúncios e o Sistema FORX com agenda online, CRM e lembretes no WhatsApp. Atendimento 100% online.",
+  en: "Marketing, technology and management for small businesses: websites, Google Business Profile, ads and the FORX System with online booking, CRM and WhatsApp reminders. 100% online service.",
+  es: "Marketing, tecnología y gestión para pequeños negocios: sitios web, Perfil de Empresa en Google, anuncios y el Sistema FORX con agenda online, CRM y recordatorios por WhatsApp. Atención 100% online.",
 };
 
 const ORG_TOPICS: Dict<string[]> = {
-  pt: ["Criação de sites", "Landing pages", "Google Meu Negócio", "SEO local", "Identidade visual", "Google Ads", "Meta Ads", "Conteúdo para redes sociais", "Agenda online", "CRM", "Lembretes automáticos no WhatsApp"],
-  en: ["Website design", "Landing pages", "Google Business Profile", "Local SEO", "Brand identity", "Google Ads", "Meta Ads", "Social media content", "Online booking", "CRM", "Automatic WhatsApp reminders"],
-  es: ["Creación de sitios web", "Landing pages", "Perfil de Empresa en Google", "SEO local", "Identidad visual", "Google Ads", "Meta Ads", "Contenido para redes sociales", "Agenda online", "CRM", "Recordatorios automáticos por WhatsApp"],
+  pt: ["Criação de sites", "Landing pages", "Google Meu Negócio", "SEO local", "Google Ads", "Meta Ads", "Agenda online", "CRM", "Lembretes automáticos no WhatsApp"],
+  en: ["Website design", "Landing pages", "Google Business Profile", "Local SEO", "Google Ads", "Meta Ads", "Online booking", "CRM", "Automatic WhatsApp reminders"],
+  es: ["Creación de sitios web", "Landing pages", "Perfil de Empresa en Google", "SEO local", "Google Ads", "Meta Ads", "Agenda online", "CRM", "Recordatorios automáticos por WhatsApp"],
 };
 
-/** Serviços com página própria (Google Meu Negócio e Identidade visual só existem em português). */
+/** Serviços com página própria (Google Meu Negócio só existe em português). */
 const SERVICES_LABEL: Dict<string> = { pt: "Serviços FORX Digital", en: "FORX Digital services", es: "Servicios FORX Digital" };
 const SERVICES: Dict<[string, string][]> = {
   pt: [
     ["Criação de sites e landing pages", "/criacao-de-sites"],
     ["Google Meu Negócio", "/google-meu-negocio"],
-    ["Identidade visual", "/identidade-visual"],
     ["Catálogo de produtos com painel para editar", "/catalogo-de-produtos"],
     ["Tráfego pago: Google Ads, Meta Ads e outras plataformas", "/trafego-pago"],
-    ["Conteúdo para redes sociais", "/redes-sociais"],
     ["Sistema FORX: agenda online, CRM e lembretes no WhatsApp", "/sistema-forx"],
+    ["Projetos sob medida para empresas", "/empresas"],
   ],
   en: [
     ["Websites and landing pages", "/en/criacao-de-sites"],
     ["Google Business Profile", "/google-meu-negocio"],
-    ["Brand identity", "/identidade-visual"],
     ["Product catalog with an editing panel", "/en/catalogo-de-produtos"],
     ["Paid advertising: Google Ads, Meta Ads and more", "/en/trafego-pago"],
-    ["Social media content", "/en/redes-sociais"],
     ["FORX System: online booking, CRM and WhatsApp reminders", "/en/sistema-forx"],
+    ["Tailor-made projects for companies", "/en/empresas"],
   ],
   es: [
     ["Sitios web y landing pages", "/es/criacao-de-sites"],
     ["Perfil de Empresa en Google", "/google-meu-negocio"],
-    ["Identidad visual", "/identidade-visual"],
     ["Catálogo de productos con panel para editar", "/es/catalogo-de-produtos"],
     ["Publicidad digital: Google Ads, Meta Ads y más", "/es/trafego-pago"],
-    ["Contenido para redes sociales", "/es/redes-sociais"],
     ["Sistema FORX: agenda online, CRM y recordatorios por WhatsApp", "/es/sistema-forx"],
+    ["Proyectos a medida para empresas", "/es/empresas"],
   ],
 };
 

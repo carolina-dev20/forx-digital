@@ -26,6 +26,7 @@ import {
   MonitorSmartphone,
   Search,
   Target,
+  TrendingUp,
   WalletCards,
   Workflow,
   Zap,
@@ -142,7 +143,7 @@ const TEXT: Dict<{
       today: "Hoje",
       confirmed: "Confirmado",
       query: "clínica perto de mim",
-      leads: "leads",
+      leads: "Mais leads",
       proChips: ["CRM", "Vendas", "Fidelização"],
       columns: ["Novo", "Proposta", "Cliente"],
       wallet: { brand: "Sua marca", points: "pontos", perks: ["Cupom 10%", "Cashback"] },
@@ -165,7 +166,7 @@ const TEXT: Dict<{
       today: "Today",
       confirmed: "Confirmed",
       query: "clinic near me",
-      leads: "leads",
+      leads: "More leads",
       proChips: ["CRM", "Sales", "Loyalty"],
       columns: ["New", "Proposal", "Customer"],
       wallet: { brand: "Your brand", points: "points", perks: ["10% coupon", "Cashback"] },
@@ -188,7 +189,7 @@ const TEXT: Dict<{
       today: "Hoy",
       confirmed: "Confirmado",
       query: "clínica cerca de mí",
-      leads: "leads",
+      leads: "Más leads",
       proChips: ["CRM", "Ventas", "Fidelización"],
       columns: ["Nuevo", "Propuesta", "Cliente"],
       wallet: { brand: "Tu marca", points: "puntos", perks: ["Cupón 10%", "Cashback"] },
@@ -238,7 +239,10 @@ function VisualPro({ v }: { v: V }) {
     <div className={c.dash}>
       <div className={c.kpi}>
         <span className={c.kpiLabel}>{v.revenue}</span>
-        <strong>+32%</strong>
+        {/* Sem número: só a seta de crescimento (ilustração). */}
+        <strong aria-hidden="true">
+          <TrendingUp size={20} />
+        </strong>
       </div>
       <div className={c.bars}>
         {bars.map((h, i) => (
@@ -309,7 +313,10 @@ function VisualTrafego({ v }: { v: V }) {
       <div className={c.adsHead}>
         <span className={c.pill}>Google Ads</span>
         <span className={c.pill}>Meta Ads</span>
-        <strong>+148 {v.leads}</strong>
+        <strong className="inline-flex items-center gap-1">
+          <TrendingUp size={15} aria-hidden="true" />
+          {v.leads}
+        </strong>
       </div>
       <svg className={c.chart} viewBox="0 0 300 110" preserveAspectRatio="none">
         <defs>

@@ -16,7 +16,7 @@ const META: Dict<{ title: string; description: string }> = {
   pt: {
     title: "Sites, Google Meu Negócio e Agenda Online | FORX Digital",
     description:
-      "Sites, Google Meu Negócio, identidade visual, anúncios e o Sistema FORX com agenda online, CRM e lembretes no WhatsApp. Planos a partir de R$ 195/mês.",
+      "Sites, Google Meu Negócio, anúncios e o Sistema FORX com agenda online, CRM e lembretes no WhatsApp. Planos a partir de R$ 195/mês.",
   },
   en: {
     title: "Websites, Google Business Profile and Online Booking | FORX Digital",

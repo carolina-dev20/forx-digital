@@ -7,8 +7,8 @@ import {
   Compass,
   HeartHandshake,
   MessageCircle,
+  MapPin,
   Search,
-  Share2,
   Sparkles,
   TrendingUp,
   type LucideIcon,
@@ -47,24 +47,24 @@ const TEXT: Dict<{
       {
         word: "Estratégias",
         title: "Um plano feito para você",
-        text: "Antes de começar, estudo seu público, sua região e seus concorrentes para decidir onde investir.",
+        text: "Antes de começar, estudamos seu público, sua região e seus concorrentes para decidir onde investir.",
         points: ["Diagnóstico grátis do seu Google", "SEO local e anúncios no lugar certo", "Ajustes contínuos com base nos dados"],
       },
       {
         word: "Cuidados",
         title: "Atendimento próximo, de verdade",
-        text: "Você fala direto comigo, sem robô e sem central. Explico cada passo e cuido do que for preciso.",
+        text: "Você fala direto com a gente, sem robô e sem central. Explicamos cada passo e cuidamos do que for preciso.",
         points: ["Atendimento direto no WhatsApp", "Tudo explicado sem termos técnicos", "Plano mensal com preço fixo"],
       },
     ],
     visibility: {
       label: "Visibilidade",
       title: "Você aparecendo onde o cliente procura.",
-      text: "Trabalho para o seu negócio ser encontrado nas pesquisas do Google, nas respostas do ChatGPT e nas redes sociais.",
+      text: "Trabalhamos para o seu negócio ser encontrado nas pesquisas do Google, no Google Maps e nas respostas do ChatGPT.",
       channels: [
-        { name: "Google", text: "SEO local e Google Meu Negócio" },
+        { name: "Google", text: "Site preparado para as pesquisas (SEO)" },
+        { name: "Google Maps", text: "Perfil completo no Google Meu Negócio" },
         { name: "ChatGPT", text: "Informações claras para as buscas com IA" },
-        { name: "Redes sociais", text: "Perfil ativo e fácil de encontrar" },
       ],
     },
     primary: "Quero um diagnóstico grátis",
@@ -84,24 +84,24 @@ const TEXT: Dict<{
       {
         word: "Strategy",
         title: "A plan made for you",
-        text: "Before starting, I study your audience, your area and your competitors to decide where to invest.",
+        text: "Before starting, we study your audience, your area and your competitors to decide where to invest.",
         points: ["Free review of your Google profile", "Local SEO and ads in the right place", "Ongoing tweaks based on data"],
       },
       {
         word: "Care",
         title: "Close, real support",
-        text: "You talk straight to me, no bots and no call center. I explain every step and handle whatever is needed.",
+        text: "You talk straight to us, no bots and no call center. We explain every step and handle whatever is needed.",
         points: ["Direct support on WhatsApp", "Everything explained without jargon", "Monthly plan with a fixed price"],
       },
     ],
     visibility: {
       label: "Visibility",
       title: "You show up where customers are looking.",
-      text: "I work so your business is found in Google searches, in ChatGPT answers and on social media.",
+      text: "We work so your business is found in Google searches, on Google Maps and in ChatGPT answers.",
       channels: [
-        { name: "Google", text: "Local SEO and Google Business Profile" },
+        { name: "Google", text: "A website ready for search (SEO)" },
+        { name: "Google Maps", text: "A complete Google Business Profile" },
         { name: "ChatGPT", text: "Clear information for AI searches" },
-        { name: "Social media", text: "An active profile that’s easy to find" },
       ],
     },
     primary: "I want a free assessment",
@@ -121,24 +121,24 @@ const TEXT: Dict<{
       {
         word: "Estrategias",
         title: "Un plan hecho para ti",
-        text: "Antes de empezar, estudio tu público, tu zona y tus competidores para decidir dónde invertir.",
+        text: "Antes de empezar, estudiamos tu público, tu zona y tus competidores para decidir dónde invertir.",
         points: ["Diagnóstico gratis de tu Google", "SEO local y anuncios en el lugar correcto", "Ajustes continuos según los datos"],
       },
       {
         word: "Cuidados",
         title: "Atención cercana, de verdad",
-        text: "Hablas directo conmigo, sin robots ni centrales. Explico cada paso y me ocupo de lo que haga falta.",
+        text: "Hablas directo con nosotros, sin robots ni centrales. Explicamos cada paso y nos ocupamos de lo que haga falta.",
         points: ["Atención directa por WhatsApp", "Todo explicado sin términos técnicos", "Plan mensual con precio fijo"],
       },
     ],
     visibility: {
       label: "Visibilidad",
       title: "Apareces donde el cliente busca.",
-      text: "Trabajo para que tu negocio sea encontrado en las búsquedas de Google, en las respuestas de ChatGPT y en las redes sociales.",
+      text: "Trabajamos para que tu negocio sea encontrado en las búsquedas de Google, en Google Maps y en las respuestas de ChatGPT.",
       channels: [
-        { name: "Google", text: "SEO local y Perfil de Empresa en Google" },
+        { name: "Google", text: "Sitio preparado para las búsquedas (SEO)" },
+        { name: "Google Maps", text: "Perfil de Empresa en Google completo" },
         { name: "ChatGPT", text: "Información clara para las búsquedas con IA" },
-        { name: "Redes sociales", text: "Perfil activo y fácil de encontrar" },
       ],
     },
     primary: "Quiero un diagnóstico gratis",
@@ -147,7 +147,7 @@ const TEXT: Dict<{
 };
 
 const ICONS: LucideIcon[] = [TrendingUp, Compass, HeartHandshake];
-const CHANNEL_ICONS: LucideIcon[] = [Search, Sparkles, Share2];
+const CHANNEL_ICONS: LucideIcon[] = [Search, MapPin, Sparkles];
 
 /** Home: "Por que escolher a FORX Digital", com os três pilares (lucro, estratégias e cuidados). */
 export default function WhyForx() {
@@ -233,7 +233,7 @@ export default function WhyForx() {
         })}
       </ol>
 
-      {/* VISIBILIDADE: Google, ChatGPT e redes sociais */}
+      {/* VISIBILIDADE: Google, Google Maps e ChatGPT */}
       <div
         className={`${s.fade} relative isolate mt-5 overflow-hidden rounded-[28px] border border-[#2a1f4d] bg-[#140e2b] p-7 text-white shadow-[0_30px_70px_-30px_rgba(76,29,149,0.75)] sm:p-8 lg:mt-6 lg:grid lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-10`}
         data-fade

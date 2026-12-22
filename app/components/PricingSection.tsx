@@ -259,16 +259,25 @@ function PlanPrice({ price }: { price?: string }) {
 }
 
 function PlanButton({ plan, label }: { plan: Plan; label: string }) {
+  const href = useHref();
+  const className = `flex min-h-10 w-full items-center justify-center gap-1.5 rounded-full px-2 text-center text-xs font-medium transition-all duration-300 sm:px-3 sm:text-[13px] ${
+    plan.featured
+      ? "bg-[#59168b] text-white! hover:bg-[#6e11b0] hover:shadow-[0_8px_22px_rgba(89,22,139,0.35)]"
+      : "border border-[#1a1238]/15 text-[#1a1238]! hover:border-[#3b0764] hover:bg-[#3b0764]/[0.06]"
+  }`;
+
+  // Enterprise: projeto sob medida, apresentado na página /empresas.
+  if (plan.slug === "enterprise") {
+    return (
+      <Link href={href("/empresas")} className={className}>
+        {label}
+        <ArrowUpRight size={14} />
+      </Link>
+    );
+  }
+
   return (
-    <WhatsAppLink
-      source={`precos_${plan.slug}`}
-      plan={plan.price}
-      className={`flex min-h-10 w-full items-center justify-center gap-1.5 rounded-full px-2 text-center text-xs font-medium transition-all duration-300 sm:px-3 sm:text-[13px] ${
-        plan.featured
-          ? "bg-[#59168b] text-white! hover:bg-[#6e11b0] hover:shadow-[0_8px_22px_rgba(89,22,139,0.35)]"
-          : "border border-[#1a1238]/15 text-[#1a1238]! hover:border-[#3b0764] hover:bg-[#3b0764]/[0.06]"
-      }`}
-    >
+    <WhatsAppLink source={`precos_${plan.slug}`} plan={plan.price} className={className}>
       {label}
       <ArrowUpRight size={14} />
     </WhatsAppLink>

@@ -234,6 +234,7 @@ export default function SistemaProdutos({
             <div className="mt-auto pt-7">
               <WhatsAppLink
                 source={`sistema_${slug}`}
+                context={slug}
                 className="inline-flex items-center gap-2 rounded-full bg-[#1a1238] px-5 py-3 text-sm font-semibold text-white! transition-colors hover:bg-[#3b0764]"
               >
                 {p.cta}

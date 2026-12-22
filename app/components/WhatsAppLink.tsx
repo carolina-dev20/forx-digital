@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 
 import { whatsappUrl } from "@/app/i18n";
 import { trackWhatsAppClick } from "@/app/lib/track";
-import { pageWhatsAppMessage, planWhatsAppMessage } from "@/app/lib/whatsapp-message";
+import { appendToFirstLine, whatsAppMessage, type WhatsAppContext } from "@/app/lib/whatsapp-message";
 import { utmSuffix } from "@/app/lib/utm";
 import { openWhatsAppModal } from "@/app/lib/whatsapp-modal";
 import { useLang } from "./LangProvider";
@@ -18,6 +18,8 @@ export type WhatsAppTarget = {
    * Sem ele, a mensagem é a da página (app/lib/whatsapp-message.ts).
    */
   plan?: string;
+  /** Contexto da mensagem quando não é o da página (ex.: "pro" no card do FORX Pro). */
+  context?: WhatsAppContext;
 };
 
 type WhatsAppLinkProps = WhatsAppTarget &
@@ -30,13 +32,14 @@ type WhatsAppLinkProps = WhatsAppTarget &
  *
  * - Abre em nova aba (a página do site continua aberta e a medição é enviada).
  * - No computador (≥ 1024px), abre o WhatsAppModal (QR Code, WhatsApp Web, número) em vez do wa.me.
- * - Mensagem pronta curta, definida pela página ou pelo plano (app/lib/whatsapp-message.ts).
+ * - Mensagem pronta por contexto: plano, contexto do botão ou da página (app/lib/whatsapp-message.ts).
  * - No clique: envia click_whatsapp e registra o lead (trackWhatsAppClick) e, se a visita veio de um anúncio ou
  *   campanha com UTM, acrescenta a origem à mensagem, ex.: " (vim pelo Google)".
  */
 export default function WhatsAppLink({
   source,
   plan,
+  context,
   children,
   onClick,
   onAuxClick,
@@ -44,12 +47,12 @@ export default function WhatsAppLink({
 }: WhatsAppLinkProps) {
   const lang = useLang();
   const pathname = usePathname();
-  const message = plan ? planWhatsAppMessage(lang, plan) : pageWhatsAppMessage(lang, pathname);
+  const message = whatsAppMessage({ lang, pathname, context, plan });
 
   /** Monta o endereço final e mede o clique; devolve a mensagem final. */
   function prepare(event: MouseEvent<HTMLAnchorElement>): string {
     // A origem só é conhecida no navegador: o endereço final é montado no clique.
-    const finalMessage = message ? message + utmSuffix(lang) : "";
+    const finalMessage = message ? appendToFirstLine(message, utmSuffix(lang)) : "";
     if (finalMessage) event.currentTarget.href = whatsappUrl(finalMessage);
     // A conversão é enviada no clique, antes de abrir o modal ou o WhatsApp.
     trackWhatsAppClick(source);

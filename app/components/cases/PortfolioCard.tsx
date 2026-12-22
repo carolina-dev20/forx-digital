@@ -19,7 +19,6 @@ import {
 import type { Case } from "@/data/cases";
 import Image from "next/image";
 import { ImagePlaceholder } from "../DeviceMockup";
-import { planName } from "../PricingSection";
 import WhatsAppLink from "../WhatsAppLink";
 import { d } from "../scenes/blocks";
 import s from "../scenes/scenes.module.css";
@@ -43,10 +42,6 @@ export const PORTFOLIO_TEXT: Dict<{
   after: string;
   more: string;
   less: string;
-  similar: (plan: string) => string;
-  from: string;
-  perMonth: string;
-  seePlans: string;
 }> = {
   pt: {
     title: ["Negócios que agora são ", "vistos, encontrados e escolhidos."],
@@ -60,15 +55,11 @@ export const PORTFOLIO_TEXT: Dict<{
     localValue: "Google",
     localLabel: "aparece na busca local",
     quote: "Quero um projeto assim",
-    before: "Antes:",
+    before: "Situação:",
     done: "O que fizemos",
-    after: "Depois",
+    after: "Resultado",
     more: "Ver detalhes do projeto",
     less: "Ocultar detalhes",
-    similar: (plan) => `Projeto parecido: plano ${plan}`,
-    from: "a partir de",
-    perMonth: "/mês",
-    seePlans: "Ver planos",
   },
   en: {
     title: ["Businesses that are now ", "seen, found and chosen."],
@@ -82,15 +73,11 @@ export const PORTFOLIO_TEXT: Dict<{
     localValue: "Google",
     localLabel: "shows up in local search",
     quote: "I want a project like this",
-    before: "Before:",
+    before: "Situation:",
     done: "What we did",
-    after: "After",
+    after: "Result",
     more: "See project details",
     less: "Hide details",
-    similar: (plan) => `Similar project: the ${plan} plan`,
-    from: "from",
-    perMonth: "/month",
-    seePlans: "See plans",
   },
   es: {
     title: ["Negocios que ahora son ", "vistos, encontrados y elegidos."],
@@ -105,15 +92,11 @@ export const PORTFOLIO_TEXT: Dict<{
     localValue: "Google",
     localLabel: "aparece en la búsqueda local",
     quote: "Quiero un proyecto así",
-    before: "Antes:",
+    before: "Situación:",
     done: "Lo que hicimos",
-    after: "Después",
+    after: "Resultado",
     more: "Ver detalles del proyecto",
     less: "Ocultar detalles",
-    similar: (plan) => `Proyecto similar: plan ${plan}`,
-    from: "desde",
-    perMonth: "/mes",
-    seePlans: "Ver planes",
   },
 };
 
@@ -253,12 +236,12 @@ export default function PortfolioCard({
       </p>
 
       {onCasesPage && (
-        /* PÁGINA DE CASES: card com mais detalhes (antes, o que fizemos, depois) */
+        /* PÁGINA DE CASES: situação, o que fizemos e resultado */
         <div className="mt-3 grid gap-3">
           <p className="text-[13px] leading-[1.55] text-[var(--fg-2)]">
             <strong className="font-semibold text-[var(--fg)]">{t.before}</strong> {item.antes}
           </p>
-          {/* Celular: "O que fizemos" e "Depois" ficam recolhidos; no computador, sempre abertos */}
+          {/* Celular: "O que fizemos" e "Resultado" ficam recolhidos; no computador, sempre abertos */}
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
@@ -324,24 +307,6 @@ export default function PortfolioCard({
             </li>
           ))}
         </ul>
-      )}
-
-      {/* PREÇO (só na página de cases) */}
-      {onCasesPage && item.planoRelacionado && (
-        <p className="mt-5 text-[13.5px] leading-6 text-[var(--fg-2)]">
-          {t.similar(planName(lang, item.planoRelacionado.nome))}, {t.from}{" "}
-          <strong className="font-semibold text-[var(--fg)]">
-            R$ {item.planoRelacionado.precoAPartirDe}
-            {t.perMonth}
-          </strong>
-          .{" "}
-          <Link
-            href={href(item.planoRelacionado.link)}
-            className="font-medium text-[#7942E8]! underline underline-offset-4 hover:text-[#3b0764]!"
-          >
-            {t.seePlans}
-          </Link>
-        </p>
       )}
 
       {/* AÇÕES: botão principal + links, numa linha */}

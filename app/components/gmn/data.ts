@@ -20,8 +20,8 @@ export const GMN_INCLUDED = [
 ];
 
 export const GMN_STEPS = [
-  { title: "Diagnóstico gratuito", text: "Analiso seu perfil atual ou a falta dele." },
-  { title: "Eu configuro tudo", text: "Você só me manda fotos e informações pelo WhatsApp." },
+  { title: "Diagnóstico gratuito", text: "Analisamos seu perfil atual ou a falta dele." },
+  { title: "Nós configuramos tudo", text: "Você só manda fotos e informações pelo WhatsApp." },
   { title: "Seu perfil no ar", text: "Pronto para receber clientes." },
 ];
 
@@ -41,16 +41,16 @@ export const GMN_FAQS: { question: string; answer: string }[] = [
   },
   {
     question: "Preciso fazer alguma coisa?",
-    answer: "Só me enviar fotos e informações do seu negócio pelo WhatsApp. O resto é comigo.",
+    answer: "Só enviar fotos e informações do seu negócio pelo WhatsApp. O resto é com a gente.",
   },
   {
     question: "Já tenho perfil, vocês ajustam?",
-    answer: "Sim. Recupero o acesso, se precisar, e otimizo tudo.",
+    answer: "Sim. Recuperamos o acesso, se precisar, e otimizamos tudo.",
   },
   {
     question: "Posso fazer sozinho?",
     answer:
-      "Pode, mas leva tempo e é fácil errar categorias e informações que fazem você aparecer menos. Eu faço por você e deixo otimizado.",
+      "Pode, mas leva tempo e é fácil errar categorias e informações que fazem você aparecer menos. Nós fazemos por você e deixamos otimizado.",
   },
   {
     question: "Tem fidelidade?",

@@ -122,6 +122,7 @@ const platformLoginLink = `${
 const UI: Dict<{
   nav: string;
   pricing: string;
+  companies: string;
   login: string;
   start: string;
   openMenu: string;
@@ -131,6 +132,7 @@ const UI: Dict<{
   pt: {
     nav: "Navegação principal",
     pricing: "Preços e Planos",
+    companies: "Para empresas",
     login: "Entrar",
     start: "Iniciar projeto",
     openMenu: "Abrir menu",
@@ -140,6 +142,7 @@ const UI: Dict<{
   en: {
     nav: "Main navigation",
     pricing: "Pricing",
+    companies: "For companies",
     login: "Log in",
     start: "Start a project",
     openMenu: "Open menu",
@@ -149,6 +152,7 @@ const UI: Dict<{
   es: {
     nav: "Navegación principal",
     pricing: "Precios y Planes",
+    companies: "Para empresas",
     login: "Entrar",
     start: "Iniciar proyecto",
     openMenu: "Abrir menú",
@@ -165,9 +169,7 @@ const MENU: Dict<Record<MenuKey, MenuSection>> = {
       links: [
         { label: "Sites e landing pages", href: "/criacao-de-sites", description: "Sites institucionais e landing pages" },
         { label: "Google Meu Negócio", href: "/google-meu-negocio", description: "Apareça no Google Maps · a partir de R$ 195/mês" },
-        { label: "Identidade visual", href: "/identidade-visual", description: "Uma marca que passa confiança e vende mais" },
         { label: "Tráfego pago", href: "/trafego-pago", description: "Google, Meta, Microsoft, TikTok e LinkedIn Ads" },
-        { label: "Redes sociais", href: "/redes-sociais", description: "Conteúdo para postar no Instagram e Facebook" },
       ],
     },
     cases: {
@@ -210,7 +212,6 @@ const MENU: Dict<Record<MenuKey, MenuSection>> = {
         { label: "Websites and landing pages", href: "/criacao-de-sites", description: "Business websites and landing pages" },
         { label: "Google Business Profile", href: "/google-meu-negocio", description: "More visibility in searches" },
         { label: "Paid ads", href: "/trafego-pago", description: "Google, Meta, Microsoft, TikTok and LinkedIn Ads" },
-        { label: "Social media", href: "/redes-sociais", description: "Content to post on Instagram and Facebook" },
       ],
     },
     cases: {
@@ -253,7 +254,6 @@ const MENU: Dict<Record<MenuKey, MenuSection>> = {
         { label: "Sitios web y landing pages", href: "/criacao-de-sites", description: "Sitios institucionales y landing pages" },
         { label: "Perfil de Empresa en Google", href: "/google-meu-negocio", description: "Más visibilidad en las búsquedas" },
         { label: "Publicidad pagada", href: "/trafego-pago", description: "Google, Meta, Microsoft, TikTok y LinkedIn Ads" },
-        { label: "Redes sociales", href: "/redes-sociais", description: "Contenido para publicar en Instagram y Facebook" },
       ],
     },
     cases: {
@@ -462,6 +462,17 @@ export default function MegaMenu() {
             className="py-7 text-sm font-medium text-white/55 transition-colors duration-200 hover:text-white"
           >
             {t.pricing}
+          </Link>
+
+          {/* PARA EMPRESAS */}
+          <Link
+            href={href("/empresas")}
+            onMouseEnter={() => setActiveMenu(null)}
+            onFocus={() => setActiveMenu(null)}
+            onClick={closeMenus}
+            className="py-7 text-sm font-medium text-white/55 transition-colors duration-200 hover:text-white"
+          >
+            {t.companies}
           </Link>
         </nav>
 
@@ -785,6 +796,16 @@ export default function MegaMenu() {
                   size={18}
                   className="text-[#B99AFF]"
                 />
+              </Link>
+
+              {/* PARA EMPRESAS MOBILE */}
+              <Link
+                href={href("/empresas")}
+                onClick={closeMenus}
+                className="flex items-center justify-between border-b border-white/10 py-5 text-lg text-white"
+              >
+                {t.companies}
+                <ArrowUpRight size={18} className="text-[#B99AFF]" />
               </Link>
 
               {/* IDIOMA MOBILE */}

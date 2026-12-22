@@ -69,7 +69,7 @@ export default function GmnContent() {
         {/* a) TOPO (padrão do site) */}
         <SplitHero
           eyebrow="GOOGLE MEU NEGÓCIO"
-          title={{ before: "Eu coloco sua empresa no Google Maps.", highlight: "Você só atende os clientes." }}
+          title={{ before: "Colocamos sua empresa no Google Maps.", highlight: "Você só atende os clientes." }}
           description="Configuração completa do seu Perfil da Empresa no Google, com fotos, serviços, horários e botão de WhatsApp. Para qualquer negócio local: lojas, restaurantes, clínicas, salões, oficinas e prestadores de serviço."
           primary={{ label: "Quero aparecer no Google", whatsapp: { source: "gmn-hero" } }}
           note="Diagnóstico gratuito do seu perfil em até 24h. Sem compromisso."
@@ -108,7 +108,7 @@ export default function GmnContent() {
           <BlockHead
             label="PLANO BÁSICO · R$ 195/MÊS"
             title={[{ text: "O que está incluso." }]}
-            lead="Eu faço tudo por você. Você só atende os clientes."
+            lead="Nós fazemos tudo por você. Você só atende os clientes."
           />
           <div className={`${s.fade} mt-10 max-w-3xl rounded-[22px] border border-[var(--panel-line)] bg-[var(--card)] p-6 sm:p-8`} data-fade>
             <ul className="grid gap-3.5">
@@ -198,7 +198,7 @@ export default function GmnContent() {
           <CtaGlow
             label="DIAGNÓSTICO GRATUITO"
             title={[{ text: "Vamos colocar sua" }, { br: true }, { text: " empresa no mapa?", hl: true }]}
-            text={`Me chama no WhatsApp ou no ${PHONE_DISPLAY}. Eu analiso seu perfil e te respondo, sem compromisso.`}
+            text={`Chama a gente no WhatsApp ou no ${PHONE_DISPLAY}. Analisamos seu perfil e respondemos, sem compromisso.`}
             button={{ label: "Quero meu diagnóstico grátis", whatsapp: { source: "gmn-final" } }}
           />
         </div>

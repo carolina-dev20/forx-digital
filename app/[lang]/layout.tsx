@@ -30,7 +30,7 @@ const DEFAULT_TITLE: Dict<string> = {
 };
 
 const DEFAULT_DESCRIPTION: Dict<string> = {
-  pt: "Sites, Google Meu Negócio, identidade visual, anúncios e o Sistema FORX com agenda online, CRM e lembretes no WhatsApp. Planos a partir de R$ 195/mês.",
+  pt: "Sites, Google Meu Negócio, anúncios e o Sistema FORX com agenda online, CRM e lembretes no WhatsApp. Planos a partir de R$ 195/mês.",
   en: "Websites, Google Business Profile, ads and the FORX System with online booking, CRM and WhatsApp reminders. Plans from R$ 195/month.",
   es: "Sitios web, Perfil de Empresa en Google, anuncios y el Sistema FORX con agenda online, CRM y recordatorios por WhatsApp. Planes desde R$ 195/mes.",
 };
