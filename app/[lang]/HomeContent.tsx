@@ -13,7 +13,6 @@ import SistemaProdutos from "@/app/components/SistemaProdutos";
 import Depoimentos from "@/app/components/Depoimentos";
 import TeamSection from "@/app/components/TeamSection";
 import WhatsAppFloat from "@/app/components/WhatsAppFloat";
-import ContactNote from "@/app/components/ContactNote";
 import SiteFooter from "@/app/components/SiteFooter";
 import ServicesCoverflow from "@/app/components/ServicesCoverflow";
 import Scenes, { DotButton } from "@/app/components/scenes/Scenes";
@@ -209,7 +208,6 @@ export default function HomeContent() {
                     {t.contact.whatsapp}
                   </DotButton>
                 </div>
-                <ContactNote />
               </div>
             </div>
           </section>

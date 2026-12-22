@@ -48,7 +48,7 @@ export default async function TeamPage() {
       />
       <MegaMenu />
       <SceneEffectsRoot className={`${s.scenes} ${s.rest}`}>
-        <TeamSection withNote />
+        <TeamSection />
       </SceneEffectsRoot>
       <SmallFooter />
       <WhatsAppFloat source="equipe_flutuante" />

@@ -6,7 +6,6 @@ import { Check, MessageCircle } from "lucide-react";
 import { type Dict } from "@/app/i18n";
 import { useLang } from "./LangProvider";
 import WhatsAppLink from "./WhatsAppLink";
-import ContactNote from "./ContactNote";
 import { BlockHead, d } from "./scenes/blocks";
 import s from "./scenes/scenes.module.css";
 
@@ -115,11 +114,8 @@ const TEXT: Dict<{
   },
 };
 
-/**
- * Equipe (home e /equipe). withNote: na página /equipe, esta é a chamada final da página,
- * então ganha o microtexto embaixo do botão de WhatsApp.
- */
-export default function TeamSection({ withNote = false }: { withNote?: boolean }) {
+/** Equipe (home e /equipe). */
+export default function TeamSection() {
   const t = TEXT[useLang()];
 
   return (
@@ -221,7 +217,6 @@ export default function TeamSection({ withNote = false }: { withNote?: boolean }
                 {t.cta}
               </WhatsAppLink>
             </div>
-            {withNote && <ContactNote />}
           </div>
         </div>
       </div>

@@ -11,7 +11,6 @@ import {
 import { AnimatePresence, motion } from "motion/react";
 import { Plus } from "lucide-react";
 
-import ContactNote from "../ContactNote";
 import {
   DotButton,
   HEADER,
@@ -252,7 +251,6 @@ export function CtaGlow({
               {button.label}
             </DotButton>
           </div>
-          {button.whatsapp && <ContactNote className="mt-4" />}
         </div>
       </div>
     </section>

@@ -5,7 +5,6 @@ import { ArrowUpRight, Check } from "lucide-react";
 import DeviceMockup from "@/app/components/DeviceMockup";
 import WhatsAppFloat from "@/app/components/WhatsAppFloat";
 import WhatsAppLink from "@/app/components/WhatsAppLink";
-import ContactNote from "@/app/components/ContactNote";
 import SplitHero, { HeroPanel } from "@/app/components/scenes/SplitHero";
 import SmallFooter from "@/app/components/scenes/SmallFooter";
 import { BlockHead, FaqList, SceneEffectsRoot, d } from "@/app/components/scenes/blocks";
@@ -174,7 +173,6 @@ export default function LpContent({ slug }: { slug: string }) {
                 <ArrowUpRight size={16} aria-hidden="true" />
               </WhatsAppLink>
             </div>
-            <ContactNote />
           </div>
         </section>
 
