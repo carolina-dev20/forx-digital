@@ -5,9 +5,7 @@ import { useRef } from "react";
 import { MapPin } from "lucide-react";
 
 import MegaMenu from "@/app/components/MegaMenu";
-import GmnHome from "@/app/components/gmn/GmnHome";
-import IdentidadeHome from "@/app/components/identidade/IdentidadeHome";
-import RedesSociaisHome from "@/app/components/RedesSociaisHome";
+import WhyForx from "@/app/components/WhyForx";
 import HomePortfolio from "@/app/components/HomePortfolio";
 import SistemaProdutos from "@/app/components/SistemaProdutos";
 import Depoimentos from "@/app/components/Depoimentos";
@@ -150,7 +148,7 @@ export default function HomeContent() {
         {/* O QUE FAZEMOS: carrossel 3D com um card por serviço */}
         <ServicesCoverflow id="servicos" />
 
-        {/* Depois de O que fazemos: Portfólio > Avaliações no Google > Quem somos > Google Meu Negócio */}
+        {/* Depois de O que fazemos: Portfólio > Avaliações no Google > Quem somos > Por que escolher a FORX */}
         <div className={`${s.scenes} ${s.rest}`}>
           {/* PORTFÓLIO: projetos que já fazemos */}
           <HomePortfolio />
@@ -161,14 +159,8 @@ export default function HomeContent() {
           {/* QUEM SOMOS: a equipe (a mesma seção da página /equipe) */}
           <TeamSection />
 
-          {/* GOOGLE MEU NEGÓCIO (leva para /google-meu-negocio) */}
-          <GmnHome />
-
-          {/* IDENTIDADE VISUAL (leva para /identidade-visual) */}
-          <IdentidadeHome />
-
-          {/* REDES SOCIAIS (conteúdo para postagem) */}
-          <RedesSociaisHome />
+          {/* POR QUE ESCOLHER A FORX DIGITAL: lucro, estratégias e cuidados */}
+          <WhyForx />
 
           {/* SISTEMA FORX: CRM nas versões FORX Pro e FORX Clínica */}
           <SistemaProdutos />

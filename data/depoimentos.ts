@@ -32,10 +32,10 @@ export const GOOGLE_WRITE_REVIEW_URL = "";
  * do que as listadas abaixo, informe aqui o total e a quantidade por nota.
  * Com null, o resumo é calculado só com as avaliações da lista.
  */
-// Perfil da Empresa no Google em 20/12/2026: nota 5,0 com 7 avaliações (todas de 5 estrelas).
+// Perfil da Empresa no Google em 22/12/2026: nota 5,0 com 10 avaliações (todas de 5 estrelas).
 export const GOOGLE_RESUMO: { total: number; porNota: [number, number, number, number, number] } | null = {
-  total: 7,
-  porNota: [7, 0, 0, 0, 0],
+  total: 10,
+  porNota: [10, 0, 0, 0, 0],
 };
 
 export const depoimentos: Depoimento[] = [

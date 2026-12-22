@@ -57,8 +57,8 @@ const SLIDES: SlideBase[] = [
   { id: "criacao-de-sites", anchors: ["criacao-de-sites", "desenvolvimento-software"], icon: MonitorSmartphone, visual: "sites", href: () => "/criacao-de-sites" },
   { id: "forx-pro", anchors: ["sistema-forx", "gestao-processos"], icon: BarChart3, visual: "pro", href: () => "/sistema-forx#forx-pro" },
   { id: "forx-clinica", anchors: ["forx-clinica"], icon: HeartPulse, visual: "clinica", href: () => "/sistema-forx#forx-clinica" },
-  // O inglês e o espanhol seguem o menu: o Perfil de Empresa é apresentado na própria home.
-  { id: "seo-presenca-digital", anchors: ["google-meu-negocio", "seo"], icon: MapPin, visual: "seo", href: (l) => (l === "pt" ? "/google-meu-negocio" : "#presenca-google") },
+  // A página do Google Meu Negócio existe só em português (os outros idiomas são redirecionados para ela).
+  { id: "seo-presenca-digital", anchors: ["google-meu-negocio", "seo", "presenca-google"], icon: MapPin, visual: "seo", href: () => "/google-meu-negocio" },
   { id: "trafego-pago", anchors: ["trafego-pago", "marketing-digital"], icon: Target, visual: "trafego", href: () => "/trafego-pago" },
   { id: "automacoes", anchors: ["automacao"], icon: Workflow, visual: "automacao", href: () => "/gestao/automacao" },
   { id: "crm-relacionamento", anchors: ["relacionamento-clientes", "crm"], icon: Contact, visual: "crm", href: () => "/gestao/crm" },

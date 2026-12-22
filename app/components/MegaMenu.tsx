@@ -208,7 +208,7 @@ const MENU: Dict<Record<MenuKey, MenuSection>> = {
       subtitle: "Technology and strategy to grow online.",
       links: [
         { label: "Websites and landing pages", href: "/criacao-de-sites", description: "Business websites and landing pages" },
-        { label: "Google Business Profile", href: "/#presenca-google", description: "More visibility in searches" },
+        { label: "Google Business Profile", href: "/google-meu-negocio", description: "More visibility in searches" },
         { label: "Paid ads", href: "/trafego-pago", description: "Google, Meta, Microsoft, TikTok and LinkedIn Ads" },
         { label: "Social media", href: "/redes-sociais", description: "Content to post on Instagram and Facebook" },
       ],
@@ -251,7 +251,7 @@ const MENU: Dict<Record<MenuKey, MenuSection>> = {
       subtitle: "Tecnología y estrategia para crecer en digital.",
       links: [
         { label: "Sitios web y landing pages", href: "/criacao-de-sites", description: "Sitios institucionales y landing pages" },
-        { label: "Perfil de Empresa en Google", href: "/#presenca-google", description: "Más visibilidad en las búsquedas" },
+        { label: "Perfil de Empresa en Google", href: "/google-meu-negocio", description: "Más visibilidad en las búsquedas" },
         { label: "Publicidad pagada", href: "/trafego-pago", description: "Google, Meta, Microsoft, TikTok y LinkedIn Ads" },
         { label: "Redes sociales", href: "/redes-sociais", description: "Contenido para publicar en Instagram y Facebook" },
       ],
