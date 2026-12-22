@@ -332,17 +332,20 @@ const sources: CaseSource[] = [
       desktop: { src: "/projetos/elshaddai-desktop.png", width: 1440, height: 900 },
       mobile: { src: "/projetos/elshaddai-mobile.png", width: 390, height: 844 },
     },
+    google: {
+      perfil: { src: "/projetos/elshaddai-google-perfil.png", width: 492, height: 427 },
+    },
     url: "https://elshaddaif.com.br/",
-    // TODO: confirmar com a cliente — plano mais próximo do escopo (landing page) na tabela de /precos
+    // TODO: confirmar com a cliente — plano mais próximo do escopo (landing page + Google Meu Negócio) na tabela de /precos
     planoRelacionado: { nome: "Básico", precoAPartirDe: "195", link: "/precos" },
     status: "concluído",
-    // prazoEntrega, metricas, depoimento: TODO confirmar com a cliente
+    // prazoEntrega, depoimento: TODO confirmar com a cliente
     texto: {
       pt: {
         segmento: "Refrigeração e climatização",
-        tipoProjeto: "Landing page",
-        subtitulo: "Landing page para empresa de refrigeração e ar-condicionado",
-        tags: ["Landing page", "Orçamento online", "WhatsApp", "SEO local"],
+        tipoProjeto: "Landing page e Google Meu Negócio",
+        subtitulo: "Landing page e Google Meu Negócio para empresa de refrigeração e ar-condicionado",
+        tags: ["Landing page", "Google Meu Negócio", "Orçamento online", "WhatsApp", "SEO local"],
         // TODO: confirmar com a cliente
         antes:
           "Não tinha um site próprio para apresentar os serviços e receber pedidos de orçamento de comércios e empresas da região.",
@@ -352,17 +355,26 @@ const sources: CaseSource[] = [
           "Formulário de orçamento com tipo de serviço e urgência do atendimento",
           "Contato pelo WhatsApp com a central, o técnico e a vendedora",
           "SEO local para São José dos Campos e o Vale do Paraíba",
+          "Perfil no Google Meu Negócio com serviços, contato e link para o site",
         ],
         depois:
           "A empresa passou a ter uma vitrine profissional, que mostra serviços, resultados em campo e depoimentos de clientes, e um caminho direto para o cliente pedir orçamento ou chamar no WhatsApp, inclusive em casos urgentes.",
         altDesktop: "Landing page da EL SHADDAY na versão para computador",
         altMobile: "Landing page da EL SHADDAY na versão para celular",
+        metricas: [
+          { valor: "5,0", legenda: "nota no Google", fonte: "Perfil da Empresa no Google, dez/2026" },
+          { valor: "4", legenda: "avaliações no Google", fonte: "Perfil da Empresa no Google, dez/2026" },
+        ],
+        google: {
+          perfil: "Perfil no Google como empresa de câmaras frigoríficas e ar-condicionado em São José dos Campos, com nota 5,0.",
+          perfilAlt: "Perfil da EL SHADDAY no Google, câmaras frigoríficas e ar-condicionado, com nota 5,0 e 4 avaliações",
+        },
       },
       en: {
         segmento: "Refrigeration and HVAC",
-        tipoProjeto: "Landing page",
-        subtitulo: "Landing page for a refrigeration and air conditioning company",
-        tags: ["Landing page", "Online quotes", "WhatsApp", "Local SEO"],
+        tipoProjeto: "Landing page and Google Business Profile",
+        subtitulo: "Landing page and Google Business Profile for a refrigeration and air conditioning company",
+        tags: ["Landing page", "Google Business Profile", "Online quotes", "WhatsApp", "Local SEO"],
         antes:
           "The company had no website of its own to present its services and receive quote requests from local businesses.",
         oQueFizemos: [
@@ -371,17 +383,26 @@ const sources: CaseSource[] = [
           "Quote form with service type and urgency",
           "WhatsApp contact with the main line, the technician and the sales rep",
           "Local SEO for São José dos Campos and the Paraíba Valley",
+          "Google Business Profile with services, contact details and a link to the website",
         ],
         depois:
           "The company now has a professional showcase, with its services, field results and client testimonials, and a direct path for customers to request a quote or message on WhatsApp, including for urgent cases.",
         altDesktop: "EL SHADDAY landing page on desktop",
         altMobile: "EL SHADDAY landing page on mobile",
+        metricas: [
+          { valor: "5.0", legenda: "rating on Google", fonte: "Google Business Profile, Dec 2026" },
+          { valor: "4", legenda: "Google reviews", fonte: "Google Business Profile, Dec 2026" },
+        ],
+        google: {
+          perfil: "Google profile as a cold room and air conditioning company in São José dos Campos, with a 5.0 rating.",
+          perfilAlt: "EL SHADDAY profile on Google, cold rooms and air conditioning, with a 5.0 rating and 4 reviews",
+        },
       },
       es: {
         segmento: "Refrigeración y climatización",
-        tipoProjeto: "Landing page",
-        subtitulo: "Landing page para empresa de refrigeración y aire acondicionado",
-        tags: ["Landing page", "Presupuesto online", "WhatsApp", "SEO local"],
+        tipoProjeto: "Landing page y Perfil de Empresa en Google",
+        subtitulo: "Landing page y Perfil de Empresa en Google para empresa de refrigeración y aire acondicionado",
+        tags: ["Landing page", "Perfil de Empresa en Google", "Presupuesto online", "WhatsApp", "SEO local"],
         antes:
           "No tenía un sitio web propio para presentar sus servicios y recibir pedidos de presupuesto de comercios y empresas de la región.",
         oQueFizemos: [
@@ -390,11 +411,20 @@ const sources: CaseSource[] = [
           "Formulario de presupuesto con tipo de servicio y urgencia de la atención",
           "Contacto por WhatsApp con la central, el técnico y la vendedora",
           "SEO local para São José dos Campos y el Valle del Paraíba",
+          "Perfil de Empresa en Google con servicios, contacto y enlace al sitio web",
         ],
         depois:
           "La empresa pasó a tener una vitrina profesional, que muestra servicios, resultados en campo y testimonios de clientes, y un camino directo para que el cliente pida presupuesto o escriba por WhatsApp, incluso en casos urgentes.",
         altDesktop: "Landing page de EL SHADDAY en la versión para computadora",
         altMobile: "Landing page de EL SHADDAY en la versión para celular",
+        metricas: [
+          { valor: "5,0", legenda: "nota en Google", fonte: "Perfil de Empresa en Google, dic/2026" },
+          { valor: "4", legenda: "reseñas en Google", fonte: "Perfil de Empresa en Google, dic/2026" },
+        ],
+        google: {
+          perfil: "Perfil en Google como empresa de cámaras frigoríficas y aire acondicionado en São José dos Campos, con nota 5,0.",
+          perfilAlt: "Perfil de EL SHADDAY en Google, cámaras frigoríficas y aire acondicionado, con nota 5,0 y 4 reseñas",
+        },
       },
     },
   },

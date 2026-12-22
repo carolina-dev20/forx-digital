@@ -12,7 +12,7 @@ const META: Dict<{ title: string; description: string; crumb: string; collection
   pt: {
     title: "Cases: Sites e Presença Digital",
     description:
-      "Antes e depois de negócios atendidos pela FORX: sites com SEO local e presença no Google para o Cleide Beauty Salão, a Larissa Barbosa e a Borracharia Corrêa, e landing pages para a EL SHADDAY e o Julio Jorge Personal.",
+      "Antes e depois de negócios atendidos pela FORX: sites com SEO local e presença no Google para o Cleide Beauty Salão, a Larissa Barbosa, a Borracharia Corrêa e a EL SHADDAY, e landing page com CRM para o Julio Jorge Personal.",
     crumb: "Cases",
     collection: "Cases da FORX Digital",
     site: "Site",
@@ -20,7 +20,7 @@ const META: Dict<{ title: string; description: string; crumb: string; collection
   en: {
     title: "Case Studies: Websites and Online Presence",
     description:
-      "Before and after for businesses served by FORX: websites with local SEO and Google presence for Cleide Beauty Salão, Larissa Barbosa and Borracharia Corrêa, plus landing pages for EL SHADDAY and Julio Jorge Personal.",
+      "Before and after for businesses served by FORX: websites with local SEO and Google presence for Cleide Beauty Salão, Larissa Barbosa, Borracharia Corrêa and EL SHADDAY, plus a landing page with a CRM for Julio Jorge Personal.",
     crumb: "Case studies",
     collection: "FORX Digital case studies",
     site: "Website",
@@ -28,7 +28,7 @@ const META: Dict<{ title: string; description: string; crumb: string; collection
   es: {
     title: "Casos: Sitios Web y Presencia Digital",
     description:
-      "Antes y después de negocios atendidos por FORX: sitios con SEO local y presencia en Google para Cleide Beauty Salão, Larissa Barbosa y Borracharia Corrêa, y landing pages para EL SHADDAY y Julio Jorge Personal.",
+      "Antes y después de negocios atendidos por FORX: sitios con SEO local y presencia en Google para Cleide Beauty Salão, Larissa Barbosa, Borracharia Corrêa y EL SHADDAY, y landing page con CRM para Julio Jorge Personal.",
     crumb: "Casos",
     collection: "Casos de FORX Digital",
     site: "Sitio web",
