@@ -72,13 +72,7 @@ export default function GmnContent() {
           title={{ before: "Eu coloco sua empresa no Google Maps.", highlight: "Você só atende os clientes." }}
           description="Configuração completa do seu Perfil da Empresa no Google, com fotos, serviços, horários e botão de WhatsApp. Para qualquer negócio local: lojas, restaurantes, clínicas, salões, oficinas e prestadores de serviço."
           primary={{ label: "Quero aparecer no Google", whatsapp: { source: "gmn-hero" } }}
-          note={
-            <>
-              Diagnóstico gratuito do seu perfil em até 24h. Sem compromisso.
-              <br />
-              Respondo em até 1h em horário comercial.
-            </>
-          }
+          note="Diagnóstico gratuito do seu perfil em até 24h. Sem compromisso."
           aside={<ProfileMockup labels={MOCKUP_LABELS} />}
         >
           <HeroHighlight
