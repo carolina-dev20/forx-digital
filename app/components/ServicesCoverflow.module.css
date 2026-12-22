@@ -115,7 +115,8 @@
 }
 
 /* Cards mais distantes: escondidos (e no celular, a partir do segundo vizinho). */
-.slide[data-abs="3"] {
+.slide[data-abs="3"],
+.slide[data-abs="4"] {
   opacity: 0;
   pointer-events: none;
 }
@@ -989,6 +990,125 @@
   0%, 12% { transform: translateX(0); }
   40%, 55% { transform: translateX(calc(100% + 24px)); }
   85%, 100% { transform: translateX(calc(200% + 48px)); }
+}
+
+/* FORX Wallet: cartão digital com pontos e QR Code */
+.wallet {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 18px;
+}
+
+.pass {
+  border-radius: 14px;
+  padding: 12px 14px;
+  background: linear-gradient(135deg, #7c3aed, #4c1d95 70%, #2e1065);
+  box-shadow: 0 14px 30px -12px rgba(124, 58, 237, 0.7);
+  color: #fff;
+}
+
+.live .pass {
+  animation: passFloat 4.5s ease-in-out infinite;
+}
+
+@keyframes passFloat {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-5px) rotate(0.5deg); }
+}
+
+.passHead {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.passLogo {
+  width: 16px;
+  height: 16px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.passBody {
+  margin-top: 10px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.passBody > div {
+  flex: 1;
+}
+
+.points {
+  display: block;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.passBody small {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.progress {
+  display: block;
+  margin-top: 8px;
+  height: 5px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.2);
+  overflow: hidden;
+}
+
+.progress i {
+  display: block;
+  height: 100%;
+  width: 68%;
+  border-radius: inherit;
+  background: #fff;
+}
+
+.qr {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 1.5px;
+  width: 46px;
+  height: 46px;
+  padding: 4px;
+  border-radius: 6px;
+  background: #fff;
+  flex-shrink: 0;
+}
+
+.qr i[data-on] {
+  background: #1a1238;
+  border-radius: 1px;
+}
+
+.perks {
+  display: flex;
+  gap: 6px;
+}
+
+.perks span {
+  border-radius: 99px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 3px 10px;
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.6);
 }
 
 /* ==========================================

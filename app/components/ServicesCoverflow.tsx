@@ -26,6 +26,7 @@ import {
   MonitorSmartphone,
   Search,
   Target,
+  WalletCards,
   Workflow,
   Zap,
   type LucideIcon,
@@ -41,7 +42,7 @@ import { type Dict, type Locale } from "@/app/i18n";
 // DADOS
 // ==========================================
 
-type VisualKey = "sites" | "pro" | "clinica" | "seo" | "trafego" | "automacao" | "crm";
+type VisualKey = "sites" | "pro" | "clinica" | "seo" | "trafego" | "automacao" | "crm" | "wallet";
 
 type SlideBase = {
   id: string;
@@ -61,6 +62,7 @@ const SLIDES: SlideBase[] = [
   { id: "trafego-pago", anchors: ["trafego-pago", "marketing-digital"], icon: Target, visual: "trafego", href: () => "/trafego-pago" },
   { id: "automacoes", anchors: ["automacao"], icon: Workflow, visual: "automacao", href: () => "/gestao/automacao" },
   { id: "crm-relacionamento", anchors: ["relacionamento-clientes", "crm"], icon: Contact, visual: "crm", href: () => "/gestao/crm" },
+  { id: "forx-wallet", anchors: ["wallet"], icon: WalletCards, visual: "wallet", href: () => "/sistema-forx/forx-wallet" },
 ];
 
 /** Âncoras antigas sem card próprio: continuam levando para a seção. */
@@ -77,6 +79,7 @@ const SLIDE_TEXT: Dict<SlideText[]> = {
     { title: "Tráfego Pago", category: "Anúncios", description: "Estratégias de aquisição de clientes através de Google Ads e Meta Ads." },
     { title: "Automações Inteligentes", category: "Automação", description: "Automação de processos, notificações, integrações e fluxos de trabalho para reduzir tarefas manuais." },
     { title: "CRM e Relacionamento", category: "Relacionamento", description: "Gestão de leads, acompanhamento comercial, gestão financeira, cartão virtual de fidelidade, histórico de clientes e campanhas de relacionamento." },
+    { title: "FORX Wallet", category: "Fidelidade", description: "Cartão digital do cliente com a marca da sua empresa e QR Code, com pontos, cupons e cashback, sem baixar aplicativo." },
   ],
   en: [
     { title: "Websites and Landing Pages", category: "Web", description: "Business websites, conversion pages and professional digital experiences." },
@@ -86,6 +89,7 @@ const SLIDE_TEXT: Dict<SlideText[]> = {
     { title: "Paid Ads", category: "Ads", description: "Customer acquisition strategies with Google Ads and Meta Ads." },
     { title: "Smart Automations", category: "Automation", description: "Process automation, notifications, integrations and workflows that cut manual work." },
     { title: "CRM and Relationships", category: "Relationships", description: "Lead management, sales follow-up, financial management, a virtual loyalty card, customer history and relationship campaigns." },
+    { title: "FORX Wallet", category: "Loyalty", description: "Your customer's digital card with your brand and a QR code, with points, coupons and cashback, and no app to download." },
   ],
   es: [
     { title: "Sitios web y Landing Pages", category: "Web", description: "Sitios institucionales, páginas de conversión y experiencias digitales profesionales." },
@@ -95,6 +99,7 @@ const SLIDE_TEXT: Dict<SlideText[]> = {
     { title: "Publicidad Pagada", category: "Anuncios", description: "Estrategias de captación de clientes con Google Ads y Meta Ads." },
     { title: "Automatizaciones Inteligentes", category: "Automatización", description: "Automatización de procesos, notificaciones, integraciones y flujos de trabajo para reducir tareas manuales." },
     { title: "CRM y Relación", category: "Relación", description: "Gestión de leads, seguimiento comercial, gestión financiera, tarjeta virtual de fidelidad, historial de clientes y campañas de relación." },
+    { title: "FORX Wallet", category: "Fidelización", description: "Tarjeta digital del cliente con la marca de tu empresa y código QR, con puntos, cupones y cashback, sin descargar aplicaciones." },
   ],
 };
 
@@ -117,6 +122,7 @@ const TEXT: Dict<{
     leads: string;
     proChips: [string, string, string];
     columns: [string, string, string];
+    wallet: { brand: string; points: string; perks: [string, string] };
     flow: [string, string, string, string];
   };
 }> = {
@@ -139,6 +145,7 @@ const TEXT: Dict<{
       leads: "leads",
       proChips: ["CRM", "Vendas", "Fidelização"],
       columns: ["Novo", "Proposta", "Cliente"],
+      wallet: { brand: "Sua marca", points: "pontos", perks: ["Cupom 10%", "Cashback"] },
       flow: ["Agendou", "WhatsApp", "E-mail", "Lembrete"],
     },
   },
@@ -161,6 +168,7 @@ const TEXT: Dict<{
       leads: "leads",
       proChips: ["CRM", "Sales", "Loyalty"],
       columns: ["New", "Proposal", "Customer"],
+      wallet: { brand: "Your brand", points: "points", perks: ["10% coupon", "Cashback"] },
       flow: ["Booked", "WhatsApp", "Email", "Reminder"],
     },
   },
@@ -183,6 +191,7 @@ const TEXT: Dict<{
       leads: "leads",
       proChips: ["CRM", "Ventas", "Fidelización"],
       columns: ["Nuevo", "Propuesta", "Cliente"],
+      wallet: { brand: "Tu marca", points: "puntos", perks: ["Cupón 10%", "Cashback"] },
       flow: ["Agendó", "WhatsApp", "Email", "Recordatorio"],
     },
   },
@@ -356,6 +365,41 @@ function VisualCrm({ v }: { v: V }) {
   );
 }
 
+/** QR Code decorativo (padrão fixo, não é um código real). */
+const QR = [
+  "1110101", "1010010", "1110111", "0001000", "1011101", "0100101", "1110110",
+];
+
+function VisualWallet({ v }: { v: V }) {
+  return (
+    <div className={c.wallet}>
+      <div className={c.pass}>
+        <div className={c.passHead}>
+          <span className={c.passLogo} />
+          <span>{v.wallet.brand}</span>
+        </div>
+        <div className={c.passBody}>
+          <div>
+            <strong className={c.points}>1.250</strong>
+            <small>{v.wallet.points}</small>
+            <span className={c.progress}><i /></span>
+          </div>
+          <span className={c.qr}>
+            {QR.join("").split("").map((b, i) => (
+              <i key={i} data-on={b === "1" || undefined} />
+            ))}
+          </span>
+        </div>
+      </div>
+      <div className={c.perks}>
+        {v.wallet.perks.map((perk) => (
+          <span key={perk}>{perk}</span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function Visual({ kind, v }: { kind: VisualKey; v: V }) {
   switch (kind) {
     case "sites":
@@ -372,6 +416,8 @@ function Visual({ kind, v }: { kind: VisualKey; v: V }) {
       return <VisualAutomacao v={v} />;
     case "crm":
       return <VisualCrm v={v} />;
+    case "wallet":
+      return <VisualWallet v={v} />;
   }
 }
 
