@@ -201,7 +201,7 @@ export default function SistemaFaturamento() {
               data-fade
               style={d(0.06 * (index % 3))}
             >
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#3b0764] text-white">
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[linear-gradient(90deg,#ffe776_0%,#ffd400_22%,#ffd000_40%,#c9c93c_60%,#86ca8a_76%,#78d0cd_100%)] text-[#0c0c0c]">
                 <Icon size={20} aria-hidden="true" />
               </span>
               <h3 className="mt-5 text-[20px] font-medium tracking-[-0.02em] text-[var(--fg)]">{item.title}</h3>
@@ -224,7 +224,7 @@ export default function SistemaFaturamento() {
         <p className="max-w-2xl text-sm leading-6 text-[var(--fg-2)]">{t.note}</p>
         <WhatsAppLink
           source="sistema_faturamento"
-          className="inline-flex items-center gap-2 rounded-full bg-[#59168b] px-6 py-3.5 text-sm font-semibold text-white! transition-colors hover:bg-[#6e11b0]"
+          className="inline-flex items-center gap-2 rounded-full bg-[linear-gradient(90deg,#ffe776_0%,#ffd400_22%,#ffd000_40%,#c9c93c_60%,#86ca8a_76%,#78d0cd_100%)] px-6 py-3.5 text-sm font-semibold text-[#0c0c0c]! transition-colors hover:brightness-110"
         >
           {t.cta}
           <ArrowUpRight size={16} aria-hidden="true" />

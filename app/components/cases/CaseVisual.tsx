@@ -19,7 +19,7 @@ export default function CaseVisual({ item, size = "sm" }: { item: Case; size?: "
     >
       {/* Print do site */}
       {/* Proporção fixa: prints altos não aumentam o card (mostra o topo do site). */}
-      <div className="relative aspect-[16/10] overflow-hidden rounded-[14px] border border-[var(--panel-line)] bg-white shadow-[0_24px_50px_-28px_rgba(59,7,100,0.45)]">
+      <div className="relative aspect-[16/10] overflow-hidden rounded-[14px] border border-[var(--panel-line)] bg-[#111111] shadow-[0_24px_50px_-28px_rgba(0,0,0,0.45)]">
         {item.imagens.desktop.src ? (
           <Image
             src={item.imagens.desktop.src}
@@ -37,7 +37,7 @@ export default function CaseVisual({ item, size = "sm" }: { item: Case; size?: "
       {/* Perfil da Empresa no Google, por cima do site */}
       {item.google?.perfil.src && (
         <figure
-          className="absolute bottom-0 right-0 w-[70%] rounded-[14px] bg-white p-2 shadow-[0_24px_60px_-20px_rgba(20,4,40,0.45)] ring-1 ring-black/5 sm:w-[66%]"
+          className="absolute bottom-0 right-0 w-[70%] rounded-[14px] bg-[#111111] p-2 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.45)] ring-1 ring-white/10 sm:w-[66%]"
           style={{ maxWidth: gmbW }}
         >
           <div className="relative aspect-[510/400] overflow-hidden rounded-[14px]">

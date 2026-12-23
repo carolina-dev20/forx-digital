@@ -6,6 +6,7 @@ import CookieConsent from "@/app/components/CookieConsent";
 import Analytics from "@/app/components/analytics/Analytics";
 import LangProvider from "@/app/components/LangProvider";
 import WhatsAppModal from "@/app/components/WhatsAppModal";
+import s from "@/app/components/scenes/scenes.module.css";
 import "@/app/globals.css";
 import { hasLocale, htmlLang, locales, ogLocale, type Dict } from "@/app/i18n";
 import { SITE_NAME, SITE_URL } from "@/app/seo";
@@ -96,7 +97,7 @@ export async function generateMetadata({
 }
 
 export const viewport: Viewport = {
-  themeColor: "#160c30",
+  themeColor: "#0c0c0c",
 };
 
 export default async function RootLayout({
@@ -111,7 +112,8 @@ export default async function RootLayout({
       lang={htmlLang[lang]}
       className={`${interTight.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
+      {/* Tema escuro em todo o site (o mesmo visual do topo da home): veja .dark em scenes.module.css. */}
+      <body className={`min-h-full flex flex-col ${s.dark}`} data-theme="dark">
         <LangProvider lang={lang}>
           {children}
           {/*

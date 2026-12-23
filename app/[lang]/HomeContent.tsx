@@ -99,8 +99,9 @@ export default function HomeContent() {
       {/* TOPO: título, caixa de mensagem, serviços e exemplo de conversa */}
       <div id="inicio">
         <HomeHero />
-
       </div>
+
+      {/* SISTEMA FORX: demonstração interativa do painel (dados ilustrativos) */}
 
       {/* Daqui para baixo: tema escuro, no mesmo visual do topo (fundo preto e gradiente amarelo → turquesa). */}
       <div ref={rootRef} className={s.dark} data-theme="dark">

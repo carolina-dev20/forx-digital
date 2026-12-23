@@ -774,6 +774,89 @@
   border-color: rgba(255, 255, 255, 0.18);
 }
 
+/* Componentes de .scenes (tinta, roxo) no tema escuro. */
+.dark .scenes {
+  --ink: #fafafa;
+  --ink-2: #9e9e9e;
+  --accent: #ffd400;
+  --dot: #ffd400;
+  --panel: #111111;
+}
+
+/* Painel claro (Preços, Privacidade): passa a ser escuro. */
+.dark .lightPanel {
+  color: #fafafa;
+  background: #0c0c0c;
+  border-top-color: rgba(255, 255, 255, 0.08);
+}
+
+.dark .compare {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.028), rgba(255, 255, 255, 0) 42%), #111111;
+}
+
+.dark .toggle button.active {
+  background: #fafafa;
+  color: #0c0c0c;
+}
+
+/* Chamada final: fundo escuro com brilho amarelo → turquesa que cresce com a rolagem. */
+.dark .cta {
+  background: #0c0c0c;
+  color: #fafafa;
+}
+
+.dark .cta::before {
+  background:
+    radial-gradient(
+      ellipse calc(20% + 40% * var(--g, 0)) calc(30% + 70% * var(--g, 0)) at 30% 0%,
+      rgba(255, 190, 0, 0.32) 0%,
+      rgba(255, 190, 0, 0.06) 50%,
+      transparent 80%
+    ),
+    radial-gradient(
+      ellipse calc(20% + 40% * var(--g, 0)) calc(30% + 70% * var(--g, 0)) at 70% 0%,
+      rgba(120, 208, 205, 0.28) 0%,
+      rgba(120, 208, 205, 0.05) 50%,
+      transparent 80%
+    );
+}
+
+.dark .cta .ctaText {
+  color: #9e9e9e;
+}
+
+/* Política de privacidade */
+.dark .legal {
+  color: #9e9e9e;
+}
+
+.dark .legal h2,
+.dark .legal h3,
+.dark .legal strong {
+  color: #fafafa;
+}
+
+.dark .legal a {
+  color: #ffd400;
+}
+
+.dark .legal code {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.dark .legalUpdated {
+  color: #6a6a6a;
+}
+
+.dark .legalButton {
+  background: #fafafa;
+  color: #0c0c0c;
+}
+
+.dark .legalButton:hover {
+  background: #ffd400;
+}
+
 /* Rodapé completo no tema escuro. */
 .dark .footBig {
   background: #0c0c0c;

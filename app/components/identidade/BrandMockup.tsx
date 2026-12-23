@@ -22,12 +22,12 @@ const MESSY = [
 
 /** "com identidade": mesma paleta, mesma fonte, mesmo estilo. */
 const BRAND = [
-  { bg: "#3b0764", fg: "#fff", text: "Agenda aberta" },
-  { bg: "#f1ecfc", fg: "#3b0764", text: "Antes e depois" },
-  { bg: "#7942E8", fg: "#fff", text: "Dica da semana" },
-  { bg: "#e4d9ff", fg: "#3b0764", text: "Novidade" },
-  { bg: "#3b0764", fg: "#fff", text: "Depoimento" },
-  { bg: "#f1ecfc", fg: "#3b0764", text: "Promoção" },
+  { bg: "#ffd400", fg: "#0c0c0c", text: "Agenda aberta" },
+  { bg: "#1c1c1c", fg: "#ffd400", text: "Antes e depois" },
+  { bg: "#78d0cd", fg: "#0c0c0c", text: "Dica da semana" },
+  { bg: "#161616", fg: "#78d0cd", text: "Novidade" },
+  { bg: "#c9c93c", fg: "#0c0c0c", text: "Depoimento" },
+  { bg: "#1c1c1c", fg: "#fafafa", text: "Promoção" },
 ];
 
 export default function BrandMockup({
@@ -57,27 +57,27 @@ export default function BrandMockup({
   const com = variant === "com";
 
   return (
-    <div role="img" aria-label={alt} className="overflow-hidden rounded-[18px] border border-[var(--panel-line)] bg-white">
+    <div role="img" aria-label={alt} className="overflow-hidden rounded-[18px] border border-[var(--panel-line)] bg-[#111111]">
       {/* Cabeçalho do perfil */}
       <div className="flex items-center gap-4 p-4" aria-hidden="true">
         <span
           className={`flex h-16 w-16 shrink-0 items-center justify-center rounded-full text-[13px] ${
             com
-              ? "bg-[#3b0764] font-semibold tracking-[0.12em] text-white"
+              ? "bg-[linear-gradient(90deg,#ffe776_0%,#ffd400_22%,#ffd000_40%,#c9c93c_60%,#86ca8a_76%,#78d0cd_100%)] font-semibold tracking-[0.12em] text-[#0c0c0c]"
               : "bg-gradient-to-br from-[#ffd36e] to-[#ff7eb3] font-serif italic text-[#5b2a00] blur-[0.6px]"
           }`}
         >
           {com ? "AA" : "aurora"}
         </span>
         <div className="min-w-0">
-          <p className={`truncate text-[15px] text-[#1a1238] ${com ? "font-semibold tracking-[-0.01em]" : "font-serif italic"}`}>
+          <p className={`truncate text-[15px] text-[#fafafa] ${com ? "font-semibold tracking-[-0.01em]" : "font-serif italic"}`}>
             {com ? NAME : "atelie_aurora_oficial2"}
           </p>
-          <p className="mt-1 text-[12px] leading-snug text-[#5b5375]">
+          <p className="mt-1 text-[12px] leading-snug text-[#9e9e9e]">
             {com ? "Beleza com hora marcada · Agende pelo link" : "✨💅 tudo p/ vc!!! chama no direct 📲📲"}
           </p>
           {com && (
-            <span className="mt-2 inline-flex rounded-md bg-[#7942E8] px-2.5 py-1 text-[11px] font-semibold text-white">
+            <span className="mt-2 inline-flex rounded-md bg-[linear-gradient(90deg,#ffe776_0%,#ffd400_22%,#ffd000_40%,#c9c93c_60%,#86ca8a_76%,#78d0cd_100%)] px-2.5 py-1 text-[11px] font-semibold text-[#0c0c0c]">
               Agendar horário
             </span>
           )}

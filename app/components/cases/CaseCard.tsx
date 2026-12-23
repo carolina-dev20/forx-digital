@@ -179,7 +179,7 @@ function VideoTestimonial({ src, poster, name }: { src: string; poster?: string;
       {poster && (
         <Image src={poster} alt="" fill sizes="220px" className="object-cover opacity-70" />
       )}
-      <span className="relative flex h-14 w-14 items-center justify-center rounded-full bg-[#3b0764] text-white transition-transform group-hover/video:scale-110">
+      <span className="relative flex h-14 w-14 items-center justify-center rounded-full bg-[linear-gradient(90deg,#ffe776_0%,#ffd400_22%,#ffd000_40%,#c9c93c_60%,#86ca8a_76%,#78d0cd_100%)] text-[#0c0c0c] transition-transform group-hover/video:scale-110">
         <Play size={22} fill="currentColor" aria-hidden="true" />
       </span>
     </button>

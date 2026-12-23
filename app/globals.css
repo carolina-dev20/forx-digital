@@ -6,8 +6,8 @@
 ========================================= */
 
 :root {
-  --background: #08080c;
-  --foreground: #f5f3f7;
+  --background: #0c0c0c;
+  --foreground: #fafafa;
 
   --forx-black: #08080c;
   --forx-dark: #0d0b13;
@@ -61,8 +61,8 @@ body {
 ========================================= */
 
 ::selection {
-  background: var(--forx-purple);
-  color: #ffffff;
+  background: #ffd400;
+  color: #0c0c0c;
 }
 
 /* =========================================
@@ -113,16 +113,16 @@ img {
 }
 
 ::-webkit-scrollbar-track {
-  background: #08080c;
+  background: #0c0c0c;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #30243f;
+  background: #2a2a2a;
   border-radius: 20px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #3b0764;
+  background: #4a4a4a;
 }
 
 /* =========================================

@@ -43,7 +43,7 @@ export default function WhatsAppFloat({
     <WhatsAppLink
       source={source}
       aria-label={t.label}
-      className="group relative flex h-14 w-14 items-center justify-center rounded-full border border-white/20 bg-[#111111] text-white shadow-[0_8px_24px_rgba(0,0,0,0.35)] transition-shadow duration-300 hover:shadow-[0_0_28px_rgba(121,66,232,0.6)]"
+      className="group relative flex h-14 w-14 items-center justify-center rounded-full border border-white/20 bg-[#111111] text-white shadow-[0_8px_24px_rgba(0,0,0,0.35)] transition-shadow duration-300 hover:shadow-[0_0_28px_rgba(255,212,0,0.6)]"
     >
       <svg
   xmlns="http://www.w3.org/2000/svg"

@@ -210,7 +210,7 @@ function ComparisonCell({ value }: { value: string }) {
   if (value === YES) {
     return (
       <div className="flex min-h-[54px] w-full items-center justify-center px-2 py-2.5">
-        <Check size={17} className="text-[#3b0764]" aria-hidden />
+        <Check size={17} className="text-[#ffd400]" aria-hidden />
         <span className="sr-only">{t.included}</span>
       </div>
     );
@@ -219,7 +219,7 @@ function ComparisonCell({ value }: { value: string }) {
   if (value === NO) {
     return (
       <div className="flex min-h-[54px] w-full items-center justify-center px-2 py-2.5">
-        <Minus size={15} className="text-[#1a1238]/25" aria-hidden />
+        <Minus size={15} className="text-[#fafafa]/25" aria-hidden />
         <span className="sr-only">{t.notIncluded}</span>
       </div>
     );
@@ -227,7 +227,7 @@ function ComparisonCell({ value }: { value: string }) {
 
   return (
     <div className="flex min-h-[54px] w-full items-center justify-center px-2 py-2.5 text-center sm:px-3">
-      <span className="break-words text-xs leading-5 text-[#1a1238]/75 sm:text-[13px]">
+      <span className="break-words text-xs leading-5 text-[#fafafa]/75 sm:text-[13px]">
         {value}
       </span>
     </div>
@@ -239,21 +239,21 @@ function PlanPrice({ price }: { price?: string }) {
   if (!price) {
     return (
       <div className="mt-4 flex flex-col">
-        <span className="text-xl font-medium tracking-tight text-[#1a1238] sm:text-2xl">
+        <span className="text-xl font-medium tracking-tight text-[#fafafa] sm:text-2xl">
           {t.onRequest}
         </span>
-        <span className="mt-1 text-xs text-[#5c5478]">{t.onRequestNote}</span>
+        <span className="mt-1 text-xs text-[#9e9e9e]">{t.onRequestNote}</span>
       </div>
     );
   }
 
   return (
     <div className="mt-4 flex flex-wrap items-baseline gap-1.5">
-      <span className="text-sm text-[#5c5478]">R$</span>
-      <span className="text-2xl font-medium tracking-tight text-[#1a1238] sm:text-[28px]">
+      <span className="text-sm text-[#9e9e9e]">R$</span>
+      <span className="text-2xl font-medium tracking-tight text-[#fafafa] sm:text-[28px]">
         {price}
       </span>
-      <span className="text-xs text-[#5c5478]">{t.perMonth}</span>
+      <span className="text-xs text-[#9e9e9e]">{t.perMonth}</span>
     </div>
   );
 }
@@ -262,8 +262,8 @@ function PlanButton({ plan, label }: { plan: Plan; label: string }) {
   const href = useHref();
   const className = `flex min-h-10 w-full items-center justify-center gap-1.5 rounded-full px-2 text-center text-xs font-medium transition-all duration-300 sm:px-3 sm:text-[13px] ${
     plan.featured
-      ? "bg-[#59168b] text-white! hover:bg-[#6e11b0] hover:shadow-[0_8px_22px_rgba(89,22,139,0.35)]"
-      : "border border-[#1a1238]/15 text-[#1a1238]! hover:border-[#3b0764] hover:bg-[#3b0764]/[0.06]"
+      ? "bg-[linear-gradient(90deg,#ffe776_0%,#ffd400_22%,#ffd000_40%,#c9c93c_60%,#86ca8a_76%,#78d0cd_100%)] text-[#0c0c0c]! hover:brightness-110 hover:shadow-[0_8px_22px_rgba(0,0,0,0.35)]"
+      : "border border-white/15 text-[#fafafa]! hover:border-white/30 hover:bg-[#ffd400]/[0.06]"
   }`;
 
   // Enterprise: projeto sob medida, apresentado na página /empresas.
@@ -298,18 +298,18 @@ export default function PricingSection() {
   return (
     <section
       id="pricing"
-      className="relative isolate w-full overflow-hidden text-[#1a1238]"
+      className="relative isolate w-full overflow-hidden text-[#fafafa]"
     >
       <div className="relative z-10 mx-auto w-full max-w-[1240px] px-4 pb-16 pt-12 sm:px-8 sm:pt-14 lg:px-10 lg:pt-16">
         {/* TÍTULO */}
         <div data-fade className={`${sc.fade} mb-8 text-center`}>
-          <h2 className="text-2xl font-medium tracking-tight text-[#1a1238] sm:text-3xl">
+          <h2 className="text-2xl font-medium tracking-tight text-[#fafafa] sm:text-3xl">
             {t.title}
           </h2>
         </div>
 
         {/* AVISO: no celular a tabela rola para o lado */}
-        <p className="mb-3 flex items-center justify-center gap-2 text-[13px] font-medium text-[#3b0764] lg:hidden">
+        <p className="mb-3 flex items-center justify-center gap-2 text-[13px] font-medium text-[#ffd400] lg:hidden">
           <MoveHorizontal size={16} aria-hidden="true" />
           {t.swipe}
         </p>
@@ -318,7 +318,7 @@ export default function PricingSection() {
         <div
           data-fade
           style={d(0.08)}
-          className={`${sc.fade} w-full overflow-hidden rounded-[20px] border border-[#3b0764]/15 bg-white shadow-[0_30px_70px_-35px_rgba(59,7,100,0.45)]`}
+          className={`${sc.fade} w-full overflow-hidden rounded-[20px] border border-white/10 bg-[#111111] shadow-[0_30px_70px_-35px_rgba(0,0,0,0.45)]`}
         >
           {/* ROLAGEM SOMENTE QUANDO NECESSÁRIA */}
           <div className="w-full overflow-x-auto">
@@ -326,12 +326,12 @@ export default function PricingSection() {
               {/* CABEÇALHO DOS PLANOS */}
               <div className={gridCols}>
                 <div
-                  className={`${stickyCol} flex flex-col justify-end border-b border-[#1a1238]/[0.08] bg-white p-4 sm:p-5`}
+                  className={`${stickyCol} flex flex-col justify-end border-b border-white/[0.08] bg-[#111111] p-4 sm:p-5`}
                 >
-                  <span className="text-[10px] uppercase tracking-[0.2em] text-[#3b0764]">
+                  <span className="text-[10px] uppercase tracking-[0.2em] text-[#ffd400]">
                     {t.plansLabel}
                   </span>
-                  <h3 className="mt-2 text-base font-medium text-[#1a1238]">
+                  <h3 className="mt-2 text-base font-medium text-[#fafafa]">
                     {t.whatsIncluded}
                   </h3>
                 </div>
@@ -339,24 +339,24 @@ export default function PricingSection() {
                 {plans.map((plan) => (
                   <div
                     key={plan.name}
-                    className={`flex min-w-0 flex-col border-b border-l border-[#1a1238]/[0.08] p-4 ${
-                      plan.featured ? "bg-[#3b0764]/[0.07]" : ""
+                    className={`flex min-w-0 flex-col border-b border-l border-white/[0.08] p-4 ${
+                      plan.featured ? "bg-[#ffd400]/[0.07]" : ""
                     }`}
                   >
                     <div className="mb-3 flex min-h-6 items-center justify-center">
                       {plan.featured && (
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#59168b] px-3 py-1 text-[10px] font-semibold tracking-wide text-white shadow-[0_6px_18px_rgba(89,22,139,0.3)]">
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-[linear-gradient(90deg,#ffe776_0%,#ffd400_22%,#ffd000_40%,#c9c93c_60%,#86ca8a_76%,#78d0cd_100%)] px-3 py-1 text-[10px] font-semibold tracking-wide text-[#0c0c0c] shadow-[0_6px_18px_rgba(0,0,0,0.3)]">
                           <Sparkles size={12} />
                           {t.featured}
                         </span>
                       )}
                     </div>
 
-                    <h3 className="break-words text-base font-semibold tracking-tight text-[#1a1238] sm:text-lg">
+                    <h3 className="break-words text-base font-semibold tracking-tight text-[#fafafa] sm:text-lg">
                       {plan.name}
                     </h3>
 
-                    <p className="mt-1.5 min-h-10 break-words text-xs leading-5 text-[#5c5478]">
+                    <p className="mt-1.5 min-h-10 break-words text-xs leading-5 text-[#9e9e9e]">
                       {plan.description}
                     </p>
 
@@ -374,22 +374,22 @@ export default function PricingSection() {
 
               {/* LINHAS COMPARATIVAS */}
               {rows.map((row, index) => {
-                const rowBg = index % 2 === 0 ? "bg-[#f7f5f9]" : "bg-white";
+                const rowBg = index % 2 === 0 ? "bg-white/[0.04]" : "bg-[#111111]";
 
                 return (
                   <div key={row.label} className={`${gridCols} ${rowBg}`}>
                     <div
-                      className={`${stickyCol} ${rowBg} flex min-h-[54px] min-w-0 items-center border-b border-[#1a1238]/[0.06] px-3 py-2.5 sm:px-5`}
+                      className={`${stickyCol} ${rowBg} flex min-h-[54px] min-w-0 items-center border-b border-white/[0.06] px-3 py-2.5 sm:px-5`}
                     >
                       {row.href ? (
                         <Link
                           href={href(row.href)}
-                          className="break-words text-xs font-medium leading-5 text-[#1a1238] underline decoration-[#3b0764]/30 underline-offset-4 transition-colors hover:text-[#3b0764] hover:decoration-[#3b0764] sm:text-[13px]"
+                          className="break-words text-xs font-medium leading-5 text-[#fafafa] underline decoration-white/30 underline-offset-4 transition-colors hover:text-[#ffd400] hover:decoration-white sm:text-[13px]"
                         >
                           {row.label}
                         </Link>
                       ) : (
-                        <span className="break-words text-xs font-medium leading-5 text-[#1a1238] sm:text-[13px]">
+                        <span className="break-words text-xs font-medium leading-5 text-[#fafafa] sm:text-[13px]">
                           {row.label}
                         </span>
                       )}
@@ -398,8 +398,8 @@ export default function PricingSection() {
                     {row.values.map((value, i) => (
                       <div
                         key={`${row.label}-${i}`}
-                        className={`min-w-0 border-b border-l border-[#1a1238]/[0.06] ${
-                          i === featuredIndex ? "bg-[#3b0764]/[0.05]" : ""
+                        className={`min-w-0 border-b border-l border-white/[0.06] ${
+                          i === featuredIndex ? "bg-[#ffd400]/[0.05]" : ""
                         }`}
                       >
                         <ComparisonCell value={value} />
@@ -411,8 +411,8 @@ export default function PricingSection() {
 
               {/* BOTÕES FINAIS */}
               <div className={gridCols}>
-                <div className={`${stickyCol} flex items-center bg-white p-3 sm:p-5`}>
-                  <span className="text-xs leading-5 text-[#5c5478]">
+                <div className={`${stickyCol} flex items-center bg-[#111111] p-3 sm:p-5`}>
+                  <span className="text-xs leading-5 text-[#9e9e9e]">
                     {t.whichPlan}
                   </span>
                 </div>
@@ -420,8 +420,8 @@ export default function PricingSection() {
                 {plans.map((plan) => (
                   <div
                     key={`footer-${plan.name}`}
-                    className={`min-w-0 border-l border-[#1a1238]/[0.08] p-3 ${
-                      plan.featured ? "bg-[#3b0764]/[0.07]" : ""
+                    className={`min-w-0 border-l border-white/[0.08] p-3 ${
+                      plan.featured ? "bg-[#ffd400]/[0.07]" : ""
                     }`}
                   >
                     <PlanButton plan={plan} label={t.talkPlan} />
@@ -435,12 +435,12 @@ export default function PricingSection() {
         {/* AVISO */}
         <div
           data-fade
-          className={`${sc.fade} mx-auto mt-6 flex max-w-4xl items-start gap-3 rounded-xl border border-[#3b0764]/15 bg-white/70 px-5 py-4`}
+          className={`${sc.fade} mx-auto mt-6 flex max-w-4xl items-start gap-3 rounded-xl border border-white/10 bg-[#111111]/70 px-5 py-4`}
         >
-          <Info size={18} className="mt-0.5 shrink-0 text-[#3b0764]" />
+          <Info size={18} className="mt-0.5 shrink-0 text-[#ffd400]" />
 
-          <p className="text-xs leading-6 text-[#5c5478] sm:text-sm">
-            <strong className="font-medium text-[#1a1238]">
+          <p className="text-xs leading-6 text-[#9e9e9e] sm:text-sm">
+            <strong className="font-medium text-[#fafafa]">
               {t.adsTitle}
             </strong>{" "}
             {t.adsText}
@@ -449,13 +449,13 @@ export default function PricingSection() {
 
         {/* CHAMADA FINAL */}
         <div data-fade className={`${sc.fade} mt-8 text-center`}>
-          <p className="text-sm text-[#5c5478]">
+          <p className="text-sm text-[#9e9e9e]">
             {t.doubts}
           </p>
 
           <WhatsAppLink
             source="precos_ajuda"
-            className="mt-5 inline-flex items-center gap-3 rounded-full bg-[#59168b] px-7 py-3.5 text-sm font-semibold text-white! transition-all hover:-translate-y-0.5 hover:bg-[#6e11b0] hover:shadow-[0_0_30px_rgba(89,22,139,0.3)]"
+            className="mt-5 inline-flex items-center gap-3 rounded-full bg-[linear-gradient(90deg,#ffe776_0%,#ffd400_22%,#ffd000_40%,#c9c93c_60%,#86ca8a_76%,#78d0cd_100%)] px-7 py-3.5 text-sm font-semibold text-[#0c0c0c]! transition-all hover:-translate-y-0.5 hover:brightness-110 hover:shadow-[0_0_30px_rgba(0,0,0,0.3)]"
           >
             {t.talk}
             <ArrowUpRight size={17} />

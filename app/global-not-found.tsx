@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter_Tight } from "next/font/google";
 
 import NotFoundShell from "@/app/components/NotFoundShell";
+import sc from "@/app/components/scenes/scenes.module.css";
 import "@/app/globals.css";
 
 /**
@@ -24,7 +25,8 @@ export const metadata: Metadata = {
 export default function GlobalNotFound() {
   return (
     <html lang="pt-BR" className={`${interTight.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col">
+      {/* Mesmo tema escuro do resto do site. */}
+      <body className={`min-h-full flex flex-col ${sc.dark}`} data-theme="dark">
         <NotFoundShell />
       </body>
     </html>

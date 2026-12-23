@@ -68,16 +68,16 @@ function ProductArt({ kind }: { kind: "pro" | "clinica" }) {
     <span
       aria-hidden="true"
       className={`relative flex h-[52px] shrink-0 items-center justify-center overflow-hidden rounded-lg bg-gradient-to-br ${
-        pro ? "from-[#efe7ff] to-[#d6c4ff]" : "from-[#f6ecff] to-[#f5c9e4]"
+        pro ? "from-[#ffd400]/25 to-[#c9c93c]/10" : "from-[#78d0cd]/25 to-[#86ca8a]/10"
       }`}
     >
       {pro ? (
         /* Funil: três colunas de cartões, como um quadro de vendas */
         <span className="absolute inset-x-2 inset-y-1.5 grid grid-cols-3 gap-1 opacity-90">
           {[3, 2, 1].map((count, col) => (
-            <span key={col} className="flex flex-col gap-1 rounded-md bg-white/45 p-1">
+            <span key={col} className="flex flex-col gap-1 rounded-md bg-black/30 p-1">
               {Array.from({ length: count }).map((_, i) => (
-                <span key={i} className={`h-1 rounded-[2px] ${col === 2 ? "bg-[#7942E8]/70" : "bg-white"}`} />
+                <span key={i} className={`h-1 rounded-[2px] ${col === 2 ? "bg-[#ffd400]/80" : "bg-white/60"}`} />
               ))}
             </span>
           ))}
@@ -88,13 +88,13 @@ function ProductArt({ kind }: { kind: "pro" | "clinica" }) {
           {Array.from({ length: 12 }).map((_, i) => (
             <span
               key={i}
-              className={`rounded-[4px] ${[1, 6, 8].includes(i) ? "bg-[#7942E8]/70" : i === 4 ? "bg-[#e86bb0]/60" : "bg-white/70"}`}
+              className={`rounded-[4px] ${[1, 6, 8].includes(i) ? "bg-[#78d0cd]/80" : i === 4 ? "bg-[#ffd400]/70" : "bg-white/15"}`}
             />
           ))}
         </span>
       )}
 
-      <span className="relative flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#7942E8] shadow-[0_8px_20px_rgba(59,7,100,0.25)] transition-transform duration-300 group-hover:scale-110">
+      <span className="relative flex h-7 w-7 items-center justify-center rounded-full bg-[#fafafa] text-[#0c0c0c] shadow-[0_8px_20px_rgba(0,0,0,0.35)] transition-transform duration-300 group-hover:scale-110">
         <Icon size={13} strokeWidth={1.8} />
       </span>
     </span>
@@ -122,7 +122,6 @@ const platformLoginLink = `${
 const UI: Dict<{
   nav: string;
   pricing: string;
-  companies: string;
   login: string;
   start: string;
   openMenu: string;
@@ -132,7 +131,6 @@ const UI: Dict<{
   pt: {
     nav: "Navegação principal",
     pricing: "Preços e Planos",
-    companies: "Para empresas",
     login: "Entrar",
     start: "Iniciar projeto",
     openMenu: "Abrir menu",
@@ -142,7 +140,6 @@ const UI: Dict<{
   en: {
     nav: "Main navigation",
     pricing: "Pricing",
-    companies: "For companies",
     login: "Log in",
     start: "Start a project",
     openMenu: "Open menu",
@@ -152,7 +149,6 @@ const UI: Dict<{
   es: {
     nav: "Navegación principal",
     pricing: "Precios y Planes",
-    companies: "Para empresas",
     login: "Entrar",
     start: "Iniciar proyecto",
     openMenu: "Abrir menú",
@@ -375,7 +371,7 @@ export default function MegaMenu() {
     <header
       ref={headerRef}
       onMouseLeave={() => setActiveMenu(null)}
-      className="sticky top-0 z-50 w-full border-b border-white/10 bg-[#080808] text-white"
+      className="sticky top-0 z-50 w-full border-b border-white/10 bg-[#0c0c0c]/90 text-white backdrop-blur-md"
     >
       <div className="mx-auto flex h-[82px] max-w-[1400px] items-center justify-between px-6 md:px-10 2xl:px-16">
 
@@ -389,7 +385,7 @@ export default function MegaMenu() {
           <span className="ml-1 text-[15px] font-medium tracking-normal text-white/60">
             Digital
           </span>
-          <span className="text-[#7942E8]">.</span>
+          <span className="text-[#ffd400]">.</span>
         </Link>
 
         {/* NAVEGAÇÃO DESKTOP */}
@@ -425,13 +421,13 @@ export default function MegaMenu() {
                 size={14}
                 className={`transition-transform duration-200 ${
                   activeMenu === item.key
-                    ? "rotate-180 text-[#B99AFF]"
+                    ? "rotate-180 text-[#ffe776]"
                     : ""
                 }`}
               />
 
               <span
-                className={`absolute bottom-4 left-0 h-[2px] bg-[#7942E8] transition-all duration-300 ${
+                className={`absolute bottom-4 left-0 h-[2px] bg-[linear-gradient(90deg,#ffe776_0%,#ffd400_22%,#ffd000_40%,#c9c93c_60%,#86ca8a_76%,#78d0cd_100%)] transition-all duration-300 ${
                   activeMenu === item.key
                     ? "w-full"
                     : "w-0 group-hover:w-full"
@@ -439,19 +435,6 @@ export default function MegaMenu() {
               />
             </Link>
           ))}
-
-          {/* GOOGLE MEU NEGÓCIO (página só em português) */}
-          {lang === "pt" && (
-            <Link
-              href="/google-meu-negocio"
-              onMouseEnter={() => setActiveMenu(null)}
-              onFocus={() => setActiveMenu(null)}
-              onClick={closeMenus}
-              className="py-7 text-sm font-medium text-white/55 transition-colors duration-200 hover:text-white"
-            >
-              Google Meu Negócio
-            </Link>
-          )}
 
           {/* PREÇOS E PLANOS */}
           <Link
@@ -462,17 +445,6 @@ export default function MegaMenu() {
             className="py-7 text-sm font-medium text-white/55 transition-colors duration-200 hover:text-white"
           >
             {t.pricing}
-          </Link>
-
-          {/* PARA EMPRESAS */}
-          <Link
-            href={href("/empresas")}
-            onMouseEnter={() => setActiveMenu(null)}
-            onFocus={() => setActiveMenu(null)}
-            onClick={closeMenus}
-            className="py-7 text-sm font-medium text-white/55 transition-colors duration-200 hover:text-white"
-          >
-            {t.companies}
           </Link>
         </nav>
 
@@ -492,7 +464,7 @@ export default function MegaMenu() {
 
           <WhatsAppLink
             source="header_iniciar_projeto"
-            className="inline-flex items-center gap-2 rounded-full bg-[#7942E8] px-5 py-3 text-sm font-semibold text-white transition-all hover:bg-[#6934D4] hover:shadow-[0_0_24px_rgba(121,66,232,0.45)]"
+            className="inline-flex items-center gap-2 rounded-full bg-[linear-gradient(90deg,#ffe776_0%,#ffd400_22%,#ffd000_40%,#c9c93c_60%,#86ca8a_76%,#78d0cd_100%)] px-5 py-3 text-sm font-semibold text-[#0c0c0c] transition-all hover:brightness-110 hover:shadow-[0_0_24px_rgba(255,212,0,0.35)]"
           >
             {t.start}
             <ArrowUpRight size={16} />
@@ -527,17 +499,17 @@ export default function MegaMenu() {
             className="absolute left-0 right-0 top-full hidden px-4 pt-3 xl:block"
           >
             <div
-              className={`mx-auto grid max-w-[1400px] gap-7 rounded-[22px] border border-black/[0.08] bg-white p-6 text-[#151515] shadow-[0_24px_60px_rgba(0,0,0,0.16)] lg:px-8 lg:py-6 ${
+              className={`mx-auto grid max-w-[1400px] gap-7 rounded-[22px] border border-white/[0.08] bg-[#111111] p-6 text-[#fafafa] shadow-[0_24px_60px_rgba(0,0,0,0.6)] lg:px-8 lg:py-6 ${
                 activeMenu === "sistema"
                   ? "lg:grid-cols-[290px_minmax(0,1fr)]"
                   : "lg:grid-cols-[minmax(250px,0.78fr)_minmax(0,1.6fr)]"
               }`}
             >
               <div>
-                <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#3b0764]">FORX DIGITAL / EXPLORE</span>
+                <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#ffd400]">FORX DIGITAL / EXPLORE</span>
                 <div className="mb-5">
                   <h3 className="text-[20px] font-semibold leading-tight tracking-[-0.035em]">{menuData[activeMenu].title}</h3>
-                  <p className="mt-2 text-sm text-black/50">{menuData[activeMenu].subtitle}</p>
+                  <p className="mt-2 text-sm text-white/50">{menuData[activeMenu].subtitle}</p>
                 </div>
                 {activeMenu === "sistema" && (
                   /* FORX PRO E FORX CLÍNICA: quadrados lado a lado, com ilustração */
@@ -547,15 +519,15 @@ export default function MegaMenu() {
                         key={link.label}
                         link={link}
                         onClick={closeMenus}
-                        className="group flex min-w-0 flex-col rounded-xl border border-black/[0.08] bg-[#F8F7FA] p-2 transition-[border-color,box-shadow,translate] duration-300 hover:-translate-y-0.5 hover:border-[#7942E8]/35 hover:shadow-[0_14px_30px_-16px_rgba(59,7,100,0.45)]"
+                        className="group flex min-w-0 flex-col rounded-xl border border-white/[0.08] bg-[#161616] p-2 transition-[border-color,box-shadow,translate] duration-300 hover:-translate-y-0.5 hover:border-white/10 hover:shadow-[0_14px_30px_-16px_rgba(0,0,0,0.45)]"
                       >
                         <ProductArt kind={link.href.includes("clinica") ? "clinica" : "pro"} />
                         <span className="mt-2 flex items-center justify-between gap-2 px-1">
-                          <span className="text-sm font-semibold text-[#1a1238]">{link.label}</span>
-                          <ArrowUpRight size={14} className="shrink-0 text-black/30 transition-colors group-hover:text-[#7942E8]" />
+                          <span className="text-sm font-semibold text-[#fafafa]">{link.label}</span>
+                          <ArrowUpRight size={14} className="shrink-0 text-white/30 transition-colors group-hover:text-[#ffd400]" />
                         </span>
                         {link.description && (
-                          <span className="mt-0.5 line-clamp-2 px-1 text-[11px] leading-[1.4] text-black/50">{link.description}</span>
+                          <span className="mt-0.5 line-clamp-2 px-1 text-[11px] leading-[1.4] text-white/50">{link.description}</span>
                         )}
                       </MenuItemLink>
                     ))}
@@ -565,7 +537,7 @@ export default function MegaMenu() {
 
               {activeMenu === "sistema" ? (
                 /* MÓDULOS DO SISTEMA FORX (mesmos grupos do CRM) */
-                <div className="grid gap-x-6 gap-y-4 border-t border-black/[0.08] pt-4 sm:grid-cols-3 lg:border-l lg:border-t-0 lg:pl-7 lg:pt-0">
+                <div className="grid gap-x-6 gap-y-4 border-t border-white/[0.08] pt-4 sm:grid-cols-3 lg:border-l lg:border-t-0 lg:pl-7 lg:pt-0">
                   {moduleGroups.map(({ group, label, items }, groupIndex) => (
                     <motion.div
                       key={group}
@@ -574,7 +546,7 @@ export default function MegaMenu() {
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.3, delay: groupIndex * 0.06 }}
                     >
-                      <p className="mb-2 px-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-black/40">{label}</p>
+                      <p className="mb-2 px-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/40">{label}</p>
                       <ul className="grid gap-0.5">
                         {items.map((item) => {
                           const Icon = item.icon;
@@ -583,12 +555,12 @@ export default function MegaMenu() {
                               <Link
                                 href={href(item.href)}
                                 onClick={closeMenus}
-                                className="group flex items-start gap-3 rounded-lg px-2 py-1.5 transition-colors hover:bg-[#7942E8]/[0.05]"
+                                className="group flex items-start gap-3 rounded-lg px-2 py-1.5 transition-colors hover:bg-[#ffd400]/[0.05]"
                               >
-                                <Icon size={17} className="mt-0.5 shrink-0 text-black/45 transition-colors group-hover:text-[#7942E8]" />
+                                <Icon size={17} className="mt-0.5 shrink-0 text-white/45 transition-colors group-hover:text-[#ffd400]" />
                                 <span className="min-w-0">
-                                  <span className="block text-[14px] font-medium leading-snug text-[#151515] group-hover:text-[#7942E8]">{item.name}</span>
-                                  <span className="mt-0.5 block truncate text-xs text-black/45">{item.menu}</span>
+                                  <span className="block text-[14px] font-medium leading-snug text-[#fafafa] group-hover:text-[#ffd400]">{item.name}</span>
+                                  <span className="mt-0.5 block truncate text-xs text-white/45">{item.menu}</span>
                                 </span>
                               </Link>
                             </li>
@@ -599,7 +571,7 @@ export default function MegaMenu() {
                   ))}
                 </div>
               ) : (
-              <div className="grid grid-cols-1 gap-x-8 border-t border-black/[0.08] pt-4 sm:grid-cols-2 lg:border-l lg:border-t-0 lg:pl-7 lg:pt-0">
+              <div className="grid grid-cols-1 gap-x-8 border-t border-white/[0.08] pt-4 sm:grid-cols-2 lg:border-l lg:border-t-0 lg:pl-7 lg:pt-0">
                   {menuData[activeMenu].links.map((link, index) => (
                     <motion.div
                       key={`${activeMenu}-${link.label}`}
@@ -610,12 +582,12 @@ export default function MegaMenu() {
                       <MenuItemLink
                         link={link}
                         onClick={closeMenus}
-                        className="group flex min-h-[58px] items-center gap-3 border-b border-black/[0.08] py-3 text-left transition-colors hover:text-[#7942E8]"
+                        className="group flex min-h-[58px] items-center gap-3 border-b border-white/[0.08] py-3 text-left transition-colors hover:text-[#ffd400]"
                       >
-                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-black/[0.045] text-black/55 transition-colors group-hover:bg-[#7942E8]/10 group-hover:text-[#7942E8]"><ArrowUpRight size={15} /></span>
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/[0.05] text-white/55 transition-colors group-hover:bg-[#ffd400]/10 group-hover:text-[#ffd400]"><ArrowUpRight size={15} /></span>
                         <span className="min-w-0">
                           <span className="block text-[14px] font-medium leading-snug">{link.label}</span>
-                          {link.description && <span className="mt-1 block line-clamp-1 text-xs text-black/45">{link.description}</span>}
+                          {link.description && <span className="mt-1 block line-clamp-1 text-xs text-white/45">{link.description}</span>}
                         </span>
                       </MenuItemLink>
                     </motion.div>
@@ -634,7 +606,7 @@ export default function MegaMenu() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25 }}
-            className="max-h-[calc(100dvh-82px)] overflow-y-auto border-t border-white/10 bg-[#101010] xl:hidden"
+            className="max-h-[calc(100dvh-82px)] overflow-y-auto border-t border-white/10 bg-[#0c0c0c] xl:hidden"
           >
             <div className="px-6 py-6">
 
@@ -660,7 +632,7 @@ export default function MegaMenu() {
                         size={18}
                         className={`transition-transform ${
                           isOpen
-                            ? "rotate-180 text-[#B99AFF]"
+                            ? "rotate-180 text-[#ffe776]"
                             : "text-white/50"
                         }`}
                       />
@@ -682,12 +654,12 @@ export default function MegaMenu() {
                               <Link
                                 href={href(item.href)}
                                 onClick={closeMenus}
-                                className="flex items-center justify-between rounded-xl border border-[#7942E8]/40 px-4 py-4 text-sm font-medium text-white"
+                                className="flex items-center justify-between rounded-xl border border-white/10 px-4 py-4 text-sm font-medium text-white"
                               >
                                 {t.see(item.label)}
                                 <ArrowUpRight
                                   size={15}
-                                  className="text-[#B99AFF]"
+                                  className="text-[#ffe776]"
                                 />
                               </Link>
                             )}
@@ -717,7 +689,7 @@ export default function MegaMenu() {
                                     <ProductArt kind={link.href.includes("clinica") ? "clinica" : "pro"} />
                                     <span className="mt-2.5 flex items-center justify-between gap-1 px-1 text-sm font-medium text-white">
                                       {link.label}
-                                      <ArrowUpRight size={14} className="shrink-0 text-[#B99AFF]" />
+                                      <ArrowUpRight size={14} className="shrink-0 text-[#ffe776]" />
                                     </span>
                                     {link.description && (
                                       <span className="mt-1 px-1 pb-1 text-[11px] leading-[1.4] text-white/50">{link.description}</span>
@@ -737,7 +709,7 @@ export default function MegaMenu() {
                                 {link.label}
                                 <ArrowUpRight
                                   size={15}
-                                  className="text-[#B99AFF]"
+                                  className="text-[#ffe776]"
                                 />
                               </MenuItemLink>
                             ))}
@@ -757,7 +729,7 @@ export default function MegaMenu() {
                                           onClick={closeMenus}
                                           className="flex items-center gap-2.5 rounded-xl bg-white/5 px-3 py-3.5 text-sm text-white/75"
                                         >
-                                          <Icon size={16} className="shrink-0 text-[#B99AFF]" />
+                                          <Icon size={16} className="shrink-0 text-[#ffe776]" />
                                           {module.name}
                                         </Link>
                                       );
@@ -773,18 +745,6 @@ export default function MegaMenu() {
                 );
               })}
 
-              {/* GOOGLE MEU NEGÓCIO MOBILE (página só em português) */}
-              {lang === "pt" && (
-                <Link
-                  href="/google-meu-negocio"
-                  onClick={closeMenus}
-                  className="flex items-center justify-between border-b border-white/10 py-5 text-lg text-white"
-                >
-                  Google Meu Negócio
-                  <ArrowUpRight size={18} className="text-[#B99AFF]" />
-                </Link>
-              )}
-
               {/* PREÇOS E PLANOS MOBILE */}
               <Link
                 href={href("/precos")}
@@ -794,18 +754,8 @@ export default function MegaMenu() {
                 {t.pricing}
                 <ArrowUpRight
                   size={18}
-                  className="text-[#B99AFF]"
+                  className="text-[#ffe776]"
                 />
-              </Link>
-
-              {/* PARA EMPRESAS MOBILE */}
-              <Link
-                href={href("/empresas")}
-                onClick={closeMenus}
-                className="flex items-center justify-between border-b border-white/10 py-5 text-lg text-white"
-              >
-                {t.companies}
-                <ArrowUpRight size={18} className="text-[#B99AFF]" />
               </Link>
 
               {/* IDIOMA MOBILE */}
@@ -819,7 +769,7 @@ export default function MegaMenu() {
               <WhatsAppLink
                 source="header_mobile_iniciar_projeto"
                 onClick={closeMenus}
-                className="mt-7 flex items-center justify-center gap-2 rounded-full bg-[#7942E8] px-6 py-4 text-sm font-semibold text-white transition-all hover:bg-[#6934D4]"
+                className="mt-7 flex items-center justify-center gap-2 rounded-full bg-[linear-gradient(90deg,#ffe776_0%,#ffd400_22%,#ffd000_40%,#c9c93c_60%,#86ca8a_76%,#78d0cd_100%)] px-6 py-4 text-sm font-semibold text-[#0c0c0c] transition-all hover:brightness-110"
               >
                 {t.start}
                 <ArrowUpRight size={17} />

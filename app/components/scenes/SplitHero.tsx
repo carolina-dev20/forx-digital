@@ -3,20 +3,21 @@ import Link from "next/link";
 import { ArrowDown, Check, MessageCircle } from "lucide-react";
 
 import WhatsAppLink, { type WhatsAppTarget } from "../WhatsAppLink";
+import s from "./scenes.module.css";
 
 /**
- * TOPO PADRÃO DE TODAS AS PÁGINAS (o mesmo visual do Google Meu Negócio):
- * fundo branco com brilho roxo, texto à esquerda e ilustração à direita.
+ * TOPO PADRÃO DE TODAS AS PÁGINAS (o mesmo visual do topo da home):
+ * fundo quase preto com brilho amarelo e turquesa, texto à esquerda e ilustração à direita.
  * Sem "use client": funciona em páginas de servidor e de cliente.
  * Links internos (href) chegam já com o prefixo de idioma, quando houver.
  */
 
-const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7942E8]";
+const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffd400]";
 
 const PRIMARY =
-  "inline-flex items-center justify-center gap-2 rounded-full bg-[#7942E8] px-7 py-4 text-base font-semibold text-white! shadow-[0_10px_30px_rgba(121,66,232,0.3)] transition-colors hover:bg-[#6934D4]";
+  "inline-flex items-center justify-center gap-2 rounded-full bg-[linear-gradient(90deg,#ffe776_0%,#ffd400_22%,#ffd000_40%,#c9c93c_60%,#86ca8a_76%,#78d0cd_100%)] px-7 py-4 text-base font-semibold text-[#0c0c0c]! shadow-[0_10px_30px_rgba(255,212,0,0.18)] transition-[filter] hover:brightness-110";
 const SECONDARY =
-  "inline-flex items-center justify-center gap-2 rounded-full border border-[#3b0764]/15 bg-white/80 px-7 py-4 text-base font-semibold text-[#1a1238]! transition-colors hover:border-[#7942E8]/50 hover:bg-white";
+  "inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-7 py-4 text-base font-semibold text-[#fafafa]! transition-colors hover:border-white/30 hover:bg-white/[0.07]";
 
 export type HeroButton = {
   label: string;
@@ -67,7 +68,7 @@ export default function SplitHero({
 }: {
   /** Rótulo acima do título: o site não mostra mais esses rótulos (mantido só por compatibilidade). */
   eyebrow?: string;
-  /** Título: trecho normal + trecho em destaque roxo (+ final opcional). */
+  /** Título: trecho normal + trecho em destaque no gradiente (+ final opcional). */
   title: { before: string; highlight: string; after?: string };
   description: ReactNode;
   /** Bloco opcional entre a descrição e os botões (ex.: caixa de preço). */
@@ -81,19 +82,28 @@ export default function SplitHero({
 }) {
   return (
     <section
-      className="relative overflow-hidden px-5 pb-16 pt-12 sm:px-10 md:pb-24 md:pt-20 lg:px-16"
-      style={{
-        background:
-          "radial-gradient(ellipse 80% 70% at 50% 0%, rgba(167,139,250,0.55), rgba(237,230,255,0.6) 45%, #fff 80%)",
-      }}
+      className="relative isolate overflow-hidden bg-[#0c0c0c] px-5 pb-16 pt-12 sm:px-10 md:pb-24 md:pt-20 lg:px-16"
     >
+      {/* Brilho amarelo (esquerda) e turquesa (direita) + grade de pontos */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10"
+        style={{
+          background:
+            "radial-gradient(45% 60% at 8% 10%, rgba(255,170,0,0.16), transparent 70%), radial-gradient(45% 60% at 95% 30%, rgba(120,208,205,0.14), transparent 70%)",
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 [background-image:radial-gradient(rgba(255,255,255,0.06)_1px,transparent_1.2px)] [background-size:6px_6px] [mask-image:radial-gradient(70%_70%_at_50%_40%,#000_10%,transparent_100%)]"
+      />
       <div className="mx-auto grid max-w-[1180px] items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
         <div>
-          <h1 className="text-[34px] font-normal leading-[1.08] tracking-[-0.035em] text-[#1a1238] sm:text-[46px] lg:text-[54px]">
-            {title.before} <span className="text-[#4c1d95]">{title.highlight}</span>
+          <h1 className="text-[34px] font-medium leading-[1.06] tracking-[-0.03em] text-[#fafafa] sm:text-[46px] lg:text-[56px]">
+            {title.before} <span className={s.gradText}>{title.highlight}</span>
             {title.after ? ` ${title.after}` : null}
           </h1>
-          <div className="mt-5 max-w-xl text-[17px] leading-7 text-[#3d3558]">{description}</div>
+          <div className="mt-5 max-w-xl text-[17px] leading-7 text-[#9e9e9e]">{description}</div>
 
           {children}
 
@@ -107,7 +117,7 @@ export default function SplitHero({
                   </div>
                 </div>
               )}
-              {note && <p className="text-sm text-[#5b5375]">{note}</p>}
+              {note && <p className="text-sm text-[#6a6a6a]">{note}</p>}
             </div>
           )}
         </div>
@@ -121,12 +131,12 @@ export default function SplitHero({
 /** Caixa de destaque abaixo da descrição (ex.: preço "R$ 195/mês"). */
 export function HeroHighlight({ value, suffix, caption }: { value: string; suffix?: string; caption: string }) {
   return (
-    <div className="mt-7 inline-flex flex-col rounded-2xl border border-[#3b0764]/15 bg-white/80 px-5 py-4">
-      <p className="text-[#1a1238]">
+    <div className={`${s.glowCard} mt-7 inline-flex flex-col rounded-2xl px-5 py-4`}>
+      <p className="text-[#fafafa]">
         <span className="text-[38px] font-semibold tracking-[-0.03em]">{value}</span>
         {suffix && <span className="text-base font-medium">{suffix}</span>}
       </p>
-      <p className="text-sm text-[#5b5375]">{caption}</p>
+      <p className="text-sm text-[#9e9e9e]">{caption}</p>
     </div>
   );
 }
@@ -146,40 +156,40 @@ export function HeroPanel({
   title: string;
   subtitle?: string;
   items: string[];
-  /** Selo roxo no fim do cartão (opcional). */
+  /** Selo em gradiente no fim do cartão (opcional). */
   badge?: string;
 }) {
   return (
-    <div className="relative overflow-hidden rounded-[22px] border border-[#1a1238]/10 bg-[#eef0f4] p-4 sm:p-5">
+    <div className="relative overflow-hidden rounded-[22px] border border-white/[0.07] bg-[#111111] p-4 shadow-[0_2px_40px_rgba(0,0,0,0.45)] sm:p-5">
       {/* Fundo decorativo */}
       <div
         aria-hidden="true"
         className="absolute inset-0 opacity-70"
         style={{
           backgroundImage:
-            "linear-gradient(90deg, rgba(255,255,255,.95) 10px, transparent 10px), linear-gradient(0deg, rgba(255,255,255,.95) 10px, transparent 10px), linear-gradient(35deg, transparent 47%, rgba(255,255,255,.9) 47%, rgba(255,255,255,.9) 53%, transparent 53%)",
+            "linear-gradient(90deg, rgba(255,255,255,.035) 10px, transparent 10px), linear-gradient(0deg, rgba(255,255,255,.035) 10px, transparent 10px), linear-gradient(35deg, transparent 47%, rgba(255,255,255,.04) 47%, rgba(255,255,255,.04) 53%, transparent 53%)",
           backgroundSize: "120px 90px, 120px 90px, 100% 100%",
           backgroundPosition: "30px 10px, 30px 10px, 0 0",
         }}
       />
-      <span aria-hidden="true" className="absolute right-[18%] top-5 h-16 w-24 rounded-xl bg-[#e4d9ff]" />
-      <span aria-hidden="true" className="absolute bottom-6 left-6 h-12 w-20 rounded-xl bg-[#d7e3f4]" />
+      <span aria-hidden="true" className="absolute right-[18%] top-5 h-16 w-24 rounded-xl bg-[#ffd400]/10" />
+      <span aria-hidden="true" className="absolute bottom-6 left-6 h-12 w-20 rounded-xl bg-[#78d0cd]/10" />
 
       {/* Ícone em destaque */}
       <div className="relative flex justify-center pb-3 pt-2">
-        <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#7942E8] text-white shadow-[0_8px_20px_rgba(26,18,56,.25)]">
+        <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[linear-gradient(90deg,#ffe776_0%,#ffd400_22%,#ffd000_40%,#c9c93c_60%,#86ca8a_76%,#78d0cd_100%)] text-[#0c0c0c] shadow-[0_8px_24px_rgba(255,212,0,.25)]">
           {icon}
         </span>
       </div>
 
       {/* Cartão */}
-      <div className="relative rounded-2xl bg-white p-5 shadow-[0_14px_40px_rgba(26,18,56,.14)]">
-        <p className="text-[19px] font-semibold tracking-[-0.02em] text-[#1a1238]">{title}</p>
-        {subtitle && <p className="mt-1 text-sm text-[#5b5375]">{subtitle}</p>}
+      <div className="relative rounded-2xl border border-white/[0.07] bg-[#161616] p-5 shadow-[0_14px_40px_rgba(0,0,0,.5)]">
+        <p className="text-[19px] font-semibold tracking-[-0.02em] text-[#fafafa]">{title}</p>
+        {subtitle && <p className="mt-1 text-sm text-[#9e9e9e]">{subtitle}</p>}
         <ul className="mt-4 space-y-2.5">
           {items.map((item) => (
-            <li key={item} className="flex items-start gap-3 text-[15px] leading-6 text-[#1a1238]">
-              <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#3b0764] text-white">
+            <li key={item} className="flex items-start gap-3 text-[15px] leading-6 text-[#e8e8e8]">
+              <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#ffd400]/15 text-[#ffd400]">
                 <Check size={12} strokeWidth={3} aria-hidden="true" />
               </span>
               {item}
@@ -187,7 +197,7 @@ export function HeroPanel({
           ))}
         </ul>
         {badge && (
-          <p className="mt-5 rounded-xl bg-[#7942E8] px-4 py-3 text-center text-sm font-semibold text-white">{badge}</p>
+          <p className="mt-5 rounded-xl bg-[linear-gradient(90deg,#ffe776_0%,#ffd400_22%,#ffd000_40%,#c9c93c_60%,#86ca8a_76%,#78d0cd_100%)] px-4 py-3 text-center text-sm font-semibold text-[#0c0c0c]">{badge}</p>
         )}
       </div>
     </div>

@@ -24,7 +24,7 @@ function WhatsButton({ source, children, className }: { source: string; children
       source={source}
       className={
         className ??
-        "inline-flex items-center justify-center gap-2 rounded-full bg-[#7942E8] px-7 py-4 text-base font-semibold text-white! shadow-[0_10px_30px_rgba(121,66,232,0.3)] transition-colors hover:bg-[#6934D4]"
+        "inline-flex items-center justify-center gap-2 rounded-full bg-[linear-gradient(90deg,#ffe776_0%,#ffd400_22%,#ffd000_40%,#c9c93c_60%,#86ca8a_76%,#78d0cd_100%)] px-7 py-4 text-base font-semibold text-[#0c0c0c]! shadow-[0_10px_30px_rgba(255,212,0,0.3)] transition-colors hover:brightness-110"
       }
     >
       <MessageCircle size={18} aria-hidden="true" />
@@ -36,7 +36,7 @@ function WhatsButton({ source, children, className }: { source: string; children
 function CheckItem({ children }: { children: React.ReactNode }) {
   return (
     <li className="flex items-start gap-3 text-[15px] leading-6 text-[var(--fg)]">
-      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#3b0764] text-white">
+      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(90deg,#ffe776_0%,#ffd400_22%,#ffd000_40%,#c9c93c_60%,#86ca8a_76%,#78d0cd_100%)] text-[#0c0c0c]">
         <Check size={12} strokeWidth={3} aria-hidden="true" />
       </span>
       {children}
@@ -93,7 +93,7 @@ export default function GmnContent() {
               <ProfileMockup variant="incompleto" labels={MOCKUP_LABELS} />
               <p className="mt-4 text-[15px] font-medium text-[var(--fg)]">Cliente vai para o concorrente.</p>
             </div>
-            <div className={`${s.fade} rounded-[22px] border border-[#7942E8]/30 bg-[var(--card)] p-5`} data-fade style={d(0.08)}>
+            <div className={`${s.fade} rounded-[22px] border border-white/10 bg-[var(--card)] p-5`} data-fade style={d(0.08)}>
               <p className="mb-4 flex items-center gap-2 text-sm font-semibold text-[#1e8e3e]">
                 <Check size={16} aria-hidden="true" /> Depois
               </p>
@@ -123,7 +123,7 @@ export default function GmnContent() {
           <p className={`${s.fade} mt-6`} data-fade>
             <Link
               href="/precos"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[#3b0764]! hover:text-[#1a1238]!"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-[#ffd400]! hover:text-[#fafafa]!"
               style={{ textDecoration: "underline", textUnderlineOffset: "4px" }}
             >
               Quer mais? Veja os planos com agenda online e anúncios
@@ -155,7 +155,7 @@ export default function GmnContent() {
                   href={cleide.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#1a1238] px-5 py-3 text-sm font-semibold text-white! transition-colors hover:bg-[#3b0764]"
+                  className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#fafafa] px-5 py-3 text-sm font-semibold text-[#0c0c0c]! transition-colors hover:bg-[#ffd400]"
                 >
                   Ver o site no ar
                   <ArrowUpRight size={16} aria-hidden="true" />
@@ -177,7 +177,7 @@ export default function GmnContent() {
                 data-fade
                 style={d(0.08 * index)}
               >
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#3b0764] text-sm font-semibold text-white">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[linear-gradient(90deg,#ffe776_0%,#ffd400_22%,#ffd000_40%,#c9c93c_60%,#86ca8a_76%,#78d0cd_100%)] text-sm font-semibold text-[#0c0c0c]">
                   {index + 1}
                 </span>
                 <h3 className="mt-5 text-[20px] font-medium tracking-[-0.02em] text-[var(--fg)]">{step.title}</h3>

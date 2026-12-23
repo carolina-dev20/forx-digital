@@ -89,19 +89,19 @@ export default function NotFoundContent() {
         aside={
           <nav
             aria-label={t.linksTitle}
-            className="rounded-[22px] border border-[#1a1238]/10 bg-white p-5 shadow-[0_14px_40px_rgba(26,18,56,.1)]"
+            className="rounded-[22px] border border-white/10 bg-[#111111] p-5 shadow-[0_14px_40px_rgba(0,0,0,.1)]"
           >
-            <p className="px-2 text-[19px] font-semibold tracking-[-0.02em] text-[#1a1238]">{t.linksTitle}</p>
+            <p className="px-2 text-[19px] font-semibold tracking-[-0.02em] text-[#fafafa]">{t.linksTitle}</p>
             <ul className="mt-3 grid gap-1">
               {t.links.map(([label, path]) => (
                 <li key={path}>
                   <Link
                     // Google Meu Negócio só existe em português (mesmo endereço em todos os idiomas).
                     href={path === "/google-meu-negocio" ? path : href(path)}
-                    className="group flex items-center justify-between rounded-xl px-2 py-3 text-[15px] font-medium text-[#1a1238] transition-colors hover:bg-[#7942E8]/[0.06] hover:text-[#7942E8]"
+                    className="group flex items-center justify-between rounded-xl px-2 py-3 text-[15px] font-medium text-[#fafafa] transition-colors hover:bg-[#ffd400]/[0.06] hover:text-[#ffd400]"
                   >
                     {label}
-                    <ArrowUpRight size={16} className="text-black/30 group-hover:text-[#7942E8]" aria-hidden="true" />
+                    <ArrowUpRight size={16} className="text-white/30 group-hover:text-[#ffd400]" aria-hidden="true" />
                   </Link>
                 </li>
               ))}

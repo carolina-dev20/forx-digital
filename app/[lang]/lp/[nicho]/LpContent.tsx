@@ -30,7 +30,7 @@ export default function LpContent({ slug }: { slug: string }) {
           <span className="text-[24px] font-bold tracking-[-0.07em]">
             FORX
             <span className="ml-1 text-[15px] font-medium tracking-normal text-white/60">Digital</span>
-            <span className="text-[#7942E8]">.</span>
+            <span className="text-[#ffd400]">.</span>
           </span>
         </div>
       </header>
@@ -42,7 +42,7 @@ export default function LpContent({ slug }: { slug: string }) {
         primary={{ label: "Falar no WhatsApp", whatsapp: whatsapp("hero") }}
         secondary={{ label: "Pedir análise grátis", whatsapp: analise("analise_hero") }}
         note={
-          <a href="#plano" className="underline underline-offset-4 hover:text-[#3b0764]">
+          <a href="#plano" className="underline underline-offset-4 hover:text-[#ffd400]">
             A partir de R$ {nicho.plano.preco}/mês · Atendimento 100% online
           </a>
         }
@@ -72,7 +72,7 @@ export default function LpContent({ slug }: { slug: string }) {
                 data-fade
                 style={d(0.08 * index)}
               >
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#3b0764] text-white">
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[linear-gradient(90deg,#ffe776_0%,#ffd400_22%,#ffd000_40%,#c9c93c_60%,#86ca8a_76%,#78d0cd_100%)] text-[#0c0c0c]">
                   <Icon size={20} aria-hidden="true" />
                 </span>
                 <h3 className="mt-5 text-[20px] font-medium tracking-[-0.02em] text-[var(--fg)]">{titulo}</h3>
@@ -97,7 +97,7 @@ export default function LpContent({ slug }: { slug: string }) {
                 <ul className="mt-4 grid gap-3">
                   {caso.oQueFizemos.map((item) => (
                     <li key={item} className="flex items-start gap-3 text-[15px] text-[var(--fg)]">
-                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#3b0764] text-white">
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(90deg,#ffe776_0%,#ffd400_22%,#ffd000_40%,#c9c93c_60%,#86ca8a_76%,#78d0cd_100%)] text-[#0c0c0c]">
                         <Check size={12} strokeWidth={3} aria-hidden="true" />
                       </span>
                       {item}
@@ -108,7 +108,7 @@ export default function LpContent({ slug }: { slug: string }) {
                   href={caso.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#1a1238] px-5 py-3 text-sm font-semibold text-white! transition-colors hover:bg-[#3b0764]"
+                  className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#fafafa] px-5 py-3 text-sm font-semibold text-[#0c0c0c]! transition-colors hover:bg-[#ffd400]"
                 >
                   Ver o site no ar
                   <ArrowUpRight size={16} aria-hidden="true" />
@@ -135,7 +135,7 @@ export default function LpContent({ slug }: { slug: string }) {
             <ul className="mt-6 grid gap-3">
               {nicho.plano.inclui.map((item) => (
                 <li key={item} className="flex items-start gap-3 text-[15px] text-[var(--fg)]">
-                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#3b0764] text-white">
+                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(90deg,#ffe776_0%,#ffd400_22%,#ffd000_40%,#c9c93c_60%,#86ca8a_76%,#78d0cd_100%)] text-[#0c0c0c]">
                     <Check size={12} strokeWidth={3} aria-hidden="true" />
                   </span>
                   {item}
@@ -148,7 +148,7 @@ export default function LpContent({ slug }: { slug: string }) {
             <WhatsAppLink
               {...whatsapp("plano")}
               plan={nicho.plano.preco}
-              className="mt-7 inline-flex items-center gap-2 rounded-full bg-[#59168b] px-6 py-3.5 text-sm font-semibold text-white! transition-colors hover:bg-[#6e11b0]"
+              className="mt-7 inline-flex items-center gap-2 rounded-full bg-[linear-gradient(90deg,#ffe776_0%,#ffd400_22%,#ffd000_40%,#c9c93c_60%,#86ca8a_76%,#78d0cd_100%)] px-6 py-3.5 text-sm font-semibold text-[#0c0c0c]! transition-colors hover:brightness-110"
             >
               Começar agora
               <ArrowUpRight size={16} aria-hidden="true" />
@@ -167,7 +167,7 @@ export default function LpContent({ slug }: { slug: string }) {
             <div className="flex flex-wrap items-center gap-3">
               <WhatsAppLink
                 {...analise("analise")}
-                className="inline-flex items-center gap-2 rounded-full bg-[#59168b] px-6 py-3.5 text-sm font-semibold text-white! transition-colors hover:bg-[#6e11b0]"
+                className="inline-flex items-center gap-2 rounded-full bg-[linear-gradient(90deg,#ffe776_0%,#ffd400_22%,#ffd000_40%,#c9c93c_60%,#86ca8a_76%,#78d0cd_100%)] px-6 py-3.5 text-sm font-semibold text-[#0c0c0c]! transition-colors hover:brightness-110"
               >
                 Pedir análise grátis no WhatsApp
                 <ArrowUpRight size={16} aria-hidden="true" />

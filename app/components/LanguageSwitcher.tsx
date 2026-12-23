@@ -111,7 +111,7 @@ export default function LanguageSwitcher({
         <ChevronDown
           size={13}
           aria-hidden="true"
-          className={`transition-transform duration-200 ${open ? "rotate-180 text-[#B99AFF]" : ""}`}
+          className={`transition-transform duration-200 ${open ? "rotate-180 text-[#ffe776]" : ""}`}
         />
       </button>
 
@@ -149,7 +149,7 @@ export default function LanguageSwitcher({
                       </span>
                       {localeName[lang]}
                     </span>
-                    {active && <Check size={15} className="text-[#B99AFF]" aria-hidden="true" />}
+                    {active && <Check size={15} className="text-[#ffe776]" aria-hidden="true" />}
                   </a>
                 </li>
               );

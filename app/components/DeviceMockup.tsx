@@ -58,7 +58,7 @@ export default function DeviceMockup({
 
   return (
     <div
-      className="grid items-end gap-4 rounded-[16px] bg-gradient-to-br from-[#f4effe] to-[#e4d9ff] p-4 sm:grid-cols-[var(--cols)] sm:p-6"
+      className="grid items-end gap-4 rounded-[16px] bg-gradient-to-br from-white/[0.03] to-white/[0.06] p-4 sm:grid-cols-[var(--cols)] sm:p-6"
       style={{ "--cols": cols } as CSSProperties}
     >
       <div className="overflow-hidden rounded-[10px] border-[5px] border-[#242329] bg-[#242329] shadow-2xl">

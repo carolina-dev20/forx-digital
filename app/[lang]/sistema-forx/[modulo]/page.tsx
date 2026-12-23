@@ -186,9 +186,9 @@ export default async function ModuloPage({ params }: Props) {
                 <li key={item.slug}>
                   <Link
                     href={localizePath(lang, item.href)}
-                    className={`group flex h-full items-start gap-4 ${CARD} ${CARD_HOVER} p-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7942E8]`}
+                    className={`group flex h-full items-start gap-4 ${CARD} ${CARD_HOVER} p-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffd400]`}
                   >
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#3b0764] text-white transition-colors duration-300 group-hover:bg-[#7942E8]">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[linear-gradient(90deg,#ffe776_0%,#ffd400_22%,#ffd000_40%,#c9c93c_60%,#86ca8a_76%,#78d0cd_100%)] text-[#0c0c0c] transition-colors duration-300 group-hover:brightness-110">
                       <ItemIcon size={18} aria-hidden="true" />
                     </span>
                     <span>

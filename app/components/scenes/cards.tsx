@@ -12,7 +12,7 @@ const delay = (seconds: number) => ({ "--d": `${seconds}s` }) as CSSProperties;
 
 export const CARD = "rounded-[20px] border border-[var(--panel-line)] bg-[var(--card)] p-6";
 export const CARD_HOVER =
-  "transition-[border-color,box-shadow,translate] duration-300 hover:border-[#7942E8]/40 hover:shadow-[0_18px_40px_-18px_rgba(59,7,100,0.35)] motion-safe:hover:-translate-y-1";
+  "transition-[border-color,box-shadow,translate] duration-300 hover:border-white/10 hover:shadow-[0_18px_40px_-18px_rgba(0,0,0,0.35)] motion-safe:hover:-translate-y-1";
 
 const COLS = { 2: "md:grid-cols-2", 3: "md:grid-cols-3", 4: "md:grid-cols-2 lg:grid-cols-4" } as const;
 
@@ -35,7 +35,7 @@ export function FeatureCards({
           data-fade
           style={delay(0.08 * (index % 3))}
         >
-          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#3b0764] text-white transition-colors duration-300 group-hover:bg-[#7942E8]">
+          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[linear-gradient(90deg,#ffe776_0%,#ffd400_22%,#ffd000_40%,#c9c93c_60%,#86ca8a_76%,#78d0cd_100%)] text-[#0c0c0c] transition-colors duration-300 group-hover:brightness-110">
             {item.icon}
           </span>
           <h3 className="mt-5 text-[20px] font-medium tracking-[-0.02em] text-[var(--fg)]">{item.title}</h3>
@@ -68,7 +68,7 @@ export function StepCards({
           data-fade
           style={delay(0.08 * (index % 4))}
         >
-          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#3b0764] text-sm font-semibold text-white">
+          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[linear-gradient(90deg,#ffe776_0%,#ffd400_22%,#ffd000_40%,#c9c93c_60%,#86ca8a_76%,#78d0cd_100%)] text-sm font-semibold text-[#0c0c0c]">
             {index + 1}
           </span>
           <h3 className="mt-5 text-[20px] font-medium tracking-[-0.02em] text-[var(--fg)]">{step.title}</h3>

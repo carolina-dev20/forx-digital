@@ -11,7 +11,7 @@
 
 import type { Dict, Locale } from "@/app/i18n";
 
-export type WhatsAppContext = "default" | "site" | "gmn" | "trafego" | "sistema" | "pro" | "clinica" | "empresas";
+export type WhatsAppContext = "default" | "site" | "gmn" | "trafego" | "sistema" | "pro" | "clinica" | "empresas" | "diagnostico";
 
 const MESSAGES: Record<WhatsAppContext, Dict<string>> = {
   default: {
@@ -48,6 +48,12 @@ const MESSAGES: Record<WhatsAppContext, Dict<string>> = {
     pt: "Oi! Quero conhecer o FORX Clínica.",
     en: "Hi! I want to learn about FORX Clinic.",
     es: "¡Hola! Quiero conocer FORX Clínica.",
+  },
+  // Botão "Diagnóstico gratuito" do topo da home.
+  diagnostico: {
+    pt: "Oi! Quero um diagnóstico gratuito do meu negócio.",
+    en: "Hi! I want a free assessment of my business.",
+    es: "¡Hola! Quiero un diagnóstico gratis de mi negocio.",
   },
   // Página /empresas: roteiro para a empresa já se apresentar (uma informação por linha).
   empresas: {

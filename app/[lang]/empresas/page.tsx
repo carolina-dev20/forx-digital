@@ -18,11 +18,11 @@ const PATH = "/empresas";
 // Montserrat só nesta página (o resto do site usa Inter Tight).
 const montserrat = Montserrat({ subsets: ["latin", "latin-ext"], weight: ["400", "500", "600", "700"], display: "swap" });
 
-const ACCENT = "#7563E0";
+const ACCENT = "#ffd400";
 const PROBLEM_ICONS: LucideIcon[] = [UserX, Unplug, ChartColumn, Repeat];
 
 const PRIMARY =
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#7563E0] px-7 text-[15px] font-semibold text-white! transition-colors hover:bg-[#6352cf] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[linear-gradient(90deg,#ffe776_0%,#ffd400_22%,#ffd000_40%,#c9c93c_60%,#86ca8a_76%,#78d0cd_100%)] px-7 text-[15px] font-semibold text-[#0c0c0c]! transition-[filter] hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
 const SECONDARY =
   "inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/20 px-7 text-[15px] font-semibold text-white! transition-colors hover:border-white/40 hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
 
@@ -63,7 +63,7 @@ export default async function EmpresasPage() {
   const faqs = t.faq.items.filter((f) => f.answer);
 
   return (
-    <main className={s.main} style={{ background: "#050507" }}>
+    <main className={s.main} style={{ background: "#0c0c0c" }}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={jsonLd([
@@ -78,15 +78,15 @@ export default async function EmpresasPage() {
       <div className={`${montserrat.className} relative overflow-hidden text-white`}>
         {/* Névoa lilás e azulada (fixa, sem animação) */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[900px]">
-          <div className="absolute -top-40 left-1/2 h-[620px] w-[1100px] max-w-[160vw] -translate-x-1/2 rounded-full bg-[#7563E0]/25 blur-[120px]" />
-          <div className="absolute top-40 -right-40 h-[420px] w-[520px] rounded-full bg-[#3b5bdb]/15 blur-[120px]" />
-          <div className="absolute top-72 -left-40 h-[380px] w-[480px] rounded-full bg-[#7563E0]/10 blur-[120px]" />
+          <div className="absolute -top-40 left-1/2 h-[620px] w-[1100px] max-w-[160vw] -translate-x-1/2 rounded-full bg-[#ffaa00]/[0.12] blur-[120px]" />
+          <div className="absolute top-40 -right-40 h-[420px] w-[520px] rounded-full bg-[#78d0cd]/15 blur-[120px]" />
+          <div className="absolute top-72 -left-40 h-[380px] w-[480px] rounded-full bg-[#ffd400]/[0.06] blur-[120px]" />
         </div>
 
         <div className="relative mx-auto max-w-[1180px] px-5 sm:px-10">
           {/* 1. TOPO */}
           <section className="pt-[clamp(120px,18vh,180px)] pb-[clamp(72px,12vh,120px)]">
-            <p className="text-[12px] font-semibold tracking-[0.18em] uppercase" style={{ color: "#a99cf0" }}>
+            <p className="text-[12px] font-semibold tracking-[0.18em] uppercase" style={{ color: "#ffe776" }}>
               {t.hero.eyebrow}
             </p>
             <h1 className="mt-5 max-w-[22em] text-[clamp(30px,4.4vw,58px)] leading-[1.1] font-semibold tracking-[-0.03em] text-balance">
@@ -108,7 +108,7 @@ export default async function EmpresasPage() {
                 const Icon = PROBLEM_ICONS[i];
                 return (
                   <li key={item.title} className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 sm:p-7">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#7563E0]/15" style={{ color: "#a99cf0" }}>
+                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#ffd400]/10" style={{ color: "#ffe776" }}>
                       <Icon size={20} aria-hidden="true" />
                     </span>
                     <h3 className="mt-5 text-lg font-semibold">{item.title}</h3>
@@ -139,7 +139,7 @@ export default async function EmpresasPage() {
             <SectionHead title={t.steps.title} lead={t.steps.lead} />
             <ol className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10">
               {t.steps.items.map((step, i) => (
-                <li key={step.title} className="grid gap-4 bg-[#08080c] p-6 sm:p-7 lg:grid-cols-[220px_1fr_1fr] lg:items-start lg:gap-10">
+                <li key={step.title} className="grid gap-4 bg-[#0c0c0c] p-6 sm:p-7 lg:grid-cols-[220px_1fr_1fr] lg:items-start lg:gap-10">
                   <div className="flex items-baseline gap-4">
                     <span className="text-sm font-semibold tabular-nums" style={{ color: ACCENT }}>
                       {String(i + 1).padStart(2, "0")}
@@ -148,7 +148,7 @@ export default async function EmpresasPage() {
                   </div>
                   <p className="text-[15px] leading-7 text-white/65">{step.text}</p>
                   <div className="rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3">
-                    <p className="text-[11px] font-semibold tracking-[0.14em] uppercase" style={{ color: "#a99cf0" }}>
+                    <p className="text-[11px] font-semibold tracking-[0.14em] uppercase" style={{ color: "#ffe776" }}>
                       {t.steps.receiveLabel}
                     </p>
                     <p className="mt-1 text-[14px] leading-6 text-white/85">{step.receive}</p>
@@ -174,7 +174,7 @@ export default async function EmpresasPage() {
                     className={`h-20 w-20 shrink-0 rounded-2xl object-cover sm:h-24 sm:w-24 ${person.position}`}
                   />
                   <div>
-                    <p className="text-[11px] font-semibold tracking-[0.14em] uppercase" style={{ color: "#a99cf0" }}>
+                    <p className="text-[11px] font-semibold tracking-[0.14em] uppercase" style={{ color: "#ffe776" }}>
                       {person.area}
                     </p>
                     <h3 className="mt-1 text-xl font-semibold">{person.name}</h3>
@@ -207,7 +207,7 @@ export default async function EmpresasPage() {
           {/* 8. CHAMADA FINAL */}
           <section className="border-t border-white/10 py-[clamp(72px,12vh,128px)]">
             <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] px-6 py-12 sm:px-12 sm:py-16">
-              <div aria-hidden="true" className="pointer-events-none absolute -top-32 -right-24 h-80 w-80 rounded-full bg-[#7563E0]/25 blur-[100px]" />
+              <div aria-hidden="true" className="pointer-events-none absolute -top-32 -right-24 h-80 w-80 rounded-full bg-[#78d0cd]/20 blur-[100px]" />
               <h2 className="relative max-w-[18em] text-[clamp(26px,3vw,40px)] leading-[1.15] font-semibold tracking-[-0.02em]">{t.final.title}</h2>
               <p className="relative mt-4 max-w-xl text-[16px] leading-7 text-white/65">{t.final.lead}</p>
               <div className="relative mt-8">

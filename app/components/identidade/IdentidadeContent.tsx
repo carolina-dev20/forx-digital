@@ -32,14 +32,14 @@ import { IDV_FAQS, IDV_INCLUDED, IDV_PROBLEMS, IDV_RESULTS, IDV_STEPS } from "./
 const ANTES_IMG: string | undefined = undefined; // ex.: "/identidade/antes.webp"
 const DEPOIS_IMG: string | undefined = undefined; // ex.: "/identidade/depois.webp"
 
-const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7942E8]";
+const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffd400]";
 
 /** Botão de WhatsApp desta página (mesma mensagem em todos). */
 function WhatsButton({ source, children }: { source: string; children: React.ReactNode }) {
   return (
     <WhatsAppLink
       source={source}
-      className={`inline-flex items-center justify-center gap-2 rounded-full bg-[#7942E8] px-7 py-4 text-base font-semibold text-white! shadow-[0_10px_30px_rgba(121,66,232,0.3)] transition-colors hover:bg-[#6934D4] ${FOCUS}`}
+      className={`inline-flex items-center justify-center gap-2 rounded-full bg-[linear-gradient(90deg,#ffe776_0%,#ffd400_22%,#ffd000_40%,#c9c93c_60%,#86ca8a_76%,#78d0cd_100%)] px-7 py-4 text-base font-semibold text-[#0c0c0c]! shadow-[0_10px_30px_rgba(255,212,0,0.3)] transition-colors hover:brightness-110 ${FOCUS}`}
     >
       <MessageCircle size={18} aria-hidden="true" />
       {children}
@@ -52,7 +52,7 @@ const INCLUDED_ICONS = [PenTool, LayoutGrid, Type, Images, Check, Check];
 
 const CARD = "rounded-[20px] border border-[var(--panel-line)] bg-[var(--card)] p-6";
 const CARD_HOVER =
-  "transition-[border-color,box-shadow,translate] duration-300 hover:border-[#7942E8]/40 hover:shadow-[0_18px_40px_-18px_rgba(59,7,100,0.35)] motion-safe:hover:-translate-y-1";
+  "transition-[border-color,box-shadow,translate] duration-300 hover:border-white/10 hover:shadow-[0_18px_40px_-18px_rgba(0,0,0,0.35)] motion-safe:hover:-translate-y-1";
 
 /** Página /identidade-visual (conteúdo + conversão), com o menu do site. */
 export default function IdentidadeContent() {
@@ -86,7 +86,7 @@ export default function IdentidadeContent() {
           <ul className="mt-10 grid gap-5 md:grid-cols-3">
             {IDV_PROBLEMS.map((item, index) => (
               <li key={item.title} className={`${s.fade} ${CARD}`} data-fade style={d(0.08 * index)}>
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#fdecea] text-[#b42318]">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#b42318]/15 text-[#ff6b5e]">
                   <X size={18} aria-hidden="true" />
                 </span>
                 <h3 className="mt-5 text-[20px] font-medium tracking-[-0.02em] text-[var(--fg)]">{item.title}</h3>
@@ -104,7 +104,7 @@ export default function IdentidadeContent() {
               const Icon = RESULT_ICONS[index];
               return (
                 <li key={item.title} className={`${s.fade} ${CARD} ${CARD_HOVER} group`} data-fade style={d(0.08 * index)}>
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#3b0764] text-white transition-colors duration-300 group-hover:bg-[#7942E8]">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[linear-gradient(90deg,#ffe776_0%,#ffd400_22%,#ffd000_40%,#c9c93c_60%,#86ca8a_76%,#78d0cd_100%)] text-[#0c0c0c] transition-colors duration-300 group-hover:brightness-110">
                     <Icon size={20} aria-hidden="true" />
                   </span>
                   <h3 className="mt-5 text-[20px] font-medium tracking-[-0.02em] text-[var(--fg)]">{item.title}</h3>
@@ -131,7 +131,7 @@ export default function IdentidadeContent() {
               <p className="mt-4 text-[15px] font-medium text-[var(--fg)]">Parece provisório. O cliente desconfia e passa direto.</p>
             </div>
             <div
-              className={`${s.fade} rounded-[22px] border border-[#7942E8]/30 bg-[var(--card)] p-5`}
+              className={`${s.fade} rounded-[22px] border border-white/10 bg-[var(--card)] p-5`}
               data-fade
               style={d(0.08)}
             >
@@ -163,7 +163,7 @@ export default function IdentidadeContent() {
                 const Icon = INCLUDED_ICONS[index] ?? Check;
                 return (
                   <li key={item} className="flex items-start gap-3 text-[15px] leading-6 text-[var(--fg)]">
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#3b0764] text-white">
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[linear-gradient(90deg,#ffe776_0%,#ffd400_22%,#ffd000_40%,#c9c93c_60%,#86ca8a_76%,#78d0cd_100%)] text-[#0c0c0c]">
                       <Icon size={14} aria-hidden="true" />
                     </span>
                     <span className="pt-0.5">{item}</span>
@@ -183,7 +183,7 @@ export default function IdentidadeContent() {
           <ol className="relative mt-10 grid gap-8 md:grid-cols-4 md:gap-6">
             {/* Linha: vertical no celular, horizontal no computador */}
             <span
-              className="absolute bottom-5 left-5 top-5 w-px bg-[#7942E8]/25 md:bottom-auto md:left-5 md:right-5 md:top-5 md:h-px md:w-auto"
+              className="absolute bottom-5 left-5 top-5 w-px bg-[#ffd400]/25 md:bottom-auto md:left-5 md:right-5 md:top-5 md:h-px md:w-auto"
               aria-hidden="true"
             />
             {IDV_STEPS.map((step, index) => (
@@ -193,7 +193,7 @@ export default function IdentidadeContent() {
                 data-fade
                 style={d(0.08 * index)}
               >
-                <span className="relative z-[1] flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#3b0764] text-sm font-semibold text-white ring-4 ring-white">
+                <span className="relative z-[1] flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(90deg,#ffe776_0%,#ffd400_22%,#ffd000_40%,#c9c93c_60%,#86ca8a_76%,#78d0cd_100%)] text-sm font-semibold text-[#0c0c0c] ring-4 ring-white">
                   {index + 1}
                 </span>
                 <div className="md:mt-5">
@@ -218,7 +218,7 @@ export default function IdentidadeContent() {
                         {" "}
                         <Link
                           href="/precos"
-                          className={`inline-flex items-center gap-1 font-semibold text-[#3b0764]! ${FOCUS}`}
+                          className={`inline-flex items-center gap-1 font-semibold text-[#ffd400]! ${FOCUS}`}
                           style={{ textDecoration: "underline", textUnderlineOffset: "4px" }}
                         >
                           Ver planos <ArrowRight size={14} aria-hidden="true" />

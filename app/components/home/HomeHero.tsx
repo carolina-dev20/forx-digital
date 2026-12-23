@@ -1,23 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
-import {
-  ArrowUp,
-  Globe,
-  LayoutGrid,
-  MapPin,
-  Monitor,
-  Phone,
-  Plus,
-  TrendingUp,
-  User,
-} from "lucide-react";
+import { ArrowUp, ChevronRight, Stethoscope, User } from "lucide-react";
 
 import WhatsAppLink from "@/app/components/WhatsAppLink";
-import CallLink from "@/app/[lang]/empresas/CallLink";
-import { useHref, useT } from "@/app/components/LangProvider";
-import { PHONE_DISPLAY, type Dict } from "@/app/i18n";
+import SistemaDemo from "@/app/components/home/SistemaDemo";
+import { useT } from "@/app/components/LangProvider";
+import type { Dict } from "@/app/i18n";
 import s from "./HomeHero.module.css";
 
 // ==========================================
@@ -29,13 +18,8 @@ type Msg = { from: "user" | "ai"; lines: string[] };
 const TEXT: Dict<{
   title: [string, string];
   subtitle: [string, string];
-  placeholder: string;
-  plans: string;
-  online: [string, string];
-  call: string;
-  send: string;
-  services: string;
-  items: [string, string, string, string];
+  cta: string;
+  diag: string;
   h2: [string, string];
   sub: [string, string];
   live: string;
@@ -45,13 +29,8 @@ const TEXT: Dict<{
   pt: {
     title: ["O sistema de crescimento", "completo para a sua empresa."],
     subtitle: ["Site, Google, anúncios e atendimento trabalhando juntos,", "do primeiro clique à venda fechada."],
-    placeholder: "Conte o que sua empresa precisa: mais clientes, um site novo, aparecer no Google…",
-    plans: "Ver planos e preços",
-    online: ["Atendimento ", "100% online"],
-    call: `Ligar para ${PHONE_DISPLAY}`,
-    send: "Enviar mensagem no WhatsApp",
-    services: "O que fazemos",
-    items: ["Sites", "Google Meu Negócio", "Tráfego pago", "Sistema FORX"],
+    cta: "Quero mais clientes",
+    diag: "Diagnóstico gratuito",
     h2: ["Feito para quem quer vender mais.", "Organizado do anúncio à venda."],
     sub: ["Conte o seu objetivo pelo WhatsApp.", "Nós montamos o plano e cuidamos da execução."],
     live: "Exemplo de conversa",
@@ -82,13 +61,8 @@ const TEXT: Dict<{
   en: {
     title: ["The complete growth system", "for your business."],
     subtitle: ["Website, Google, ads and customer service working together,", "from the first click to the closed sale."],
-    placeholder: "Tell us what your business needs: more customers, a new website, showing up on Google…",
-    plans: "See plans and pricing",
-    online: ["", "100% online service"],
-    call: `Call ${PHONE_DISPLAY}`,
-    send: "Send a WhatsApp message",
-    services: "What we do",
-    items: ["Websites", "Google Business Profile", "Paid ads", "FORX System"],
+    cta: "Get more customers",
+    diag: "Free assessment",
     h2: ["Built for businesses that want to sell more.", "Organized from the ad to the sale."],
     sub: ["Tell us your goal on WhatsApp.", "We build the plan and take care of the execution."],
     live: "Sample conversation",
@@ -119,13 +93,8 @@ const TEXT: Dict<{
   es: {
     title: ["El sistema de crecimiento", "completo para tu empresa."],
     subtitle: ["Sitio web, Google, anuncios y atención trabajando juntos,", "del primer clic a la venta cerrada."],
-    placeholder: "Cuéntanos qué necesita tu empresa: más clientes, un sitio nuevo, aparecer en Google…",
-    plans: "Ver planes y precios",
-    online: ["Atención ", "100% online"],
-    call: `Llamar al ${PHONE_DISPLAY}`,
-    send: "Enviar mensaje por WhatsApp",
-    services: "Lo que hacemos",
-    items: ["Sitios web", "Perfil de Empresa en Google", "Tráfico pago", "Sistema FORX"],
+    cta: "Quiero más clientes",
+    diag: "Diagnóstico gratis",
     h2: ["Hecho para quien quiere vender más.", "Organizado del anuncio a la venta."],
     sub: ["Cuéntanos tu objetivo por WhatsApp.", "Nosotros armamos el plan y nos encargamos de la ejecución."],
     live: "Ejemplo de conversación",
@@ -154,13 +123,6 @@ const TEXT: Dict<{
     input: "Escríbenos por WhatsApp",
   },
 };
-
-const SERVICE_LINKS = [
-  { href: "/criacao-de-sites", Icon: Monitor },
-  { href: "/google-meu-negocio", Icon: MapPin },
-  { href: "/trafego-pago", Icon: TrendingUp },
-  { href: "/sistema-forx", Icon: LayoutGrid },
-] as const;
 
 // ==========================================
 // ANIMAÇÕES DE ENTRADA (Web Animations API)
@@ -207,34 +169,20 @@ function playHero(root: HTMLElement, d: number): Timeline {
   maskedLines(list, qa(`.${s.line}`), 120);
   lift(list, q("[data-subtitle]"), 0.42, 14, 0.65, d);
 
-  const composer = q("[data-composer]");
-  if (composer) {
+  lift(list, q("[data-cta]"), 0.56, 12, 0.6, d);
+
+  const demo = q("[data-demo]");
+  if (demo) {
     list.push(
-      composer.animate(
+      demo.animate(
         [
-          { opacity: 0, transform: `translate3d(0,${22 * d}px,0) scale(0.985)` },
+          { opacity: 0, transform: `translate3d(0,${48 * d}px,0) scale(0.985)` },
           { opacity: 1, transform: "translate3d(0,0,0) scale(1)" },
         ],
-        { duration: 950, delay: 540, easing: REVEAL, fill: "both" },
+        { duration: 1200, delay: 680, easing: REVEAL, fill: "both" },
       ),
     );
   }
-  lift(list, q("[data-placeholder]"), 0.68, 10, 0.55, d);
-  qa("[data-control]").forEach((el, i) => lift(list, el, 0.74 + i * 0.055, 10, 0.5, d));
-
-  const glow = q("[data-glow]");
-  if (glow) {
-    list.push(
-      glow.animate(
-        [
-          { opacity: 0, clipPath: "inset(0 40% 0 40%)" },
-          { opacity: 0.95, clipPath: "inset(0 0% 0 0%)" },
-        ],
-        { duration: 800, delay: 840, easing: REVEAL, fill: "both" },
-      ),
-    );
-  }
-  qa("[data-brand]").forEach((el, i) => lift(list, el, 0.98 + i * 0.06, 12, 0.5, d));
   return list;
 }
 
@@ -291,7 +239,6 @@ function finish(list: Timeline, done: () => void) {
 
 export default function HomeHero() {
   const t = useT(TEXT);
-  const href = useHref();
 
   const heroRef = useRef<HTMLElement>(null);
   const chatRef = useRef<HTMLElement>(null);
@@ -361,7 +308,7 @@ export default function HomeHero() {
 
   return (
     <>
-      {/* SEÇÃO 1: TÍTULO + CAIXA DE MENSAGEM + SERVIÇOS */}
+      {/* SEÇÃO 1: TÍTULO + BOTÃO + PAINEL DO SISTEMA */}
       <section
         ref={heroRef}
         className={s.one}
@@ -379,58 +326,21 @@ export default function HomeHero() {
             {t.subtitle[1]}
           </p>
 
-          <div className={s.shell} data-enter data-composer>
-            <div className={s.composer}>
-              <div className={s.glow} data-enter data-glow aria-hidden="true" />
-
-              <p className={s.placeholder} data-enter data-placeholder>
-                {t.placeholder}
-              </p>
-
-              <div className={s.controls}>
-                <Link
-                  href={href("/precos")}
-                  className={`${s.chip} ${s.round}`}
-                  aria-label={t.plans}
-                  title={t.plans}
-                  data-enter
-                  data-control
-                >
-                  <Plus strokeWidth={1.9} aria-hidden="true" />
-                </Link>
-                <span className={`${s.chip} ${s.pill}`} data-enter data-control>
-                  <Globe strokeWidth={1.7} aria-hidden="true" />
-                  <span>
-                    {t.online[0] && <span className={s.pillLong}>{t.online[0]}</span>}
-                    {t.online[1]}
-                  </span>
-                </span>
-                <span className={s.spacer} />
-                <span className={s.ctl} data-enter data-control>
-                  <CallLink source="hero_ligar" className={s.mic} ariaLabel={t.call}>
-                    <Phone strokeWidth={1.8} aria-hidden="true" />
-                  </CallLink>
-                </span>
-                <span className={s.ctl} data-enter data-control>
-                  <WhatsAppLink source="hero_mais_clientes" className={s.send} aria-label={t.send}>
-                    <span className={s.sendInner}>
-                      <ArrowUp color="#fafafa" strokeWidth={2} aria-hidden="true" />
-                    </span>
-                  </WhatsAppLink>
-                </span>
-              </div>
-            </div>
+          <div className={s.ctas} data-enter data-cta>
+            <WhatsAppLink source="hero_mais_clientes" className={s.cta}>
+              {t.cta}
+              <ChevronRight strokeWidth={2} aria-hidden="true" />
+            </WhatsAppLink>
+            <WhatsAppLink source="hero_diagnostico" context="diagnostico" className={`${s.cta} ${s.ctaGhost}`}>
+              <Stethoscope strokeWidth={1.9} aria-hidden="true" />
+              {t.diag}
+            </WhatsAppLink>
           </div>
         </div>
 
-        <nav className={s.trust} aria-label={t.services}>
-          {SERVICE_LINKS.map(({ href: path, Icon }, i) => (
-            <Link key={path} href={href(path)} className={s.brand} data-enter data-brand>
-              <Icon strokeWidth={1.8} aria-hidden="true" />
-              {t.items[i]}
-            </Link>
-          ))}
-        </nav>
+        <div className={s.demo} data-enter data-demo>
+          <SistemaDemo embedded />
+        </div>
       </section>
 
       {/* SEÇÃO 2: EXEMPLO DE CONVERSA */}

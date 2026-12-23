@@ -124,7 +124,7 @@ const TEXT = {
 };
 
 const PHONE =
-  "relative aspect-[4/5] overflow-hidden rounded-[14px] border-[5px] border-[#242329] bg-[#f7f6fb] sm:aspect-[3/4]";
+  "relative aspect-[4/5] overflow-hidden rounded-[14px] border-[5px] border-[#242329] bg-[#0e0e0e] sm:aspect-[3/4]";
 
 /** Cena visível: aparece suave; as outras ficam escondidas por cima. */
 function Scene({ on, children, className = "" }: { on: boolean; children: React.ReactNode; className?: string }) {
@@ -178,17 +178,17 @@ export default function AgendaDemo() {
       ref={rootRef}
       role="img"
       aria-label={t.label}
-      className="grid gap-4 rounded-[16px] bg-gradient-to-br from-[#f4effe] to-[#e4d9ff] p-4 sm:grid-cols-2 sm:p-6"
+      className="grid gap-4 rounded-[16px] bg-gradient-to-br from-white/[0.03] to-white/[0.06] p-4 sm:grid-cols-2 sm:p-6"
     >
       {/* CELULAR 1: cliente agendando */}
       <div className={PHONE} aria-hidden="true">
-        <div className="flex h-full flex-col text-[#1a1238]">
-          <div className="flex items-center gap-2 border-b border-[#1a1238]/10 bg-white px-3 py-2.5">
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#7942E8] text-xs font-bold text-white">
+        <div className="flex h-full flex-col text-[#fafafa]">
+          <div className="flex items-center gap-2 border-b border-white/10 bg-[#111111] px-3 py-2.5">
+            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[linear-gradient(90deg,#ffe776_0%,#ffd400_22%,#ffd000_40%,#c9c93c_60%,#86ca8a_76%,#78d0cd_100%)] text-xs font-bold text-[#0c0c0c]">
               SL
             </span>
             <span className="leading-tight">
-              <span className="block text-[8px] font-semibold tracking-[0.12em] text-[#7942E8]">{t.booking}</span>
+              <span className="block text-[8px] font-semibold tracking-[0.12em] text-[#ffd400]">{t.booking}</span>
               <span className="block text-[12px] font-semibold">{t.business}</span>
             </span>
           </div>
@@ -199,11 +199,11 @@ export default function AgendaDemo() {
               <span key={step} className="min-w-0">
                 <span
                   className={`block h-[3px] rounded-full transition-colors duration-500 ${
-                    i <= stepIndex ? "bg-[#7942E8]" : "bg-[#1a1238]/10"
+                    i <= stepIndex ? "bg-[linear-gradient(90deg,#ffe776_0%,#ffd400_22%,#ffd000_40%,#c9c93c_60%,#86ca8a_76%,#78d0cd_100%)]" : "bg-white/10"
                   }`}
                 />
                 <span
-                  className={`mt-1 block truncate text-[7px] ${i <= stepIndex ? "text-[#7942E8]" : "text-[#1a1238]/40"}`}
+                  className={`mt-1 block truncate text-[7px] ${i <= stepIndex ? "text-[#ffd400]" : "text-[#fafafa]/40"}`}
                 >
                   {step}
                 </span>
@@ -219,13 +219,13 @@ export default function AgendaDemo() {
                 {t.services.map((s, i) => (
                   <div
                     key={s.name}
-                    className={`flex items-start justify-between rounded-lg border bg-white px-2.5 py-2 transition-all duration-500 ${
-                      i === 0 && scene === 0 ? "border-[#7942E8] shadow-[0_0_0_2px_rgba(121,66,232,.15)]" : "border-[#1a1238]/10"
+                    className={`flex items-start justify-between rounded-lg border bg-[#111111] px-2.5 py-2 transition-all duration-500 ${
+                      i === 0 && scene === 0 ? "border-white/30 shadow-[0_0_0_2px_rgba(255,212,0,.15)]" : "border-white/10"
                     }`}
                   >
                     <span>
                       <span className="block text-[10px] font-medium">{s.name}</span>
-                      <span className="block text-[9px] text-[#1a1238]/50">{s.time}</span>
+                      <span className="block text-[9px] text-[#fafafa]/50">{s.time}</span>
                     </span>
                     <span className="text-[9px] font-semibold">{s.price}</span>
                   </div>
@@ -235,22 +235,22 @@ export default function AgendaDemo() {
 
             {/* 1. profissional */}
             <Scene on={left === 1}>
-              <p className="flex items-center gap-1 text-[9px] text-[#7942E8]">
+              <p className="flex items-center gap-1 text-[9px] text-[#ffd400]">
                 <ChevronLeft size={10} /> {t.steps[0]}
               </p>
               <p className="mt-1 text-[11px] font-semibold">{t.withWhom}</p>
               <div className="mt-2 grid gap-1.5">
-                <div className="rounded-lg border border-[#1a1238]/10 bg-white px-2.5 py-2 text-[10px] font-medium">
+                <div className="rounded-lg border border-white/10 bg-[#111111] px-2.5 py-2 text-[10px] font-medium">
                   {t.anyone}
                 </div>
                 {t.pros.map((p, i) => (
                   <div
                     key={p}
-                    className={`flex items-center gap-2 rounded-lg border bg-white px-2.5 py-1.5 transition-all duration-500 ${
-                      i === 0 ? "border-[#7942E8] shadow-[0_0_0_2px_rgba(121,66,232,.15)]" : "border-[#1a1238]/10"
+                    className={`flex items-center gap-2 rounded-lg border bg-[#111111] px-2.5 py-1.5 transition-all duration-500 ${
+                      i === 0 ? "border-white/30 shadow-[0_0_0_2px_rgba(255,212,0,.15)]" : "border-white/10"
                     }`}
                   >
-                    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#b99aff] text-[9px] font-bold text-white">
+                    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#ffd400] text-[9px] font-bold text-[#0c0c0c]">
                       {p[0]}
                     </span>
                     <span className="text-[10px] font-medium">{p}</span>
@@ -267,20 +267,20 @@ export default function AgendaDemo() {
                   <span
                     key={n}
                     className={`rounded-md py-1.5 text-center text-[9px] font-semibold ${
-                      n === 14 ? "bg-[#7942E8] text-white" : n < 14 ? "text-[#1a1238]/25" : "bg-[#f1ecfc] text-[#3b0764]"
+                      n === 14 ? "bg-[linear-gradient(90deg,#ffe776_0%,#ffd400_22%,#ffd000_40%,#c9c93c_60%,#86ca8a_76%,#78d0cd_100%)] text-[#0c0c0c]" : n < 14 ? "text-[#fafafa]/25" : "bg-white/[0.04] text-[#ffd400]"
                     }`}
                   >
                     {n}
                   </span>
                 ))}
               </div>
-              <p className="mt-2.5 text-[9px] text-[#1a1238]/60">{t.day}</p>
+              <p className="mt-2.5 text-[9px] text-[#fafafa]/60">{t.day}</p>
               <div className="mt-1 grid grid-cols-3 gap-1">
                 {t.slots.map((slot) => (
                   <span
                     key={slot}
                     className={`rounded-md border py-1.5 text-center text-[9px] font-medium transition-all duration-500 ${
-                      slot === "10:00" ? "border-[#7942E8] bg-[#7942E8] text-white" : "border-[#1a1238]/10 bg-white"
+                      slot === "10:00" ? "border-white/30 bg-[linear-gradient(90deg,#ffe776_0%,#ffd400_22%,#ffd000_40%,#c9c93c_60%,#86ca8a_76%,#78d0cd_100%)] text-[#0c0c0c]" : "border-white/10 bg-[#111111]"
                     }`}
                   >
                     {slot}
@@ -291,12 +291,12 @@ export default function AgendaDemo() {
 
             {/* 3. dados */}
             <Scene on={left === 3}>
-              <div className="rounded-lg border border-[#7942E8]/20 bg-[#f4effe] px-2.5 py-1.5 text-[8.5px] leading-snug text-[#3b0764]">
+              <div className="rounded-lg border border-white/10 bg-[#ffd400]/10 px-2.5 py-1.5 text-[8.5px] leading-snug text-[#ffd400]">
                 {t.summary}
               </div>
               <p className="mt-1.5 text-[11px] font-semibold">{t.yourData}</p>
-              <p className="mt-1 text-[8.5px] text-[#1a1238]/60">{t.nameLabel}</p>
-              <div className="mt-0.5 rounded-md border border-[#1a1238]/15 bg-white px-2 py-1 text-[9.5px]">
+              <p className="mt-1 text-[8.5px] text-[#fafafa]/60">{t.nameLabel}</p>
+              <div className="mt-0.5 rounded-md border border-white/15 bg-[#111111] px-2 py-1 text-[9.5px]">
                 {/* key muda quando a cena aparece: a digitação recomeça a cada volta */}
                 <span
                   key={left === 3 ? `typing-${scene}` : "idle"}
@@ -305,9 +305,9 @@ export default function AgendaDemo() {
                   {t.clientName}
                 </span>
               </div>
-              <p className="mt-1 text-[8.5px] text-[#1a1238]/60">{t.phoneLabel}</p>
-              <div className="mt-0.5 rounded-md border border-[#1a1238]/15 bg-white px-2 py-1 text-[9.5px]">{t.clientPhone}</div>
-              <div className="mt-2 rounded-lg bg-[#7942E8] py-1.5 text-center text-[10px] font-semibold text-white">{t.request}</div>
+              <p className="mt-1 text-[8.5px] text-[#fafafa]/60">{t.phoneLabel}</p>
+              <div className="mt-0.5 rounded-md border border-white/15 bg-[#111111] px-2 py-1 text-[9.5px]">{t.clientPhone}</div>
+              <div className="mt-2 rounded-lg bg-[linear-gradient(90deg,#ffe776_0%,#ffd400_22%,#ffd000_40%,#c9c93c_60%,#86ca8a_76%,#78d0cd_100%)] py-1.5 text-center text-[10px] font-semibold text-[#0c0c0c]">{t.request}</div>
             </Scene>
 
             {/* 4. enviado */}
@@ -316,7 +316,7 @@ export default function AgendaDemo() {
                 <Check size={22} strokeWidth={3} />
               </span>
               <p className="mt-3 text-[12px] font-semibold">{t.sent}</p>
-              <p className="mt-1 px-2 text-[9.5px] leading-snug text-[#1a1238]/60">{t.sentText}</p>
+              <p className="mt-1 px-2 text-[9.5px] leading-snug text-[#fafafa]/60">{t.sentText}</p>
             </Scene>
           </div>
         </div>
@@ -325,8 +325,8 @@ export default function AgendaDemo() {
       {/* CELULAR 2: negócio aprova + lembrete no WhatsApp */}
       <div className={PHONE} aria-hidden="true">
         {/* Painel do negócio (cenas 0 a 6) */}
-        <Scene on={right <= 6} className="bg-[#f7f6fb] text-[#1a1238]">
-          <div className="flex items-center gap-2 bg-[#1a1238] px-3 py-2.5 text-white">
+        <Scene on={right <= 6} className="bg-[#0e0e0e] text-[#fafafa]">
+          <div className="flex items-center gap-2 bg-[#161616] px-3 py-2.5 text-[#fafafa]">
             <CalendarCheck size={14} />
             <span className="text-[11px] font-semibold">{t.panel}</span>
           </div>
@@ -336,16 +336,16 @@ export default function AgendaDemo() {
               const status = right >= 6 ? "approved" : right >= 5 ? "pending" : "free";
               return (
                 <div key={slot} className="flex items-center gap-2">
-                  <span className="w-8 text-[9px] text-[#1a1238]/50">{slot}</span>
+                  <span className="w-8 text-[9px] text-[#fafafa]/50">{slot}</span>
                   <span
                     className={`h-5 flex-1 rounded-md transition-all duration-500 ${
                       isNew && status === "approved"
-                        ? "bg-[#7942E8]"
+                        ? "bg-[linear-gradient(90deg,#ffe776_0%,#ffd400_22%,#ffd000_40%,#c9c93c_60%,#86ca8a_76%,#78d0cd_100%)]"
                         : isNew && status === "pending"
-                          ? "border border-dashed border-[#7942E8] bg-[#f1ecfc]"
+                          ? "border border-dashed border-white/30 bg-white/[0.04]"
                           : slot === "09:00" || slot === "11:00"
-                            ? "bg-[#e4d9ff]"
-                            : "bg-white"
+                            ? "bg-white/[0.04]"
+                            : "bg-[#111111]"
                     }`}
                   />
                 </div>
@@ -355,18 +355,18 @@ export default function AgendaDemo() {
 
           {/* notificação do pedido */}
           <div
-            className={`absolute inset-x-3 bottom-3 rounded-xl bg-white p-2.5 shadow-[0_10px_30px_rgba(26,18,56,.18)] transition-all duration-500 ${
+            className={`absolute inset-x-3 bottom-3 rounded-xl bg-[#111111] p-2.5 shadow-[0_10px_30px_rgba(0,0,0,.18)] transition-all duration-500 ${
               right >= 5 ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
             }`}
           >
-            <p className="flex items-center gap-1.5 text-[9px] font-semibold text-[#7942E8]">
+            <p className="flex items-center gap-1.5 text-[9px] font-semibold text-[#ffd400]">
               <BellRing size={11} /> {t.newRequest}
             </p>
             <p className="mt-1 text-[10px] font-semibold">{t.clientName}</p>
-            <p className="text-[8.5px] leading-snug text-[#1a1238]/60">{t.summary}</p>
+            <p className="text-[8.5px] leading-snug text-[#fafafa]/60">{t.summary}</p>
             <div
-              className={`mt-2 flex items-center justify-center gap-1 rounded-md py-1.5 text-[10px] font-semibold text-white transition-colors duration-500 ${
-                right >= 6 ? "bg-[#1e8e3e]" : "bg-[#7942E8]"
+              className={`mt-2 flex items-center justify-center gap-1 rounded-md py-1.5 text-[10px] font-semibold text-[#0c0c0c] transition-colors duration-500 ${
+                right >= 6 ? "bg-[#1e8e3e]" : "bg-[linear-gradient(90deg,#ffe776_0%,#ffd400_22%,#ffd000_40%,#c9c93c_60%,#86ca8a_76%,#78d0cd_100%)]"
               }`}
             >
               {right >= 6 && <Check size={11} strokeWidth={3} />}
@@ -376,18 +376,18 @@ export default function AgendaDemo() {
         </Scene>
 
         {/* WhatsApp do cliente (cena 7) */}
-        <Scene on={right === 7} className="bg-[#efe7dd]">
+        <Scene on={right === 7} className="bg-[#0b141a]">
           <div className="flex items-center gap-2 bg-[#075e54] px-3 py-2.5 text-white">
-            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#7942E8] text-[10px] font-bold">SL</span>
+            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[linear-gradient(90deg,#ffe776_0%,#ffd400_22%,#ffd000_40%,#c9c93c_60%,#86ca8a_76%,#78d0cd_100%)] text-[10px] font-bold">SL</span>
             <span className="leading-tight">
               <span className="block text-[11px] font-semibold">{t.chatName}</span>
               <span className="block text-[8px] text-white/70">{t.online}</span>
             </span>
           </div>
           <div className="px-3 pt-4">
-            <div className="max-w-[92%] rounded-lg rounded-tl-none bg-white px-2.5 py-2 text-[10px] leading-snug text-[#1a1238] shadow-sm">
+            <div className="max-w-[92%] rounded-lg rounded-tl-none bg-[#111111] px-2.5 py-2 text-[10px] leading-snug text-[#fafafa] shadow-sm">
               {t.reminder}
-              <span className="mt-1 flex items-center justify-end gap-0.5 text-[8px] text-[#1a1238]/45">
+              <span className="mt-1 flex items-center justify-end gap-0.5 text-[8px] text-[#fafafa]/45">
                 09:00 <CheckCheck size={11} className="text-[#34b7f1]" />
               </span>
             </div>
