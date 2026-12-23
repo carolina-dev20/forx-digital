@@ -321,8 +321,8 @@ function VisualTrafego({ v }: { v: V }) {
       <svg className={c.chart} viewBox="0 0 300 110" preserveAspectRatio="none">
         <defs>
           <linearGradient id="forx-ads-fill" x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0" stopColor="#7c3aed" stopOpacity="0.45" />
-            <stop offset="1" stopColor="#7c3aed" stopOpacity="0" />
+            <stop offset="0" stopColor="#ffd400" stopOpacity="0.45" />
+            <stop offset="1" stopColor="#ffd400" stopOpacity="0" />
           </linearGradient>
         </defs>
         <path className={c.area} d="M0 96 C40 90 60 84 90 74 S150 70 180 50 S240 30 300 10 V110 H0 Z" fill="url(#forx-ads-fill)" />
@@ -560,7 +560,7 @@ export default function ServicesCoverflow({ id = "servicos" }: { id?: string }) 
           </h2>
           <p
             data-fade
-            className={`${s.fade} mx-auto mt-5 max-w-xl text-[15px] leading-7 text-[#5b5566] sm:text-base`}
+            className={`${s.fade} mx-auto mt-5 max-w-xl text-[15px] leading-7 text-[#9e9e9e] sm:text-base`}
             style={delay(3)}
           >
             {t.lead}
@@ -681,13 +681,13 @@ export default function ServicesCoverflow({ id = "servicos" }: { id?: string }) 
             <ChevronRight size={20} aria-hidden="true" />
           </button>
         </div>
-        <p className="mt-3 text-center text-xs font-medium tabular-nums tracking-[0.14em] text-[#8a8494]" aria-hidden="true">
+        <p className="mt-3 text-center text-xs font-medium tabular-nums tracking-[0.14em] text-[#6a6a6a]" aria-hidden="true">
           {pad(active + 1)} / {pad(n)}
         </p>
 
         {/* CTA FINAL */}
         <div data-fade className={`${s.fade} ${c.ctaBox} mx-auto mt-14 max-w-3xl sm:mt-16`} style={delay(2)}>
-          <p className="text-center text-[22px] font-medium tracking-[-0.02em] text-[#0d0b13] sm:text-left sm:text-[26px]">
+          <p className="text-center text-[22px] font-medium tracking-[-0.02em] sm:text-left sm:text-[26px] text-[#fafafa]">
             {t.ctaTitle}
           </p>
           <WhatsAppLink source="servicos_cta" className={c.ctaButton}>

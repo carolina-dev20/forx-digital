@@ -158,8 +158,8 @@ export default function WhyForx() {
   return (
     <section id="por-que-forx" className={`${s.block} scroll-mt-20`} data-tone="light">
       <p className={`${s.fade} mb-5 flex`} data-fade>
-        <span className="inline-flex items-center gap-2 rounded-full border border-[#e4dcfa] bg-[#f6f2ff] px-4 py-1.5 text-[12px] font-semibold tracking-[0.14em] text-[#59168b] uppercase">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#7c3aed]" aria-hidden="true" />
+        <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-1.5 text-[12px] font-semibold tracking-[0.14em] text-[#9e9e9e] uppercase">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#23d92c] shadow-[0_0_6px_rgba(45,220,55,0.65)]" aria-hidden="true" />
           {t.eyebrow}
         </span>
       </p>
@@ -169,14 +169,15 @@ export default function WhyForx() {
       <ol className="mt-12 grid gap-5 lg:grid-cols-3 lg:gap-6">
         {t.pillars.map((pillar, i) => {
           const Icon = ICONS[i];
-          const dark = i === 1;
+          // Pilar do meio em destaque: borda inferior no gradiente, como a caixa de mensagem do topo.
+          const featured = i === 1;
           return (
             <li
               key={pillar.word}
-              className={`${s.fade} group relative isolate flex flex-col overflow-hidden rounded-[28px] border p-7 transition-transform duration-500 hover:-translate-y-1.5 sm:p-8 ${
-                dark
-                  ? "border-[#2a1f4d] bg-[#140e2b] text-white shadow-[0_30px_70px_-30px_rgba(76,29,149,0.75)]"
-                  : "border-[#ece7f7] bg-white text-[#1a1238] shadow-[0_24px_60px_-36px_rgba(59,7,100,0.35)]"
+              className={`${s.fade} group relative isolate flex flex-col overflow-hidden rounded-[28px] p-7 text-[#fafafa] transition-transform duration-500 hover:-translate-y-1.5 sm:p-8 ${
+                featured
+                  ? s.glowCard
+                  : "border border-white/[0.065] bg-[#111111] shadow-[0_2px_40px_rgba(0,0,0,0.45)]"
               }`}
               data-fade
               style={d(0.08 * i)}
@@ -185,41 +186,41 @@ export default function WhyForx() {
               <span
                 aria-hidden="true"
                 className={`pointer-events-none absolute -top-24 -right-24 -z-10 h-56 w-56 rounded-full blur-3xl transition-opacity duration-500 group-hover:opacity-100 ${
-                  dark ? "bg-[#7c3aed]/45 opacity-80" : "bg-[#c4b5fd]/50 opacity-60"
+                  featured ? "bg-[#ffd400]/20 opacity-80" : "bg-white/[0.05] opacity-60"
                 }`}
               />
 
               <div className="flex items-start justify-between">
                 <span
                   className={`flex h-12 w-12 items-center justify-center rounded-2xl text-white ${
-                    dark
-                      ? "bg-gradient-to-br from-[#a78bfa] to-[#7c3aed] shadow-[0_10px_24px_-8px_rgba(167,139,250,0.8)]"
-                      : "bg-gradient-to-br from-[#7c3aed] to-[#3b0764] shadow-[0_10px_24px_-10px_rgba(124,58,237,0.7)]"
+                    featured
+                      ? "text-[#0c0c0c]! [background:var(--icon-bg)] shadow-[0_10px_24px_-8px_rgba(255,212,0,0.55)]"
+                      : "bg-white/[0.06] ring-1 ring-white/10"
                   }`}
                 >
                   <Icon size={22} aria-hidden="true" />
                 </span>
-                <span className={`text-sm font-semibold tabular-nums ${dark ? "text-[#a78bfa]" : "text-[#a99fc2]"}`}>
+                <span className={`text-sm font-semibold tabular-nums ${featured ? "text-[#ffd400]" : "text-[#6a6a6a]"}`}>
                   0{i + 1}
                 </span>
               </div>
 
               <p
                 className={`mt-8 text-[34px] leading-none font-semibold tracking-[-0.03em] sm:text-[40px] ${
-                  dark ? "bg-gradient-to-r from-white to-[#c4b5fd] bg-clip-text text-transparent" : "text-[#3b0764]"
+                  featured ? s.gradText : "text-[#fafafa]"
                 }`}
               >
                 {pillar.word}
               </p>
-              <h3 className={`mt-3 text-lg font-semibold ${dark ? "text-white" : "text-[#1a1238]"}`}>{pillar.title}</h3>
-              <p className={`mt-2 text-[15px] leading-6 ${dark ? "text-white/70" : "text-[#5b5566]"}`}>{pillar.text}</p>
+              <h3 className="mt-3 text-lg font-semibold text-[#fafafa]">{pillar.title}</h3>
+              <p className="mt-2 text-[15px] leading-6 text-[#9e9e9e]">{pillar.text}</p>
 
-              <ul className={`mt-6 grid gap-2.5 border-t pt-6 ${dark ? "border-white/10" : "border-[#ece7f7]"}`}>
+              <ul className="mt-6 grid gap-2.5 border-t border-white/[0.08] pt-6">
                 {pillar.points.map((point) => (
-                  <li key={point} className={`flex items-start gap-2.5 text-[14px] leading-5 ${dark ? "text-white/85" : "text-[#3d3558]"}`}>
+                  <li key={point} className="flex items-start gap-2.5 text-[14px] leading-5 text-white/85">
                     <span
                       className={`mt-px flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${
-                        dark ? "bg-[#7c3aed]/30 text-[#c4b5fd]" : "bg-[#f1ecfc] text-[#6d28d9]"
+                        featured ? "bg-[#ffd400]/15 text-[#ffd400]" : "bg-white/[0.06] text-[#fafafa]"
                       }`}
                     >
                       <Check size={12} strokeWidth={3} aria-hidden="true" />
@@ -233,23 +234,23 @@ export default function WhyForx() {
         })}
       </ol>
 
-      {/* VISIBILIDADE: Google, Google Maps e ChatGPT */}
+      {/* VISIBILIDADE: Google, Google Maps e ChatGPT (painel em gradiente, como o "Exemplo de conversa" do topo) */}
       <div
-        className={`${s.fade} relative isolate mt-5 overflow-hidden rounded-[28px] border border-[#2a1f4d] bg-[#140e2b] p-7 text-white shadow-[0_30px_70px_-30px_rgba(76,29,149,0.75)] sm:p-8 lg:mt-6 lg:grid lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-10`}
+        className={`${s.fade} relative isolate mt-5 overflow-hidden rounded-[28px] p-7 text-[#0b0c07] [background:var(--grad-panel)] shadow-[0_2px_40px_rgba(0,0,0,0.45)] sm:p-8 lg:mt-6 lg:grid lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-10`}
         data-fade
       >
-        <span aria-hidden="true" className="pointer-events-none absolute -bottom-32 -left-20 -z-10 h-72 w-72 rounded-full bg-[#7c3aed]/40 blur-3xl" />
-        <span aria-hidden="true" className="pointer-events-none absolute -top-28 right-10 -z-10 h-56 w-56 rounded-full bg-[#c026d3]/20 blur-3xl" />
+        {/* Vinheta nas bordas */}
+        <span aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(135%_120%_at_50%_50%,transparent_58%,rgba(0,0,0,0.3)_100%)]" />
 
         <div>
-          <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-[11px] font-semibold tracking-[0.14em] text-[#c4b5fd] uppercase">
+          <span className="inline-flex items-center gap-2 rounded-full bg-black/10 px-3 py-1 text-[11px] font-semibold tracking-[0.14em] text-[#0b0c07] uppercase">
             <Sparkles size={12} aria-hidden="true" />
             {t.visibility.label}
           </span>
-          <h3 className="mt-4 bg-gradient-to-r from-white to-[#c4b5fd] bg-clip-text text-[26px] leading-tight font-semibold tracking-[-0.03em] text-transparent sm:text-[32px]">
+          <h3 className="mt-4 text-[26px] leading-tight font-medium tracking-[-0.03em] text-[#0b0c07] sm:text-[32px]">
             {t.visibility.title}
           </h3>
-          <p className="mt-3 max-w-[34em] text-[15px] leading-6 text-white/70">{t.visibility.text}</p>
+          <p className="mt-3 max-w-[34em] text-[15px] leading-6 text-[#0b0c07]/75">{t.visibility.text}</p>
         </div>
 
         <ul className="mt-6 grid gap-3 sm:grid-cols-3 lg:mt-0">
@@ -258,14 +259,14 @@ export default function WhyForx() {
             return (
               <li
                 key={channel.name}
-                className="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-4 transition-colors sm:block hover:border-[#a78bfa]/50 hover:bg-white/[0.07]"
+                className="flex items-center gap-4 rounded-2xl bg-[#0d0d0d] p-4 text-[#fafafa] shadow-[0_20px_50px_rgba(0,0,0,0.28)] transition-colors sm:block hover:bg-[#151515]"
               >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#a78bfa] to-[#7c3aed] shadow-[0_10px_24px_-8px_rgba(167,139,250,0.8)]">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-[#0c0c0c] [background:var(--icon-bg)]">
                   <Icon size={18} aria-hidden="true" />
                 </span>
                 <span className="block">
                   <span className="block text-base font-semibold sm:mt-4">{channel.name}</span>
-                  <span className="mt-1 block text-[13px] leading-5 text-white/65">{channel.text}</span>
+                  <span className="mt-1 block text-[13px] leading-5 text-[#9e9e9e]">{channel.text}</span>
                 </span>
               </li>
             );
@@ -276,14 +277,14 @@ export default function WhyForx() {
       <div className={`${s.fade} mt-10 flex flex-wrap items-center gap-x-6 gap-y-4`} data-fade>
         <WhatsAppLink
           source="home-por-que-forx"
-          className="inline-flex items-center gap-2 rounded-full bg-[#1a1238] px-6 py-3.5 text-sm font-semibold text-white! transition-colors hover:bg-[#3b0764]"
+          className="inline-flex items-center gap-2 rounded-full bg-[#fafafa] px-6 py-3.5 text-sm font-semibold text-[#0c0c0c]! transition-colors hover:bg-[#ffd400]"
         >
           <MessageCircle size={16} aria-hidden="true" />
           {t.primary}
         </WhatsAppLink>
         <Link
           href={localize("/precos")}
-          className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#3b0764]! hover:text-[#1a1238]!"
+          className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#fafafa]! hover:text-[#ffd400]!"
           style={{ textDecoration: "underline", textUnderlineOffset: "4px" }}
         >
           {t.secondary}

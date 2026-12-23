@@ -78,7 +78,7 @@ const TEXT: Dict<{
   },
 };
 
-const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7942E8]";
+const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffd400]";
 
 /** "G" colorido do Google. */
 function GoogleG({ size = 18 }: { size?: number }) {
@@ -100,7 +100,7 @@ function Stars({ n, size = 18, label }: { n: number; size?: number; label: strin
           key={i}
           size={size}
           aria-hidden="true"
-          className={i < n ? "fill-[#FBBC04] text-[#FBBC04]" : "fill-none text-[#d6d1e3]"}
+          className={i < n ? "fill-[#FBBC04] text-[#FBBC04]" : "fill-none text-[#3a3a3a]"}
         />
       ))}
     </span>
@@ -123,7 +123,7 @@ function Avatar({ item }: { item: Depoimento }) {
   return (
     <span
       className="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full text-[22px] font-medium text-white"
-      style={{ background: item.cor ?? "#7942E8" }}
+      style={{ background: item.cor ?? "linear-gradient(105deg, #f5c40a 0%, #dcae3f 40%, #6ac6a0 62%, #22c0cf 100%)" }}
       aria-hidden="true"
     >
       {item.nome.trim().charAt(0).toUpperCase()}
@@ -198,7 +198,7 @@ export default function Depoimentos({ items = todos }: { items?: Depoimento[] })
       <div className="mt-10 grid gap-5 lg:grid-cols-[minmax(300px,0.8fr)_2fr]">
         {/* RESUMO */}
         <div
-          className={`${s.fade} flex flex-col rounded-[24px] border border-[var(--panel-line)] bg-white p-6 sm:p-8`}
+          className={`${s.fade} ${s.glowCard} flex flex-col rounded-[24px] p-6 sm:p-8`}
           data-fade
         >
           <p className="flex items-center gap-3 border-b border-[var(--panel-line)] pb-5 text-[17px] text-[var(--fg)]">
@@ -218,7 +218,7 @@ export default function Depoimentos({ items = todos }: { items?: Depoimento[] })
               {porNota.map((qtd, i) => (
                 <li key={i} className="flex items-center gap-3 text-xs text-[var(--fg-2)]">
                   <span className="w-2">{5 - i}</span>
-                  <span className="h-2 flex-1 overflow-hidden rounded-full bg-[#ece9f3]">
+                  <span className="h-2 flex-1 overflow-hidden rounded-full bg-white/10">
                     <span
                       className="block h-full rounded-full bg-[#FBBC04]"
                       style={{ width: `${total ? (qtd / total) * 100 : 0}%` }}
@@ -232,7 +232,7 @@ export default function Depoimentos({ items = todos }: { items?: Depoimento[] })
           {(GOOGLE_REVIEWS_URL || GOOGLE_WRITE_REVIEW_URL) && (
             <div className="mt-auto flex flex-col items-start gap-4 pt-8">
               {GOOGLE_REVIEWS_URL && (
-                // Mesmo botão dos outros da home (pílula escura com o ponto roxo).
+                // Mesmo botão dos outros da home (pílula clara com o ponto em gradiente).
                 <DotButton href={GOOGLE_REVIEWS_URL} external>
                   {t.all}
                   <span className="sr-only"> {t.newTab}</span>
@@ -243,7 +243,7 @@ export default function Depoimentos({ items = todos }: { items?: Depoimento[] })
                   href={GOOGLE_WRITE_REVIEW_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`inline-flex items-center gap-2 text-[15px] font-medium text-[#1a5fd0]! hover:text-[#1a1238]! ${FOCUS}`}
+                  className={`inline-flex items-center gap-2 text-[15px] font-medium text-[#fafafa]! underline-offset-4 hover:text-[#ffd400]! hover:underline ${FOCUS}`}
                 >
                   {t.write}
                   <ArrowUpRight size={16} aria-hidden="true" />
@@ -263,7 +263,7 @@ export default function Depoimentos({ items = todos }: { items?: Depoimento[] })
             {comTexto.map((item, index) => (
               <figure
                 key={`${item.nome}-${index}`}
-                className={`${s.fade} flex w-[85%] shrink-0 snap-start flex-col rounded-[24px] border border-[var(--panel-line)] bg-white p-6 sm:w-[420px] sm:p-8`}
+                className={`${s.fade} flex w-[85%] shrink-0 snap-start flex-col rounded-[24px] border border-[var(--panel-line)] bg-[#111111] p-6 sm:w-[420px] sm:p-8`}
                 data-fade
                 style={d(0.08 * (index % 3))}
               >
@@ -292,7 +292,7 @@ export default function Depoimentos({ items = todos }: { items?: Depoimento[] })
                 onClick={() => scroll(-1)}
                 disabled={edges.start}
                 aria-label={t.prev}
-                className={`flex h-12 w-12 items-center justify-center rounded-full border border-[var(--panel-line)] bg-white text-[var(--fg)] transition-opacity disabled:opacity-35 ${FOCUS}`}
+                className={`flex h-12 w-12 items-center justify-center rounded-full border border-[var(--panel-line)] bg-white/[0.03] text-[var(--fg)] transition-colors hover:bg-white/[0.08] disabled:opacity-35 ${FOCUS}`}
               >
                 <ChevronLeft size={20} aria-hidden="true" />
               </button>
@@ -301,7 +301,7 @@ export default function Depoimentos({ items = todos }: { items?: Depoimento[] })
                 onClick={() => scroll(1)}
                 disabled={edges.end}
                 aria-label={t.next}
-                className={`flex h-12 w-12 items-center justify-center rounded-full border border-[var(--panel-line)] bg-white text-[var(--fg)] transition-opacity disabled:opacity-35 ${FOCUS}`}
+                className={`flex h-12 w-12 items-center justify-center rounded-full border border-[var(--panel-line)] bg-white/[0.03] text-[var(--fg)] transition-colors hover:bg-white/[0.08] disabled:opacity-35 ${FOCUS}`}
               >
                 <ChevronRight size={20} aria-hidden="true" />
               </button>

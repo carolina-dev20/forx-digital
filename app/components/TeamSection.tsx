@@ -135,7 +135,7 @@ export default function TeamSection() {
               data-fade
               style={d(index * 0.1)}
             >
-              <div className="relative aspect-[16/11] w-full shrink-0 overflow-hidden bg-[#eeeaf5] sm:aspect-auto sm:min-h-[300px] sm:w-[40%] lg:w-[34%]">
+              <div className="relative aspect-[16/11] w-full shrink-0 overflow-hidden bg-[var(--tint-2,#eeeaf5)] sm:aspect-auto sm:min-h-[300px] sm:w-[40%] lg:w-[34%]">
                 <Image
                   src={person.src}
                   alt={t.photoAlt(who)}
@@ -144,7 +144,7 @@ export default function TeamSection() {
                   quality={90}
                   className={`object-cover ${person.position}`}
                 />
-                <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold tracking-[0.14em] text-[var(--hl)] backdrop-blur">
+                <span className="absolute left-4 top-4 rounded-full bg-[var(--chip-bg,rgba(255,255,255,0.9))] px-3 py-1 text-xs font-semibold tracking-[0.14em] text-[var(--hl)] backdrop-blur">
                   {person.role}
                 </span>
               </div>
@@ -171,7 +171,7 @@ export default function TeamSection() {
                     {text.withYou.map((item) => (
                       <li
                         key={item}
-                        className="rounded-full border border-[var(--panel-line)] bg-white px-2.5 py-1 text-[12px] text-[var(--fg)] sm:text-[13px]"
+                        className="rounded-full border border-[var(--panel-line)] bg-[var(--surface,#fff)] px-2.5 py-1 text-[12px] text-[var(--fg)] sm:text-[13px]"
                       >
                         {item}
                       </li>
@@ -194,7 +194,7 @@ export default function TeamSection() {
         <ul className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-3">
           {t.promises.map((promise) => (
             <li key={promise.title} className="flex gap-3">
-              <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--hl)] text-white">
+              <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--hl)] text-[var(--on-fg,#fff)]">
                 <Check size={14} aria-hidden="true" />
               </span>
               <div>
@@ -211,7 +211,7 @@ export default function TeamSection() {
             <div className="flex flex-wrap items-center gap-3">
               <WhatsAppLink
                 source="equipe"
-                className="inline-flex items-center gap-2 rounded-full bg-[#1a1238] px-5 py-3 text-sm font-semibold text-white! transition-colors hover:bg-[#3b0764]"
+                className="inline-flex items-center gap-2 rounded-full bg-[var(--btn-bg,#1a1238)] px-5 py-3 text-sm font-semibold text-[var(--btn-fg,#fff)]! transition-colors hover:bg-[var(--btn-hover,#3b0764)]"
               >
                 <MessageCircle size={16} aria-hidden="true" />
                 {t.cta}

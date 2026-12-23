@@ -14,7 +14,8 @@ import TeamSection from "@/app/components/TeamSection";
 import WhatsAppFloat from "@/app/components/WhatsAppFloat";
 import SiteFooter from "@/app/components/SiteFooter";
 import ServicesCoverflow from "@/app/components/ServicesCoverflow";
-import Scenes, { DotButton } from "@/app/components/scenes/Scenes";
+import { DotButton } from "@/app/components/scenes/Scenes";
+import HomeHero from "@/app/components/home/HomeHero";
 import {
   BlockHead,
   FaqList,
@@ -31,19 +32,10 @@ import { homeFaqs } from "./home-faqs";
 // ==========================================
 
 const TEXT: Dict<{
-  hero: { title: [string, string]; description: string; note: string; primary: string; secondary: string; footnote: string };
   faq: { label: string; title: string; lead: string };
   contact: { label: string; title: string; lead: string; area: string; whatsapp: string; };
 }> = {
   pt: {
-    hero: {
-      title: ["O sistema de crescimento completo", " para a sua empresa."],
-      description: "Site, Google Meu Negócio, anúncios e agenda online integrada ao CRM com lembretes no WhatsApp, tudo em um só plano mensal.",
-      note: "Você atende, a FORX traz os clientes e organiza o resto.",
-      primary: "Quero mais clientes",
-      secondary: "Análise grátis do meu Google",
-      footnote: "Atendimento 100% online",
-    },
     faq: {
       label: "PERGUNTAS FREQUENTES",
       title: "Ainda tem dúvidas?",
@@ -58,14 +50,6 @@ const TEXT: Dict<{
     },
   },
   en: {
-    hero: {
-      title: ["The complete growth system", " for your business."],
-      description: "Website, Google Business Profile, ads and online booking integrated with a CRM and WhatsApp reminders, all in one monthly plan.",
-      note: "You serve your customers, FORX brings them in and organizes the rest.",
-      primary: "I want more customers",
-      secondary: "Free review of my Google profile",
-      footnote: "100% online service",
-    },
     faq: {
       label: "FREQUENTLY ASKED QUESTIONS",
       title: "Still have questions?",
@@ -80,14 +64,6 @@ const TEXT: Dict<{
     },
   },
   es: {
-    hero: {
-      title: ["El sistema de crecimiento completo", " para tu empresa."],
-      description: "Sitio web, Perfil de Empresa en Google, anuncios y agenda online integrada al CRM con recordatorios por WhatsApp, todo en un solo plan mensual.",
-      note: "Tú atiendes, FORX trae los clientes y organiza el resto.",
-      primary: "Quiero más clientes",
-      secondary: "Análisis gratis de mi Google",
-      footnote: "Atención 100% online",
-    },
     faq: {
       label: "PREGUNTAS FRECUENTES",
       title: "¿Todavía tienes dudas?",
@@ -120,30 +96,14 @@ export default function HomeContent() {
 
       <MegaMenu />
 
-      {/* TOPO + FRASE + PAINEL (animados com a rolagem) */}
+      {/* TOPO: título, caixa de mensagem, serviços e exemplo de conversa */}
       <div id="inicio">
-        <Scenes
-          heroTitle={[
-            { text: t.hero.title[0] },
-            { br: true },
-            { text: t.hero.title[1], hl: true },
-          ]}
-          description={t.hero.description}
-          note={t.hero.note}
-          primary={{
-            label: t.hero.primary,
-            whatsapp: { source: "hero_mais_clientes" },
-          }}
-          secondary={{
-            label: t.hero.secondary,
-            whatsapp: { source: "hero_analise_google" },
-          }}
-          footnote={{ text: t.hero.footnote }}
-        />
+        <HomeHero />
 
       </div>
 
-      <div ref={rootRef}>
+      {/* Daqui para baixo: tema escuro, no mesmo visual do topo (fundo preto e gradiente amarelo → turquesa). */}
+      <div ref={rootRef} className={s.dark} data-theme="dark">
         {/* O QUE FAZEMOS: carrossel 3D com um card por serviço */}
         <ServicesCoverflow id="servicos" />
 

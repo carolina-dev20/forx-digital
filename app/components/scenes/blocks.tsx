@@ -12,6 +12,10 @@ import { AnimatePresence, motion } from "motion/react";
 import { Plus } from "lucide-react";
 
 import {
+  DARK_GHOST,
+  DARK_HL,
+  DARK_INK,
+  DARK_REVEAL,
   DotButton,
   HEADER,
   HERO_HL,
@@ -45,7 +49,12 @@ export function useSceneEffects(rootRef: RefObject<HTMLElement | null>) {
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    // Todas as seções têm fundo branco: os títulos são revelados em tinta escura.
+    // Fundo branco: títulos revelados em tinta escura. Tema escuro (data-theme="dark",
+    // usado na home): títulos em branco, com o destaque no gradiente amarelo → turquesa.
+    const dark = !!root.closest('[data-theme="dark"]');
+    const [ink, reveal, ghost, hl] = dark
+      ? [DARK_INK, DARK_REVEAL, DARK_GHOST, DARK_HL]
+      : [INK, REVEAL, WHITE, HERO_HL];
     const titles = Array.from(root.querySelectorAll<HTMLElement>("[data-reveal]")).map(
       (el) => ({ el, painter: makePainter(el) })
     );
@@ -58,7 +67,7 @@ export function useSceneEffects(rootRef: RefObject<HTMLElement | null>) {
       for (const t of titles) {
         const top = (t.el.getBoundingClientRect().top - HEADER) / H;
         const p = reduce ? 1 : clamp((0.9 - top) / 0.5);
-        paint(t.painter, p, 0.35, INK, REVEAL, WHITE, HERO_HL);
+        paint(t.painter, p, 0.35, ink, reveal, ghost, hl);
       }
 
       for (const el of glows) {

@@ -2,8 +2,9 @@
    (ServicesCoverflow): card do meio à frente, vizinhos girados e mais escuros. */
 
 .wrap {
-  --accent: #7c3aed;
-  --ink: #0d0b13;
+  --accent: #ffd400;
+  --ink: #0c0c0c;
+  --grad: linear-gradient(90deg, #ffe776 0%, #ffd400 22%, #ffd000 40%, #c9c93c 60%, #86ca8a 76%, #78d0cd 100%);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* Cards das pontas somem aos poucos nas bordas, em vez de serem cortados. */
@@ -120,18 +121,18 @@
   position: absolute;
   inset: 0;
   border-radius: 28px;
-  background: #0d0b13;
+  background: #0c0c0c;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.6s ease;
 }
 
 .slide:not([data-active]) .enter::after {
-  opacity: 0.12;
+  opacity: 0.35;
 }
 
 .slide[data-abs="2"] .enter::after {
-  opacity: 0.25;
+  opacity: 0.55;
 }
 
 .arrow {
@@ -141,9 +142,9 @@
   align-items: center;
   justify-content: center;
   border-radius: 999px;
-  border: 1px solid rgba(13, 11, 19, 0.14);
-  background: #fff;
-  color: var(--ink);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.03);
+  color: #fafafa;
   transition:
     background-color 0.25s ease,
     color 0.25s ease,
@@ -152,9 +153,9 @@
 }
 
 .arrow:hover {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: #fff;
+  background: #fafafa;
+  border-color: #fafafa;
+  color: var(--ink);
 }
 
 .arrow:active {
@@ -171,19 +172,19 @@
   height: 8px;
   width: 8px;
   border-radius: 999px;
-  background: rgba(13, 11, 19, 0.18);
+  background: rgba(255, 255, 255, 0.18);
   transition:
     width 0.45s var(--ease-out),
     background-color 0.3s ease;
 }
 
 .dot:hover {
-  background: rgba(13, 11, 19, 0.4);
+  background: rgba(255, 255, 255, 0.4);
 }
 
 .dot[aria-current] {
   width: 28px;
-  background: var(--accent);
+  background: var(--grad);
 }
 
 @media (prefers-reduced-motion: reduce) {

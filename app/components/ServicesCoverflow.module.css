@@ -1,35 +1,37 @@
 /* Seção "O que fazemos" (home): carrossel 3D (coverflow) com um card por serviço.
-   Fundo claro como as seções vizinhas; cards escuros com detalhes em roxo (#7c3aed).
+   Mesmo visual do topo da home: fundo quase preto, cards #111 e detalhes no
+   gradiente amarelo → turquesa (#ffd400 → #78d0cd).
    O cabeçalho e o CTA usam a entrada padrão do site (.fade de scenes.module.css). */
 
 .section {
-  --accent: #7c3aed;
-  --brand: #3b0764;
-  --ink: #0d0b13;
+  --accent: #ffd400;
+  --teal: #78d0cd;
+  --ink: #0c0c0c; /* texto sobre fundos claros (botões, busca) */
+  --grad: linear-gradient(90deg, #ffe776 0%, #ffd400 22%, #ffd000 40%, #c9c93c 60%, #86ca8a 76%, #78d0cd 100%);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
   font-family: var(--font-inter-tight), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
-  background: #fff;
-  color: var(--ink);
+  background: #0c0c0c;
+  color: #fafafa;
 }
 
-/* Brilho roxo atrás do carrossel + grade sutil. */
+/* Brilho suave atrás do carrossel + grade sutil. */
 .backdrop {
   position: absolute;
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(60% 42% at 50% 58%, rgba(124, 58, 237, 0.12), transparent 70%),
-    linear-gradient(rgba(13, 11, 19, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(13, 11, 19, 0.035) 1px, transparent 1px);
+    radial-gradient(60% 42% at 50% 58%, rgba(255, 212, 0, 0.06), transparent 70%),
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
   background-size: auto, 56px 56px, 56px 56px;
   -webkit-mask-image: radial-gradient(75% 65% at 50% 55%, #000 35%, transparent 100%);
   mask-image: radial-gradient(75% 65% at 50% 55%, #000 35%, transparent 100%);
 }
 
 .gradient {
-  background: linear-gradient(90deg, var(--ink) 0%, var(--brand) 45%, var(--accent) 100%);
+  background: var(--grad);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -154,14 +156,14 @@
   flex-direction: column;
   overflow: hidden;
   border-radius: 28px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.065);
   padding: 20px;
-  color: #f5f3f7;
+  color: #fafafa;
   background:
-    radial-gradient(120% 60% at 50% 0%, rgba(124, 58, 237, 0.22), transparent 60%),
-    linear-gradient(180deg, #151120 0%, #0d0b13 100%);
+    linear-gradient(180deg, rgba(255, 255, 255, 0.028), rgba(255, 255, 255, 0) 42%),
+    #111111;
   box-shadow:
-    0 40px 80px -36px rgba(20, 4, 40, 0.55),
+    0 40px 80px -36px rgba(0, 0, 0, 0.7),
     0 2px 0 rgba(255, 255, 255, 0.04) inset;
   transition:
     transform 0.45s var(--ease-out),
@@ -181,7 +183,7 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: #0d0b13;
+  background: #0c0c0c;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.6s ease;
@@ -197,10 +199,10 @@
 
 .slide[data-active] .card:hover {
   transform: translateY(-8px);
-  border-color: rgba(167, 139, 250, 0.35);
+  border-color: rgba(255, 255, 255, 0.14);
   box-shadow:
-    0 56px 96px -36px rgba(76, 29, 149, 0.6),
-    0 0 0 1px rgba(124, 58, 237, 0.15);
+    0 56px 96px -36px rgba(0, 0, 0, 0.8),
+    0 6px 0 -2px rgba(255, 212, 0, 0.55);
 }
 
 /* Luz que segue o ponteiro (só no card central). */
@@ -211,7 +213,7 @@
   pointer-events: none;
   background: radial-gradient(
     420px circle at var(--mx, 50%) var(--my, 0%),
-    rgba(167, 139, 250, 0.22),
+    rgba(255, 255, 255, 0.07),
     transparent 60%
   );
   opacity: 0;
@@ -226,7 +228,7 @@
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.16em;
-  color: #a78bfa;
+  color: var(--accent);
   font-variant-numeric: tabular-nums;
 }
 
@@ -242,7 +244,7 @@
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: rgba(245, 243, 247, 0.8);
+  color: rgba(250, 250, 250, 0.8);
 }
 
 .visual {
@@ -278,7 +280,7 @@
   margin-top: 10px;
   font-size: 14px;
   line-height: 1.6;
-  color: rgba(245, 243, 247, 0.66);
+  color: #9e9e9e;
 }
 
 @media (min-width: 640px) {
@@ -310,12 +312,12 @@
 .explore:hover,
 .explore:focus-visible {
   background: var(--accent);
-  color: #fff;
+  color: var(--ink);
   gap: 12px;
 }
 
 .explore:focus-visible {
-  outline: 2px solid #c4b5fd;
+  outline: 2px solid #ffe776;
   outline-offset: 3px;
 }
 
@@ -330,9 +332,9 @@
   align-items: center;
   justify-content: center;
   border-radius: 999px;
-  border: 1px solid rgba(13, 11, 19, 0.14);
-  background: #fff;
-  color: var(--ink);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.03);
+  color: #fafafa;
   transition:
     background-color 0.25s ease,
     color 0.25s ease,
@@ -341,9 +343,9 @@
 }
 
 .arrow:hover {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: #fff;
+  background: #fafafa;
+  border-color: #fafafa;
+  color: var(--ink);
 }
 
 .arrow:active {
@@ -360,32 +362,35 @@
   height: 8px;
   width: 8px;
   border-radius: 999px;
-  background: rgba(13, 11, 19, 0.18);
+  background: rgba(255, 255, 255, 0.18);
   transition:
     width 0.45s var(--ease-out),
     background-color 0.3s ease;
 }
 
 .dot:hover {
-  background: rgba(13, 11, 19, 0.4);
+  background: rgba(255, 255, 255, 0.4);
 }
 
 .dot[aria-current] {
   width: 28px;
-  background: var(--accent);
+  background: var(--grad);
 }
 
+/* Como a caixa de mensagem do topo: fundo #111 e borda inferior no gradiente. */
 .ctaBox {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 18px;
   border-radius: 28px;
-  border: 1px solid rgba(13, 11, 19, 0.08);
-  background: rgba(255, 255, 255, 0.8);
+  border-bottom: 5px solid transparent;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.028), rgba(255, 255, 255, 0) 42%) padding-box,
+    linear-gradient(#111111, #111111) padding-box,
+    var(--grad) border-box;
   padding: 26px 24px;
-  box-shadow: 0 24px 60px -40px rgba(59, 7, 100, 0.35);
-  backdrop-filter: blur(8px);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.065), 0 2px 40px rgba(0, 0, 0, 0.45);
 }
 
 @media (min-width: 640px) {
@@ -402,11 +407,11 @@
   align-items: center;
   gap: 8px;
   border-radius: 999px;
-  background: var(--ink);
+  background: #fafafa;
   padding: 13px 22px;
   font-size: 15px;
   font-weight: 500;
-  color: #fff;
+  color: var(--ink);
   transition:
     background-color 0.3s ease,
     gap 0.3s var(--ease-out);
@@ -414,6 +419,7 @@
 
 .ctaButton:hover {
   background: var(--accent);
+  color: var(--ink);
   gap: 12px;
 }
 
@@ -448,7 +454,7 @@
   position: absolute;
   inset: 14px 14px -10px;
   border-radius: 12px;
-  background: #17131f;
+  background: #151515;
   border: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.6);
   overflow: hidden;
@@ -503,8 +509,8 @@
   height: 78px;
   border-radius: 10px;
   background:
-    radial-gradient(60% 80% at 70% 30%, rgba(196, 181, 253, 0.7), transparent 70%),
-    linear-gradient(135deg, #4c1d95, #7c3aed);
+    radial-gradient(60% 80% at 70% 30%, rgba(255, 231, 118, 0.55), transparent 70%),
+    linear-gradient(135deg, #c6a119, #7ba184 60%, #509393);
 }
 
 .tiles {
@@ -529,7 +535,7 @@
   width: 12px;
   border-radius: 99px;
   background: #fff;
-  box-shadow: 0 0 0 6px rgba(167, 139, 250, 0.25);
+  box-shadow: 0 0 0 6px rgba(255, 212, 0, 0.25);
   opacity: 0;
 }
 
@@ -572,7 +578,7 @@
 .kpi strong {
   font-size: 20px;
   font-weight: 600;
-  color: #c4b5fd;
+  color: #ffe776;
 }
 
 .bars {
@@ -587,7 +593,7 @@
   flex: 1;
   height: var(--h);
   border-radius: 6px 6px 3px 3px;
-  background: linear-gradient(180deg, #a78bfa, rgba(124, 58, 237, 0.35));
+  background: linear-gradient(180deg, #ffd400, rgba(120, 208, 205, 0.35));
   transform-origin: bottom;
 }
 
@@ -630,7 +636,7 @@
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #c4b5fd;
+  color: #ffe776;
 }
 
 .agendaRow {
@@ -667,7 +673,7 @@
   width: 18px;
   flex-shrink: 0;
   border-radius: 99px;
-  background: linear-gradient(135deg, #c4b5fd, #7c3aed);
+  background: linear-gradient(105deg, #f5c40a 0%, #dcae3f 40%, #6ac6a0 62%, #22c0cf 100%);
 }
 
 .badge {
@@ -692,7 +698,7 @@
 
 .pulse path {
   fill: none;
-  stroke: #a78bfa;
+  stroke: var(--teal);
   stroke-width: 2;
   vector-effect: non-scaling-stroke;
   stroke-dasharray: 420;
@@ -762,8 +768,8 @@
 }
 
 .resultTop {
-  border-color: rgba(167, 139, 250, 0.4);
-  background: rgba(124, 58, 237, 0.16);
+  border-color: rgba(255, 212, 0, 0.4);
+  background: rgba(255, 212, 0, 0.1);
 }
 
 .rank,
@@ -781,7 +787,7 @@
 
 .rank {
   background: var(--accent);
-  color: #fff;
+  color: var(--ink);
 }
 
 .rankMuted {
@@ -790,7 +796,7 @@
 }
 
 .pin {
-  color: #c4b5fd;
+  color: #ffe776;
 }
 
 .live .pin {
@@ -822,7 +828,7 @@
   margin-left: auto;
   font-size: 15px;
   font-weight: 600;
-  color: #c4b5fd;
+  color: #ffe776;
 }
 
 .pill {
@@ -842,7 +848,7 @@
 
 .trend {
   fill: none;
-  stroke: #a78bfa;
+  stroke: var(--accent);
   stroke-width: 2.5;
   vector-effect: non-scaling-stroke;
   stroke-linecap: round;
@@ -884,7 +890,7 @@
 
 .wires path {
   fill: none;
-  stroke: rgba(167, 139, 250, 0.45);
+  stroke: rgba(255, 212, 0, 0.45);
   stroke-width: 1.5;
   vector-effect: non-scaling-stroke;
   stroke-dasharray: 4 6;
@@ -906,9 +912,9 @@
   align-items: center;
   justify-content: center;
   border-radius: 12px;
-  border: 1px solid rgba(167, 139, 250, 0.4);
-  background: #1d1729;
-  color: #ddd6fe;
+  border: 1px solid rgba(255, 212, 0, 0.35);
+  background: #1a1a1a;
+  color: #fff3b0;
   transform: translate(-50%, -50%);
 }
 
@@ -925,15 +931,15 @@
 .node[data-n="0"] { left: 14%; top: 44%; }
 .node[data-n="1"] { left: 50%; top: 22%; }
 .node[data-n="2"] { left: 50%; top: 70%; }
-.node[data-n="3"] { left: 86%; top: 44%; background: var(--accent); color: #fff; }
+.node[data-n="3"] { left: 86%; top: 44%; background: var(--accent); color: var(--ink); }
 
 .live .node {
   animation: glow 2.8s ease-in-out calc(var(--i) * 0.35s) infinite;
 }
 
 @keyframes glow {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(124, 58, 237, 0); }
-  30% { box-shadow: 0 0 0 6px rgba(124, 58, 237, 0.28); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 212, 0, 0); }
+  30% { box-shadow: 0 0 0 6px rgba(255, 212, 0, 0.22); }
 }
 
 /* --- CRM: funil em colunas --- */
@@ -979,7 +985,7 @@
   width: calc((100% - 44px) / 3 - 16px);
   border-radius: 7px;
   background: var(--accent);
-  box-shadow: 0 10px 24px -8px rgba(124, 58, 237, 0.8);
+  box-shadow: 0 10px 24px -8px rgba(255, 212, 0, 0.6);
 }
 
 .live .moving {
@@ -1006,9 +1012,9 @@
 .pass {
   border-radius: 14px;
   padding: 12px 14px;
-  background: linear-gradient(135deg, #7c3aed, #4c1d95 70%, #2e1065);
-  box-shadow: 0 14px 30px -12px rgba(124, 58, 237, 0.7);
-  color: #fff;
+  background: linear-gradient(120deg, #d2ae1a 0%, #b0972a 35%, #7ba184 65%, #4d9494 100%);
+  box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.7);
+  color: #0b0c07;
 }
 
 .live .pass {
@@ -1028,14 +1034,14 @@
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(11, 12, 7, 0.85);
 }
 
 .passLogo {
   width: 16px;
   height: 16px;
   border-radius: 5px;
-  background: rgba(255, 255, 255, 0.85);
+  background: rgba(11, 12, 7, 0.85);
 }
 
 .passBody {
@@ -1061,7 +1067,7 @@
   font-size: 10px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(11, 12, 7, 0.7);
 }
 
 .progress {
@@ -1069,7 +1075,7 @@
   margin-top: 8px;
   height: 5px;
   border-radius: 99px;
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(11, 12, 7, 0.18);
   overflow: hidden;
 }
 
@@ -1078,7 +1084,7 @@
   height: 100%;
   width: 68%;
   border-radius: inherit;
-  background: #fff;
+  background: #0b0c07;
 }
 
 .qr {
@@ -1094,7 +1100,7 @@
 }
 
 .qr i[data-on] {
-  background: #1a1238;
+  background: #0c0c0c;
   border-radius: 1px;
 }
 

@@ -669,6 +669,150 @@
   --panel-line: rgba(26, 18, 56, 0.1);
 }
 
+/* =========================================
+   TEMA ESCURO (home): o mesmo visual do topo (HomeHero)
+   Fundo quase preto, texto branco, cinzas neutros e o gradiente
+   amarelo → turquesa nos destaques. Ligado com a classe .dark e
+   data-theme="dark" (este último faz os títulos serem revelados em branco).
+   Os componentes usam var(--token, cor do tema claro): fora deste tema
+   nada muda.
+   ========================================= */
+
+.dark,
+.dark .rest {
+  --bg: #0c0c0c;
+  --fg: #fafafa;
+  --fg-2: #9e9e9e;
+  --fg-3: #6a6a6a;
+  --hl: #ffd400;
+  --card: #111111;
+  --card-2: #161616;
+  --on-fg: #0c0c0c;
+  --panel-line: rgba(255, 255, 255, 0.08);
+
+  /* Tokens extras (com o valor do tema claro como reserva em cada componente). */
+  --surface: #111111; /* cartões */
+  --surface-2: #161616; /* cartões em destaque / hover */
+  --tint: rgba(255, 255, 255, 0.035); /* preenchimento suave */
+  --tint-2: rgba(255, 255, 255, 0.07);
+  --brand: #ffd400; /* cor de destaque (ícones, números, links) */
+  --brand-soft: rgba(255, 212, 0, 0.12);
+  --btn-bg: #fafafa; /* botão principal */
+  --btn-fg: #0c0c0c;
+  --btn-hover: #ffd400;
+  --chip-bg: rgba(12, 12, 12, 0.72); /* etiqueta sobre fotos */
+  --icon-bg: linear-gradient(135deg, #ffe776 0%, #ffd400 35%, #86ca8a 75%, #78d0cd 100%); /* quadrado/círculo de ícone */
+  --icon-fg: #0c0c0c;
+  --line-strong: rgba(255, 255, 255, 0.2);
+  --link: #fafafa;
+  --link-hover: #ffd400;
+  --grad: linear-gradient(90deg, #ffe776 0%, #ffd400 22%, #ffd000 40%, #c9c93c 60%, #86ca8a 76%, #78d0cd 100%);
+  --grad-panel:
+    radial-gradient(120% 150% at 9% 52%, #d2ae1a 0%, #bf9f28 22%, rgba(175, 155, 55, 0) 56%),
+    radial-gradient(120% 150% at 95% 50%, #64a3a2 0%, #4d9494 34%, rgba(70, 140, 140, 0) 64%),
+    radial-gradient(80% 110% at 42% 6%, rgba(150, 160, 55, 0.55) 0%, rgba(150, 160, 60, 0) 42%),
+    linear-gradient(96deg, #c6a119 0%, #b0972a 32%, #7ba184 62%, #509393 100%);
+  --shadow: 0 2px 40px rgba(0, 0, 0, 0.45);
+}
+
+.dark {
+  background: #0c0c0c;
+  color: #fafafa;
+}
+
+/* Cartão com a borda inferior no gradiente (como a caixa de mensagem do topo):
+   a borda só existe embaixo e afina nas curvas dos cantos. */
+.glowCard {
+  border: 0 !important;
+  border-bottom: 4px solid transparent !important;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.028), rgba(255, 255, 255, 0) 42%) padding-box,
+    linear-gradient(var(--surface, #111), var(--surface, #111)) padding-box,
+    var(--grad) border-box !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.065),
+    0 2px 40px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* Texto no gradiente amarelo → turquesa. */
+.gradText {
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Botão com ponto/seta: claro, com o ponto no gradiente. */
+.dark .btn {
+  background: #fafafa;
+  color: #0c0c0c !important;
+  transition: background-color 0.25s ease;
+}
+
+.dark .btn:hover,
+.dark .btn:focus-visible {
+  background: #ffffff;
+}
+
+.dark .dot,
+.dark .relDot {
+  background: var(--grad);
+  box-shadow: 0 0 10px rgba(255, 212, 0, 0.55);
+}
+
+.dark .faqItem button:hover .faqIcon {
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.dark .rest .faqItem[data-open] .faqIcon {
+  background: #fafafa;
+  border-color: #fafafa;
+  color: #0c0c0c;
+}
+
+.dark .relCard:hover {
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+/* Rodapé completo no tema escuro. */
+.dark .footBig {
+  background: #0c0c0c;
+  color: #fafafa;
+  border-top-color: rgba(255, 255, 255, 0.08);
+}
+
+.dark .footGrid {
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+.dark .footBrand em {
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dark .footText,
+.dark .footCols a {
+  color: #9e9e9e;
+}
+
+.dark .footText strong {
+  color: #fafafa;
+}
+
+.dark .footCols h3 {
+  color: #6a6a6a;
+}
+
+.dark .footCols a:hover {
+  color: #fafafa;
+}
+
+.dark .footBottom {
+  color: #6a6a6a;
+}
+
 /* Seções em sequência: sem linha divisória entre elas. */
 .rest .block {
   border-top: 0;

@@ -206,7 +206,7 @@ export default function SistemaProdutos({
             style={d(0.08 * index)}
           >
             <div className="flex items-center gap-4">
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#3b0764] text-white">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl [background:var(--icon-bg,#3b0764)] text-[var(--icon-fg,#fff)]">
                 <Icon size={22} aria-hidden="true" />
               </span>
               <h3 className="text-[26px] font-medium tracking-[-0.02em] text-[var(--fg)]">{p.name}</h3>
@@ -218,7 +218,7 @@ export default function SistemaProdutos({
             <ul className="mt-6 grid gap-3">
               {p.features.map((feature) => (
                 <li key={feature} className="flex items-start gap-3 text-[15px] text-[var(--fg)]">
-                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#3b0764] text-white">
+                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full [background:var(--icon-bg,#3b0764)] text-[var(--icon-fg,#fff)]">
                     <Check size={12} strokeWidth={3} aria-hidden="true" />
                   </span>
                   {feature}
@@ -235,7 +235,7 @@ export default function SistemaProdutos({
               <WhatsAppLink
                 source={`sistema_${slug}`}
                 context={slug}
-                className="inline-flex items-center gap-2 rounded-full bg-[#1a1238] px-5 py-3 text-sm font-semibold text-white! transition-colors hover:bg-[#3b0764]"
+                className="inline-flex items-center gap-2 rounded-full bg-[var(--btn-bg,#1a1238)] px-5 py-3 text-sm font-semibold text-[var(--btn-fg,#fff)]! transition-colors hover:bg-[var(--btn-hover,#3b0764)]"
               >
                 {p.cta}
                 <ArrowUpRight size={16} aria-hidden="true" />
@@ -249,7 +249,7 @@ export default function SistemaProdutos({
         <div className={`${s.fade} mt-8`} data-fade>
           <Link
             href={href("/sistema-forx#faturamento")}
-            className="inline-flex items-center gap-2 rounded-full border border-[#3b0764]/25 px-6 py-3.5 text-sm font-semibold text-[#3b0764]! transition-colors hover:border-[#3b0764] hover:bg-[#3b0764]/[0.06]"
+            className="inline-flex items-center gap-2 rounded-full border border-[var(--line-strong,rgba(59,7,100,0.25))] px-6 py-3.5 text-sm font-semibold text-[var(--link,#3b0764)]! transition-colors hover:border-[var(--link,#3b0764)] hover:bg-[var(--tint,rgba(59,7,100,0.06))]"
           >
             <TrendingUp size={17} aria-hidden="true" />
             {t.more}

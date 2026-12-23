@@ -234,7 +234,7 @@ export default function HomePortfolio() {
             <ChevronRight size={20} aria-hidden="true" />
           </button>
         </div>
-        <p className="mt-3 text-center text-xs font-medium tabular-nums tracking-[0.14em] text-[#8a8494]" aria-hidden="true">
+        <p className="mt-3 text-center text-xs font-medium tabular-nums tracking-[0.14em] text-[var(--fg-3)]" aria-hidden="true">
           {pad(active + 1)} / {pad(n)}
         </p>
       </div>

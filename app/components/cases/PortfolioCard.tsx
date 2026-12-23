@@ -104,10 +104,10 @@ export const PORTFOLIO_TEXT: Dict<{
 const METRIC_ICONS: LucideIcon[] = [Star, MessageSquare];
 
 const PRIMARY =
-  "inline-flex min-h-10 items-center justify-center gap-2 rounded-full bg-[#14111c] px-5 text-[14px] font-medium text-white! transition-colors duration-300 hover:bg-[#3b0764] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7942E8]";
+  "inline-flex min-h-10 items-center justify-center gap-2 rounded-full bg-[var(--btn-bg,#14111c)] px-5 text-[14px] font-medium text-[var(--btn-fg,#fff)]! transition-colors duration-300 hover:bg-[var(--btn-hover,#3b0764)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand,#7942E8)]";
 
 const LINK =
-  "inline-flex min-h-10 items-center gap-1.5 text-[13px] font-medium text-[var(--fg-2)]! underline-offset-4 transition-colors hover:text-[#3b0764]! hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7942E8]";
+  "inline-flex min-h-10 items-center gap-1.5 text-[13px] font-medium text-[var(--fg-2)]! underline-offset-4 transition-colors hover:text-[var(--link-hover,#3b0764)]! hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand,#7942E8)]";
 
 /** Busca do cliente no Google Maps (nome + cidade). */
 const mapsUrl = (client: string, city?: string) =>
@@ -150,7 +150,7 @@ export default function PortfolioCard({
   return (
     <article
       id={onCasesPage ? item.slug : undefined}
-      className={`flex min-w-0 scroll-mt-24 flex-col rounded-[28px] border border-[var(--panel-line)] bg-white shadow-[0_30px_60px_-40px_rgba(59,7,100,0.35)] ${
+      className={`flex min-w-0 scroll-mt-24 flex-col rounded-[28px] border border-[var(--panel-line)] bg-[var(--surface,#fff)] shadow-[var(--shadow,0_30px_60px_-40px_rgba(59,7,100,0.35))] ${
         onCasesPage
           ? `${s.fade} w-full rounded-[22px] p-4 max-lg:translate-none! max-lg:opacity-100! sm:p-5 lg:flex-row lg:gap-7`
           : "h-full w-full p-4 sm:p-6"
@@ -163,7 +163,7 @@ export default function PortfolioCard({
       <div className={onCasesPage ? "lg:sticky lg:top-24 lg:w-[30%] lg:shrink-0 lg:self-start" : undefined}>
       {/* NÚMERO E ETIQUETA */}
       <div className="flex items-center justify-between gap-3">
-        <span className="text-[16px] font-semibold tracking-[0.14em] text-[#7942E8]">
+        <span className="text-[16px] font-semibold tracking-[0.14em] text-[var(--brand,#7942E8)]">
           {String(index + 1).padStart(2, "0")}
         </span>
         <span
@@ -179,7 +179,7 @@ export default function PortfolioCard({
       </div>
 
       {/* SITE + PERFIL NO GOOGLE: as duas fotos inteiras dentro do painel */}
-      <div className="relative mt-4 aspect-[16/9] overflow-hidden rounded-[20px] border border-[var(--panel-line)] bg-gradient-to-br from-[#f7f5fb] to-[#ece4fb]">
+      <div className="relative mt-4 aspect-[16/9] overflow-hidden rounded-[20px] border border-[var(--panel-line)] bg-gradient-to-br from-[var(--tint,#f7f5fb)] to-[var(--tint-2,#ece4fb)]">
         {/* Print do site: no alto, à esquerda (centralizado quando não há perfil no Google) */}
         <div
           className={`absolute top-[8%] aspect-[16/10] overflow-hidden rounded-[10px] bg-white shadow-[0_18px_36px_-18px_rgba(59,7,100,0.45)] ring-1 ring-black/5 ${
@@ -247,7 +247,7 @@ export default function PortfolioCard({
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-controls={`${item.slug}-detalhes`}
-            className="inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-full border border-[var(--panel-line)] text-[13px] font-medium text-[#3b0764] lg:hidden"
+            className="inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-full border border-[var(--panel-line)] text-[13px] font-medium text-[var(--link,#3b0764)] lg:hidden"
           >
             {open ? t.less : t.more}
             <ChevronDown size={15} className={`transition-transform ${open ? "rotate-180" : ""}`} aria-hidden="true" />
@@ -260,7 +260,7 @@ export default function PortfolioCard({
             <ul className="mt-2 grid gap-x-5 gap-y-1.5 lg:grid-cols-2">
               {item.oQueFizemos.map((step) => (
                 <li key={step} className="flex items-start gap-2 text-[12.5px] leading-[1.45] text-[var(--fg)]">
-                  <span className="mt-px flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#f3eefc] text-[#7942E8]">
+                  <span className="mt-px flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[var(--brand-soft,#f3eefc)] text-[var(--brand,#7942E8)]">
                     <Check size={10} strokeWidth={3} aria-hidden="true" />
                   </span>
                   {step}
@@ -268,8 +268,8 @@ export default function PortfolioCard({
               ))}
             </ul>
           </div>
-          <div className="rounded-[12px] bg-[#f7f5fb] px-4 py-3">
-            <p className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#7942E8]">
+          <div className="rounded-[12px] bg-[var(--tint,#f7f5fb)] px-4 py-3">
+            <p className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[var(--brand,#7942E8)]">
               {t.after}
             </p>
             <p className="mt-1 text-[12.5px] leading-[1.55] text-[var(--fg)]">{item.depois}</p>
@@ -297,7 +297,7 @@ export default function PortfolioCard({
         <ul className="mt-4 grid grid-cols-3 gap-x-3 border-t border-[var(--panel-line)] pt-3">
           {stats.map(({ icon: Icon, value, label }) => (
             <li key={label} className="flex flex-col">
-              <Icon size={13} className="text-[#7942E8]" aria-hidden="true" />
+              <Icon size={13} className="text-[var(--brand,#7942E8)]" aria-hidden="true" />
               <p className="mt-1 text-[16px] font-semibold leading-none tracking-[-0.03em] text-[var(--fg)]">
                 {value}
               </p>

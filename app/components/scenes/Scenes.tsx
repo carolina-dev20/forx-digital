@@ -29,6 +29,18 @@ export const HERO_HL: RGB = [59, 7, 100]; // purple-950
 const STMT_HL: RGB = [59, 7, 100]; // purple-950
 export const REVEAL: RGB = [139, 92, 246]; // cor intermediária da revelação
 
+/** Tema escuro (home): as mesmas cores do topo (HomeHero). */
+export const DARK_INK: RGB = [250, 250, 250]; // texto principal
+export const DARK_REVEAL: RGB = [255, 212, 0]; // amarelo do gradiente
+export const DARK_GHOST: RGB = [120, 208, 205]; // turquesa do gradiente
+export const DARK_HL: RGB[] = [
+  [255, 231, 118],
+  [255, 212, 0],
+  [201, 201, 60],
+  [134, 202, 138],
+  [120, 208, 205],
+];
+
 // ==========================================
 // UTILIDADES
 // ==========================================
@@ -109,12 +121,24 @@ export const plain = (segments: Segment[]) =>
 export type Painter = {
   els: HTMLElement[];
   last: Float32Array;
+  /** Posição (0 → 1) de cada letra entre as letras destacadas: usada no destaque em gradiente. */
+  hlPos: Float32Array;
 };
 
 export function makePainter(root: HTMLElement | null): Painter {
   const els = root ? Array.from(root.querySelectorAll<HTMLElement>("[data-c]")) : [];
-  return { els, last: new Float32Array(els.length).fill(-1) };
+  const hlPos = new Float32Array(els.length);
+  const hl = els.filter((el) => el.dataset.hl !== undefined);
+  hl.forEach((el, i) => (hlPos[els.indexOf(el)] = hl.length > 1 ? i / (hl.length - 1) : 0));
+  return { els, last: new Float32Array(els.length).fill(-1), hlPos };
 }
+
+/** Cor do gradiente (paradas espaçadas por igual) na posição t (0 → 1). */
+const sample = (stops: RGB[], t: number): RGB => {
+  const x = clamp(t) * (stops.length - 1);
+  const i = Math.min(stops.length - 2, Math.floor(x));
+  return mix(stops[i], stops[i + 1], x - i);
+};
 
 /** Pinta cada letra: invisível → borrada → cor intermediária → cor final. */
 export function paint(
@@ -124,8 +148,10 @@ export function paint(
   final: RGB,
   accent: RGB,
   ghost: RGB,
-  hlFinal: RGB
+  /** Cor final do destaque: uma cor ou as paradas de um gradiente. */
+  hlFinal: RGB | RGB[]
 ) {
+  const hlStops = Array.isArray(hlFinal[0]) ? (hlFinal as RGB[]) : null;
   const n = pt.els.length;
   for (let i = 0; i < n; i++) {
     const t = clamp((p * (1 + spread) - i / n) / spread);
@@ -149,7 +175,13 @@ export function paint(
       blur = 1.5 * (1 - k);
     } else {
       const k = (q - 0.7) / 0.3;
-      col = mix(accent, el.dataset.hl !== undefined ? hlFinal : final, k);
+      const end =
+        el.dataset.hl === undefined
+          ? final
+          : hlStops
+            ? sample(hlStops, pt.hlPos[i])
+            : (hlFinal as RGB);
+      col = mix(accent, end, k);
     }
 
     el.style.color = `rgba(${col[0] | 0},${col[1] | 0},${col[2] | 0},${a.toFixed(3)})`;

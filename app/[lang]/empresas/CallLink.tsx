@@ -10,13 +10,15 @@ export default function CallLink({
   source,
   className,
   children,
+  ariaLabel,
 }: {
   source: string;
   className?: string;
   children: ReactNode;
+  ariaLabel?: string;
 }) {
   return (
-    <a href={PHONE_TEL} data-cta={source} onClick={() => trackCall(source)} className={className}>
+    <a href={PHONE_TEL} data-cta={source} onClick={() => trackCall(source)} className={className} aria-label={ariaLabel}>
       {children}
     </a>
   );
