@@ -28,7 +28,7 @@ const TEXT: Dict<{
 }> = {
   pt: {
     title: ["O sistema de crescimento", "completo para a sua empresa."],
-    subtitle: ["Site, Google, anúncios e atendimento trabalhando juntos,", "do primeiro clique à venda fechada."],
+    subtitle: ["Site, Google, anúncios, atendimento e agenda online trabalhando juntos,", "do primeiro clique à venda fechada."],
     cta: "Quero mais clientes",
     diag: "Diagnóstico gratuito",
     h2: ["Feito para quem quer vender mais.", "Organizado do anúncio à venda."],
@@ -60,7 +60,7 @@ const TEXT: Dict<{
   },
   en: {
     title: ["The complete growth system", "for your business."],
-    subtitle: ["Website, Google, ads and customer service working together,", "from the first click to the closed sale."],
+    subtitle: ["Website, Google, ads, customer service and online booking working together,", "from the first click to the closed sale."],
     cta: "Get more customers",
     diag: "Free assessment",
     h2: ["Built for businesses that want to sell more.", "Organized from the ad to the sale."],
@@ -92,7 +92,7 @@ const TEXT: Dict<{
   },
   es: {
     title: ["El sistema de crecimiento", "completo para tu empresa."],
-    subtitle: ["Sitio web, Google, anuncios y atención trabajando juntos,", "del primer clic a la venta cerrada."],
+    subtitle: ["Sitio web, Google, anuncios, atención y agenda online trabajando juntos,", "del primer clic a la venta cerrada."],
     cta: "Quiero más clientes",
     diag: "Diagnóstico gratis",
     h2: ["Hecho para quien quiere vender más.", "Organizado del anuncio a la venta."],
