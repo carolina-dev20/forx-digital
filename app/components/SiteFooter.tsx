@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 
 import { useHref, useLang } from "./LangProvider";
@@ -98,8 +99,8 @@ export default function SiteFooter() {
     <footer className={`${s.scenes} ${s.footBig}`}>
       <div className={s.footGrid}>
         <div>
-          <Link href={href("/")} className={s.footBrand}>
-            FORX DIGITAL<em>.</em>
+          <Link href={href("/")} className={s.footBrand} aria-label="FORX Digital">
+            <Image src="/logo-forx.png" alt="FORX" width={480} height={118} className={s.footLogo} />
           </Link>
           <p className={s.footText}>
             {t.text}

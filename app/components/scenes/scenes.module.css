@@ -1501,6 +1501,13 @@
   letter-spacing: -0.05em;
 }
 
+/* Logo (imagem branca): a altura vence a regra global img { height: auto } */
+.footLogo {
+  display: block;
+  height: 30px;
+  width: auto;
+}
+
 .footBrand em {
   font-style: normal;
   color: var(--accent);
@@ -1719,6 +1726,10 @@
 
   .footBrand {
     font-size: 28px;
+  }
+
+  .footLogo {
+    height: 26px;
   }
 
   .footCols {

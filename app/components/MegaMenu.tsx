@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import {
@@ -379,13 +380,10 @@ export default function MegaMenu() {
         <Link
           href={href("/#inicio")}
           onClick={closeMenus}
-          className="shrink-0 text-[24px] font-bold tracking-[-0.07em]"
+          className="shrink-0"
+          aria-label="FORX Digital"
         >
-          FORX
-          <span className="ml-1 text-[15px] font-medium tracking-normal text-white/60">
-            Digital
-          </span>
-          <span className="text-[#ffd400]">.</span>
+          <Image src="/logo-forx.png" alt="FORX" width={480} height={118} priority style={{ height: 22, width: "auto" }} />
         </Link>
 
         {/* NAVEGAÇÃO DESKTOP */}
