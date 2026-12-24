@@ -1,0 +1,7 @@
+/* Texto pequeno abaixo dos botões de WhatsApp. */
+.micro {
+  font-size: 13px;
+  line-height: 1.4;
+  color: #a3a3a3;
+  text-align: center;
+}

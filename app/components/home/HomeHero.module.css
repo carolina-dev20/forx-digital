@@ -99,6 +99,7 @@
   box-shadow: inset 0 0 0 1px rgba(255, 212, 0, 0.45);
 }
 .ctaGhost:hover svg { transform: none; }
+.micro { margin-top: 14px; }
 
 /* –– Painel do sistema –– */
 .demo { position: relative; }
@@ -279,8 +280,37 @@
   .two { padding-top: clamp(100px, 9vw, 160px); }
 }
 @media (max-width: 680px) {
-  .title { font-size: clamp(2.15rem, 10.4vw, 2.9rem); line-height: 1.06; }
-  .subtitle { width: min(100%, 22rem); }
+  /* Celular: título em negrito com o final destacado, subtítulo corrido,
+   * os 2 botões lado a lado com a mesma largura e o painel logo abaixo. */
+  .hero { padding: 36px 20px 28px; }
+  .title { font-size: clamp(1.75rem, 8vw, 2.2rem); line-height: 1.1; font-weight: 700; letter-spacing: -0.035em; }
+  .subtitle { margin-top: 14px; }
+  .ctas { margin-top: 20px; }
+  .hl {
+    background: linear-gradient(90deg, #ffd400 0%, #c9c93c 45%, #78d0cd 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .title .line { text-wrap: balance; }
+  .subtitle { width: 100%; font-size: 1rem; line-height: 1.55; }
+  .ctaWrap { width: 100%; }
+  .ctas { width: 100%; flex-wrap: nowrap; gap: 8px; }
+  .cta svg { width: 14px; height: 14px; }
+  .cta, .ctaGhost {
+    flex: 1 1 0;
+    min-width: 0;
+    height: auto;
+    min-height: 50px;
+    padding: 8px;
+    gap: 0.35em;
+    justify-content: center;
+    text-align: center;
+    line-height: 1.2;
+    font-size: clamp(0.75rem, 3.4vw, 0.9rem);
+    border-radius: 12px;
+  }
+  .ctaGhost svg { display: none; }
   .subtitle br, .sub br { display: none; }
   .bubble { max-width: 86%; }
 }

@@ -11,6 +11,7 @@ import SplitHero, { HeroHighlight } from "../scenes/SplitHero";
 import s from "../scenes/scenes.module.css";
 import { getCases } from "@/data/cases";
 import { PHONE_DISPLAY } from "@/app/i18n";
+import { CTA_MICRO_PT } from "../CtaMicro";
 import { GMN_INCLUDED, GMN_PRICE, GMN_STEPS, gmnFaqsAnswered } from "./data";
 import MegaMenu from "../MegaMenu";
 import SiteFooter from "../SiteFooter";
@@ -72,6 +73,7 @@ export default function GmnContent() {
           title={{ before: "Colocamos sua empresa no Google Maps.", highlight: "Você só atende os clientes." }}
           description="Configuração completa do seu Perfil da Empresa no Google, com fotos, serviços, horários e botão de WhatsApp. Para qualquer negócio local: lojas, restaurantes, clínicas, salões, oficinas e prestadores de serviço."
           primary={{ label: "Quero aparecer no Google", whatsapp: { source: "gmn-hero" } }}
+          micro={CTA_MICRO_PT}
           note="Diagnóstico gratuito do seu perfil em até 24h. Sem compromisso."
           aside={<ProfileMockup labels={MOCKUP_LABELS} />}
         >
@@ -200,6 +202,7 @@ export default function GmnContent() {
             title={[{ text: "Vamos colocar sua" }, { br: true }, { text: " empresa no mapa?", hl: true }]}
             text={`Chama a gente no WhatsApp ou no ${PHONE_DISPLAY}. Analisamos seu perfil e respondemos, sem compromisso.`}
             button={{ label: "Quero meu diagnóstico grátis", whatsapp: { source: "gmn-final" } }}
+            micro={CTA_MICRO_PT}
           />
         </div>
       </SceneEffectsRoot>

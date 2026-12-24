@@ -11,6 +11,8 @@ import {
 import { AnimatePresence, motion } from "motion/react";
 import { Plus } from "lucide-react";
 
+import { CtaMicro } from "../CtaMicro";
+
 import {
   DARK_GHOST,
   DARK_HL,
@@ -240,12 +242,15 @@ export function CtaGlow({
   title,
   text,
   button,
+  micro,
 }: {
   /** Rótulo acima do título: o site não mostra mais esses rótulos (mantido só por compatibilidade). */
   label?: string;
   title: Segment[];
   text: string;
   button: ButtonTarget;
+  /** Texto pequeno centralizado logo abaixo dos botões. */
+  micro?: ReactNode;
 }) {
   return (
     <section className={`${s.scenes} ${s.cta}`} data-glow>
@@ -260,6 +265,7 @@ export function CtaGlow({
               {button.label}
             </DotButton>
           </div>
+          {micro && <CtaMicro className="mt-4">{micro}</CtaMicro>}
         </div>
       </div>
     </section>

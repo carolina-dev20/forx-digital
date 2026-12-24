@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowDown, Check, MessageCircle } from "lucide-react";
 
 import WhatsAppLink, { type WhatsAppTarget } from "../WhatsAppLink";
+import { CtaMicro } from "../CtaMicro";
 import s from "./scenes.module.css";
 
 /**
@@ -64,6 +65,7 @@ export default function SplitHero({
   primary,
   secondary,
   note,
+  micro,
   aside,
 }: {
   /** Rótulo acima do título: o site não mostra mais esses rótulos (mantido só por compatibilidade). */
@@ -77,6 +79,8 @@ export default function SplitHero({
   secondary?: HeroButton;
   /** Linha pequena abaixo dos botões (ex.: "Diagnóstico gratuito em até 24h"). */
   note?: ReactNode;
+  /** Texto pequeno centralizado logo abaixo dos botões (ex.: "Respondo em até 1h · ..."). */
+  micro?: ReactNode;
   /** Ilustração da coluna da direita. */
   aside: ReactNode;
 }) {
@@ -115,6 +119,7 @@ export default function SplitHero({
                     {primary && <HeroAction button={primary} primary />}
                     {secondary && <HeroAction button={secondary} primary={false} />}
                   </div>
+                  {micro && <CtaMicro>{micro}</CtaMicro>}
                 </div>
               )}
               {note && <p className="text-sm text-[#6a6a6a]">{note}</p>}

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowUp, ChevronRight, Stethoscope, User } from "lucide-react";
 
 import WhatsAppLink from "@/app/components/WhatsAppLink";
+import { CtaMicro } from "@/app/components/CtaMicro";
 import SistemaDemo from "@/app/components/home/SistemaDemo";
 import { useT } from "@/app/components/LangProvider";
 import type { Dict } from "@/app/i18n";
@@ -17,9 +18,12 @@ type Msg = { from: "user" | "ai"; lines: string[] };
 
 const TEXT: Dict<{
   title: [string, string];
+  /** Trecho da 2ª linha do título destacado no celular. */
+  hl: string;
   subtitle: [string, string];
   cta: string;
   diag: string;
+  micro: string;
   h2: [string, string];
   sub: [string, string];
   live: string;
@@ -28,9 +32,11 @@ const TEXT: Dict<{
 }> = {
   pt: {
     title: ["O sistema de crescimento", "completo para a sua empresa."],
+    hl: "sua empresa",
     subtitle: ["Site, Google, anúncios, atendimento e agenda online trabalhando juntos,", "do primeiro clique à venda fechada."],
     cta: "Quero mais clientes",
     diag: "Diagnóstico gratuito",
+    micro: "Respondo em até 1h · Diagnóstico grátis, sem compromisso",
     h2: ["Feito para quem quer vender mais.", "Organizado do anúncio à venda."],
     sub: ["Conte o seu objetivo pelo WhatsApp.", "Nós montamos o plano e cuidamos da execução."],
     live: "Exemplo de conversa",
@@ -60,9 +66,11 @@ const TEXT: Dict<{
   },
   en: {
     title: ["The complete growth system", "for your business."],
+    hl: "your business",
     subtitle: ["Website, Google, ads, customer service and online booking working together,", "from the first click to the closed sale."],
     cta: "Get more customers",
     diag: "Free assessment",
+    micro: "I reply within 1 hour · Free assessment, no commitment",
     h2: ["Built for businesses that want to sell more.", "Organized from the ad to the sale."],
     sub: ["Tell us your goal on WhatsApp.", "We build the plan and take care of the execution."],
     live: "Sample conversation",
@@ -92,9 +100,11 @@ const TEXT: Dict<{
   },
   es: {
     title: ["El sistema de crecimiento", "completo para tu empresa."],
+    hl: "tu empresa",
     subtitle: ["Sitio web, Google, anuncios, atención y agenda online trabajando juntos,", "del primer clic a la venta cerrada."],
     cta: "Quiero más clientes",
     diag: "Diagnóstico gratis",
+    micro: "Respondo en hasta 1 h · Diagnóstico gratis, sin compromiso",
     h2: ["Hecho para quien quiere vender más.", "Organizado del anuncio a la venta."],
     sub: ["Cuéntanos tu objetivo por WhatsApp.", "Nosotros armamos el plan y nos encargamos de la ejecución."],
     live: "Ejemplo de conversación",
@@ -123,6 +133,19 @@ const TEXT: Dict<{
     input: "Escríbenos por WhatsApp",
   },
 };
+
+/** Envolve o trecho `hl` do texto num <span> (destaque do título no celular). */
+function highlight(text: string, hl: string, className: string) {
+  const i = hl ? text.indexOf(hl) : -1;
+  if (i < 0) return text;
+  return (
+    <>
+      {text.slice(0, i)}
+      <span className={className}>{hl}</span>
+      {text.slice(i + hl.length)}
+    </>
+  );
+}
 
 // ==========================================
 // ANIMAÇÕES DE ENTRADA (Web Animations API)
@@ -318,7 +341,7 @@ export default function HomeHero() {
         <div className={s.hero}>
           <h1 className={s.title}>
             <span className={s.mask}><span className={s.line}>{t.title[0]}</span></span>{" "}
-            <span className={s.mask}><span className={s.line}>{t.title[1]}</span></span>
+            <span className={s.mask}><span className={s.line}>{highlight(t.title[1], t.hl, s.hl)}</span></span>
           </h1>
 
           <p className={s.subtitle} data-enter data-subtitle>
@@ -326,15 +349,18 @@ export default function HomeHero() {
             {t.subtitle[1]}
           </p>
 
-          <div className={s.ctas} data-enter data-cta>
-            <WhatsAppLink source="hero_mais_clientes" className={s.cta}>
-              {t.cta}
-              <ChevronRight strokeWidth={2} aria-hidden="true" />
-            </WhatsAppLink>
-            <WhatsAppLink source="hero_diagnostico" context="diagnostico" className={`${s.cta} ${s.ctaGhost}`}>
-              <Stethoscope strokeWidth={1.9} aria-hidden="true" />
-              {t.diag}
-            </WhatsAppLink>
+          <div className={s.ctaWrap} data-enter data-cta>
+            <div className={s.ctas}>
+              <WhatsAppLink source="hero_mais_clientes" className={s.cta}>
+                {t.cta}
+                <ChevronRight strokeWidth={2} aria-hidden="true" />
+              </WhatsAppLink>
+              <WhatsAppLink source="hero_diagnostico" context="diagnostico" className={`${s.cta} ${s.ctaGhost}`}>
+                <Stethoscope strokeWidth={1.9} aria-hidden="true" />
+                {t.diag}
+              </WhatsAppLink>
+            </div>
+            <CtaMicro className={s.micro}>{t.micro}</CtaMicro>
           </div>
         </div>
 

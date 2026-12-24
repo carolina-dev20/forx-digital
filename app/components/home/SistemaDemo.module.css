@@ -1341,3 +1341,52 @@
     24px -18px 70px -24px rgba(70, 210, 200, 0.65),
     0 40px 80px -30px rgba(0, 0, 0, 0.8);
 }
+
+/* ═══════ Celular, dentro do topo da home: painel compacto ═══════
+ * Indicadores em grade 2×2 (número grande) e o gráfico logo abaixo.
+ * Os outros cartões do Painel ficam só no computador. */
+@media (max-width: 560px) {
+  .embedded .chips {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    overflow: visible;
+  }
+
+  .embedded .chip {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    column-gap: 7px;
+    row-gap: 10px;
+    padding: 12px;
+    border-radius: 12px;
+    font-size: 12px;
+  }
+
+  .embedded .chip strong {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+
+  /* 4 indicadores: Leads novos, Agendamentos, Nota no Google e Mensagens */
+  .embedded .chip:nth-child(3),
+  .embedded .chip:nth-child(4) {
+    display: none;
+  }
+
+  .embedded .stats,
+  .embedded .bottom > :not(:first-child) {
+    display: none;
+  }
+
+  .embedded .chart {
+    height: 150px;
+  }
+}

@@ -15,6 +15,7 @@ import WhatsAppFloat from "@/app/components/WhatsAppFloat";
 import SiteFooter from "@/app/components/SiteFooter";
 import ServicesCoverflow from "@/app/components/ServicesCoverflow";
 import { DotButton } from "@/app/components/scenes/Scenes";
+import { CtaMicro } from "@/app/components/CtaMicro";
 import HomeHero from "@/app/components/home/HomeHero";
 import {
   BlockHead,
@@ -33,7 +34,7 @@ import { homeFaqs } from "./home-faqs";
 
 const TEXT: Dict<{
   faq: { label: string; title: string; lead: string };
-  contact: { label: string; title: string; lead: string; area: string; whatsapp: string; };
+  contact: { label: string; title: string; lead: string; area: string; whatsapp: string; micro: string };
 }> = {
   pt: {
     faq: {
@@ -47,6 +48,7 @@ const TEXT: Dict<{
       lead: "Conte um pouco sobre sua empresa e o que você precisa melhorar. Vamos conversar sobre as possibilidades.",
       area: "Atendimento 100% online, para empresas de qualquer lugar",
       whatsapp: "Conversar com um especialista",
+      micro: "Respondo em até 1h · Diagnóstico grátis, sem compromisso",
     },
   },
   en: {
@@ -61,6 +63,7 @@ const TEXT: Dict<{
       lead: "Tell us a little about your company and what you need to improve. Let's talk about the possibilities.",
       area: "100% online service, for businesses anywhere",
       whatsapp: "Talk to a specialist",
+      micro: "I reply within 1 hour · Free assessment, no commitment",
     },
   },
   es: {
@@ -75,6 +78,7 @@ const TEXT: Dict<{
       lead: "Cuéntanos un poco sobre tu empresa y lo que necesitas mejorar. Hablemos de las posibilidades.",
       area: "Atención 100% online, para empresas de cualquier lugar",
       whatsapp: "Hablar con un especialista",
+      micro: "Respondo en hasta 1 h · Diagnóstico gratis, sin compromiso",
     },
   },
 };
@@ -163,6 +167,7 @@ export default function HomeContent() {
                     {t.contact.whatsapp}
                   </DotButton>
                 </div>
+                <CtaMicro>{t.contact.micro}</CtaMicro>
               </div>
             </div>
           </section>
