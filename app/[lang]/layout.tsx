@@ -89,9 +89,9 @@ export async function generateMetadata({
     formatDetection: { telephone: false },
 
     icons: {
-      icon: "/icon.png",
-      shortcut: "/icon.png",
-      apple: "/icon.png",
+      icon: "/favicon.png",
+      shortcut: "/favicon.png",
+      apple: "/apple-icon.png",
     },
   };
 }

@@ -19,7 +19,7 @@ const interTight = Inter_Tight({
 export const metadata: Metadata = {
   title: "Página não encontrada | FORX Digital",
   description: "Esta página não existe. Fale com a FORX Digital pelo WhatsApp ou volte para o início.",
-  icons: { icon: "/icon.png" },
+  icons: { icon: "/favicon.png", apple: "/apple-icon.png" },
 };
 
 export default function GlobalNotFound() {
