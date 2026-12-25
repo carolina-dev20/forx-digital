@@ -714,6 +714,104 @@
   to { stroke-dashoffset: -420; }
 }
 
+/* --- FORX Menu: cardápio digital + aviso de pedido --- */
+
+.menu {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 12px 14px;
+}
+
+.menuList {
+  display: grid;
+  gap: 6px;
+}
+
+.menuItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 5px 8px;
+}
+
+.live .menuItem {
+  animation: rowIn 4.5s var(--ease-out) calc(var(--i) * 0.2s) infinite;
+}
+
+.menuPhoto {
+  height: 24px;
+  width: 24px;
+  flex-shrink: 0;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #f5c40a, #7ba184 65%, #22c0cf);
+}
+
+.menuName {
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.menuAdd {
+  margin-left: auto;
+  display: inline-flex;
+  height: 18px;
+  width: 18px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 99px;
+  background: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.menuFoot {
+  display: flex;
+  gap: 6px;
+}
+
+.menuFoot span {
+  border-radius: 99px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 2px 9px;
+  font-size: 10px;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.menuOrder {
+  position: absolute;
+  right: 44px;
+  top: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 99px;
+  background: #fff;
+  padding: 5px 11px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink);
+  box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.7);
+}
+
+.live .menuOrder {
+  animation: orderIn 4.5s var(--ease-out) infinite;
+}
+
+@keyframes orderIn {
+  0%, 25% { opacity: 0; transform: translateY(8px) scale(0.94); }
+  40%, 92% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: none; }
+}
+
 /* --- SEO: busca no Google --- */
 
 .serp {

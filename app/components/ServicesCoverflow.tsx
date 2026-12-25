@@ -27,6 +27,7 @@ import {
   Search,
   Target,
   TrendingUp,
+  UtensilsCrossed,
   WalletCards,
   Workflow,
   Zap,
@@ -43,7 +44,7 @@ import { type Dict, type Locale } from "@/app/i18n";
 // DADOS
 // ==========================================
 
-type VisualKey = "sites" | "pro" | "clinica" | "seo" | "trafego" | "automacao" | "crm" | "wallet";
+type VisualKey = "sites" | "pro" | "clinica" | "menu" | "seo" | "trafego" | "automacao" | "crm" | "wallet";
 
 type SlideBase = {
   id: string;
@@ -58,6 +59,8 @@ const SLIDES: SlideBase[] = [
   { id: "criacao-de-sites", anchors: ["criacao-de-sites", "desenvolvimento-software"], icon: MonitorSmartphone, visual: "sites", href: () => "/criacao-de-sites" },
   { id: "forx-pro", anchors: ["sistema-forx", "gestao-processos"], icon: BarChart3, visual: "pro", href: () => "/sistema-forx#forx-pro" },
   { id: "forx-clinica", anchors: ["forx-clinica"], icon: HeartPulse, visual: "clinica", href: () => "/sistema-forx#forx-clinica" },
+  // O FORX Menu é um módulo do FORX Pro e ainda não tem página própria.
+  { id: "forx-menu", anchors: ["cardapio-digital"], icon: UtensilsCrossed, visual: "menu", href: () => "/sistema-forx#forx-pro" },
   // A página do Google Meu Negócio existe só em português (os outros idiomas são redirecionados para ela).
   { id: "seo-presenca-digital", anchors: ["google-meu-negocio", "seo", "presenca-google"], icon: MapPin, visual: "seo", href: () => "/google-meu-negocio" },
   { id: "trafego-pago", anchors: ["trafego-pago", "marketing-digital"], icon: Target, visual: "trafego", href: () => "/trafego-pago" },
@@ -76,6 +79,7 @@ const SLIDE_TEXT: Dict<SlideText[]> = {
     { title: "Sites e Landing Pages", category: "Web", description: "Sites institucionais, páginas de conversão e experiências digitais profissionais." },
     { title: "FORX PRO", category: "Gestão", description: "Sistema de gestão para empresas, com CRM, clientes, agendamentos, vendas, cálculo de comissões, cartão virtual de fidelidade e relatórios inteligentes." },
     { title: "FORX CLÍNICA", category: "Saúde", description: "Gestão de clínicas e consultórios, com organização de pacientes, agendamentos, histórico, relacionamento e indicadores." },
+    { title: "FORX Menu", category: "Cardápio digital", description: "Cardápio digital do FORX Pro: o cliente abre pelo link, sem aplicativo, e pede para comer no local, retirar ou receber em casa." },
     { title: "SEO e Presença Digital", category: "Google", description: "Otimização para mecanismos de busca, SEO local e posicionamento estratégico no Google." },
     { title: "Tráfego Pago", category: "Anúncios", description: "Estratégias de aquisição de clientes através de Google Ads e Meta Ads." },
     { title: "Automações Inteligentes", category: "Automação", description: "Automação de processos, notificações, integrações e fluxos de trabalho para reduzir tarefas manuais." },
@@ -86,6 +90,7 @@ const SLIDE_TEXT: Dict<SlideText[]> = {
     { title: "Websites and Landing Pages", category: "Web", description: "Business websites, conversion pages and professional digital experiences." },
     { title: "FORX PRO", category: "Management", description: "Business management system with CRM, customers, bookings, sales, commission calculation, a virtual loyalty card and smart reports." },
     { title: "FORX CLINIC", category: "Healthcare", description: "Management for clinics and practices: patients, bookings, history, relationships and key metrics." },
+    { title: "FORX Menu", category: "Digital menu", description: "The digital menu in FORX Pro: customers open it from a link, with no app, and order to dine in, pick up or get delivery." },
     { title: "SEO and Online Presence", category: "Google", description: "Search engine optimization, local SEO and strategic positioning on Google." },
     { title: "Paid Ads", category: "Ads", description: "Customer acquisition strategies with Google Ads and Meta Ads." },
     { title: "Smart Automations", category: "Automation", description: "Process automation, notifications, integrations and workflows that cut manual work." },
@@ -96,6 +101,7 @@ const SLIDE_TEXT: Dict<SlideText[]> = {
     { title: "Sitios web y Landing Pages", category: "Web", description: "Sitios institucionales, páginas de conversión y experiencias digitales profesionales." },
     { title: "FORX PRO", category: "Gestión", description: "Sistema de gestión para empresas, con CRM, clientes, agendas, ventas, cálculo de comisiones, tarjeta virtual de fidelidad e informes inteligentes." },
     { title: "FORX CLÍNICA", category: "Salud", description: "Gestión de clínicas y consultorios: pacientes, agendas, historial, relación e indicadores." },
+    { title: "FORX Menu", category: "Menú digital", description: "El menú digital de FORX Pro: el cliente lo abre desde un enlace, sin aplicación, y pide para comer en el local, retirar o recibir en casa." },
     { title: "SEO y Presencia Digital", category: "Google", description: "Optimización para buscadores, SEO local y posicionamiento estratégico en Google." },
     { title: "Publicidad Pagada", category: "Anuncios", description: "Estrategias de captación de clientes con Google Ads y Meta Ads." },
     { title: "Automatizaciones Inteligentes", category: "Automatización", description: "Automatización de procesos, notificaciones, integraciones y flujos de trabajo para reducir tareas manuales." },
@@ -123,6 +129,7 @@ const TEXT: Dict<{
     leads: string;
     proChips: [string, string, string];
     columns: [string, string, string];
+    menu: { items: [string, string, string]; order: string; modes: [string, string, string] };
     wallet: { brand: string; points: string; perks: [string, string] };
     flow: [string, string, string, string];
   };
@@ -146,6 +153,7 @@ const TEXT: Dict<{
       leads: "Mais leads",
       proChips: ["CRM", "Vendas", "Fidelização"],
       columns: ["Novo", "Proposta", "Cliente"],
+      menu: { items: ["Hambúrguer", "Açaí", "Suco"], order: "Novo pedido", modes: ["No local", "Retirada", "Delivery"] },
       wallet: { brand: "Sua marca", points: "pontos", perks: ["Cupom 10%", "Cashback"] },
       flow: ["Agendou", "WhatsApp", "E-mail", "Lembrete"],
     },
@@ -169,6 +177,7 @@ const TEXT: Dict<{
       leads: "More leads",
       proChips: ["CRM", "Sales", "Loyalty"],
       columns: ["New", "Proposal", "Customer"],
+      menu: { items: ["Burger", "Açaí bowl", "Juice"], order: "New order", modes: ["Dine in", "Pickup", "Delivery"] },
       wallet: { brand: "Your brand", points: "points", perks: ["10% coupon", "Cashback"] },
       flow: ["Booked", "WhatsApp", "Email", "Reminder"],
     },
@@ -192,6 +201,7 @@ const TEXT: Dict<{
       leads: "Más leads",
       proChips: ["CRM", "Ventas", "Fidelización"],
       columns: ["Nuevo", "Propuesta", "Cliente"],
+      menu: { items: ["Hamburguesa", "Açaí", "Jugo"], order: "Nuevo pedido", modes: ["En el local", "Retiro", "Delivery"] },
       wallet: { brand: "Tu marca", points: "puntos", perks: ["Cupón 10%", "Cashback"] },
       flow: ["Agendó", "WhatsApp", "Email", "Recordatorio"],
     },
@@ -277,6 +287,31 @@ function VisualClinica({ v }: { v: V }) {
       <svg className={c.pulse} viewBox="0 0 300 40" preserveAspectRatio="none">
         <path d="M0 22 H90 L102 22 L110 6 L120 36 L130 14 L138 22 H300" />
       </svg>
+    </div>
+  );
+}
+
+function VisualMenu({ v }: { v: V }) {
+  return (
+    <div className={c.menu}>
+      <div className={c.menuList}>
+        {v.menu.items.map((item, i) => (
+          <div key={item} className={c.menuItem} style={{ "--i": i } as CSSProperties}>
+            <span className={c.menuPhoto} />
+            <span className={c.menuName}>{item}</span>
+            <span className={c.menuAdd}>+</span>
+          </div>
+        ))}
+      </div>
+      <div className={c.menuFoot}>
+        {v.menu.modes.map((mode) => (
+          <span key={mode}>{mode}</span>
+        ))}
+      </div>
+      <span className={c.menuOrder}>
+        <UtensilsCrossed size={12} aria-hidden="true" />
+        {v.menu.order}
+      </span>
     </div>
   );
 }
@@ -415,6 +450,8 @@ function Visual({ kind, v }: { kind: VisualKey; v: V }) {
       return <VisualPro v={v} />;
     case "clinica":
       return <VisualClinica v={v} />;
+    case "menu":
+      return <VisualMenu v={v} />;
     case "seo":
       return <VisualSeo v={v} />;
     case "trafego":
