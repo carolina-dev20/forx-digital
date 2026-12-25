@@ -4,7 +4,7 @@
 import { motion, useReducedMotion } from "motion/react";
 
 import { useT } from "./LangProvider";
-import WhatsAppLink from "./WhatsAppLink";
+import WhatsAppLink, { type WhatsAppTarget } from "./WhatsAppLink";
 
 const TEXT = {
   pt: {
@@ -24,9 +24,12 @@ const TEXT = {
 /** Botão redondo de WhatsApp, no canto da tela (celular, tablet e computador). */
 export default function WhatsAppFloat({
   source = "flutuante",
+  context,
 }: {
   /** Origem do clique (medição); cada página de anúncio pode ter a sua. */
   source?: string;
+  /** Contexto da mensagem quando não é o da página. */
+  context?: WhatsAppTarget["context"];
 } = {}) {
   const reduceMotion = useReducedMotion();
   const t = useT(TEXT);
@@ -42,6 +45,7 @@ export default function WhatsAppFloat({
     >
     <WhatsAppLink
       source={source}
+      context={context}
       aria-label={t.label}
       className="group relative flex h-14 w-14 items-center justify-center rounded-full border border-white/20 bg-[#111111] text-white shadow-[0_8px_24px_rgba(0,0,0,0.35)] transition-shadow duration-300 hover:shadow-[0_0_28px_rgba(255,212,0,0.6)]"
     >

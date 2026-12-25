@@ -42,6 +42,8 @@ const UI: Dict<{
   ctaLabel: string;
   ctaTitle: [string, string];
   ctaText: string;
+  /** Chamada final do FORX Menu, que só existe no FORX Pro. */
+  ctaTextMenu: string;
   ctaButton: string;
 }> = {
   pt: {
@@ -57,6 +59,7 @@ const UI: Dict<{
     ctaLabel: "VAMOS CONVERSAR?",
     ctaTitle: ["Veja o Sistema FORX", "funcionando no seu negócio."],
     ctaText: "Peça uma demonstração pelo WhatsApp e descubra qual versão, FORX Pro ou FORX Clínica, combina com a sua rotina.",
+    ctaTextMenu: "Peça uma demonstração pelo WhatsApp e veja o FORX Menu, no FORX Pro, com os produtos do seu negócio.",
     ctaButton: "Quero uma demonstração",
   },
   en: {
@@ -72,6 +75,7 @@ const UI: Dict<{
     ctaLabel: "SHALL WE TALK?",
     ctaTitle: ["See the FORX System", "working in your business."],
     ctaText: "Request a demo on WhatsApp and find out which edition, FORX Pro or FORX Clínica, fits your routine.",
+    ctaTextMenu: "Request a demo on WhatsApp and see FORX Menu, in FORX Pro, with your own products.",
     ctaButton: "I want a demo",
   },
   es: {
@@ -87,6 +91,7 @@ const UI: Dict<{
     ctaLabel: "¿HABLAMOS?",
     ctaTitle: ["Mira el Sistema FORX", "funcionando en tu negocio."],
     ctaText: "Pide una demostración por WhatsApp y descubre qué versión, FORX Pro o FORX Clínica, encaja con tu rutina.",
+    ctaTextMenu: "Pide una demostración por WhatsApp y mira FORX Menu, en FORX Pro, con los productos de tu negocio.",
     ctaButton: "Quiero una demostración",
   },
 };
@@ -104,7 +109,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang, current } = await getModule(params);
   return pageMetadata({
     lang,
-    title: UI[lang].seoTitle(current.name),
+    title: current.seoTitle ?? UI[lang].seoTitle(current.name),
     description: current.description,
     path: current.href,
   });
@@ -114,7 +119,10 @@ export default async function ModuloPage({ params }: Props) {
   const { lang, modules, current } = await getModule(params);
   const t = UI[lang];
   const Icon = current.icon;
-  const whatsapp = (place: string) => ({ source: `sistema_${current.slug.replace(/-/g, "_")}_${place}` });
+  const whatsapp = (place: string) => ({
+    source: `sistema_${current.slug.replace(/-/g, "_")}_${place}`,
+    context: current.slug === "forx-menu" ? ("menu" as const) : undefined,
+  });
   const others = modules.filter((m) => m.slug !== current.slug);
 
   return (
@@ -126,7 +134,7 @@ export default async function ModuloPage({ params }: Props) {
             { name: t.system, path: "/sistema-forx" },
             { name: current.name, path: current.href },
           ]),
-          serviceSchema({ lang, name: t.seoTitle(current.name), description: current.description, path: current.href }),
+          serviceSchema({ lang, name: current.seoTitle ?? t.seoTitle(current.name), description: current.description, path: current.href }),
         ])}
       />
 
@@ -206,7 +214,7 @@ export default async function ModuloPage({ params }: Props) {
         <CtaGlow
           label={t.ctaLabel}
           title={[{ text: t.ctaTitle[0] }, { br: true }, { text: ` ${t.ctaTitle[1]}` }]}
-          text={t.ctaText}
+          text={current.slug === "forx-menu" ? t.ctaTextMenu : t.ctaText}
           button={{ label: t.ctaButton, whatsapp: whatsapp("final") }}
         />
       </SceneEffectsRoot>

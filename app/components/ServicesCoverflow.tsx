@@ -59,8 +59,7 @@ const SLIDES: SlideBase[] = [
   { id: "criacao-de-sites", anchors: ["criacao-de-sites", "desenvolvimento-software"], icon: MonitorSmartphone, visual: "sites", href: () => "/criacao-de-sites" },
   { id: "forx-pro", anchors: ["sistema-forx", "gestao-processos"], icon: BarChart3, visual: "pro", href: () => "/sistema-forx#forx-pro" },
   { id: "forx-clinica", anchors: ["forx-clinica"], icon: HeartPulse, visual: "clinica", href: () => "/sistema-forx#forx-clinica" },
-  // O FORX Menu é um módulo do FORX Pro e ainda não tem página própria.
-  { id: "forx-menu", anchors: ["cardapio-digital"], icon: UtensilsCrossed, visual: "menu", href: () => "/sistema-forx#forx-pro" },
+  { id: "forx-menu", anchors: ["cardapio-digital"], icon: UtensilsCrossed, visual: "menu", href: () => "/sistema-forx/forx-menu" },
   // A página do Google Meu Negócio existe só em português (os outros idiomas são redirecionados para ela).
   { id: "seo-presenca-digital", anchors: ["google-meu-negocio", "seo", "presenca-google"], icon: MapPin, visual: "seo", href: () => "/google-meu-negocio" },
   { id: "trafego-pago", anchors: ["trafego-pago", "marketing-digital"], icon: Target, visual: "trafego", href: () => "/trafego-pago" },

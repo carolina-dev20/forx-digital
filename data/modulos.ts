@@ -6,13 +6,18 @@
  * SistemaProdutos e a tabela de preços). Se um recurso mudar no CRM, atualize aqui.
  */
 import {
+  BellRing,
+  Bike,
   Building2,
   CalendarClock,
   CalendarDays,
   ChartColumn,
+  Clock,
   Coins,
   Gift,
   Hourglass,
+  Link2,
+  ListPlus,
   MessageCircle,
   MessageSquare,
   QrCode,
@@ -25,6 +30,7 @@ import {
   TicketPercent,
   UserPlus,
   Users,
+  UtensilsCrossed,
   Wallet,
   WalletCards,
   Zap,
@@ -46,6 +52,7 @@ export const MODULE_SLUGS = [
   "financeiro",
   "relatorios",
   "configuracoes",
+  "forx-menu",
   "forx-wallet",
 ] as const;
 
@@ -65,6 +72,12 @@ const BASE: Record<ModuleSlug, { icon: LucideIcon; group: ModuleGroup; featureIc
   financeiro: { icon: Wallet, group: "gestao" },
   relatorios: { icon: ChartColumn, group: "gestao" },
   configuracoes: { icon: Settings, group: "gestao" },
+  // FORX Menu: um ícone por destaque, na ordem de features.
+  "forx-menu": {
+    icon: UtensilsCrossed,
+    group: "operacao",
+    featureIcons: [Link2, QrCode, Bike, ListPlus, BellRing, MessageCircle, TicketPercent, Clock, Wallet],
+  },
   // FORX Wallet: um ícone por destaque, na ordem de features.
   "forx-wallet": {
     icon: WalletCards,
@@ -81,6 +94,8 @@ export const MODULE_GROUPS: Dict<Record<ModuleGroup, string>> = {
 
 type ModuleText = {
   name: string;
+  /** Título da página no Google, quando o padrão ("<nome> no Sistema FORX") não basta. */
+  seoTitle?: string;
   /** Descrição curta (menu e cartões de outros módulos). */
   menu: string;
   /** Título do topo: o 2º trecho vai em destaque. */
@@ -250,6 +265,29 @@ const TEXT: Dict<Record<ModuleSlug, ModuleText>> = {
         { title: "Equipe e permissões", text: "Cada pessoa da equipe com o seu usuário e com acesso só ao que precisa. A quantidade de usuários depende do plano." },
         { title: "Mensagens do seu jeito", text: "Edite os textos dos lembretes e das mensagens automáticas do WhatsApp com a linguagem do seu negócio." },
       ],
+    },
+    "forx-menu": {
+      // Só existe no FORX Pro. Sem pagamento online (o cliente paga na entrega ou no balcão) e sem indicadores por enquanto.
+      name: "FORX Menu",
+      seoTitle: "FORX Menu: cardápio digital com QR Code e pedidos",
+      menu: "Cardápio digital com QR Code, retirada e delivery",
+      hero: ["O cardápio digital", "que já recebe o pedido."],
+      description:
+        "Seu cliente abre o cardápio pelo link ou pelo QR Code, sem aplicativo e sem cadastro, e pede para comer no local, retirar ou receber em casa. O pedido chega na hora no painel da sua equipe.",
+      panel: ["Link e QR Code próprios", "Mesa, retirada e delivery", "Painel de pedidos na hora", "Sem baixar aplicativo"],
+      features: [
+        { title: "Link e QR Code", text: "Divulgue o cardápio no WhatsApp, no Instagram, no Google, na porta e no balcão. Ele abre direto no celular do cliente." },
+        { title: "QR Code em cada mesa", text: "O cliente aponta a câmera e o pedido chega com a mesa certa. Você imprime os códigos pelo próprio sistema." },
+        { title: "Mesa, retirada e delivery", text: "Escolha as formas de pedido que a sua casa oferece, com o tempo de cada uma, os bairros de entrega e a taxa de cada bairro." },
+        { title: "Tamanhos, sabores e adicionais", text: "Monte variações com preço próprio, adicionais com mínimo e máximo de escolhas e a opção de retirar ingredientes." },
+        { title: "Painel de pedidos", text: "O pedido novo aparece sozinho e toca um aviso. A equipe acompanha do preparo à entrega, e o cliente vê a situação." },
+        { title: "Aviso no WhatsApp", text: "A loja pode receber uma mensagem a cada pedido novo, com os itens, o total e a forma de pagamento." },
+        { title: "Promoções e esgotados", text: "Produtos em promoção ganham destaque no topo do cardápio. O que acabou no dia é marcado como esgotado com um toque." },
+        { title: "Aberto ou fechado", text: "O cardápio segue o seu horário de funcionamento. Com a loja fechada, o cliente consulta, mas não faz pedido." },
+        { title: "Cliente, caixa e fidelidade", text: "Quem pede entra no seu cadastro de clientes. Ao concluir, o valor vai para o financeiro e conta pontos no programa de fidelidade." },
+      ],
+      support:
+        "O FORX Menu faz parte do FORX Pro e usa o mesmo cadastro de produtos do sistema. O pagamento é feito na entrega ou no balcão, por Pix, dinheiro ou cartão.",
     },
     "forx-wallet": {
       // Regras do texto: sem Apple Wallet/iPhone; cashback é crédito promocional (não dinheiro, saldo bancário ou conta);
@@ -433,6 +471,28 @@ const TEXT: Dict<Record<ModuleSlug, ModuleText>> = {
         { title: "Messages your way", text: "Edit the text of reminders and automatic WhatsApp messages in your business's own voice." },
       ],
     },
+    "forx-menu": {
+      name: "FORX Menu",
+      seoTitle: "FORX Menu: digital menu with QR code and orders",
+      menu: "Digital menu with QR code, pickup and delivery",
+      hero: ["The digital menu", "that also takes the order."],
+      description:
+        "Customers open your menu from a link or QR code, with no app and no sign-up, and order to dine in, pick up or get delivery. The order reaches your team's panel right away.",
+      panel: ["Your own link and QR code", "Dine in, pickup and delivery", "Live order panel", "No app to download"],
+      features: [
+        { title: "Link and QR code", text: "Share the menu on WhatsApp, Instagram and Google, at the door and at the counter. It opens right on the customer's phone." },
+        { title: "A QR code on each table", text: "Customers point the camera and the order arrives with the right table. You print the codes from the system itself." },
+        { title: "Dine in, pickup and delivery", text: "Choose the order types you offer, with the time for each one, your delivery areas and the fee for each area." },
+        { title: "Sizes, flavors and extras", text: "Set up options with their own price, extras with minimum and maximum choices, and the option to remove ingredients." },
+        { title: "Order panel", text: "New orders appear on their own and play an alert. The team follows each one from kitchen to delivery, and the customer sees the status." },
+        { title: "WhatsApp alert", text: "Your business can get a message for every new order, with the items, the total and the payment method." },
+        { title: "Promotions and sold-out items", text: "Products on promotion are featured at the top of the menu. Mark what ran out today as sold out with one tap." },
+        { title: "Open or closed", text: "The menu follows your business hours. When you are closed, customers can browse but cannot order." },
+        { title: "Customers, cash flow and loyalty", text: "Whoever orders is added to your customer list. Once completed, the amount goes to your finances and earns loyalty points." },
+      ],
+      support:
+        "FORX Menu is part of FORX Pro and uses the same product list as the system. Customers pay on delivery or at the counter, by Pix, cash or card.",
+    },
     "forx-wallet": {
       name: "FORX Wallet",
       menu: "Your customer's digital card with points, coupons and cashback",
@@ -612,6 +672,28 @@ const TEXT: Dict<Record<ModuleSlug, ModuleText>> = {
         { title: "Equipo y permisos", text: "Cada persona del equipo con su usuario y acceso solo a lo que necesita. La cantidad de usuarios depende del plan." },
         { title: "Mensajes a tu manera", text: "Edita los textos de los recordatorios y de los mensajes automáticos de WhatsApp con el tono de tu negocio." },
       ],
+    },
+    "forx-menu": {
+      name: "FORX Menu",
+      seoTitle: "FORX Menu: menú digital con código QR y pedidos",
+      menu: "Menú digital con código QR, retiro y delivery",
+      hero: ["El menú digital", "que ya recibe el pedido."],
+      description:
+        "Tu cliente abre el menú desde un enlace o código QR, sin aplicación y sin registro, y pide para comer en el local, retirar o recibir en casa. El pedido llega al instante al panel de tu equipo.",
+      panel: ["Enlace y código QR propios", "Mesa, retiro y delivery", "Panel de pedidos al instante", "Sin descargar aplicaciones"],
+      features: [
+        { title: "Enlace y código QR", text: "Comparte el menú en WhatsApp, Instagram y Google, en la puerta y en el mostrador. Se abre directo en el celular del cliente." },
+        { title: "Código QR en cada mesa", text: "El cliente apunta la cámara y el pedido llega con la mesa correcta. Imprimes los códigos desde el propio sistema." },
+        { title: "Mesa, retiro y delivery", text: "Elige las formas de pedido que ofreces, con el tiempo de cada una, los barrios de entrega y la tarifa de cada barrio." },
+        { title: "Tamaños, sabores y adicionales", text: "Crea variaciones con precio propio, adicionales con mínimo y máximo de opciones y la posibilidad de quitar ingredientes." },
+        { title: "Panel de pedidos", text: "El pedido nuevo aparece solo y suena un aviso. El equipo lo sigue de la preparación a la entrega, y el cliente ve el estado." },
+        { title: "Aviso por WhatsApp", text: "El negocio puede recibir un mensaje por cada pedido nuevo, con los productos, el total y la forma de pago." },
+        { title: "Promociones y agotados", text: "Los productos en promoción se destacan al inicio del menú. Lo que se acabó en el día se marca como agotado con un toque." },
+        { title: "Abierto o cerrado", text: "El menú sigue tu horario de atención. Con el local cerrado, el cliente consulta, pero no puede pedir." },
+        { title: "Clientes, caja y fidelidad", text: "Quien pide entra en tu registro de clientes. Al completar el pedido, el valor pasa a las finanzas y suma puntos de fidelidad." },
+      ],
+      support:
+        "FORX Menu es parte de FORX Pro y usa el mismo registro de productos del sistema. El pago se hace en la entrega o en el mostrador, con Pix, efectivo o tarjeta.",
     },
     "forx-wallet": {
       name: "FORX Wallet",
