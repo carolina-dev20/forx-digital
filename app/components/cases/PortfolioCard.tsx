@@ -44,8 +44,8 @@ export const PORTFOLIO_TEXT: Dict<{
   less: string;
 }> = {
   pt: {
-    title: ["Do salão à borracharia, eles já são ", "vistos, encontrados e escolhidos."],
-    lead: "Negócios como o seu já estão com a FORX. O próximo pode ser o seu.",
+    title: ["Seu cliente está procurando agora. ", "Quem ele vai encontrar?"],
+    lead: "Estes negócios já resolveram isso com a FORX. Veja como ficou e imagine o seu aqui.",
     visit: "Ver site",
     visitSr: (client) => ` de ${client} (abre em nova aba)`,
     maps: "Ver no Google",
@@ -62,8 +62,8 @@ export const PORTFOLIO_TEXT: Dict<{
     less: "Ocultar detalhes",
   },
   en: {
-    title: ["From beauty salons to tire shops, they are already ", "seen, found and chosen."],
-    lead: "Businesses like yours are already with FORX. Yours can be next.",
+    title: ["Your customer is searching right now. ", "Who will they find?"],
+    lead: "These businesses already solved this with FORX. See the results and picture yours here.",
     visit: "Visit website",
     visitSr: (client) => ` of ${client} (opens in a new tab)`,
     maps: "See on Google",
@@ -80,8 +80,8 @@ export const PORTFOLIO_TEXT: Dict<{
     less: "Hide details",
   },
   es: {
-    title: ["Del salón de belleza a la gomería, ellos ya son ", "vistos, encontrados y elegidos."],
-    lead: "Negocios como el tuyo ya están con FORX. El próximo puede ser el tuyo.",
+    title: ["Tu cliente está buscando ahora. ", "¿A quién va a encontrar?"],
+    lead: "Estos negocios ya lo resolvieron con FORX. Mira cómo quedó e imagina el tuyo aquí.",
     visit: "Ver sitio",
     visitSr: (client) => ` de ${client} (se abre en una nueva pestaña)`,
     maps: "Ver en Google",
@@ -99,6 +99,9 @@ export const PORTFOLIO_TEXT: Dict<{
     less: "Ocultar detalles",
   },
 };
+
+/** Quantidade de avaliações só aparece a partir deste total; abaixo dele, o card mostra só a nota. */
+const MIN_REVIEWS = 20;
 
 /** Ícone de cada número, na ordem de `metricas` (nota, avaliações...). */
 const METRIC_ICONS: LucideIcon[] = [Star, MessageSquare];
@@ -131,8 +134,10 @@ export default function PortfolioCard({
   const href = useHref();
   const t = PORTFOLIO_TEXT[lang];
   const [open, setOpen] = useState(false);
+  // metricas: a 1ª é a nota, a 2ª é a quantidade de avaliações (data/cases.ts).
+  const metricas = (item.metricas ?? []).filter((m, i) => i !== 1 || Number(m.valor) >= MIN_REVIEWS);
   const stats = [
-    ...(item.metricas ?? []).map((m, i) => ({
+    ...metricas.map((m, i) => ({
       icon: METRIC_ICONS[i] ?? Star,
       value: m.valor,
       label: m.legenda,
@@ -279,9 +284,9 @@ export default function PortfolioCard({
       )}
 
       {/* HOME: resultados em números, só os confirmados (sem ícones) */}
-      {!onCasesPage && item.metricas && item.metricas.length > 0 && (
+      {!onCasesPage && metricas.length > 0 && (
         <dl className="mt-4 flex gap-8 border-t border-[var(--panel-line)] pt-4">
-          {item.metricas.map((m) => (
+          {metricas.map((m) => (
             <div key={m.legenda} className="flex flex-col-reverse">
               <dt className="mt-1 text-[11px] leading-[1.3] text-[var(--fg-2)]">{m.legenda}</dt>
               <dd className="text-[26px] font-semibold leading-none tracking-[-0.04em] text-[var(--fg)]">

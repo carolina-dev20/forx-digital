@@ -12,10 +12,9 @@ import {
 } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { getCases } from "@/data/cases";
-import { GOOGLE_RESUMO } from "@/data/depoimentos";
 import type { Dict } from "@/app/i18n";
 import PortfolioCard, { PORTFOLIO_TEXT } from "./cases/PortfolioCard";
-import { BlockHead, d as fadeDelay } from "./scenes/blocks";
+import { BlockHead } from "./scenes/blocks";
 import s from "./scenes/scenes.module.css";
 import c from "./HomePortfolio.module.css";
 import { useLang } from "./LangProvider";
@@ -26,8 +25,6 @@ const TEXT: Dict<{
   next: string;
   slide: (i: number, n: number) => string;
   goTo: (client: string) => string;
-  /** Prova social acima do carrossel: textos dos números (os valores vêm de data/). */
-  stats: { sites: string; google: string; rating: (n: number) => string };
 }> = {
   pt: {
     carousel: "Projetos da FORX",
@@ -35,11 +32,6 @@ const TEXT: Dict<{
     next: "Próximo projeto",
     slide: (i, n) => `Projeto ${i} de ${n}`,
     goTo: (client) => `Ver o projeto ${client}`,
-    stats: {
-      sites: "negócios com site no ar feito pela FORX",
-      google: "deles também aparecem no Google com a nossa ajuda",
-      rating: (n) => `nota da FORX no Google, em ${n} avaliações de clientes`,
-    },
   },
   en: {
     carousel: "FORX projects",
@@ -47,11 +39,6 @@ const TEXT: Dict<{
     next: "Next project",
     slide: (i, n) => `Project ${i} of ${n}`,
     goTo: (client) => `Show the ${client} project`,
-    stats: {
-      sites: "businesses with a live website built by FORX",
-      google: "of them also show up on Google with our help",
-      rating: (n) => `FORX rating on Google, from ${n} customer reviews`,
-    },
   },
   es: {
     carousel: "Proyectos de FORX",
@@ -59,11 +46,6 @@ const TEXT: Dict<{
     next: "Siguiente proyecto",
     slide: (i, n) => `Proyecto ${i} de ${n}`,
     goTo: (client) => `Ver el proyecto ${client}`,
-    stats: {
-      sites: "negocios con sitio web en línea hecho por FORX",
-      google: "de ellos también aparecen en Google con nuestra ayuda",
-      rating: (n) => `nota de FORX en Google, en ${n} reseñas de clientes`,
-    },
   },
 };
 
@@ -71,11 +53,6 @@ const TEXT: Dict<{
 const AUTOPLAY_MS = 4500;
 const SWIPE_PX = 45;
 const pad = (i: number) => String(i).padStart(2, "0");
-
-/** Nota média no Google (porNota: de 5 para 1 estrela). */
-const RATING = GOOGLE_RESUMO
-  ? GOOGLE_RESUMO.porNota.reduce((sum, count, i) => sum + count * (5 - i), 0) / GOOGLE_RESUMO.total
-  : null;
 
 /**
  * Portfólio da home: carrossel 3D no modelo da seção de soluções (ServicesCoverflow),
@@ -168,36 +145,12 @@ export default function HomePortfolio() {
 
   if (n === 0) return null;
 
-  // Só números que dá para conferir: projetos publicados e avaliações do Google.
-  const stats = [
-    { value: String(n), label: tc.stats.sites },
-    { value: String(cases.filter((item) => item.google).length), label: tc.stats.google },
-    ...(GOOGLE_RESUMO && RATING
-      ? [{
-          value: RATING.toLocaleString(lang === "en" ? "en-US" : "pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }),
-          label: tc.stats.rating(GOOGLE_RESUMO.total),
-        }]
-      : []),
-  ];
-
   return (
     <section id="portfolio" className={`${s.block} scroll-mt-20`} data-tone="light">
       <BlockHead
         title={[{ text: t.title[0] }, { text: t.title[1], hl: true }]}
         lead={t.lead}
       />
-
-      {/* PROVA SOCIAL */}
-      <ul className={`${s.fade} mt-9 grid gap-6 sm:grid-cols-3 sm:gap-8`} data-fade style={fadeDelay(0.15)}>
-        {stats.map((stat) => (
-          <li key={stat.label} className="flex items-center gap-4 border-l-2 border-[#ffd400] pl-4 sm:block sm:pl-5">
-            <span className="block min-w-[1.6em] text-[40px] leading-none font-medium tabular-nums tracking-[-0.03em] text-[var(--fg)] sm:text-[52px]">
-              {stat.value}
-            </span>
-            <span className="block text-[15px] leading-6 text-[var(--fg-2)] sm:mt-2">{stat.label}</span>
-          </li>
-        ))}
-      </ul>
 
       {/* overflow-x: os cards laterais não criam rolagem lateral na página (compensa o recuo da seção no computador) */}
       <div
