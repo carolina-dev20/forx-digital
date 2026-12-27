@@ -45,7 +45,7 @@ const TEXT: Dict<{
   ctaButton: string;
 }> = {
   pt: {
-    hero: ["Negócios que agora são", "vistos, encontrados e escolhidos.", ""],
+    hero: ["Antes, difíceis de encontrar.", "Agora, a um clique do cliente.", ""],
     description: "Transformamos presença digital em oportunidades reais de lucro. Veja o que fizemos para cada cliente e quanto custa um projeto parecido.",
     casesLabel: "CASES",
     casesButton: "Ver os cases",
@@ -73,7 +73,7 @@ const TEXT: Dict<{
     ctaButton: "Solicitar orçamento",
   },
   en: {
-    hero: ["Businesses that are now", "seen, found and chosen.", ""],
+    hero: ["Hard to find before.", "Now one click away from customers.", ""],
     description: "We turn online presence into real opportunities for profit. See what we did for each client and how much a similar project costs.",
     casesLabel: "CASE STUDIES",
     casesButton: "See the case studies",
@@ -101,7 +101,7 @@ const TEXT: Dict<{
     ctaButton: "Request a quote",
   },
   es: {
-    hero: ["Negocios que ahora son", "vistos, encontrados y elegidos.", ""],
+    hero: ["Antes, difíciles de encontrar.", "Ahora, a un clic del cliente.", ""],
     description: "Transformamos la presencia digital en oportunidades reales de ganancia. Mira lo que hicimos para cada cliente y cuánto cuesta un proyecto similar.",
     casesLabel: "CASOS",
     casesButton: "Ver los casos",
