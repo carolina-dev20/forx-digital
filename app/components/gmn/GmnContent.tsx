@@ -128,7 +128,7 @@ export default function GmnContent() {
               className="inline-flex items-center gap-2 text-sm font-semibold text-[#ffd400]! hover:text-[#fafafa]!"
               style={{ textDecoration: "underline", textUnderlineOffset: "4px" }}
             >
-              Quer mais? Veja os planos com agenda online e anúncios
+              Quer mais? Veja os planos com lembretes no WhatsApp e anúncios
               <ArrowRight size={15} aria-hidden="true" />
             </Link>
           </p>

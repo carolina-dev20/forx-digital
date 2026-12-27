@@ -16,7 +16,7 @@ import type { Dict } from "../i18n";
  * nem estatística. O preço vem da tabela de planos (PricingSection).
  */
 
-/** Plano da comparação: o primeiro com link de agendamento e lembretes no WhatsApp. */
+/** Plano da comparação: o primeiro com lembretes automáticos no WhatsApp. */
 const PLAN = "Essencial";
 const WEEKS = 4;
 const START = { value: 100, lost: 4 };

@@ -54,7 +54,7 @@ const FAQ_TECNOLOGIA = {
 const FAQ_AGENDA = {
   question: "Como funciona a agenda online?",
   answer:
-    "Com o Sistema FORX, o cliente agenda pelo link do seu negócio, você aprova o horário e ele recebe o lembrete automático no WhatsApp. A agenda com lembretes está incluída a partir do plano Essencial.",
+    "Com o Sistema FORX, o cliente agenda pelo link do seu negócio, você aprova o horário e ele recebe o lembrete automático no WhatsApp. O link de agendamento está em todos os planos, e os lembretes automáticos entram a partir do plano Essencial.",
 };
 
 export const nichos: Nicho[] = [
@@ -91,11 +91,13 @@ export const nichos: Nicho[] = [
       inclui: [
         "Google Meu Negócio configurado",
         "Landing page (1 página)",
+        "Sistema FORX com CRM (1 usuário)",
+        "Link de agendamento",
         "Hospedagem, domínio e SSL",
         "1 alteração no site por mês",
         "Suporte pelo WhatsApp em horário comercial",
       ],
-      observacao: "Quer agenda online com lembretes no WhatsApp? Está incluída a partir do plano Essencial (R$ 397/mês).",
+      observacao: "Quer lembretes automáticos no WhatsApp? Estão incluídos a partir do plano Essencial (R$ 397/mês).",
     },
     faqs: [FAQ_GOOGLE, FAQ_AGENDA, FAQ_DOMINIO, FAQ_TECNOLOGIA],
   },
@@ -103,7 +105,7 @@ export const nichos: Nicho[] = [
     slug: "psicologos",
     metaTitle: "Site profissional para psicólogos com agenda online",
     metaDescription:
-      "Site profissional para psicólogos com agenda online pelo link e lembretes automáticos no WhatsApp. Planos com agenda a partir de R$ 397/mês.",
+      "Site profissional para psicólogos com agenda online pelo link e lembretes automáticos no WhatsApp. Planos com lembretes a partir de R$ 397/mês.",
     eyebrow: "PARA PSICÓLOGOS",
     heroTitle: ["Site profissional", "com agenda online."],
     heroDescription:
