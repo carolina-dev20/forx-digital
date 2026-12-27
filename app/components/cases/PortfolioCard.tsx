@@ -44,8 +44,8 @@ export const PORTFOLIO_TEXT: Dict<{
   less: string;
 }> = {
   pt: {
-    title: ["Negócios que agora são ", "vistos, encontrados e escolhidos."],
-    lead: "Transformamos presença digital em oportunidades reais de lucro.",
+    title: ["Do salão à borracharia, eles já são ", "vistos, encontrados e escolhidos."],
+    lead: "Negócios como o seu já estão com a FORX. O próximo pode ser o seu.",
     visit: "Ver site",
     visitSr: (client) => ` de ${client} (abre em nova aba)`,
     maps: "Ver no Google",
@@ -62,8 +62,8 @@ export const PORTFOLIO_TEXT: Dict<{
     less: "Ocultar detalhes",
   },
   en: {
-    title: ["Businesses that are now ", "seen, found and chosen."],
-    lead: "We turn online presence into real opportunities for profit.",
+    title: ["From beauty salons to tire shops, they are already ", "seen, found and chosen."],
+    lead: "Businesses like yours are already with FORX. Yours can be next.",
     visit: "Visit website",
     visitSr: (client) => ` of ${client} (opens in a new tab)`,
     maps: "See on Google",
@@ -80,8 +80,8 @@ export const PORTFOLIO_TEXT: Dict<{
     less: "Hide details",
   },
   es: {
-    title: ["Negocios que ahora son ", "vistos, encontrados y elegidos."],
-    lead: "Transformamos la presencia digital en oportunidades reales de ganancia.",
+    title: ["Del salón de belleza a la gomería, ellos ya son ", "vistos, encontrados y elegidos."],
+    lead: "Negocios como el tuyo ya están con FORX. El próximo puede ser el tuyo.",
     visit: "Ver sitio",
     visitSr: (client) => ` de ${client} (se abre en una nueva pestaña)`,
     maps: "Ver en Google",
