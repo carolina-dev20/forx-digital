@@ -52,6 +52,11 @@ export function planName(lang: Locale, ptName: string) {
   return PLAN_NAMES[lang][ptName] ?? ptName;
 }
 
+/** Preço mensal do plano em reais, como número (recebe o nome em português). */
+export function planPrice(ptName: string) {
+  return Number((planBase.find((plan) => plan.id === ptName)?.price ?? "0").replace(".", ""));
+}
+
 const PLAN_DESCRIPTIONS: Dict<string[]> = {
   pt: [
     "Uma página profissional para ser encontrado.",

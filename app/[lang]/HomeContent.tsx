@@ -2,8 +2,6 @@
 
 import { useRef } from "react";
 
-import { MapPin } from "lucide-react";
-
 import MegaMenu from "@/app/components/MegaMenu";
 import WhyForx from "@/app/components/WhyForx";
 import EmpresasStrip from "@/app/components/EmpresasStrip";
@@ -14,13 +12,11 @@ import TeamSection from "@/app/components/TeamSection";
 import WhatsAppFloat from "@/app/components/WhatsAppFloat";
 import SiteFooter from "@/app/components/SiteFooter";
 import ServicesCoverflow from "@/app/components/ServicesCoverflow";
-import { DotButton } from "@/app/components/scenes/Scenes";
-import { CtaMicro } from "@/app/components/CtaMicro";
+import PerdaCalculadora from "@/app/components/PerdaCalculadora";
 import HomeHero from "@/app/components/home/HomeHero";
 import {
   BlockHead,
   FaqList,
-  d,
   useSceneEffects,
 } from "@/app/components/scenes/blocks";
 import s from "@/app/components/scenes/scenes.module.css";
@@ -34,21 +30,12 @@ import { homeFaqs } from "./home-faqs";
 
 const TEXT: Dict<{
   faq: { label: string; title: string; lead: string };
-  contact: { label: string; title: string; lead: string; area: string; whatsapp: string; micro: string };
 }> = {
   pt: {
     faq: {
       label: "PERGUNTAS FREQUENTES",
       title: "Ainda tem dúvidas?",
       lead: "Confira algumas respostas sobre nossos serviços e o desenvolvimento do seu projeto.",
-    },
-    contact: {
-      label: "VAMOS CONVERSAR",
-      title: "Vamos transformar seu desafio em solução.",
-      lead: "Conte um pouco sobre sua empresa e o que você precisa melhorar. Vamos conversar sobre as possibilidades.",
-      area: "Atendimento 100% online, para empresas de qualquer lugar",
-      whatsapp: "Conversar com um especialista",
-      micro: "Respondo em até 1h · Diagnóstico grátis, sem compromisso",
     },
   },
   en: {
@@ -57,28 +44,12 @@ const TEXT: Dict<{
       title: "Still have questions?",
       lead: "Here are some answers about our services and how your project is developed.",
     },
-    contact: {
-      label: "LET'S TALK",
-      title: "Let's turn your challenge into a solution.",
-      lead: "Tell us a little about your company and what you need to improve. Let's talk about the possibilities.",
-      area: "100% online service, for businesses anywhere",
-      whatsapp: "Talk to a specialist",
-      micro: "I reply within 1 hour · Free assessment, no commitment",
-    },
   },
   es: {
     faq: {
       label: "PREGUNTAS FRECUENTES",
       title: "¿Todavía tienes dudas?",
       lead: "Consulta algunas respuestas sobre nuestros servicios y el desarrollo de tu proyecto.",
-    },
-    contact: {
-      label: "HABLEMOS",
-      title: "Convirtamos tu desafío en una solución.",
-      lead: "Cuéntanos un poco sobre tu empresa y lo que necesitas mejorar. Hablemos de las posibilidades.",
-      area: "Atención 100% online, para empresas de cualquier lugar",
-      whatsapp: "Hablar con un especialista",
-      micro: "Respondo en hasta 1 h · Diagnóstico gratis, sin compromiso",
     },
   },
 };
@@ -142,34 +113,10 @@ export default function HomeContent() {
             <FaqList faqs={faqs} />
           </section>
 
-          {/* CONTATO */}
+          {/* CONTATO: quanto o negócio perde por mês x preço do plano */}
           <section id="contato" className={`${s.block} scroll-mt-20`} data-tone="light">
             {/* Sem formulário: o contato é direto pelo WhatsApp (converte mais). */}
-            <div className="max-w-3xl">
-              <BlockHead
-                label={t.contact.label}
-                title={[{ text: t.contact.title }]}
-                lead={t.contact.lead}
-              />
-
-              <div
-                className={`${s.fade} mt-8 flex items-center gap-3 text-sm text-[var(--fg-2)]`}
-                data-fade
-                style={d(0.15)}
-              >
-                <MapPin size={18} className="text-[var(--hl)]" />
-                {t.contact.area}
-              </div>
-
-              <div className={`${s.fade} mt-8 inline-flex max-w-full flex-col gap-4`} data-fade style={d(0.2)}>
-                <div className="flex flex-wrap items-center gap-3">
-                  <DotButton large whatsapp={{ source: "contato_whatsapp" }}>
-                    {t.contact.whatsapp}
-                  </DotButton>
-                </div>
-                <CtaMicro>{t.contact.micro}</CtaMicro>
-              </div>
-            </div>
+            <PerdaCalculadora />
           </section>
         </div>
 
