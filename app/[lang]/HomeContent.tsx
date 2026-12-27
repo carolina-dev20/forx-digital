@@ -103,6 +103,12 @@ export default function HomeContent() {
           {/* SISTEMA FORX: CRM nas versões FORX Pro e FORX Clínica */}
           <SistemaProdutos />
 
+          {/* CONTATO: quanto o negócio perde por mês x preço do plano */}
+          <section id="contato" className={`${s.block} scroll-mt-20`} data-tone="light">
+            {/* Sem formulário: o contato é direto pelo WhatsApp (converte mais). */}
+            <PerdaCalculadora />
+          </section>
+
           {/* PERGUNTAS FREQUENTES */}
           <section className={s.block} data-tone="light">
             <BlockHead
@@ -111,12 +117,6 @@ export default function HomeContent() {
               lead={t.faq.lead}
             />
             <FaqList faqs={faqs} />
-          </section>
-
-          {/* CONTATO: quanto o negócio perde por mês x preço do plano */}
-          <section id="contato" className={`${s.block} scroll-mt-20`} data-tone="light">
-            {/* Sem formulário: o contato é direto pelo WhatsApp (converte mais). */}
-            <PerdaCalculadora />
           </section>
         </div>
 
