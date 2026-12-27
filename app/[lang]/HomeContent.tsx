@@ -61,6 +61,8 @@ const TEXT: Dict<{
 export default function HomeContent() {
   const rootRef = useRef<HTMLDivElement>(null);
   useSceneEffects(rootRef);
+  const portfolioRef = useRef<HTMLDivElement>(null);
+  useSceneEffects(portfolioRef);
 
   const lang = useLang();
   const t = TEXT[lang];
@@ -73,7 +75,14 @@ export default function HomeContent() {
 
       {/* TOPO: título, caixa de mensagem, serviços e exemplo de conversa */}
       <div id="inicio">
-        <HomeHero />
+        <HomeHero>
+          {/* PORTFÓLIO: projetos que já fazemos, logo abaixo do título e antes do exemplo de conversa */}
+          <div ref={portfolioRef} className={s.dark} data-theme="dark">
+            <div className={`${s.scenes} ${s.rest}`}>
+              <HomePortfolio />
+            </div>
+          </div>
+        </HomeHero>
       </div>
 
       {/* SISTEMA FORX: demonstração interativa do painel (dados ilustrativos) */}
@@ -83,11 +92,8 @@ export default function HomeContent() {
         {/* O QUE FAZEMOS: carrossel 3D com um card por serviço */}
         <ServicesCoverflow id="servicos" />
 
-        {/* Depois de O que fazemos: Portfólio > Avaliações no Google > Quem somos > Por que escolher a FORX */}
+        {/* Depois de O que fazemos: Avaliações no Google > Quem somos > Por que escolher a FORX */}
         <div className={`${s.scenes} ${s.rest}`}>
-          {/* PORTFÓLIO: projetos que já fazemos */}
-          <HomePortfolio />
-
           {/* AVALIAÇÕES NO GOOGLE (não aparece enquanto data/depoimentos.ts estiver vazio) */}
           <Depoimentos />
 

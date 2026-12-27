@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowUp, ChevronRight, Stethoscope, User } from "lucide-react";
 
 import WhatsAppLink from "@/app/components/WhatsAppLink";
@@ -260,7 +260,8 @@ function finish(list: Timeline, done: () => void) {
 // COMPONENTE
 // ==========================================
 
-export default function HomeHero() {
+/** children: conteúdo entre o título (seção 1) e o exemplo de conversa (seção 2). */
+export default function HomeHero({ children }: { children?: ReactNode }) {
   const t = useT(TEXT);
 
   const heroRef = useRef<HTMLElement>(null);
@@ -368,6 +369,8 @@ export default function HomeHero() {
           <SistemaDemo embedded />
         </div>
       </section>
+
+      {children}
 
       {/* SEÇÃO 2: EXEMPLO DE CONVERSA */}
       <section ref={chatRef} className={s.two} data-entrance={chatEntrance ? "" : undefined}>
