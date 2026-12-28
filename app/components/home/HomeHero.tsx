@@ -33,7 +33,7 @@ const TEXT: Dict<{
   pt: {
     title: ["O sistema de crescimento", "completo para a sua empresa."],
     hl: "sua empresa",
-    subtitle: ["Site, Google, anúncios, atendimento e agenda online trabalhando juntos,", "do primeiro clique à venda fechada."],
+    subtitle: ["Site, Google, anúncios, atendimento e agenda num só lugar.", "Você ganha o seu tempo de volta para cuidar do que importa: o seu cliente."],
     cta: "Quero mais clientes",
     diag: "Diagnóstico gratuito",
     micro: "Respondo em até 1h · Diagnóstico grátis, sem compromisso",
@@ -67,7 +67,7 @@ const TEXT: Dict<{
   en: {
     title: ["The complete growth system", "for your business."],
     hl: "your business",
-    subtitle: ["Website, Google, ads, customer service and online booking working together,", "from the first click to the closed sale."],
+    subtitle: ["Website, Google, ads, customer service and booking in one place.", "You get your time back to take care of what matters: your customer."],
     cta: "Get more customers",
     diag: "Free assessment",
     micro: "I reply within 1 hour · Free assessment, no commitment",
@@ -101,7 +101,7 @@ const TEXT: Dict<{
   es: {
     title: ["El sistema de crecimiento", "completo para tu empresa."],
     hl: "tu empresa",
-    subtitle: ["Sitio web, Google, anuncios, atención y agenda online trabajando juntos,", "del primer clic a la venta cerrada."],
+    subtitle: ["Sitio web, Google, anuncios, atención y agenda en un solo lugar.", "Recuperas tu tiempo para cuidar lo que importa: tu cliente."],
     cta: "Quiero más clientes",
     diag: "Diagnóstico gratis",
     micro: "Respondo en hasta 1 h · Diagnóstico gratis, sin compromiso",
