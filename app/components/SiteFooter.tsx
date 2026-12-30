@@ -91,13 +91,24 @@ const TEXT: Dict<{
 };
 
 /** Rodapé completo do site (o mesmo em todas as páginas). */
-export default function SiteFooter() {
+export default function SiteFooter({
+  larguraHome = false,
+}: {
+  /** Home: rodapé mais baixo, alinhado à largura do conteúdo (1120 px). */
+  larguraHome?: boolean;
+} = {}) {
   const lang = useLang();
   const href = useHref();
   const t = TEXT[lang];
 
   return (
-    <footer className={`${s.scenes} ${s.footBig}`}>
+    <footer
+      className={`${s.scenes} ${s.footBig} ${
+        larguraHome
+          ? "pt-10! [--gut:max(20px,calc((100%-1072px)/2))]! lg:[--gut:max(24px,calc((100%-1072px)/2))]!"
+          : ""
+      }`}
+    >
       <div className={s.footGrid}>
         <div>
           <Link href={href("/")} className={s.footBrand} aria-label="FORX Digital">
@@ -112,7 +123,7 @@ export default function SiteFooter() {
         <div className={s.footCols}>
           <div>
             <h3>{t.nav}</h3>
-            <ul>
+            <ul className={larguraHome ? "sm:grid! sm:grid-cols-2! sm:gap-x-10!" : undefined}>
               {t.links.map(([label, link]) => (
                 <li key={link}>
                   {/* Páginas só em português: mesmo endereço em todos os idiomas. */}

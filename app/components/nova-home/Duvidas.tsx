@@ -12,15 +12,15 @@ export default function Duvidas({
 }) {
   return (
     <Secao>
-      <div className="grid gap-6 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
+      <div className="grid gap-4 lg:grid-cols-2 lg:gap-16">
         <Titulo>{TEXTOS[lang].duvidas.titulo}</Titulo>
         <div>
           {faqs.map((faq, i) => (
-            <details key={faq.question} open={i === 0} className="border-t border-linha-2 py-2">
-              <summary className="cursor-pointer py-4 text-[19px] leading-[1.3] font-medium lg:text-[23px]">
+            <details key={faq.question} open={i === 0} className="border-t border-linha-2 py-1">
+              <summary className="cursor-pointer py-3 text-[17px] leading-[1.3] font-medium lg:text-[18px]">
                 {faq.question}
               </summary>
-              <p className="max-w-[680px] pb-5 text-[17px] leading-normal text-apoio lg:text-[19px]">{faq.answer}</p>
+              <p className="max-w-[680px] pb-4 text-[16px] leading-normal text-apoio">{faq.answer}</p>
             </details>
           ))}
         </div>

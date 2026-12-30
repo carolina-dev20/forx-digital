@@ -300,7 +300,12 @@ const ITEMS: Dict<{ key: MenuKey; label: string; href: string }[]> = {
   ],
 };
 
-export default function MegaMenu() {
+export default function MegaMenu({
+  larguraHome = false,
+}: {
+  /** Home: logo e botões alinhados à largura do conteúdo (1120 px). */
+  larguraHome?: boolean;
+} = {}) {
   const [activeMenu, setActiveMenu] = useState<MenuKey | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileSection, setMobileSection] = useState<MenuKey | null>(null);
@@ -366,7 +371,9 @@ export default function MegaMenu() {
       onMouseLeave={() => setActiveMenu(null)}
       className="sticky top-0 z-50 w-full border-b border-white/10 bg-[#0c0c0c]/90 text-white backdrop-blur-md"
     >
-      <div className="mx-auto flex h-[82px] max-w-[1400px] items-center justify-between px-6 md:px-10 2xl:px-16">
+      <div className={`mx-auto flex items-center justify-between ${
+          larguraHome ? "h-[72px] max-w-[1120px] px-5 lg:px-6" : "h-[82px] max-w-[1400px] px-6 md:px-10 2xl:px-16"
+        }`}>
 
         {/* LOGO */}
         <Link

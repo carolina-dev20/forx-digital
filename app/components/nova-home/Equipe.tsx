@@ -9,27 +9,27 @@ export default function Equipe({ lang }: { lang: Locale }) {
 
   return (
     <Secao id="equipe" alternada>
-      <div className="grid gap-[30px] lg:grid-cols-[1fr_1.5fr] lg:gap-16">
-        <div className="flex flex-col gap-5">
+      <div className="grid gap-6 md:grid-cols-2 md:gap-10 lg:gap-16">
+        <div className="flex flex-col gap-3">
           <Titulo>{t.titulo}</Titulo>
-          <p className="text-[17px] leading-normal text-apoio lg:text-[19px]">{t.texto}</p>
+          <p className="text-[16px] leading-normal text-apoio lg:text-[17px]">{t.texto}</p>
         </div>
-        <div className="grid grid-cols-2 gap-3.5 lg:gap-6">
+        <div className="grid grid-cols-2 gap-4 lg:gap-6">
           {t.pessoas.map((pessoa) => (
-            <article key={pessoa.nome} className="flex min-w-0 flex-col gap-3.5 lg:gap-5">
+            <article key={pessoa.nome} className="flex min-w-0 flex-col gap-3">
               <Image
                 src={pessoa.foto}
                 alt={pessoa.alt}
                 width={960}
                 height={1280}
                 quality={90}
-                sizes="(min-width: 1280px) 345px, (min-width: 1024px) 28vw, 50vw"
-                className="block aspect-[3/4] w-full rounded-[14px] object-cover object-top lg:aspect-[4/5] lg:rounded-[18px]"
+                sizes="(min-width: 1120px) 240px, (min-width: 768px) 25vw, 50vw"
+                className="block aspect-[4/5] w-full rounded-[14px] object-cover object-top"
               />
-              <div className="flex flex-col gap-1.5">
-                <h3 className="text-[22px] font-medium tracking-[-0.02em] lg:text-[28px]">{pessoa.nome}</h3>
-                <p className="text-[16px] text-discreto lg:text-[17px]">{pessoa.cargo}</p>
-                <p className="text-[16px] leading-[1.45] text-apoio lg:text-[18px]">{pessoa.texto}</p>
+              <div className="flex flex-col gap-1">
+                <h3 className="text-[19px] font-medium tracking-[-0.02em]">{pessoa.nome}</h3>
+                <p className="text-[14px] text-discreto">{pessoa.cargo}</p>
+                <p className="text-[15px] leading-[1.45] text-apoio">{pessoa.texto}</p>
               </div>
             </article>
           ))}

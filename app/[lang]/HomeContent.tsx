@@ -21,7 +21,7 @@ export default function HomeContent({ lang }: { lang: Locale }) {
 
   return (
     <div className="bg-fundo text-white">
-      <MegaMenu />
+      <MegaMenu larguraHome />
 
       <main className="overflow-x-clip [--foco:var(--color-agua)] [&_:focus-visible]:outline-[var(--foco)]!">
         <Topo lang={lang} />
@@ -31,7 +31,7 @@ export default function HomeContent({ lang }: { lang: Locale }) {
         <Secao alternada>
           <Titulo>{calculadora.titulo}</Titulo>
           <Calculadora textos={calculadora} />
-          <p className="text-[15px] leading-[1.45] text-discreto">{calculadora.aviso}</p>
+          <p className="text-[14px] leading-[1.45] text-discreto">{calculadora.aviso}</p>
         </Secao>
         <Avaliacoes lang={lang} />
         <Equipe lang={lang} />
@@ -39,7 +39,7 @@ export default function HomeContent({ lang }: { lang: Locale }) {
         <ChamadaFinal lang={lang} />
       </main>
 
-      <SiteFooter />
+      <SiteFooter larguraHome />
       <WhatsAppFloat />
     </div>
   );

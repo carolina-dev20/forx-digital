@@ -30,10 +30,10 @@ function Controle({
   return (
     <div className="flex flex-col gap-1.5">
       <div className="flex items-baseline justify-between gap-4">
-        <label htmlFor={id} className="text-[17px] leading-[1.35] lg:text-[19px]">
+        <label htmlFor={id} className="text-[16px] leading-[1.35] lg:text-[17px]">
           {rotulo}
         </label>
-        <span aria-hidden="true" className="shrink-0 text-[22px] font-medium lg:text-[26px]">
+        <span aria-hidden="true" className="shrink-0 text-[20px] font-medium">
           {texto}
         </span>
       </div>
@@ -59,14 +59,14 @@ export default function Calculadora({ textos: t }: { textos: TextosCalculadora }
   const mes = ticket * perdas * SEMANAS_POR_MES;
 
   return (
-    <div className="grid gap-8 lg:grid-cols-2 lg:items-center lg:gap-[72px]">
-      <div className="flex flex-col gap-[26px] lg:gap-9">
+    <div className="grid gap-6 lg:grid-cols-2 lg:items-center lg:gap-16">
+      <div className="flex flex-col gap-4">
         <Controle rotulo={t.ticket} valor={ticket} texto={reais(ticket)} min={100} max={10000} passo={100} onChange={setTicket} />
         <Controle rotulo={t.perdas} valor={perdas} texto={String(perdas)} min={1} max={20} passo={1} onChange={setPerdas} />
       </div>
-      <div aria-live="polite" aria-atomic="true" className="flex flex-col gap-2.5 text-[17px] leading-normal text-apoio lg:text-[19px]">
+      <div aria-live="polite" aria-atomic="true" className="flex flex-col gap-1.5 text-[16px] leading-normal text-apoio lg:text-[17px]">
         <p>{t.porMes}</p>
-        <p className="text-[clamp(44px,15vw,58px)] leading-none font-medium tracking-[-0.045em] whitespace-nowrap text-amarelo lg:text-[clamp(64px,6.7vw,96px)]">
+        <p className="text-[44px] leading-none font-medium tracking-[-0.045em] whitespace-nowrap text-amarelo lg:text-[60px]">
           {reais(mes)}
         </p>
         <p>{t.porAno.replace("{valor}", reais(mes * 12))}</p>
