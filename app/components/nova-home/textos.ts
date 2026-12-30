@@ -32,10 +32,8 @@ export type TextosHome = {
     nota: (nota: string) => string;
     avaliacoes: (total: number) => string;
     legenda: string;
-    anuncio: { nome: string; rotulo: string; titulo: string; texto: string; curto: string };
-    site: { nome: string; endereco: string; titulo: string; botao: string; curto: string; botaoCurto: string };
-    crm: { nome: string; linhas: { texto: string; hora: string; curto: string }[] };
-    venda: { nome: string; titulo: string; texto: string };
+    /** Caminho do cliente: anúncio, site, CRM e venda, nesta ordem. */
+    passos: { nome: string; texto: string }[];
   };
   projetos: { titulo: string; todos: string; verSite: string; lista: [Projeto, Projeto, Projeto] };
   servicos: { titulo: [string, string]; frentes: { nome: string; texto: string; itens: Item[] }[] };
@@ -63,30 +61,12 @@ export const TEXTOS: Dict<TextosHome> = {
       nota: (nota) => `${nota} no Google`,
       avaliacoes: (total) => `, com ${total} avaliações`,
       legenda: "Exemplo ilustrativo do caminho do cliente.",
-      anuncio: {
-        nome: "Anúncio",
-        rotulo: "Patrocinado",
-        titulo: "O serviço que o cliente busca",
-        texto: "Aparece para quem já procura.",
-        curto: "Seu serviço",
-      },
-      site: {
-        nome: "Site",
-        endereco: "suaempresa.com.br",
-        titulo: "O visitante entende e confia.",
-        botao: "Falar com a equipe",
-        curto: "Sua marca",
-        botaoCurto: "Falar",
-      },
-      crm: {
-        nome: "CRM",
-        linhas: [
-          { texto: "Novo contato", hora: "09:12", curto: "Contato" },
-          { texto: "Respondido", hora: "09:20", curto: "Resposta" },
-          { texto: "Proposta enviada", hora: "11:45", curto: "Proposta" },
-        ],
-      },
-      venda: { nome: "Venda", titulo: "Proposta aprovada", texto: "Do primeiro clique ao fechamento." },
+      passos: [
+        { nome: "Anúncio", texto: "Aparece para quem já procura." },
+        { nome: "Site", texto: "O visitante entende e confia." },
+        { nome: "CRM", texto: "Cada contato registrado e respondido." },
+        { nome: "Venda", texto: "Proposta aprovada." },
+      ],
     },
     projetos: {
       titulo: "Projetos que já estão no ar.",
@@ -208,30 +188,12 @@ export const TEXTOS: Dict<TextosHome> = {
       nota: (nota) => `${nota} on Google`,
       avaliacoes: (total) => `, from ${total} reviews`,
       legenda: "Illustrative example of the customer journey.",
-      anuncio: {
-        nome: "Ad",
-        rotulo: "Sponsored",
-        titulo: "The service your customer needs",
-        texto: "Shown to people already searching.",
-        curto: "Your service",
-      },
-      site: {
-        nome: "Website",
-        endereco: "yourcompany.com",
-        titulo: "Visitors understand and trust.",
-        botao: "Talk to the team",
-        curto: "Your brand",
-        botaoCurto: "Talk",
-      },
-      crm: {
-        nome: "CRM",
-        linhas: [
-          { texto: "New contact", hora: "09:12", curto: "Contact" },
-          { texto: "Answered", hora: "09:20", curto: "Reply" },
-          { texto: "Proposal sent", hora: "11:45", curto: "Proposal" },
-        ],
-      },
-      venda: { nome: "Sale", titulo: "Proposal approved", texto: "From the first click to the close." },
+      passos: [
+        { nome: "Ad", texto: "Shown to people already searching." },
+        { nome: "Website", texto: "Visitors understand and trust." },
+        { nome: "CRM", texto: "Every contact recorded and answered." },
+        { nome: "Sale", texto: "Proposal approved." },
+      ],
     },
     projetos: {
       titulo: "Projects already live.",
@@ -352,30 +314,12 @@ export const TEXTOS: Dict<TextosHome> = {
       nota: (nota) => `${nota} en Google`,
       avaliacoes: (total) => `, con ${total} reseñas`,
       legenda: "Ejemplo ilustrativo del camino del cliente.",
-      anuncio: {
-        nome: "Anuncio",
-        rotulo: "Patrocinado",
-        titulo: "El servicio que el cliente busca",
-        texto: "Aparece para quien ya lo busca.",
-        curto: "Tu servicio",
-      },
-      site: {
-        nome: "Sitio",
-        endereco: "tuempresa.com",
-        titulo: "El visitante entiende y confía.",
-        botao: "Hablar con el equipo",
-        curto: "Tu marca",
-        botaoCurto: "Hablar",
-      },
-      crm: {
-        nome: "CRM",
-        linhas: [
-          { texto: "Nuevo contacto", hora: "09:12", curto: "Contacto" },
-          { texto: "Respondido", hora: "09:20", curto: "Atención" },
-          { texto: "Propuesta enviada", hora: "11:45", curto: "Oferta" },
-        ],
-      },
-      venda: { nome: "Venta", titulo: "Propuesta aprobada", texto: "Del primer clic al cierre." },
+      passos: [
+        { nome: "Anuncio", texto: "Aparece para quien ya lo busca." },
+        { nome: "Sitio web", texto: "El visitante entiende y confía." },
+        { nome: "CRM", texto: "Cada contacto registrado y respondido." },
+        { nome: "Venta", texto: "Propuesta aprobada." },
+      ],
     },
     projetos: {
       titulo: "Proyectos que ya están en línea.",

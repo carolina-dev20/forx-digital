@@ -1,22 +1,11 @@
-import type { ReactNode } from "react";
+import { Check, Globe, Megaphone, Users } from "lucide-react";
 
 import WhatsAppLink from "@/app/components/WhatsAppLink";
 import { htmlLang, type Locale } from "@/app/i18n";
 import { avaliacoesGoogle } from "./google";
 import { TEXTOS } from "./textos";
 
-/** Degrau do caminho do cliente. */
-function Degrau({ className, children }: { className: string; children: ReactNode }) {
-  return (
-    <li
-      className={`flex min-w-0 flex-col justify-between gap-2.5 rounded-[14px] px-1.5 pt-3 pb-2.5 min-[380px]:px-2 lg:gap-3.5 lg:rounded-2xl lg:p-[18px] ${className}`}
-    >
-      {children}
-    </li>
-  );
-}
-
-const NOME = "text-[15px] font-medium lg:text-[17px]";
+const ICONES = [Megaphone, Globe, Users, Check];
 
 export default function Topo({ lang }: { lang: Locale }) {
   const { topo: t, agendar } = TEXTOS[lang];
@@ -26,114 +15,72 @@ export default function Topo({ lang }: { lang: Locale }) {
   return (
     <section
       id="inicio"
-      className="mx-auto flex w-full max-w-[1120px] flex-col gap-4 px-5 pt-7 pb-5 lg:gap-7 lg:px-6 lg:pt-14 lg:pb-8"
+      className="mx-auto grid w-full max-w-[1120px] gap-9 px-5 pt-9 pb-8 md:pt-12 lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-6 lg:py-[72px]"
     >
-      <h1 className="text-balance text-[clamp(30px,8.7vw,36px)] leading-[1.1] font-medium tracking-[-0.035em] md:text-[clamp(38px,4.4vw,56px)]">
-        {t.titulo}{" "}
-        <span className="bg-[linear-gradient(90deg,var(--color-amarelo)_15%,var(--color-agua)_100%)] bg-clip-text text-transparent">
-          {t.destaque}
-        </span>
-        <br />
-        {t.titulo2}
-      </h1>
-
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-8">
-        <p className="max-w-[480px] text-[16px] leading-normal text-apoio lg:text-[18px]">{t.apoio}</p>
-        <div className="flex flex-col gap-3">
-          <div className="flex gap-2.5 max-[359px]:flex-wrap lg:gap-3">
-            <WhatsAppLink
-              source="home_topo_diagnostico"
-              context="agendar"
-              className="flex min-h-12 grow items-center justify-center rounded-full bg-amarelo px-3 text-[16px] font-semibold whitespace-nowrap text-fundo hover:bg-white sm:grow-0 sm:px-6"
-            >
-              {agendar}
-            </WhatsAppLink>
-            <a
-              href="#projetos"
-              className="flex min-h-12 items-center justify-center rounded-full border border-borda-botao px-[18px] text-[16px] font-medium whitespace-nowrap text-white hover:border-white max-[359px]:grow sm:px-6"
-            >
-              {t.projetos}
-            </a>
-          </div>
-          <p className="text-[15px] text-apoio">
-            <span className="font-semibold text-amarelo">{t.nota(nota)}</span>
-            {t.avaliacoes(google.total)}
-          </p>
+      <div className="flex flex-col items-start gap-5 lg:gap-6">
+        <h1 className="text-[clamp(30px,8.7vw,36px)] leading-[1.1] font-medium tracking-[-0.035em] text-balance md:text-[44px] xl:text-[50px]">
+          {t.titulo}{" "}
+          <span className="bg-[linear-gradient(90deg,var(--color-amarelo)_15%,var(--color-agua)_100%)] bg-clip-text text-transparent">
+            {t.destaque}
+          </span>
+          <br />
+          {t.titulo2}
+        </h1>
+        <p className="max-w-[460px] text-[16px] leading-normal text-apoio lg:text-[18px]">{t.apoio}</p>
+        <div className="flex w-full gap-2.5 max-[359px]:flex-wrap sm:w-auto lg:gap-3">
+          <WhatsAppLink
+            source="home_topo_diagnostico"
+            context="agendar"
+            className="flex min-h-12 grow items-center justify-center rounded-full bg-amarelo px-3 text-[16px] font-semibold whitespace-nowrap text-fundo hover:bg-white sm:px-6"
+          >
+            {agendar}
+          </WhatsAppLink>
+          <a
+            href="#projetos"
+            className="flex min-h-12 items-center justify-center rounded-full border border-borda-botao px-[18px] text-[16px] font-medium whitespace-nowrap text-white hover:border-white max-[359px]:grow sm:px-6"
+          >
+            {t.projetos}
+          </a>
         </div>
+        <p className="text-[15px] text-apoio">
+          <span className="font-semibold text-amarelo">{t.nota(nota)}</span>
+          {t.avaliacoes(google.total)}
+        </p>
       </div>
 
-      {/* CAMINHO DO CLIENTE: quatro degraus lado a lado em todas as telas (textos curtos abaixo de 1024 px) */}
-      <figure className="mt-2 flex flex-col gap-3">
-        <ol className="grid grid-cols-[1fr_1fr_1fr_1.4fr] items-end gap-1.5 md:gap-3 lg:grid-cols-4">
-          <Degrau className="min-h-[104px] bg-cartao-1 lg:min-h-[150px]">
-            <p className={NOME}>{t.anuncio.nome}</p>
-            <div className="flex flex-col gap-[3px] text-[13px] leading-tight lg:hidden">
-              <span className="text-discreto">Google</span>
-              <span className="text-agua">{t.anuncio.curto}</span>
-            </div>
-            <div className="hidden flex-col gap-[5px] text-[14px] leading-[1.4] lg:flex">
-              <span className="text-discreto">{t.anuncio.rotulo}</span>
-              <span className="text-[15px] text-agua">{t.anuncio.titulo}</span>
-              <span className="text-apoio">{t.anuncio.texto}</span>
-            </div>
-          </Degrau>
-
-          <Degrau className="min-h-[138px] bg-cartao-2 lg:min-h-[184px]">
-            <p className={NOME}>{t.site.nome}</p>
-            <div className="flex flex-col gap-[9px] rounded-lg bg-fundo px-1.5 py-[9px] text-[13px] leading-tight lg:hidden">
-              <span>{t.site.curto}</span>
-              <span className="rounded-full bg-white py-[5px] text-center text-[12px] font-semibold text-fundo">
-                {t.site.botaoCurto}
-              </span>
-            </div>
-            <div className="hidden flex-col items-start gap-2 rounded-[10px] bg-fundo p-3.5 lg:flex">
-              <span className="text-[13px] text-discreto">{t.site.endereco}</span>
-              <span className="text-[15px] leading-tight">{t.site.titulo}</span>
-              <span className="rounded-full bg-white px-3 py-1.5 text-[13px] font-semibold text-fundo">
-                {t.site.botao}
-              </span>
-            </div>
-          </Degrau>
-
-          <Degrau className="min-h-[172px] bg-cartao-3 lg:min-h-[218px]">
-            <p className={NOME}>{t.crm.nome}</p>
-            <div className="flex flex-col gap-[5px] text-[12px] lg:gap-1.5 lg:text-[14px]">
-              {t.crm.linhas.map((linha) => (
-                <div
-                  key={linha.hora}
-                  className="rounded-md bg-fundo px-0.5 py-[7px] text-center lg:flex lg:justify-between lg:gap-2 lg:rounded-[10px] lg:px-3 lg:py-[9px] lg:text-left"
+      {/* CAMINHO DO CLIENTE: quatro passos do mesmo tamanho, do anúncio à venda */}
+      <figure className="flex flex-col gap-3">
+        <ol className="flex flex-col gap-2 rounded-[20px] border border-linha-1 bg-fundo-alt p-2.5 lg:p-3">
+          {t.passos.map((passo, i) => {
+            const Icone = ICONES[i];
+            const venda = i === t.passos.length - 1;
+            return (
+              <li
+                key={passo.nome}
+                className={`flex min-h-[68px] items-center gap-4 rounded-xl px-4 py-3 lg:min-h-[80px] ${
+                  venda
+                    ? "bg-[linear-gradient(90deg,var(--color-amarelo)_45%,var(--color-agua)_100%)] text-fundo"
+                    : "bg-cartao-3"
+                }`}
+              >
+                <span
+                  className={`flex size-10 shrink-0 items-center justify-center rounded-full bg-fundo ${
+                    venda ? "text-amarelo" : "text-agua"
+                  }`}
                 >
-                  <span className="lg:hidden">{linha.curto}</span>
-                  <span className="hidden lg:inline">{linha.texto}</span>
-                  <span className="hidden text-discreto lg:inline">{linha.hora}</span>
-                </div>
-              ))}
-            </div>
-          </Degrau>
-
-          <Degrau className="min-h-[206px] bg-[linear-gradient(20deg,var(--color-amarelo)_35%,var(--color-agua)_100%)] text-fundo lg:min-h-[252px]">
-            <div className="flex items-center justify-between">
-              <p className="text-[15px] font-semibold lg:text-[17px]">{t.venda.nome}</p>
-              <svg viewBox="0 0 36 36" fill="none" aria-hidden="true" className="size-6 lg:size-7">
-                <circle cx="18" cy="18" r="18" className="fill-fundo" />
-                <path
-                  d="M11 18.5l5 5 9.5-11"
-                  strokeWidth="2.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="stroke-amarelo"
-                />
-              </svg>
-            </div>
-            <div className="flex flex-col gap-2.5">
-              <span className="text-[19px] leading-[1.05] font-medium tracking-[-0.03em] min-[380px]:text-[20px] md:text-[24px] lg:text-[28px]">
-                {t.venda.titulo}
-              </span>
-              <span className="hidden text-[14px] leading-[1.4] lg:block">{t.venda.texto}</span>
-            </div>
-          </Degrau>
+                  <Icone size={18} strokeWidth={venda ? 2.6 : 1.8} aria-hidden="true" />
+                </span>
+                <span className="flex min-w-0 flex-col gap-0.5">
+                  <span className="text-[16px] leading-tight font-semibold lg:text-[17px]">{passo.nome}</span>
+                  <span className={`text-[14px] leading-snug lg:text-[15px] ${venda ? "" : "text-apoio"}`}>
+                    {passo.texto}
+                  </span>
+                </span>
+              </li>
+            );
+          })}
         </ol>
-        <figcaption className="text-[13px] text-discreto">{t.legenda}</figcaption>
+        <figcaption className="px-1 text-[13px] text-discreto">{t.legenda}</figcaption>
       </figure>
     </section>
   );
