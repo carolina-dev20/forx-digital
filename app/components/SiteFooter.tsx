@@ -5,8 +5,9 @@ import Link from "next/link";
 
 import { useHref, useLang } from "./LangProvider";
 import WhatsAppLink from "./WhatsAppLink";
+import CallLink from "@/app/[lang]/empresas/CallLink";
 import s from "./scenes/scenes.module.css";
-import type { Dict } from "../i18n";
+import { PHONE_DISPLAY, type Dict } from "../i18n";
 import { INSTAGRAM } from "../seo";
 
 const TEXT: Dict<{
@@ -135,6 +136,9 @@ export default function SiteFooter() {
                 <WhatsAppLink source="footer">
                   WhatsApp ↗
                 </WhatsAppLink>
+              </li>
+              <li>
+                <CallLink source="footer_telefone">{PHONE_DISPLAY}</CallLink>
               </li>
               <li>
                 <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" aria-label={t.instagram}>

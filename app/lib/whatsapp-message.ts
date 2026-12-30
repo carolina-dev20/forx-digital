@@ -11,7 +11,7 @@
 
 import type { Dict, Locale } from "@/app/i18n";
 
-export type WhatsAppContext = "default" | "site" | "gmn" | "trafego" | "sistema" | "pro" | "clinica" | "menu" | "empresas" | "diagnostico";
+export type WhatsAppContext = "default" | "site" | "gmn" | "trafego" | "sistema" | "pro" | "clinica" | "menu" | "empresas" | "diagnostico" | "agendar";
 
 const MESSAGES: Record<WhatsAppContext, Dict<string>> = {
   default: {
@@ -59,6 +59,12 @@ const MESSAGES: Record<WhatsAppContext, Dict<string>> = {
     pt: "Oi! Quero um diagnóstico gratuito do meu negócio.",
     en: "Hi! I want a free assessment of my business.",
     es: "¡Hola! Quiero un diagnóstico gratis de mi negocio.",
+  },
+  // Botões "Agendar diagnóstico" da home.
+  agendar: {
+    pt: "Oi! Quero agendar um diagnóstico para a minha empresa.",
+    en: "Hi! I want to book an assessment for my company.",
+    es: "¡Hola! Quiero agendar un diagnóstico para mi empresa.",
   },
   // Página /empresas: roteiro para a empresa já se apresentar (uma informação por linha).
   empresas: {

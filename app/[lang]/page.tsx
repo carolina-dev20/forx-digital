@@ -48,7 +48,7 @@ export default async function Home() {
           faqSchema(homeFaqs[lang]),
         ])}
       />
-      <HomeContent />
+      <HomeContent lang={lang} />
     </>
   );
 }

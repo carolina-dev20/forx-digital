@@ -122,36 +122,28 @@ const platformLoginLink = `${
 
 const UI: Dict<{
   nav: string;
-  pricing: string;
   login: string;
-  start: string;
   openMenu: string;
   closeMenu: string;
   see: (label: string) => string;
 }> = {
   pt: {
     nav: "Navegação principal",
-    pricing: "Preços e Planos",
     login: "Entrar",
-    start: "Iniciar projeto",
     openMenu: "Abrir menu",
     closeMenu: "Fechar menu",
     see: (label) => `Ver ${label.toLowerCase()}`,
   },
   en: {
     nav: "Main navigation",
-    pricing: "Pricing",
     login: "Log in",
-    start: "Start a project",
     openMenu: "Open menu",
     closeMenu: "Close menu",
     see: (label) => `See ${label.toLowerCase()}`,
   },
   es: {
     nav: "Navegación principal",
-    pricing: "Precios y Planes",
     login: "Entrar",
-    start: "Iniciar proyecto",
     openMenu: "Abrir menú",
     closeMenu: "Cerrar menú",
     see: (label) => `Ver ${label.toLowerCase()}`,
@@ -165,7 +157,7 @@ const MENU: Dict<Record<MenuKey, MenuSection>> = {
       subtitle: "Tecnologia e estratégia para crescer no digital.",
       links: [
         { label: "Sites e landing pages", href: "/criacao-de-sites", description: "Sites institucionais e landing pages" },
-        { label: "Google Meu Negócio", href: "/google-meu-negocio", description: "Apareça no Google Maps · a partir de R$ 195/mês" },
+        { label: "Google Meu Negócio", href: "/google-meu-negocio", description: "Apareça no Google Maps e nas buscas" },
         { label: "Tráfego pago", href: "/trafego-pago", description: "Google, Meta, Microsoft, TikTok e LinkedIn Ads" },
       ],
     },
@@ -290,20 +282,20 @@ const MENU: Dict<Record<MenuKey, MenuSection>> = {
 const ITEMS: Dict<{ key: MenuKey; label: string; href: string }[]> = {
   pt: [
     { key: "servicos", label: "Serviços", href: "/#servicos" },
-    { key: "cases", label: "Cases", href: "/cases" },
-    { key: "equipe", label: "Equipe", href: "/equipe" },
+    { key: "cases", label: "Cases", href: "/#projetos" },
+    { key: "equipe", label: "Equipe", href: "/#equipe" },
     { key: "sistema", label: "Sistema FORX", href: "/sistema-forx" },
   ],
   en: [
     { key: "servicos", label: "Services", href: "/#servicos" },
-    { key: "cases", label: "Case studies", href: "/cases" },
-    { key: "equipe", label: "Team", href: "/equipe" },
+    { key: "cases", label: "Case studies", href: "/#projetos" },
+    { key: "equipe", label: "Team", href: "/#equipe" },
     { key: "sistema", label: "FORX System", href: "/sistema-forx" },
   ],
   es: [
     { key: "servicos", label: "Servicios", href: "/#servicos" },
-    { key: "cases", label: "Casos", href: "/cases" },
-    { key: "equipe", label: "Equipo", href: "/equipe" },
+    { key: "cases", label: "Casos", href: "/#projetos" },
+    { key: "equipe", label: "Equipo", href: "/#equipe" },
     { key: "sistema", label: "Sistema FORX", href: "/sistema-forx" },
   ],
 };
@@ -399,14 +391,7 @@ export default function MegaMenu() {
               aria-controls="forx-mega-menu"
               onMouseEnter={() => setActiveMenu(item.key)}
               onFocus={() => setActiveMenu(item.key)}
-              onClick={(event) => {
-                if (item.key === "equipe") {
-                  event.preventDefault();
-                  setActiveMenu((current) => current === "equipe" ? null : "equipe");
-                } else {
-                  closeMenus();
-                }
-              }}
+              onClick={closeMenus}
               className={`group relative flex items-center gap-1.5 py-7 text-sm font-medium transition-colors duration-200 ${
                 activeMenu === item.key
                   ? "text-white"
@@ -433,20 +418,9 @@ export default function MegaMenu() {
               />
             </Link>
           ))}
-
-          {/* PREÇOS E PLANOS */}
-          <Link
-            href={href("/precos")}
-            onMouseEnter={() => setActiveMenu(null)}
-            onFocus={() => setActiveMenu(null)}
-            onClick={closeMenus}
-            className="py-7 text-sm font-medium text-white/55 transition-colors duration-200 hover:text-white"
-          >
-            {t.pricing}
-          </Link>
         </nav>
 
-        {/* AÇÕES DESKTOP - ENTRAR + WHATSAPP */}
+        {/* AÇÕES DESKTOP: IDIOMA + ENTRAR */}
         <div
           onMouseEnter={() => setActiveMenu(null)}
           className="hidden items-center gap-5 whitespace-nowrap xl:flex"
@@ -455,18 +429,10 @@ export default function MegaMenu() {
 
           <a
             href={platformLoginLink}
-            className="text-[13px] text-white/45 underline-offset-4 transition-colors duration-200 hover:text-white/80 hover:underline"
+            className="flex min-h-11 items-center text-sm font-medium text-white/70 transition-colors duration-200 hover:text-white"
           >
             {t.login}
           </a>
-
-          <WhatsAppLink
-            source="header_iniciar_projeto"
-            className="inline-flex items-center gap-2 rounded-full bg-[linear-gradient(90deg,#ffe776_0%,#ffd400_22%,#ffd000_40%,#c9c93c_60%,#86ca8a_76%,#78d0cd_100%)] px-5 py-3 text-sm font-semibold text-[#0c0c0c] transition-all hover:brightness-110 hover:shadow-[0_0_24px_rgba(255,212,0,0.35)]"
-          >
-            {t.start}
-            <ArrowUpRight size={16} />
-          </WhatsAppLink>
         </div>
 
         {/* BOTÃO MOBILE */}
@@ -604,7 +570,7 @@ export default function MegaMenu() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25 }}
-            className="max-h-[calc(100dvh-82px)] overflow-y-auto border-t border-white/10 bg-[#0c0c0c] xl:hidden"
+            className="absolute inset-x-0 top-full max-h-[calc(100dvh-82px)] overflow-y-auto border-t border-white/10 bg-[#0c0c0c] xl:hidden"
           >
             <div className="px-6 py-6">
 
@@ -648,31 +614,17 @@ export default function MegaMenu() {
                           className="overflow-hidden"
                         >
                           <div className="space-y-2 pb-5">
-                            {item.key !== "equipe" && (
-                              <Link
-                                href={href(item.href)}
-                                onClick={closeMenus}
-                                className="flex items-center justify-between rounded-xl border border-white/10 px-4 py-4 text-sm font-medium text-white"
-                              >
-                                {t.see(item.label)}
-                                <ArrowUpRight
-                                  size={15}
-                                  className="text-[#ffe776]"
-                                />
-                              </Link>
-                            )}
-
-                            {item.key === "equipe" && menuData.equipe.links.map((link) => (
-                              <MenuItemLink
-                                key={link.label}
-                                link={link}
-                                onClick={closeMenus}
-                                className="block rounded-xl border border-white/10 px-4 py-3 text-sm text-white/80"
-                              >
-                                <span className="block font-medium text-white">{link.label}</span>
-                                {link.description && <span className="mt-1 block text-xs text-white/50">{link.description}</span>}
-                              </MenuItemLink>
-                            ))}
+                            <Link
+                              href={href(item.href)}
+                              onClick={closeMenus}
+                              className="flex items-center justify-between rounded-xl border border-white/10 px-4 py-4 text-sm font-medium text-white"
+                            >
+                              {t.see(item.label)}
+                              <ArrowUpRight
+                                size={15}
+                                className="text-[#ffe776]"
+                              />
+                            </Link>
 
                             {/* Sistema: FORX Pro e FORX Clínica lado a lado, como no desktop */}
                             {item.key === "sistema" && (
@@ -743,19 +695,6 @@ export default function MegaMenu() {
                 );
               })}
 
-              {/* PREÇOS E PLANOS MOBILE */}
-              <Link
-                href={href("/precos")}
-                onClick={closeMenus}
-                className="flex items-center justify-between border-b border-white/10 py-5 text-lg text-white"
-              >
-                {t.pricing}
-                <ArrowUpRight
-                  size={18}
-                  className="text-[#ffe776]"
-                />
-              </Link>
-
               {/* IDIOMA MOBILE */}
               <LanguageSwitcher
                 variant="inline"
@@ -763,21 +702,11 @@ export default function MegaMenu() {
                 className="border-b border-white/10 py-4 text-sm"
               />
 
-              {/* CTA MOBILE - WHATSAPP */}
-              <WhatsAppLink
-                source="header_mobile_iniciar_projeto"
-                onClick={closeMenus}
-                className="mt-7 flex items-center justify-center gap-2 rounded-full bg-[linear-gradient(90deg,#ffe776_0%,#ffd400_22%,#ffd000_40%,#c9c93c_60%,#86ca8a_76%,#78d0cd_100%)] px-6 py-4 text-sm font-semibold text-[#0c0c0c] transition-all hover:brightness-110"
-              >
-                {t.start}
-                <ArrowUpRight size={17} />
-              </WhatsAppLink>
-
-              {/* ENTRAR MOBILE: link de texto discreto */}
+              {/* ENTRAR MOBILE */}
               <a
                 href={platformLoginLink}
                 onClick={closeMenus}
-                className="mt-3 block py-3 text-center text-sm text-white/45 underline-offset-4 hover:text-white/80 hover:underline"
+                className="block py-5 text-lg text-white"
               >
                 {t.login}
               </a>

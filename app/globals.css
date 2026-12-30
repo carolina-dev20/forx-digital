@@ -29,6 +29,23 @@
   --font-sans: var(--font-primary);
 }
 
+/* Cores da página inicial (app/components/nova-home). */
+@theme {
+  --color-fundo: #0b0b0b;
+  --color-fundo-alt: #141414;
+  --color-cartao-1: #161616;
+  --color-cartao-2: #1b1b1b;
+  --color-cartao-3: #222222;
+  --color-linha-1: #242424;
+  --color-linha-2: #333333;
+  --color-linha-3: #4a4d4b;
+  --color-borda-botao: #5a5d5b;
+  --color-apoio: #c4c7c5;
+  --color-discreto: #a3a7a5;
+  --color-amarelo: #fcd60e;
+  --color-agua: #7fd8c6;
+}
+
 /* =========================================
    ESTILOS GLOBAIS
 ========================================= */
