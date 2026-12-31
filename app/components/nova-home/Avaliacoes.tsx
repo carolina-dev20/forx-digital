@@ -20,13 +20,11 @@ export default function Avaliacoes({ lang, alternada }: { lang: Locale; alternad
           {t.todas(avaliacoesGoogle().total)}
         </a>
       </div>
-      <div className="revela-lista grid gap-3 md:grid-cols-3 md:gap-5 lg:gap-6">
+      <div className="grid gap-3 md:grid-cols-3 md:gap-5 lg:gap-6">
         {NOMES.map((nome) => (
-          <figure key={nome} className="vivo flex flex-col justify-between gap-4 rounded-2xl border border-linha-1 bg-cartao-2 p-5 hover:border-agua">
+          <figure key={nome} className="flex flex-col justify-between gap-4 rounded-2xl bg-cartao-2 p-5">
             <blockquote lang="pt-BR" className="text-[17px] leading-[1.45]">
-              <span className="text-agua">“</span>
-              {textoDe(nome)}
-              <span className="text-agua">”</span>
+              “{textoDe(nome)}”
             </blockquote>
             <figcaption className="text-[14px] text-discreto">
               {nome}, {t.origem}

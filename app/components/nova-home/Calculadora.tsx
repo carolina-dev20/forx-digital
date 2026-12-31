@@ -33,7 +33,7 @@ function Controle({
         <label htmlFor={id} className="text-[16px] leading-[1.35] lg:text-[17px]">
           {rotulo}
         </label>
-        <span aria-hidden="true" className="shrink-0 text-[20px] font-medium text-agua">
+        <span aria-hidden="true" className="shrink-0 text-[20px] font-medium">
           {texto}
         </span>
       </div>
@@ -46,7 +46,7 @@ function Controle({
         value={valor}
         aria-valuetext={texto}
         onChange={(event) => onChange(Number(event.target.value))}
-        className="m-0 h-11 w-full cursor-pointer accent-agua"
+        className="m-0 h-11 w-full cursor-pointer accent-amarelo"
       />
     </div>
   );

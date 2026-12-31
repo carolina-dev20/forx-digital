@@ -14,7 +14,6 @@ export default function Servicos({ lang }: { lang: Locale }) {
         <br />
         {t.titulo[1]}
       </Titulo>
-      <div className="revela">
       <Frentes
         lang={lang}
         rotulo={t.rotulo}
@@ -25,7 +24,6 @@ export default function Servicos({ lang }: { lang: Locale }) {
           <DemoFunil key="funil" textos={demos.funil} legenda={demos.legenda} />,
         ]}
       />
-      </div>
     </Secao>
   );
 }

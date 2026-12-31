@@ -17,7 +17,7 @@ export default function Duvidas({
         <div>
           {faqs.map((faq, i) => (
             <details key={faq.question} open={i === 0} className="border-t border-linha-2 py-1">
-              <summary className="cursor-pointer py-3 marker:text-agua hover:text-agua text-[17px] leading-[1.3] font-medium lg:text-[18px]">
+              <summary className="cursor-pointer py-3 text-[17px] leading-[1.3] font-medium lg:text-[18px]">
                 {faq.question}
               </summary>
               <p className="max-w-[680px] pb-4 text-[16px] leading-normal text-apoio">{faq.answer}</p>

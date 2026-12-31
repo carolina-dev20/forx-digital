@@ -1,8 +1,5 @@
 import { Bell, Check, Search } from "lucide-react";
-import type { CSSProperties, ReactNode } from "react";
-
-/** Ordem de entrada de cada peça do desenho (.demo-item em globals.css). */
-const ordem = (i: number) => ({ "--i": i }) as CSSProperties;
+import type { ReactNode } from "react";
 
 /** Moldura das demonstrações: desenho em HTML e CSS, com a legenda "Exemplo ilustrativo". */
 function Moldura({ descricao, legenda, children }: { descricao: string; legenda: string; children: ReactNode }) {
@@ -26,19 +23,18 @@ export function DemoBusca({ textos: t, legenda }: { textos: TextosBusca; legenda
   return (
     <Moldura descricao={t.descricao} legenda={legenda}>
       <div className="mb-1 flex min-h-11 items-center gap-3 rounded-full border border-linha-2 bg-cartao-2 px-4 text-[15px]">
-        <Search size={17} className="shrink-0 text-agua" />
+        <Search size={17} className="shrink-0 text-discreto" />
         {t.busca}
       </div>
       {[t.destaque, t.outros, t.outros].map((nome, i) => (
         <div
           key={i}
-          style={ordem(i + 1)}
-          className={`demo-item flex flex-col gap-2 rounded-xl border px-4 py-3 ${
+          className={`flex flex-col gap-2 rounded-xl border px-4 py-3 ${
             i === 0 ? "border-agua bg-cartao-2" : "border-linha-1 bg-cartao-1"
           }`}
         >
           <span className={i === 0 ? "text-[16px] font-semibold" : "text-[15px] text-discreto"}>{nome}</span>
-          <span className={`h-1.5 rounded-full ${i === 0 ? "w-3/5 bg-agua" : "w-2/5 bg-linha-2"}`} />
+          <span className={`h-1.5 rounded-full ${i === 0 ? "w-3/5 bg-linha-3" : "w-2/5 bg-linha-2"}`} />
         </div>
       ))}
     </Moldura>
@@ -50,10 +46,10 @@ export type TextosSite = { descricao: string; nome: string; titulo: string; text
 export function DemoSite({ textos: t, legenda }: { textos: TextosSite; legenda: string }) {
   return (
     <Moldura descricao={t.descricao} legenda={legenda}>
-      <div className="demo-item overflow-hidden rounded-xl border border-linha-2 bg-cartao-2">
+      <div className="overflow-hidden rounded-xl border border-linha-2 bg-cartao-2">
         <div className="flex items-center gap-1.5 border-b border-linha-2 px-4 py-3">
           {[0, 1, 2].map((i) => (
-            <span key={i} className="size-2 rounded-full bg-agua" />
+            <span key={i} className="size-2 rounded-full bg-linha-3" />
           ))}
           <span className="ml-2 text-[13px] text-discreto">{t.nome}</span>
         </div>
@@ -81,13 +77,12 @@ export function DemoFunil({ textos: t, legenda }: { textos: TextosFunil; legenda
           <div key={coluna.nome} className="flex min-w-0 flex-col gap-2.5 rounded-xl bg-cartao-1 p-2 lg:p-3">
             <span className="text-[13px] font-medium text-apoio lg:text-[15px]">{coluna.nome}</span>
             <div
-              style={ordem(i + 1)}
-              className={`demo-item flex flex-col gap-2 rounded-lg border bg-cartao-3 p-2.5 lg:p-3.5 ${
+              className={`flex flex-col gap-2 rounded-lg border bg-cartao-3 p-2.5 lg:p-3.5 ${
                 i === t.colunas.length - 1 ? "border-agua" : "border-linha-2"
               }`}
             >
               <span className="text-[13px] leading-[1.3] lg:text-[15px]">{coluna.contato}</span>
-              <span className={`h-1.5 rounded-full bg-agua ${["w-1/4", "w-1/2", "w-full"][i]}`} />
+              <span className="h-1.5 w-3/4 rounded-full bg-linha-3" />
             </div>
           </div>
         ))}
@@ -106,17 +101,16 @@ export function DemoAgenda({ textos: t, legenda }: { textos: TextosAgenda; legen
   return (
     <Moldura descricao={t.descricao} legenda={legenda}>
       <div className="grid grid-cols-2 gap-2 lg:gap-3">
-        {t.colunas.map((coluna, c) => (
+        {t.colunas.map((coluna) => (
           <div key={coluna.profissional} className="flex min-w-0 flex-col gap-2">
             <span className="flex flex-col pb-1 text-[14px] font-medium lg:text-[15px]">
               {coluna.profissional}
               <span className="text-[13px] font-normal text-discreto">{coluna.sala}</span>
             </span>
-            {coluna.horarios.map((h, l) => (
+            {coluna.horarios.map((h) => (
               <span
                 key={h.hora}
-                style={ordem(l * 2 + c + 1)}
-                className={`demo-item flex min-h-[72px] flex-col justify-center gap-1 rounded-lg border px-2.5 py-2 text-[13px] leading-[1.3] lg:px-3.5 lg:text-[14px] ${
+                className={`flex min-h-[72px] flex-col justify-center gap-1 rounded-lg border px-2.5 py-2 text-[13px] leading-[1.3] lg:px-3.5 lg:text-[14px] ${
                   h.aviso === "confirmado" ? "border-agua bg-cartao-2" : "border-linha-2 bg-cartao-1"
                 }`}
               >

@@ -17,7 +17,7 @@ export default function ChamadaFinal({
 }) {
   return (
     <section id="contato" className="mx-auto w-full max-w-[1680px] px-5 md:px-8 lg:px-14 py-11 lg:py-[72px]">
-      <div className="revela flex flex-col gap-5 rounded-[18px] bg-[linear-gradient(20deg,var(--color-amarelo)_45%,var(--color-agua)_100%)] px-5 py-7 text-fundo [--foco:var(--color-fundo)] lg:flex-row lg:items-center lg:justify-between lg:gap-10 lg:px-10 lg:py-11">
+      <div className="flex flex-col gap-5 rounded-[18px] bg-[linear-gradient(20deg,var(--color-amarelo)_45%,var(--color-agua)_100%)] px-5 py-7 text-fundo [--foco:var(--color-fundo)] lg:flex-row lg:items-center lg:justify-between lg:gap-10 lg:px-10 lg:py-11">
         <div className="flex flex-col gap-3">
           <h2 className="text-[25px] leading-[1.15] font-medium tracking-[-0.03em] lg:text-[32px]">
             {t.titulo[0]}
