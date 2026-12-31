@@ -37,7 +37,6 @@ export const TOPO: TextosTopo = {
   apoio: "Site, Google, anúncios e agenda conduzidos por uma só equipe, do clique à consulta marcada.",
   secundario: "Como funciona",
   nota: home.topo.nota,
-  avaliacoes: home.topo.avaliacoes,
   legenda: "Exemplo ilustrativo do caminho do paciente.",
   passos: [
     { nome: "Busca", texto: "Encontra a sua clínica." },

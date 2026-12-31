@@ -33,7 +33,6 @@ export type TextosTopo = {
   /** Botão com contorno, que leva a uma parte da página. */
   secundario: string;
   nota: (nota: string) => string;
-  avaliacoes: (total: number) => string;
   legenda: string;
   /** Caminho do cliente: anúncio, site, CRM e venda, nesta ordem. */
   passos: { nome: string; texto: string }[];
@@ -58,7 +57,7 @@ export type TextosHome = {
   };
   processo: { titulo: string; etapas: { nome: string; texto: string }[] };
   calculadora: TextosCalculadora;
-  avaliacoes: { titulo: string; origem: string; todas: (total: number) => string };
+  avaliacoes: { titulo: string; origem: string; todas: string };
   equipe: {
     titulo: string;
     frase: string;
@@ -80,7 +79,6 @@ export const TEXTOS: Dict<TextosHome> = {
       apoio: "Site, Google, tráfego pago e CRM em uma estratégia sob medida, conduzida por uma só equipe.",
       secundario: "Ver projetos",
       nota: (nota) => `${nota} no Google`,
-      avaliacoes: (total) => `, com ${total} avaliações`,
       legenda: "Exemplo ilustrativo do caminho do cliente.",
       passos: [
         { nome: "Anúncio", texto: "Aparece para quem já procura." },
@@ -218,7 +216,7 @@ export const TEXTOS: Dict<TextosHome> = {
     avaliacoes: {
       titulo: "Quem já trabalhou com a gente.",
       origem: "avaliação no Google",
-      todas: (total) => `Ver as ${total} avaliações no Google`,
+      todas: "Ver as avaliações no Google",
     },
     equipe: {
       titulo: "Você fala com quem faz.",
@@ -258,7 +256,6 @@ export const TEXTOS: Dict<TextosHome> = {
       apoio: "Website, Google, paid ads and CRM in a tailored strategy, run by a single team.",
       secundario: "See projects",
       nota: (nota) => `${nota} on Google`,
-      avaliacoes: (total) => `, from ${total} reviews`,
       legenda: "Illustrative example of the customer journey.",
       passos: [
         { nome: "Ad", texto: "Shown to people already searching." },
@@ -395,7 +392,7 @@ export const TEXTOS: Dict<TextosHome> = {
     avaliacoes: {
       titulo: "People who have worked with us.",
       origem: "Google review",
-      todas: (total) => `See all ${total} reviews on Google`,
+      todas: "See the reviews on Google",
     },
     equipe: {
       titulo: "You talk to the people who do the work.",
@@ -435,7 +432,6 @@ export const TEXTOS: Dict<TextosHome> = {
       apoio: "Sitio web, Google, publicidad pagada y CRM en una estrategia a medida, a cargo de un solo equipo.",
       secundario: "Ver proyectos",
       nota: (nota) => `${nota} en Google`,
-      avaliacoes: (total) => `, con ${total} reseñas`,
       legenda: "Ejemplo ilustrativo del camino del cliente.",
       passos: [
         { nome: "Anuncio", texto: "Aparece para quien ya lo busca." },
@@ -573,7 +569,7 @@ export const TEXTOS: Dict<TextosHome> = {
     avaliacoes: {
       titulo: "Quienes ya trabajaron con nosotros.",
       origem: "reseña en Google",
-      todas: (total) => `Ver las ${total} reseñas en Google`,
+      todas: "Ver las reseñas en Google",
     },
     equipe: {
       titulo: "Hablas con quien lo hace.",

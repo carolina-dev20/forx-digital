@@ -69,7 +69,6 @@ export default function Topo({
         </div>
         <p className="text-[14px] text-apoio xl:text-[16px]">
           <span className="font-semibold text-amarelo">{t.nota(nota)}</span>
-          {t.avaliacoes(google.total)}
         </p>
       </div>
 
