@@ -94,7 +94,7 @@ const TEXT: Dict<{
 export default function SiteFooter({
   larguraHome = false,
 }: {
-  /** Home: rodapé mais baixo, alinhado à largura do conteúdo (1120 px). */
+  /** Home: rodapé mais baixo, alinhado ao conteúdo, que usa a largura da tela. */
   larguraHome?: boolean;
 } = {}) {
   const lang = useLang();
@@ -105,7 +105,7 @@ export default function SiteFooter({
     <footer
       className={`${s.scenes} ${s.footBig} ${
         larguraHome
-          ? "pt-10! [--gut:max(20px,calc((100%-1072px)/2))]! lg:[--gut:max(24px,calc((100%-1072px)/2))]!"
+          ? "pt-10! [--gut:20px]! md:[--gut:32px]! lg:[--gut:max(56px,calc((100%-1568px)/2))]!"
           : ""
       }`}
     >

@@ -15,10 +15,10 @@ export default function Topo({ lang }: { lang: Locale }) {
   return (
     <section
       id="inicio"
-      className="mx-auto flex w-full max-w-[1120px] flex-col items-center gap-9 px-5 pt-10 pb-8 text-center md:pt-14 lg:gap-11 lg:px-6 lg:pt-16 lg:pb-10"
+      className="mx-auto grid w-full max-w-[1680px] gap-8 px-5 md:px-8 lg:px-14 pt-8 pb-6 md:pt-12 lg:min-h-[min(calc(100svh-72px),760px)] lg:grid-cols-[1.2fr_1fr] lg:items-center lg:gap-12 lg:py-10 xl:gap-16"
     >
-      <div className="flex w-full flex-col items-center gap-5">
-        <h1 className="text-[clamp(30px,8.7vw,36px)] leading-[1.12] font-medium tracking-[-0.035em] md:text-[44px] lg:text-[52px]">
+      <div className="flex flex-col items-start gap-[18px] xl:gap-6">
+        <h1 className="text-[clamp(27px,7.8vw,31px)] leading-[1.15] font-medium tracking-[-0.03em] md:text-[36px] lg:text-[clamp(32px,3.3vw,60px)]">
           {/* Cada frase quebra em linhas parecidas, sem palavra sozinha no fim. */}
           <span className="block text-balance">
             {t.titulo}{" "}
@@ -28,60 +28,57 @@ export default function Topo({ lang }: { lang: Locale }) {
           </span>{" "}
           <span className="block text-balance">{t.titulo2}</span>
         </h1>
-        <p className="max-w-[540px] text-[16px] leading-normal text-balance text-apoio lg:text-[18px]">{t.apoio}</p>
-        <div className="mt-1 flex w-full justify-center gap-2.5 max-[359px]:flex-wrap lg:gap-3">
+        <p className="max-w-[540px] text-[16px] leading-normal text-apoio xl:text-[20px]">{t.apoio}</p>
+        <div className="mt-1 flex w-full gap-2.5 max-[359px]:flex-wrap sm:w-auto">
           <WhatsAppLink
             source="home_topo_diagnostico"
             context="agendar"
-            className="flex min-h-12 grow items-center justify-center rounded-full bg-amarelo px-3 text-[16px] font-semibold whitespace-nowrap text-fundo hover:bg-white sm:grow-0 sm:px-6"
+            className="flex min-h-[46px] xl:min-h-[52px] grow items-center justify-center rounded-full bg-amarelo px-3 text-[15px] font-semibold xl:text-[17px] whitespace-nowrap text-fundo hover:bg-white sm:px-6"
           >
             {agendar}
           </WhatsAppLink>
           <a
             href="#projetos"
-            className="flex min-h-12 items-center justify-center rounded-full border border-borda-botao px-[18px] text-[16px] font-medium whitespace-nowrap text-white hover:border-white max-[359px]:grow sm:px-6"
+            className="flex min-h-[46px] xl:min-h-[52px] items-center justify-center rounded-full border border-borda-botao px-[18px] text-[15px] font-medium xl:text-[17px] whitespace-nowrap text-white hover:border-white max-[359px]:grow sm:px-6"
           >
             {t.projetos}
           </a>
         </div>
-        <p className="text-[15px] text-apoio">
+        <p className="text-[14px] text-apoio xl:text-[16px]">
           <span className="font-semibold text-amarelo">{t.nota(nota)}</span>
           {t.avaliacoes(google.total)}
         </p>
       </div>
 
-      {/* CAMINHO DO CLIENTE: quatro cartões iguais, do anúncio à venda (2 x 2 no celular) */}
-      <figure className="flex w-full flex-col gap-3">
-        <ol className="grid auto-rows-fr grid-cols-2 gap-2.5 text-left lg:grid-cols-4 lg:gap-4">
+      {/* CAMINHO DO CLIENTE: quatro linhas baixas e iguais, do anúncio à venda */}
+      <figure className="flex flex-col gap-2.5">
+        <ol className="flex flex-col gap-1.5 xl:gap-2.5">
           {t.passos.map((passo, i) => {
             const Icone = ICONES[i];
             const venda = i === t.passos.length - 1;
             return (
               <li
                 key={passo.nome}
-                className={`flex min-w-0 flex-col gap-2.5 rounded-2xl p-4 lg:p-5 ${
+                className={`flex min-h-[52px] items-center gap-3 rounded-xl px-4 xl:min-h-[72px] xl:gap-4 xl:rounded-2xl xl:px-6 py-2 ${
                   venda
-                    ? "bg-[linear-gradient(20deg,var(--color-amarelo)_45%,var(--color-agua)_100%)] text-fundo"
+                    ? "bg-[linear-gradient(90deg,var(--color-amarelo)_45%,var(--color-agua)_100%)] text-fundo"
                     : "bg-cartao-2"
                 }`}
               >
-                <span className="flex items-center gap-2.5 text-[16px] leading-tight font-semibold lg:text-[17px]">
-                  <Icone
-                    size={20}
-                    strokeWidth={venda ? 2.6 : 1.8}
-                    aria-hidden="true"
-                    className={`shrink-0 ${venda ? "" : "text-agua"}`}
-                  />
-                  {passo.nome}
-                </span>
-                <span className={`text-[14px] leading-[1.4] lg:text-[15px] ${venda ? "" : "text-apoio"}`}>
-                  {passo.texto}
+                <Icone
+                  strokeWidth={venda ? 2.6 : 1.8}
+                  aria-hidden="true"
+                  className={`size-[18px] shrink-0 xl:size-[22px] ${venda ? "" : "text-agua"}`}
+                />
+                <span className="flex min-w-0 grow flex-wrap items-baseline justify-between gap-x-3">
+                  <span className="text-[15px] font-semibold xl:text-[19px]">{passo.nome}</span>
+                  <span className={`text-[13px] sm:text-[14px] xl:text-[17px] ${venda ? "" : "text-apoio"}`}>{passo.texto}</span>
                 </span>
               </li>
             );
           })}
         </ol>
-        <figcaption className="text-[13px] text-discreto">{t.legenda}</figcaption>
+        <figcaption className="text-[12px] text-discreto xl:text-[13px]">{t.legenda}</figcaption>
       </figure>
     </section>
   );

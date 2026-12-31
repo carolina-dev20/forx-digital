@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-/** Seção da home: largura máxima de 1120 px e respiro vertical padrão. */
+/** Seção da home: usa a largura da tela (até 1680 px) e respiro vertical padrão. */
 export default function Secao({
   id,
   alternada = false,
@@ -13,7 +13,7 @@ export default function Secao({
 }) {
   return (
     <section id={id} className={alternada ? "bg-fundo-alt" : undefined}>
-      <div className="mx-auto flex w-full max-w-[1120px] flex-col gap-6 px-5 py-11 lg:gap-9 lg:px-6 lg:py-[72px]">
+      <div className="mx-auto flex w-full max-w-[1680px] flex-col gap-6 px-5 md:px-8 lg:px-14 py-11 lg:gap-9 lg:py-[72px]">
         {children}
       </div>
     </section>
@@ -22,7 +22,7 @@ export default function Secao({
 
 export function Titulo({ children }: { children: ReactNode }) {
   return (
-    <h2 className="text-[28px] leading-[1.1] font-medium tracking-[-0.035em] text-balance md:text-[34px] lg:text-[40px]">
+    <h2 className="text-[25px] leading-[1.15] font-medium tracking-[-0.03em] text-balance md:text-[30px] lg:text-[32px]">
       {children}
     </h2>
   );

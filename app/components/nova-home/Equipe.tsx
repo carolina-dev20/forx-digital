@@ -9,7 +9,7 @@ export default function Equipe({ lang }: { lang: Locale }) {
 
   return (
     <Secao id="equipe" alternada>
-      <div className="grid gap-6 md:grid-cols-2 md:gap-10 lg:gap-16">
+      <div className="grid gap-6 md:grid-cols-2 md:gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
         <div className="flex flex-col gap-3">
           <Titulo>{t.titulo}</Titulo>
           <p className="text-[16px] leading-normal text-apoio lg:text-[17px]">{t.texto}</p>
@@ -23,7 +23,7 @@ export default function Equipe({ lang }: { lang: Locale }) {
                 width={960}
                 height={1280}
                 quality={90}
-                sizes="(min-width: 1120px) 240px, (min-width: 768px) 25vw, 50vw"
+                sizes="(min-width: 1680px) 310px, (min-width: 768px) 25vw, 50vw"
                 className="block aspect-[4/5] w-full rounded-[14px] object-cover object-top"
               />
               <div className="flex flex-col gap-1">

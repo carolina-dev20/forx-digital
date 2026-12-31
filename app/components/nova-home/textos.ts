@@ -35,7 +35,7 @@ export type TextosHome = {
     /** Caminho do cliente: anúncio, site, CRM e venda, nesta ordem. */
     passos: { nome: string; texto: string }[];
   };
-  projetos: { titulo: string; todos: string; verSite: string; lista: [Projeto, Projeto, Projeto] };
+  projetos: { titulo: string; todos: string; verSite: string; anterior: string; proximo: string; lista: [Projeto, Projeto, Projeto] };
   servicos: { titulo: [string, string]; frentes: { nome: string; texto: string; itens: Item[] }[] };
   processo: { titulo: string; etapas: { nome: string; texto: string }[] };
   calculadora: TextosCalculadora;
@@ -72,6 +72,8 @@ export const TEXTOS: Dict<TextosHome> = {
       titulo: "Projetos que já estão no ar.",
       todos: "Ver todos os projetos",
       verSite: "Ver o site",
+      anterior: "Projeto anterior",
+      proximo: "Próximo projeto",
       lista: [
         {
           slug: "el-shadday",
@@ -199,6 +201,8 @@ export const TEXTOS: Dict<TextosHome> = {
       titulo: "Projects already live.",
       todos: "See all projects",
       verSite: "Visit the website",
+      anterior: "Previous project",
+      proximo: "Next project",
       lista: [
         {
           slug: "el-shadday",
@@ -325,6 +329,8 @@ export const TEXTOS: Dict<TextosHome> = {
       titulo: "Proyectos que ya están en línea.",
       todos: "Ver todos los proyectos",
       verSite: "Ver el sitio",
+      anterior: "Proyecto anterior",
+      proximo: "Proyecto siguiente",
       lista: [
         {
           slug: "el-shadday",
