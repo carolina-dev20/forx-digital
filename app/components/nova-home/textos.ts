@@ -127,11 +127,12 @@ export const TEXTOS: Dict<TextosHome> = {
         {
           nome: "Ser encontrado",
           curto: "Encontrar",
-          texto: "Sua empresa aparece quando alguém procura o que você vende, na busca, no mapa e nos anúncios.",
+          texto: "Sua empresa aparece quando alguém procura o que você vende, no Google, no mapa, nos anúncios e nas pesquisas feitas em IA.",
           itens: [
             { texto: "Google Ads e Meta Ads", href: "/trafego-pago" },
             { texto: "Google Meu Negócio", href: "/google-meu-negocio" },
             { texto: "SEO local" },
+            { texto: "Pesquisas em IA: ChatGPT, Claude, Gemini e Perplexity" },
           ],
         },
         {
@@ -159,10 +160,11 @@ export const TEXTOS: Dict<TextosHome> = {
     demos: {
       legenda: "Exemplo ilustrativo",
       busca: {
-        descricao: "Busca por clínica perto de mim, com a sua empresa em destaque entre três resultados",
+        descricao: "Busca por clínica perto de mim, com a sua empresa em destaque nos resultados e citada na resposta de uma IA",
         busca: "clínica perto de mim",
         destaque: "Sua empresa",
         outros: "Outra empresa",
+        ia: { rotulo: "Resposta da IA", resposta: "Uma opção perto de você é:" },
       },
       site: {
         descricao: "Janela de um site com título, texto e botão para falar com a equipe",
@@ -303,11 +305,12 @@ export const TEXTOS: Dict<TextosHome> = {
         {
           nome: "Be found",
           curto: "Found",
-          texto: "Your business shows up when someone looks for what you sell, in search, on the map and in ads.",
+          texto: "Your business shows up when someone looks for what you sell, on Google, on the map, in ads and in AI searches.",
           itens: [
             { texto: "Google Ads and Meta Ads", href: "/trafego-pago" },
             { texto: "Google Business Profile" },
             { texto: "Local SEO" },
+            { texto: "AI searches: ChatGPT, Claude, Gemini and Perplexity" },
           ],
         },
         {
@@ -335,10 +338,11 @@ export const TEXTOS: Dict<TextosHome> = {
     demos: {
       legenda: "Illustrative example",
       busca: {
-        descricao: "Search for clinic near me, with your business highlighted among three results",
+        descricao: "Search for clinic near me, with your business highlighted in the results and mentioned in an AI answer",
         busca: "clinic near me",
         destaque: "Your business",
         outros: "Another business",
+        ia: { rotulo: "AI answer", resposta: "One option near you is:" },
       },
       site: {
         descricao: "Website window with a title, text and a button to talk to the team",
@@ -478,11 +482,12 @@ export const TEXTOS: Dict<TextosHome> = {
         {
           nome: "Ser encontrado",
           curto: "Encontrar",
-          texto: "Tu empresa aparece cuando alguien busca lo que vendes, en el buscador, en el mapa y en los anuncios.",
+          texto: "Tu empresa aparece cuando alguien busca lo que vendes, en Google, en el mapa, en los anuncios y en las búsquedas con IA.",
           itens: [
             { texto: "Google Ads y Meta Ads", href: "/trafego-pago" },
             { texto: "Perfil de Empresa en Google" },
             { texto: "SEO local" },
+            { texto: "Búsquedas con IA: ChatGPT, Claude, Gemini y Perplexity" },
           ],
         },
         {
@@ -510,10 +515,11 @@ export const TEXTOS: Dict<TextosHome> = {
     demos: {
       legenda: "Ejemplo ilustrativo",
       busca: {
-        descricao: "Búsqueda de clínica cerca de mí, con tu empresa destacada entre tres resultados",
+        descricao: "Búsqueda de clínica cerca de mí, con tu empresa destacada en los resultados y mencionada en la respuesta de una IA",
         busca: "clínica cerca de mí",
         destaque: "Tu empresa",
         outros: "Otra empresa",
+        ia: { rotulo: "Respuesta de la IA", resposta: "Una opción cerca de ti es:" },
       },
       site: {
         descricao: "Ventana de un sitio con título, texto y botón para hablar con el equipo",

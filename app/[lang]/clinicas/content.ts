@@ -62,7 +62,7 @@ export const FRENTES: { titulo: string; rotulo: string; lista: Frente[] } = {
   lista: [
     {
       ...encontrado,
-      texto: "Sua clínica aparece quando alguém procura o que você oferece, na busca, no mapa e nos anúncios.",
+      texto: "Sua clínica aparece quando alguém procura o que você oferece, no Google, no mapa, nos anúncios e nas pesquisas feitas em IA.",
     },
     {
       ...escolhido,
@@ -87,7 +87,7 @@ export const DEMOS: { legenda: string; busca: TextosBusca; site: TextosSite; age
   legenda: home.demos.legenda,
   busca: {
     ...home.demos.busca,
-    descricao: "Busca por clínica perto de mim, com a sua clínica em destaque entre três resultados",
+    descricao: "Busca por clínica perto de mim, com a sua clínica em destaque nos resultados e citada na resposta de uma IA",
     destaque: "Sua clínica",
     outros: "Outra clínica",
   },

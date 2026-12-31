@@ -1,4 +1,4 @@
-import { Bell, Check, Search } from "lucide-react";
+import { Bell, Check, MessageSquareText, Search } from "lucide-react";
 import type { CSSProperties, ReactNode } from "react";
 
 /** Ordem de entrada de cada peça do desenho (.demo-item em globals.css). */
@@ -20,7 +20,16 @@ function Moldura({ descricao, legenda, children }: { descricao: string; legenda:
   );
 }
 
-export type TextosBusca = { descricao: string; busca: string; destaque: string; outros: string };
+export type TextosBusca = {
+  descricao: string;
+  busca: string;
+  destaque: string;
+  outros: string;
+  /** Resposta de um assistente de IA que cita a empresa. */
+  ia: { rotulo: string; resposta: string };
+};
+
+const ASSISTENTES = "ChatGPT, Claude, Gemini, Perplexity";
 
 export function DemoBusca({ textos: t, legenda }: { textos: TextosBusca; legenda: string }) {
   return (
@@ -29,7 +38,7 @@ export function DemoBusca({ textos: t, legenda }: { textos: TextosBusca; legenda
         <Search size={17} className="shrink-0 text-discreto" />
         {t.busca}
       </div>
-      {[t.destaque, t.outros, t.outros].map((nome, i) => (
+      {[t.destaque, t.outros].map((nome, i) => (
         <div
           key={i}
           style={ordem(i + 1)}
@@ -41,6 +50,16 @@ export function DemoBusca({ textos: t, legenda }: { textos: TextosBusca; legenda
           <span className={`h-1.5 rounded-full ${i === 0 ? "w-3/5 bg-linha-3" : "w-2/5 bg-linha-2"}`} />
         </div>
       ))}
+      <div style={ordem(3)} className="demo-item flex flex-col gap-1.5 rounded-xl border border-agua bg-cartao-2 px-4 py-3">
+        <span className="flex items-center gap-2 text-[13px] font-medium text-agua">
+          <MessageSquareText size={15} className="shrink-0" />
+          {t.ia.rotulo}
+        </span>
+        <span className="text-[15px] leading-[1.4]">
+          {t.ia.resposta} <strong className="font-semibold">{t.destaque}</strong>.
+        </span>
+        <span className="text-[13px] text-discreto">{ASSISTENTES}</span>
+      </div>
     </Moldura>
   );
 }

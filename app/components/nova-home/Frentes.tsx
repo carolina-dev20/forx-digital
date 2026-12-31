@@ -32,7 +32,10 @@ export default function Frentes({
             <p className="max-w-[520px] text-[16px] leading-normal text-apoio lg:text-[18px]">{frente.texto}</p>
             <ul className="mt-1 flex flex-col text-[16px] leading-[1.4]">
               {frente.itens.map((item) => (
-                <li key={item.texto} className="flex min-h-11 items-center border-t border-linha-2">
+                <li
+                  key={item.texto}
+                  className={`flex min-h-11 items-center border-t border-linha-2 ${item.href ? "" : "py-2.5"}`}
+                >
                   {item.href ? (
                     <Link
                       href={localizePath(lang, item.href)}
