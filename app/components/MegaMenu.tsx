@@ -20,7 +20,7 @@ import WhatsAppLink from "./WhatsAppLink";
 import LanguageSwitcher from "./LanguageSwitcher";
 import { useHref, useLang } from "./LangProvider";
 
-type MenuKey = "servicos" | "cases" | "equipe" | "sistema";
+type MenuKey = "servicos" | "publico" | "cases" | "equipe" | "sistema";
 
 type MenuLink = {
   label: string;
@@ -161,6 +161,15 @@ const MENU: Dict<Record<MenuKey, MenuSection>> = {
         { label: "Tráfego pago", href: "/trafego-pago", description: "Google, Meta, Microsoft, TikTok e LinkedIn Ads" },
       ],
     },
+    publico: {
+      title: "Para quem é",
+      subtitle: "",
+      links: [
+        { label: "Clínicas e consultórios", href: "/clinicas", description: "Site, Google, anúncios e agenda para a sua clínica" },
+        { label: "Empresas e projetos sob medida", href: "/empresas", description: "Site, CRM, automações e anúncios num só projeto" },
+        { label: "Comércios e serviços", href: "/sistema-forx#forx-pro", description: "Clientes, vendas, agenda e financeiro no FORX Pro" },
+      ],
+    },
     cases: {
       title: "Projetos que ganham vida",
       subtitle: "Conheça alguns dos nossos trabalhos.",
@@ -201,6 +210,15 @@ const MENU: Dict<Record<MenuKey, MenuSection>> = {
         { label: "Websites and landing pages", href: "/criacao-de-sites", description: "Business websites and landing pages" },
         { label: "Google Business Profile", href: "/google-meu-negocio", description: "More visibility in searches" },
         { label: "Paid ads", href: "/trafego-pago", description: "Google, Meta, Microsoft, TikTok and LinkedIn Ads" },
+      ],
+    },
+    publico: {
+      title: "Who it's for",
+      subtitle: "",
+      links: [
+        { label: "Clinics and practices", href: "/sistema-forx#forx-clinica", description: "Patients, schedule and finances in FORX Clinic" },
+        { label: "Companies and custom projects", href: "/empresas", description: "Website, CRM, automations and ads in one project" },
+        { label: "Retail and services", href: "/sistema-forx#forx-pro", description: "Customers, sales, schedule and finances in FORX Pro" },
       ],
     },
     cases: {
@@ -245,6 +263,15 @@ const MENU: Dict<Record<MenuKey, MenuSection>> = {
         { label: "Publicidad pagada", href: "/trafego-pago", description: "Google, Meta, Microsoft, TikTok y LinkedIn Ads" },
       ],
     },
+    publico: {
+      title: "Para quién es",
+      subtitle: "",
+      links: [
+        { label: "Clínicas y consultorios", href: "/sistema-forx#forx-clinica", description: "Pacientes, agenda y finanzas en FORX Clínica" },
+        { label: "Empresas y proyectos a medida", href: "/empresas", description: "Sitio, CRM, automatizaciones y anuncios en un solo proyecto" },
+        { label: "Comercios y servicios", href: "/sistema-forx#forx-pro", description: "Clientes, ventas, agenda y finanzas en FORX Pro" },
+      ],
+    },
     cases: {
       title: "Proyectos que cobran vida",
       subtitle: "Conoce algunos de nuestros trabajos.",
@@ -279,21 +306,25 @@ const MENU: Dict<Record<MenuKey, MenuSection>> = {
   },
 };
 
-const ITEMS: Dict<{ key: MenuKey; label: string; href: string }[]> = {
+/** Sem href: o item só abre o submenu (Para quem é). */
+const ITEMS: Dict<{ key: MenuKey; label: string; href?: string }[]> = {
   pt: [
     { key: "servicos", label: "Serviços", href: "/#servicos" },
+    { key: "publico", label: "Para quem é" },
     { key: "cases", label: "Cases", href: "/#projetos" },
     { key: "equipe", label: "Equipe", href: "/#equipe" },
     { key: "sistema", label: "Sistema FORX", href: "/sistema-forx" },
   ],
   en: [
     { key: "servicos", label: "Services", href: "/#servicos" },
+    { key: "publico", label: "Who it's for" },
     { key: "cases", label: "Case studies", href: "/#projetos" },
     { key: "equipe", label: "Team", href: "/#equipe" },
     { key: "sistema", label: "FORX System", href: "/sistema-forx" },
   ],
   es: [
     { key: "servicos", label: "Servicios", href: "/#servicos" },
+    { key: "publico", label: "Para quién es" },
     { key: "cases", label: "Casos", href: "/#projetos" },
     { key: "equipe", label: "Equipo", href: "/#equipe" },
     { key: "sistema", label: "Sistema FORX", href: "/sistema-forx" },
@@ -311,6 +342,8 @@ export default function MegaMenu({
   const [mobileSection, setMobileSection] = useState<MenuKey | null>(null);
 
   const headerRef = useRef<HTMLElement>(null);
+  const publicoRef = useRef<HTMLDivElement>(null);
+  const publicoBotaoRef = useRef<HTMLButtonElement>(null);
 
   const lang = useLang();
   const href = useHref();
@@ -334,6 +367,8 @@ export default function MegaMenu({
   useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
+        // O foco não pode ficar num link que acabou de sumir.
+        if (publicoRef.current?.contains(document.activeElement)) publicoBotaoRef.current?.focus();
         setActiveMenu(null);
         setMobileOpen(false);
         setMobileSection(null);
@@ -359,6 +394,9 @@ export default function MegaMenu({
     };
   }, []);
 
+  /** "Para quem é" abre por clique: tirar o mouse não fecha. */
+  const closeHoverMenu = () => setActiveMenu((current) => (current === "publico" ? current : null));
+
   function closeMenus() {
     setActiveMenu(null);
     setMobileOpen(false);
@@ -368,7 +406,7 @@ export default function MegaMenu({
   return (
     <header
       ref={headerRef}
-      onMouseLeave={() => setActiveMenu(null)}
+      onMouseLeave={closeHoverMenu}
       className="sticky top-0 z-50 w-full border-b border-white/10 bg-[#0c0c0c]/90 text-white backdrop-blur-md"
     >
       <div className={`mx-auto flex items-center justify-between ${
@@ -390,7 +428,59 @@ export default function MegaMenu({
           aria-label={t.nav}
           className="hidden items-center gap-7 whitespace-nowrap xl:flex"
         >
-          {menuItems.map((item) => (
+          {menuItems.map((item) =>
+            !item.href ? (
+              <div
+                key={item.key}
+                ref={publicoRef}
+                className="relative"
+                onMouseEnter={closeHoverMenu}
+                onBlur={(event) => {
+                  if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
+                    setActiveMenu((current) => (current === item.key ? null : current));
+                  }
+                }}
+              >
+                <button
+                  ref={publicoBotaoRef}
+                  type="button"
+                  aria-expanded={activeMenu === item.key}
+                  aria-controls="forx-menu-publico"
+                  onClick={() => setActiveMenu((current) => (current === item.key ? null : item.key))}
+                  className={`flex cursor-pointer items-center gap-1.5 py-7 text-sm font-medium transition-colors duration-200 ${
+                    activeMenu === item.key ? "text-white" : "text-white/55 hover:text-white"
+                  }`}
+                >
+                  {item.label}
+                  <ChevronDown
+                    size={14}
+                    className={`transition-transform duration-200 ${activeMenu === item.key ? "rotate-180 text-[#ffe776]" : ""}`}
+                  />
+                </button>
+                {/* Sempre no HTML (só escondido), para o Google achar as páginas. */}
+                <ul
+                  id="forx-menu-publico"
+                  hidden={activeMenu !== item.key}
+                  className="absolute top-full left-0 mt-3 w-[360px] rounded-[22px] border border-white/[0.08] bg-[#111111] p-3 whitespace-normal shadow-[0_24px_60px_rgba(0,0,0,0.6)]"
+                >
+                  {menuData[item.key].links.map((link) => (
+                    <li key={link.label}>
+                      <Link
+                        href={href(link.href)}
+                        onClick={closeMenus}
+                        className="group flex min-h-[58px] items-center justify-between gap-3 rounded-xl px-4 py-3 transition-colors hover:bg-[#ffd400]/[0.05]"
+                      >
+                        <span className="min-w-0">
+                          <span className="block text-[14px] leading-snug font-medium text-[#fafafa] group-hover:text-[#ffd400]">{link.label}</span>
+                          <span className="mt-1 block text-xs text-white/50">{link.description}</span>
+                        </span>
+                        <ArrowUpRight size={15} className="shrink-0 text-white/40 group-hover:text-[#ffd400]" />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : (
             <Link
               key={item.key}
               href={href(item.href)}
@@ -424,12 +514,13 @@ export default function MegaMenu({
                 }`}
               />
             </Link>
-          ))}
+            ),
+          )}
         </nav>
 
         {/* AÇÕES DESKTOP: IDIOMA + ENTRAR */}
         <div
-          onMouseEnter={() => setActiveMenu(null)}
+          onMouseEnter={closeHoverMenu}
           className="hidden items-center gap-5 whitespace-nowrap xl:flex"
         >
           <LanguageSwitcher />
@@ -459,7 +550,7 @@ export default function MegaMenu({
 
       {/* MEGA MENU DESKTOP */}
       <AnimatePresence mode="wait">
-        {activeMenu && (
+        {activeMenu && activeMenu !== "publico" && (
           <motion.div
             id="forx-mega-menu"
             key={activeMenu}
@@ -621,6 +712,7 @@ export default function MegaMenu({
                           className="overflow-hidden"
                         >
                           <div className="space-y-2 pb-5">
+                            {item.href && (
                             <Link
                               href={href(item.href)}
                               onClick={closeMenus}
@@ -632,6 +724,7 @@ export default function MegaMenu({
                                 className="text-[#ffe776]"
                               />
                             </Link>
+                            )}
 
                             {/* Sistema: FORX Pro e FORX Clínica lado a lado, como no desktop */}
                             {item.key === "sistema" && (

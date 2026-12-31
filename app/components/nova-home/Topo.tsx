@@ -1,14 +1,32 @@
-import { Check, Globe, Megaphone, Users } from "lucide-react";
+import { Check, Globe, Megaphone, Users, type LucideIcon } from "lucide-react";
 
 import WhatsAppLink from "@/app/components/WhatsAppLink";
 import { htmlLang, type Locale } from "@/app/i18n";
+import type { WhatsAppContext } from "@/app/lib/whatsapp-message";
 import { avaliacoesGoogle } from "./google";
-import { TEXTOS } from "./textos";
+import { TEXTOS, type TextosTopo } from "./textos";
 
 const ICONES = [Megaphone, Globe, Users, Check];
 
-export default function Topo({ lang }: { lang: Locale }) {
-  const { topo: t, agendar } = TEXTOS[lang];
+/** Topo da home; /clinicas usa o mesmo, com outros textos, ícones e origem. */
+export default function Topo({
+  lang,
+  textos: t = TEXTOS[lang].topo,
+  icones = ICONES,
+  ancora = "#projetos",
+  origem = "home_topo_diagnostico",
+  contexto = "agendar",
+}: {
+  lang: Locale;
+  textos?: TextosTopo;
+  /** Um ícone por passo. */
+  icones?: LucideIcon[];
+  /** Destino do botão com contorno. */
+  ancora?: string;
+  /** Origem do botão de WhatsApp na medição. */
+  origem?: string;
+  contexto?: WhatsAppContext;
+}) {
   const google = avaliacoesGoogle();
   const nota = google.nota.toLocaleString(htmlLang[lang], { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
@@ -21,27 +39,32 @@ export default function Topo({ lang }: { lang: Locale }) {
         <h1 className="text-[clamp(27px,7.8vw,31px)] leading-[1.15] font-medium tracking-[-0.03em] md:text-[36px] lg:text-[clamp(32px,3.3vw,60px)]">
           {/* Cada frase quebra em linhas parecidas, sem palavra sozinha no fim. */}
           <span className="block text-balance">
-            {t.titulo}{" "}
-            <span className="bg-[linear-gradient(90deg,var(--color-amarelo)_15%,var(--color-agua)_100%)] bg-clip-text text-transparent">
-              {t.destaque}
-            </span>
-          </span>{" "}
-          <span className="block text-balance">{t.titulo2}</span>
+            {t.titulo}
+            {t.destaque && (
+              <>
+                {" "}
+                <span className="bg-[linear-gradient(90deg,var(--color-amarelo)_15%,var(--color-agua)_100%)] bg-clip-text text-transparent">
+                  {t.destaque}
+                </span>
+              </>
+            )}
+          </span>
+          {t.titulo2 && <> <span className="block text-balance">{t.titulo2}</span></>}
         </h1>
         <p className="max-w-[540px] text-[16px] leading-normal text-apoio xl:text-[20px]">{t.apoio}</p>
         <div className="mt-1 flex w-full gap-2.5 max-[359px]:flex-wrap sm:w-auto">
           <WhatsAppLink
-            source="home_topo_diagnostico"
-            context="agendar"
+            source={origem}
+            context={contexto}
             className="flex min-h-[46px] xl:min-h-[52px] grow items-center justify-center rounded-full bg-amarelo px-3 text-[15px] font-semibold xl:text-[17px] whitespace-nowrap text-fundo hover:bg-white sm:px-6"
           >
-            {agendar}
+            {TEXTOS[lang].agendar}
           </WhatsAppLink>
           <a
-            href="#projetos"
+            href={ancora}
             className="flex min-h-[46px] xl:min-h-[52px] items-center justify-center rounded-full border border-borda-botao px-[18px] text-[15px] font-medium xl:text-[17px] whitespace-nowrap text-white hover:border-white max-[359px]:grow sm:px-6"
           >
-            {t.projetos}
+            {t.secundario}
           </a>
         </div>
         <p className="text-[14px] text-apoio xl:text-[16px]">
@@ -54,7 +77,7 @@ export default function Topo({ lang }: { lang: Locale }) {
       <figure className="flex flex-col gap-2.5">
         <ol className="flex flex-col gap-1.5 xl:gap-2.5">
           {t.passos.map((passo, i) => {
-            const Icone = ICONES[i];
+            const Icone = icones[i];
             const venda = i === t.passos.length - 1;
             return (
               <li

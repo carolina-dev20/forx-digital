@@ -4,6 +4,7 @@ import WhatsAppFloat from "@/app/components/WhatsAppFloat";
 import Avaliacoes from "@/app/components/nova-home/Avaliacoes";
 import Calculadora from "@/app/components/nova-home/Calculadora";
 import ChamadaFinal from "@/app/components/nova-home/ChamadaFinal";
+import Comparacao from "@/app/components/nova-home/Comparacao";
 import Duvidas from "@/app/components/nova-home/Duvidas";
 import Equipe from "@/app/components/nova-home/Equipe";
 import Processo from "@/app/components/nova-home/Processo";
@@ -27,13 +28,14 @@ export default function HomeContent({ lang }: { lang: Locale }) {
         <Topo lang={lang} />
         <Projetos lang={lang} />
         <Servicos lang={lang} />
-        <Processo lang={lang} />
-        <Secao alternada>
+        <Comparacao lang={lang} />
+        <Processo lang={lang} alternada />
+        <Secao>
           <Titulo>{calculadora.titulo}</Titulo>
           <Calculadora textos={calculadora} />
           <p className="text-[14px] leading-[1.45] text-discreto">{calculadora.aviso}</p>
         </Secao>
-        <Avaliacoes lang={lang} />
+        <Avaliacoes lang={lang} alternada />
         <Equipe lang={lang} />
         <Duvidas lang={lang} faqs={homeFaqs[lang]} />
         <ChamadaFinal lang={lang} />

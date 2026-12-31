@@ -1,4 +1,5 @@
 import type { Dict } from "@/app/i18n";
+import type { TextosBusca, TextosFunil, TextosSite } from "./Demonstracoes";
 
 /**
  * Textos da página inicial em português, inglês e espanhol.
@@ -10,6 +11,9 @@ type Projeto = { slug: string; nome: string; segmento: string; texto: string; al
 /** href: página do serviço, em português e sem prefixo de idioma. */
 type Item = { texto: string; href?: string };
 
+/** Uma aba: curto é o rótulo em telas estreitas. */
+export type Frente = { nome: string; curto: string; texto: string; itens: Item[] };
+
 export type TextosCalculadora = {
   titulo: string;
   ticket: string;
@@ -20,33 +24,50 @@ export type TextosCalculadora = {
   aviso: string;
 };
 
+export type TextosTopo = {
+  /** Primeira linha do título; o destaque recebe o degradê. */
+  titulo: string;
+  destaque?: string;
+  titulo2?: string;
+  apoio: string;
+  /** Botão com contorno, que leva a uma parte da página. */
+  secundario: string;
+  nota: (nota: string) => string;
+  avaliacoes: (total: number) => string;
+  legenda: string;
+  /** Caminho do cliente: anúncio, site, CRM e venda, nesta ordem. */
+  passos: { nome: string; texto: string }[];
+};
+
+export type TextosFinal = { titulo: [string, string]; apoio?: string };
+
 export type TextosHome = {
   agendar: string;
-  topo: {
-    /** Primeira linha do título; o destaque recebe o degradê. */
-    titulo: string;
-    destaque: string;
-    titulo2: string;
-    apoio: string;
-    projetos: string;
-    nota: (nota: string) => string;
-    avaliacoes: (total: number) => string;
-    legenda: string;
-    /** Caminho do cliente: anúncio, site, CRM e venda, nesta ordem. */
-    passos: { nome: string; texto: string }[];
-  };
+  topo: TextosTopo;
   projetos: { titulo: string; todos: string; verSite: string; anterior: string; proximo: string; lista: [Projeto, Projeto, Projeto] };
-  servicos: { titulo: [string, string]; frentes: { nome: string; texto: string; itens: Item[] }[] };
+  servicos: { titulo: [string, string]; rotulo: string; frentes: Frente[] };
+  /** Textos dos desenhos dentro das abas. */
+  demos: { legenda: string; busca: TextosBusca; site: TextosSite; funil: TextosFunil };
+  comparacao: {
+    titulo: string;
+    colunas: [string, string, string];
+    /** Rótulos no celular: separado e com a FORX. */
+    curtas: [string, string];
+    linhas: { necessidade: string; separado: string; forx: string }[];
+    nota: string;
+  };
   processo: { titulo: string; etapas: { nome: string; texto: string }[] };
   calculadora: TextosCalculadora;
   avaliacoes: { titulo: string; origem: string; todas: (total: number) => string };
   equipe: {
     titulo: string;
+    frase: string;
+    assinatura: string;
     texto: string;
     pessoas: { nome: string; cargo: string; texto: string; alt: string; foto: string }[];
   };
   duvidas: { titulo: string };
-  final: { titulo: [string, string] };
+  final: TextosFinal;
 };
 
 export const TEXTOS: Dict<TextosHome> = {
@@ -57,7 +78,7 @@ export const TEXTOS: Dict<TextosHome> = {
       destaque: "crescer.",
       titulo2: "Do anúncio à venda fechada.",
       apoio: "Site, Google, tráfego pago e CRM em uma estratégia sob medida, conduzida por uma só equipe.",
-      projetos: "Ver projetos",
+      secundario: "Ver projetos",
       nota: (nota) => `${nota} no Google`,
       avaliacoes: (total) => `, com ${total} avaliações`,
       legenda: "Exemplo ilustrativo do caminho do cliente.",
@@ -101,9 +122,11 @@ export const TEXTOS: Dict<TextosHome> = {
     },
     servicos: {
       titulo: ["Três frentes.", "Um só plano de crescimento."],
+      rotulo: "Frentes de trabalho",
       frentes: [
         {
           nome: "Ser encontrado",
+          curto: "Encontrar",
           texto: "Sua empresa aparece quando alguém procura o que você vende, na busca, no mapa e nos anúncios.",
           itens: [
             { texto: "Google Ads e Meta Ads", href: "/trafego-pago" },
@@ -113,6 +136,7 @@ export const TEXTOS: Dict<TextosHome> = {
         },
         {
           nome: "Ser escolhido",
+          curto: "Escolher",
           texto: "Um site que explica o seu valor em segundos e leva o visitante a falar com a sua equipe.",
           itens: [
             { texto: "Sites institucionais", href: "/criacao-de-sites" },
@@ -122,6 +146,7 @@ export const TEXTOS: Dict<TextosHome> = {
         },
         {
           nome: "Vender e acompanhar",
+          curto: "Vender",
           texto: "Cada contato registrado, respondido e acompanhado até fechar, sem depender da memória de ninguém.",
           itens: [
             { texto: "CRM e funil de vendas", href: "/sistema-forx/crm" },
@@ -130,6 +155,44 @@ export const TEXTOS: Dict<TextosHome> = {
           ],
         },
       ],
+    },
+    demos: {
+      legenda: "Exemplo ilustrativo",
+      busca: {
+        descricao: "Busca por clínica perto de mim, com a sua empresa em destaque entre três resultados",
+        busca: "clínica perto de mim",
+        destaque: "Sua empresa",
+        outros: "Outra empresa",
+      },
+      site: {
+        descricao: "Janela de um site com título, texto e botão para falar com a equipe",
+        nome: "Sua empresa",
+        titulo: "O que você faz, claro logo na primeira tela.",
+        texto: "Serviços, diferenciais e contato, sem precisar procurar.",
+        botao: "Falar com a equipe",
+      },
+      funil: {
+        descricao: "Funil de vendas com três colunas, Novo, Proposta e Cliente, e um contato em cada uma",
+        colunas: [
+          { nome: "Novo", contato: "Contato do site" },
+          { nome: "Proposta", contato: "Contato do Google" },
+          { nome: "Cliente", contato: "Contato do WhatsApp" },
+        ],
+      },
+    },
+    comparacao: {
+      titulo: "Cinco fornecedores ou uma só equipe?",
+      colunas: ["O que sua empresa precisa", "Contratando separado", "Com a FORX"],
+      curtas: ["Separado", "Com a FORX"],
+      linhas: [
+        { necessidade: "Site", separado: "Uma agência ou um freelancer", forx: "No mesmo projeto" },
+        { necessidade: "Google Meu Negócio e SEO local", separado: "Um especialista em SEO", forx: "No mesmo projeto" },
+        { necessidade: "Anúncios no Google e na Meta", separado: "Um gestor de tráfego", forx: "No mesmo projeto" },
+        { necessidade: "CRM, agenda e financeiro", separado: "Um ou mais sistemas", forx: "No mesmo projeto" },
+        { necessidade: "Quem responde quando algo falha", separado: "Cada fornecedor pela sua parte", forx: "Uma equipe" },
+      ],
+      nota:
+        "Cada projeto tem o escopo que a sua empresa precisa. A verba dos anúncios é paga à parte, direto ao Google ou à Meta.",
     },
     processo: {
       titulo: "Você aprova cada etapa antes da próxima.",
@@ -157,6 +220,8 @@ export const TEXTOS: Dict<TextosHome> = {
     },
     equipe: {
       titulo: "Você fala com quem faz.",
+      frase: "Você não precisa de cinco fornecedores. Precisa de uma equipe que cuide do caminho inteiro.",
+      assinatura: "Carolina e Camila, FORX",
       texto:
         "Sem central e sem robô. Do diagnóstico ao suporte, são as mesmas pessoas cuidando do seu projeto.",
       pessoas: [
@@ -177,7 +242,10 @@ export const TEXTOS: Dict<TextosHome> = {
       ],
     },
     duvidas: { titulo: "Antes de conversar." },
-    final: { titulo: ["Sua empresa já vende.", "Agora é hora de crescer."] },
+    final: {
+      titulo: ["Sua empresa já vende.", "Agora é hora de crescer."],
+      apoio: "No diagnóstico, você recebe um resumo do que encontramos e as três prioridades para vender mais.",
+    },
   },
   en: {
     agendar: "Book an assessment",
@@ -186,7 +254,7 @@ export const TEXTOS: Dict<TextosHome> = {
       destaque: "grow.",
       titulo2: "From the ad to the closed sale.",
       apoio: "Website, Google, paid ads and CRM in a tailored strategy, run by a single team.",
-      projetos: "See projects",
+      secundario: "See projects",
       nota: (nota) => `${nota} on Google`,
       avaliacoes: (total) => `, from ${total} reviews`,
       legenda: "Illustrative example of the customer journey.",
@@ -230,9 +298,11 @@ export const TEXTOS: Dict<TextosHome> = {
     },
     servicos: {
       titulo: ["Three fronts.", "One growth plan."],
+      rotulo: "Work fronts",
       frentes: [
         {
           nome: "Be found",
+          curto: "Found",
           texto: "Your business shows up when someone looks for what you sell, in search, on the map and in ads.",
           itens: [
             { texto: "Google Ads and Meta Ads", href: "/trafego-pago" },
@@ -242,6 +312,7 @@ export const TEXTOS: Dict<TextosHome> = {
         },
         {
           nome: "Be chosen",
+          curto: "Chosen",
           texto: "A website that explains your value in seconds and leads visitors to talk to your team.",
           itens: [
             { texto: "Business websites", href: "/criacao-de-sites" },
@@ -251,6 +322,7 @@ export const TEXTOS: Dict<TextosHome> = {
         },
         {
           nome: "Sell and follow up",
+          curto: "Sell",
           texto: "Every contact recorded, answered and followed up until the sale, without relying on anyone's memory.",
           itens: [
             { texto: "CRM and sales pipeline", href: "/sistema-forx/crm" },
@@ -259,6 +331,44 @@ export const TEXTOS: Dict<TextosHome> = {
           ],
         },
       ],
+    },
+    demos: {
+      legenda: "Illustrative example",
+      busca: {
+        descricao: "Search for clinic near me, with your business highlighted among three results",
+        busca: "clinic near me",
+        destaque: "Your business",
+        outros: "Another business",
+      },
+      site: {
+        descricao: "Website window with a title, text and a button to talk to the team",
+        nome: "Your business",
+        titulo: "What you do, clear on the first screen.",
+        texto: "Services, strengths and contact, with no searching around.",
+        botao: "Talk to the team",
+      },
+      funil: {
+        descricao: "Sales pipeline with three columns, New, Proposal and Customer, and one contact in each",
+        colunas: [
+          { nome: "New", contato: "Website contact" },
+          { nome: "Proposal", contato: "Google contact" },
+          { nome: "Customer", contato: "WhatsApp contact" },
+        ],
+      },
+    },
+    comparacao: {
+      titulo: "Five suppliers or a single team?",
+      colunas: ["What your business needs", "Hiring separately", "With FORX"],
+      curtas: ["Separately", "With FORX"],
+      linhas: [
+        { necessidade: "Website", separado: "An agency or a freelancer", forx: "In the same project" },
+        { necessidade: "Google Business Profile and local SEO", separado: "An SEO specialist", forx: "In the same project" },
+        { necessidade: "Google and Meta ads", separado: "An ads manager", forx: "In the same project" },
+        { necessidade: "CRM, scheduling and finances", separado: "One or more systems", forx: "In the same project" },
+        { necessidade: "Who answers when something fails", separado: "Each supplier for their own part", forx: "One team" },
+      ],
+      nota:
+        "Each project has the scope your business needs. The ad budget is paid separately, directly to Google or Meta.",
     },
     processo: {
       titulo: "You approve each stage before the next.",
@@ -285,6 +395,8 @@ export const TEXTOS: Dict<TextosHome> = {
     },
     equipe: {
       titulo: "You talk to the people who do the work.",
+      frase: "You don't need five suppliers. You need one team that takes care of the whole journey.",
+      assinatura: "Carolina and Camila, FORX",
       texto:
         "No call center and no bots. From assessment to support, the same people take care of your project.",
       pessoas: [
@@ -305,7 +417,10 @@ export const TEXTOS: Dict<TextosHome> = {
       ],
     },
     duvidas: { titulo: "Before we talk." },
-    final: { titulo: ["Your business already sells.", "Now it's time to grow."] },
+    final: {
+      titulo: ["Your business already sells.", "Now it's time to grow."],
+      apoio: "In the assessment, you receive a summary of what we found and the three priorities to sell more.",
+    },
   },
   es: {
     agendar: "Agendar diagnóstico",
@@ -314,7 +429,7 @@ export const TEXTOS: Dict<TextosHome> = {
       destaque: "crecer.",
       titulo2: "Del anuncio a la venta cerrada.",
       apoio: "Sitio web, Google, publicidad pagada y CRM en una estrategia a medida, a cargo de un solo equipo.",
-      projetos: "Ver proyectos",
+      secundario: "Ver proyectos",
       nota: (nota) => `${nota} en Google`,
       avaliacoes: (total) => `, con ${total} reseñas`,
       legenda: "Ejemplo ilustrativo del camino del cliente.",
@@ -358,9 +473,11 @@ export const TEXTOS: Dict<TextosHome> = {
     },
     servicos: {
       titulo: ["Tres frentes.", "Un solo plan de crecimiento."],
+      rotulo: "Frentes de trabajo",
       frentes: [
         {
           nome: "Ser encontrado",
+          curto: "Encontrar",
           texto: "Tu empresa aparece cuando alguien busca lo que vendes, en el buscador, en el mapa y en los anuncios.",
           itens: [
             { texto: "Google Ads y Meta Ads", href: "/trafego-pago" },
@@ -370,6 +487,7 @@ export const TEXTOS: Dict<TextosHome> = {
         },
         {
           nome: "Ser elegido",
+          curto: "Elegir",
           texto: "Un sitio que explica tu valor en segundos y lleva al visitante a hablar con tu equipo.",
           itens: [
             { texto: "Sitios institucionales", href: "/criacao-de-sites" },
@@ -379,6 +497,7 @@ export const TEXTOS: Dict<TextosHome> = {
         },
         {
           nome: "Vender y dar seguimiento",
+          curto: "Vender",
           texto: "Cada contacto registrado, respondido y acompañado hasta cerrar, sin depender de la memoria de nadie.",
           itens: [
             { texto: "CRM y embudo de ventas", href: "/sistema-forx/crm" },
@@ -387,6 +506,44 @@ export const TEXTOS: Dict<TextosHome> = {
           ],
         },
       ],
+    },
+    demos: {
+      legenda: "Ejemplo ilustrativo",
+      busca: {
+        descricao: "Búsqueda de clínica cerca de mí, con tu empresa destacada entre tres resultados",
+        busca: "clínica cerca de mí",
+        destaque: "Tu empresa",
+        outros: "Otra empresa",
+      },
+      site: {
+        descricao: "Ventana de un sitio con título, texto y botón para hablar con el equipo",
+        nome: "Tu empresa",
+        titulo: "Lo que haces, claro desde la primera pantalla.",
+        texto: "Servicios, diferenciales y contacto, sin tener que buscar.",
+        botao: "Hablar con el equipo",
+      },
+      funil: {
+        descricao: "Embudo de ventas con tres columnas, Nuevo, Propuesta y Cliente, y un contacto en cada una",
+        colunas: [
+          { nome: "Nuevo", contato: "Contacto del sitio" },
+          { nome: "Propuesta", contato: "Contacto de Google" },
+          { nome: "Cliente", contato: "Contacto de WhatsApp" },
+        ],
+      },
+    },
+    comparacao: {
+      titulo: "¿Cinco proveedores o un solo equipo?",
+      colunas: ["Lo que tu empresa necesita", "Contratando por separado", "Con FORX"],
+      curtas: ["Separado", "Con FORX"],
+      linhas: [
+        { necessidade: "Sitio web", separado: "Una agencia o un freelancer", forx: "En el mismo proyecto" },
+        { necessidade: "Perfil de Empresa en Google y SEO local", separado: "Un especialista en SEO", forx: "En el mismo proyecto" },
+        { necessidade: "Anuncios en Google y Meta", separado: "Un gestor de publicidad", forx: "En el mismo proyecto" },
+        { necessidade: "CRM, agenda y finanzas", separado: "Uno o más sistemas", forx: "En el mismo proyecto" },
+        { necessidade: "Quién responde cuando algo falla", separado: "Cada proveedor por su parte", forx: "Un equipo" },
+      ],
+      nota:
+        "Cada proyecto tiene el alcance que tu empresa necesita. El presupuesto de los anuncios se paga aparte, directamente a Google o a Meta.",
     },
     processo: {
       titulo: "Apruebas cada etapa antes de la siguiente.",
@@ -414,6 +571,8 @@ export const TEXTOS: Dict<TextosHome> = {
     },
     equipe: {
       titulo: "Hablas con quien lo hace.",
+      frase: "No necesitas cinco proveedores. Necesitas un equipo que cuide todo el camino.",
+      assinatura: "Carolina y Camila, FORX",
       texto:
         "Sin centralita y sin robots. Del diagnóstico al soporte, son las mismas personas cuidando tu proyecto.",
       pessoas: [
@@ -434,6 +593,9 @@ export const TEXTOS: Dict<TextosHome> = {
       ],
     },
     duvidas: { titulo: "Antes de conversar." },
-    final: { titulo: ["Tu empresa ya vende.", "Ahora es momento de crecer."] },
+    final: {
+      titulo: ["Tu empresa ya vende.", "Ahora es momento de crecer."],
+      apoio: "En el diagnóstico, recibes un resumen de lo que encontramos y las tres prioridades para vender más.",
+    },
   },
 };

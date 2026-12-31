@@ -38,6 +38,7 @@ const pages: Entry[] = [
 /** Páginas que existem só em português (sem versões em inglês e espanhol). */
 const ptOnly: Entry[] = [
   { path: "/google-meu-negocio", changeFrequency: "monthly", priority: 0.9 },
+  { path: "/clinicas", changeFrequency: "monthly", priority: 0.9 },
   { path: "/identidade-visual", changeFrequency: "monthly", priority: 0.8 },
 ];
 

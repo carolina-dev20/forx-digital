@@ -8,11 +8,17 @@ export default function Equipe({ lang }: { lang: Locale }) {
   const t = TEXTOS[lang].equipe;
 
   return (
-    <Secao id="equipe" alternada>
+    <Secao id="equipe">
       <div className="grid gap-6 md:grid-cols-2 md:gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
         <div className="flex flex-col gap-3">
           <Titulo>{t.titulo}</Titulo>
-          <p className="text-[16px] leading-normal text-apoio lg:text-[17px]">{t.texto}</p>
+          <figure className="my-2 flex max-w-[640px] flex-col gap-3 lg:my-4 lg:gap-4">
+            <blockquote className="text-[23px] leading-[1.25] font-medium tracking-[-0.02em] text-balance lg:text-[30px]">
+              {t.frase}
+            </blockquote>
+            <figcaption className="text-[15px] text-discreto lg:text-[16px]">{t.assinatura}</figcaption>
+          </figure>
+          <p className="max-w-[640px] text-[16px] leading-normal text-apoio lg:text-[17px]">{t.texto}</p>
         </div>
         <div className="grid grid-cols-2 gap-4 lg:gap-6">
           {t.pessoas.map((pessoa) => (

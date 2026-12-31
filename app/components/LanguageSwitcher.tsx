@@ -13,7 +13,7 @@ function rememberLang(lang: string) {
 }
 
 /** Páginas que existem só em português. */
-const PT_ONLY = ["/google-meu-negocio", "/identidade-visual", "/lp"];
+const PT_ONLY = ["/google-meu-negocio", "/clinicas", "/identidade-visual", "/lp"];
 import { useLang } from "./LangProvider";
 
 const LABEL = { pt: "Idioma", en: "Language", es: "Idioma" };

@@ -7,11 +7,11 @@ export default function Duvidas({
   faqs,
 }: {
   lang: Locale;
-  /** As mesmas perguntas do JSON-LD (home-faqs.ts). */
+  /** As mesmas perguntas do JSON-LD da página. */
   faqs: { question: string; answer: string }[];
 }) {
   return (
-    <Secao>
+    <Secao alternada>
       <div className="grid gap-4 lg:grid-cols-2 lg:gap-16">
         <Titulo>{TEXTOS[lang].duvidas.titulo}</Titulo>
         <div>

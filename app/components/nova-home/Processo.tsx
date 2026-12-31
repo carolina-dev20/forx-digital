@@ -2,11 +2,11 @@ import type { Locale } from "@/app/i18n";
 import Secao, { Titulo } from "./Secao";
 import { TEXTOS } from "./textos";
 
-export default function Processo({ lang }: { lang: Locale }) {
+export default function Processo({ lang, alternada }: { lang: Locale; alternada?: boolean }) {
   const t = TEXTOS[lang].processo;
 
   return (
-    <Secao>
+    <Secao id="processo" alternada={alternada}>
       <Titulo>{t.titulo}</Titulo>
       <ol className="grid gap-5 lg:grid-cols-5 lg:gap-5">
         {t.etapas.map((etapa, i) => (

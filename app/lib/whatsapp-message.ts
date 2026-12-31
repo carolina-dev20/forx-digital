@@ -11,7 +11,7 @@
 
 import type { Dict, Locale } from "@/app/i18n";
 
-export type WhatsAppContext = "default" | "site" | "gmn" | "trafego" | "sistema" | "pro" | "clinica" | "menu" | "empresas" | "diagnostico" | "agendar";
+export type WhatsAppContext = "default" | "site" | "gmn" | "trafego" | "sistema" | "pro" | "clinica" | "menu" | "empresas" | "diagnostico" | "agendar" | "clinicas";
 
 const MESSAGES: Record<WhatsAppContext, Dict<string>> = {
   default: {
@@ -66,6 +66,12 @@ const MESSAGES: Record<WhatsAppContext, Dict<string>> = {
     en: "Hi! I want to book an assessment for my company.",
     es: "¡Hola! Quiero agendar un diagnóstico para mi empresa.",
   },
+  // Página /clinicas (só em português).
+  clinicas: {
+    pt: "Oi! Quero agendar um diagnóstico para a minha clínica.",
+    en: "Hi! I want to book an assessment for my clinic.",
+    es: "¡Hola! Quiero agendar un diagnóstico para mi clínica.",
+  },
   // Página /empresas: roteiro para a empresa já se apresentar (uma informação por linha).
   empresas: {
     pt: "Olá! Quero agendar um diagnóstico para minha empresa.\nEmpresa:\nSegmento:\nPrincipal objetivo:",
@@ -87,6 +93,7 @@ const CONTEXT_BY_PATH: Record<string, WhatsAppContext> = {
   "trafego-pago": "trafego",
   "sistema-forx": "sistema",
   empresas: "empresas",
+  clinicas: "clinicas",
 };
 
 /** Contexto da página (pathname com ou sem prefixo de idioma, ex.: "/en/trafego-pago"). */
