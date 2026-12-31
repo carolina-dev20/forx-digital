@@ -1,5 +1,8 @@
 import { Bell, Check, Search } from "lucide-react";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
+
+/** Ordem de entrada de cada peça do desenho (.demo-item em globals.css). */
+const ordem = (i: number) => ({ "--i": i }) as CSSProperties;
 
 /** Moldura das demonstrações: desenho em HTML e CSS, com a legenda "Exemplo ilustrativo". */
 function Moldura({ descricao, legenda, children }: { descricao: string; legenda: string; children: ReactNode }) {
@@ -29,7 +32,8 @@ export function DemoBusca({ textos: t, legenda }: { textos: TextosBusca; legenda
       {[t.destaque, t.outros, t.outros].map((nome, i) => (
         <div
           key={i}
-          className={`flex flex-col gap-2 rounded-xl border px-4 py-3 ${
+          style={ordem(i + 1)}
+          className={`demo-item flex flex-col gap-2 rounded-xl border px-4 py-3 ${
             i === 0 ? "border-agua bg-cartao-2" : "border-linha-1 bg-cartao-1"
           }`}
         >
@@ -46,7 +50,7 @@ export type TextosSite = { descricao: string; nome: string; titulo: string; text
 export function DemoSite({ textos: t, legenda }: { textos: TextosSite; legenda: string }) {
   return (
     <Moldura descricao={t.descricao} legenda={legenda}>
-      <div className="overflow-hidden rounded-xl border border-linha-2 bg-cartao-2">
+      <div className="demo-item overflow-hidden rounded-xl border border-linha-2 bg-cartao-2">
         <div className="flex items-center gap-1.5 border-b border-linha-2 px-4 py-3">
           {[0, 1, 2].map((i) => (
             <span key={i} className="size-2 rounded-full bg-linha-3" />
@@ -77,7 +81,8 @@ export function DemoFunil({ textos: t, legenda }: { textos: TextosFunil; legenda
           <div key={coluna.nome} className="flex min-w-0 flex-col gap-2.5 rounded-xl bg-cartao-1 p-2 lg:p-3">
             <span className="text-[13px] font-medium text-apoio lg:text-[15px]">{coluna.nome}</span>
             <div
-              className={`flex flex-col gap-2 rounded-lg border bg-cartao-3 p-2.5 lg:p-3.5 ${
+              style={ordem(i + 1)}
+              className={`demo-item flex flex-col gap-2 rounded-lg border bg-cartao-3 p-2.5 lg:p-3.5 ${
                 i === t.colunas.length - 1 ? "border-agua" : "border-linha-2"
               }`}
             >
@@ -101,16 +106,17 @@ export function DemoAgenda({ textos: t, legenda }: { textos: TextosAgenda; legen
   return (
     <Moldura descricao={t.descricao} legenda={legenda}>
       <div className="grid grid-cols-2 gap-2 lg:gap-3">
-        {t.colunas.map((coluna) => (
+        {t.colunas.map((coluna, c) => (
           <div key={coluna.profissional} className="flex min-w-0 flex-col gap-2">
             <span className="flex flex-col pb-1 text-[14px] font-medium lg:text-[15px]">
               {coluna.profissional}
               <span className="text-[13px] font-normal text-discreto">{coluna.sala}</span>
             </span>
-            {coluna.horarios.map((h) => (
+            {coluna.horarios.map((h, l) => (
               <span
                 key={h.hora}
-                className={`flex min-h-[72px] flex-col justify-center gap-1 rounded-lg border px-2.5 py-2 text-[13px] leading-[1.3] lg:px-3.5 lg:text-[14px] ${
+                style={ordem(l * 2 + c + 1)}
+                className={`demo-item flex min-h-[72px] flex-col justify-center gap-1 rounded-lg border px-2.5 py-2 text-[13px] leading-[1.3] lg:px-3.5 lg:text-[14px] ${
                   h.aviso === "confirmado" ? "border-agua bg-cartao-2" : "border-linha-2 bg-cartao-1"
                 }`}
               >

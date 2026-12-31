@@ -28,6 +28,7 @@ export default function Projetos({ lang }: { lang: Locale }) {
         </Link>
       </div>
 
+      <div className="revela min-w-0">
       <Carrossel
         nomes={projetos.map((projeto) => projeto.nome)}
         anterior={t.anterior}
@@ -45,7 +46,7 @@ export default function Projetos({ lang }: { lang: Locale }) {
               width={projeto.imagem.width ?? 1440}
               height={projeto.imagem.height ?? 900}
               sizes="(min-width: 1680px) 507px, (min-width: 768px) 33vw, calc(100vw - 80px)"
-              className="block aspect-[1024/700] w-full rounded-[14px] object-cover object-left max-md:order-4 max-md:mt-auto md:mb-2"
+              className="vivo block aspect-[1024/700] w-full rounded-[14px] object-cover object-left max-md:order-4 max-md:mt-auto md:mb-2"
             />
             <h3 className="text-[24px] leading-[1.2] font-medium tracking-[-0.02em] max-md:order-2 md:text-[20px]">
               {projeto.nome}
@@ -66,6 +67,7 @@ export default function Projetos({ lang }: { lang: Locale }) {
           </article>
         ))}
       </Carrossel>
+      </div>
 
       <Link
         href={todos}

@@ -23,7 +23,7 @@ export default function Comparacao({ lang }: { lang: Locale }) {
             <th scope="col" className={`${CELULA} rounded-t-2xl bg-cartao-1 font-semibold`}>{t.colunas[2]}</th>
           </tr>
         </thead>
-        <tbody>
+        <tbody className="revela-lista">
           {t.linhas.map((linha, i) => (
             <tr key={linha.necessidade}>
               <th scope="row" className="border-t border-linha-2 py-4 pr-5 font-medium">{linha.necessidade}</th>
@@ -44,7 +44,7 @@ export default function Comparacao({ lang }: { lang: Locale }) {
       </table>
 
       {/* CELULAR: um bloco por necessidade */}
-      <ul className="flex flex-col gap-3 md:hidden">
+      <ul className="revela-lista flex flex-col gap-3 md:hidden">
         {t.linhas.map((linha) => (
           <li key={linha.necessidade} className="flex flex-col gap-3 rounded-2xl bg-cartao-1 p-5">
             <h3 className="text-[18px] leading-[1.3] font-medium tracking-[-0.015em]">{linha.necessidade}</h3>

@@ -35,7 +35,7 @@ export default function Topo({
       id="inicio"
       className="mx-auto grid w-full max-w-[1680px] gap-8 px-5 md:px-8 lg:px-14 pt-8 pb-6 md:pt-12 lg:min-h-[min(calc(100svh-72px),760px)] lg:grid-cols-[1.2fr_1fr] lg:items-center lg:gap-12 lg:py-10 xl:gap-16"
     >
-      <div className="flex flex-col items-start gap-[18px] xl:gap-6">
+      <div className="abertura flex flex-col items-start gap-[18px] xl:gap-6">
         <h1 className="text-[clamp(27px,7.8vw,31px)] leading-[1.15] font-medium tracking-[-0.03em] md:text-[36px] lg:text-[clamp(32px,3.3vw,60px)]">
           {/* Cada frase quebra em linhas parecidas, sem palavra sozinha no fim. */}
           <span className="block text-balance">
@@ -56,13 +56,13 @@ export default function Topo({
           <WhatsAppLink
             source={origem}
             context={contexto}
-            className="flex min-h-[46px] xl:min-h-[52px] grow items-center justify-center rounded-full bg-amarelo px-3 text-[15px] font-semibold xl:text-[17px] whitespace-nowrap text-fundo hover:bg-white sm:px-6"
+            className="vivo flex min-h-[46px] xl:min-h-[52px] grow items-center justify-center rounded-full bg-amarelo px-3 text-[15px] font-semibold xl:text-[17px] whitespace-nowrap text-fundo hover:bg-white sm:px-6"
           >
             {TEXTOS[lang].agendar}
           </WhatsAppLink>
           <a
             href={ancora}
-            className="flex min-h-[46px] xl:min-h-[52px] items-center justify-center rounded-full border border-borda-botao px-[18px] text-[15px] font-medium xl:text-[17px] whitespace-nowrap text-white hover:border-white max-[359px]:grow sm:px-6"
+            className="vivo flex min-h-[46px] xl:min-h-[52px] items-center justify-center rounded-full border border-borda-botao px-[18px] text-[15px] font-medium xl:text-[17px] whitespace-nowrap text-white hover:border-white max-[359px]:grow sm:px-6"
           >
             {t.secundario}
           </a>
@@ -75,7 +75,7 @@ export default function Topo({
 
       {/* CAMINHO DO CLIENTE: quatro linhas baixas e iguais, do anúncio à venda */}
       <figure className="flex flex-col gap-2.5">
-        <ol className="flex flex-col gap-1.5 xl:gap-2.5">
+        <ol className="caminho flex flex-col gap-1.5 xl:gap-2.5">
           {t.passos.map((passo, i) => {
             const Icone = icones[i];
             const venda = i === t.passos.length - 1;

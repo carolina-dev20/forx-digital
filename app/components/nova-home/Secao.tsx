@@ -22,7 +22,7 @@ export default function Secao({
 
 export function Titulo({ children }: { children: ReactNode }) {
   return (
-    <h2 className="text-[25px] leading-[1.15] font-medium tracking-[-0.03em] text-balance md:text-[30px] lg:text-[32px]">
+    <h2 className="revela text-[25px] leading-[1.15] font-medium tracking-[-0.03em] text-balance md:text-[30px] lg:text-[32px]">
       {children}
     </h2>
   );

@@ -14,9 +14,9 @@ export default function Duvidas({
     <Secao alternada>
       <div className="grid gap-4 lg:grid-cols-2 lg:gap-16">
         <Titulo>{TEXTOS[lang].duvidas.titulo}</Titulo>
-        <div>
+        <div className="revela-lista">
           {faqs.map((faq, i) => (
-            <details key={faq.question} open={i === 0} className="border-t border-linha-2 py-1">
+            <details key={faq.question} open={i === 0} className="abre-suave border-t border-linha-2 py-1">
               <summary className="cursor-pointer py-3 text-[17px] leading-[1.3] font-medium lg:text-[18px]">
                 {faq.question}
               </summary>
