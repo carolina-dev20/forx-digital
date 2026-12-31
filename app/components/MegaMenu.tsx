@@ -122,6 +122,7 @@ const platformLoginLink = `${
 
 const UI: Dict<{
   nav: string;
+  pricing: string;
   login: string;
   openMenu: string;
   closeMenu: string;
@@ -129,6 +130,7 @@ const UI: Dict<{
 }> = {
   pt: {
     nav: "Navegação principal",
+    pricing: "Preços e Planos",
     login: "Entrar",
     openMenu: "Abrir menu",
     closeMenu: "Fechar menu",
@@ -136,6 +138,7 @@ const UI: Dict<{
   },
   en: {
     nav: "Main navigation",
+    pricing: "Pricing",
     login: "Log in",
     openMenu: "Open menu",
     closeMenu: "Close menu",
@@ -143,6 +146,7 @@ const UI: Dict<{
   },
   es: {
     nav: "Navegación principal",
+    pricing: "Precios y Planes",
     login: "Entrar",
     openMenu: "Abrir menú",
     closeMenu: "Cerrar menú",
@@ -516,6 +520,17 @@ export default function MegaMenu({
             </Link>
             ),
           )}
+
+          {/* PREÇOS E PLANOS: link direto, sem submenu */}
+          <Link
+            href={href("/precos")}
+            onMouseEnter={closeHoverMenu}
+            onFocus={() => setActiveMenu(null)}
+            onClick={closeMenus}
+            className="py-7 text-sm font-medium text-white/55 transition-colors duration-200 hover:text-white"
+          >
+            {t.pricing}
+          </Link>
         </nav>
 
         {/* AÇÕES DESKTOP: IDIOMA + ENTRAR */}
@@ -794,6 +809,16 @@ export default function MegaMenu({
                   </div>
                 );
               })}
+
+              {/* PREÇOS E PLANOS MOBILE */}
+              <Link
+                href={href("/precos")}
+                onClick={closeMenus}
+                className="flex items-center justify-between border-b border-white/10 py-5 text-lg text-white"
+              >
+                {t.pricing}
+                <ArrowUpRight size={18} className="text-white/50" />
+              </Link>
 
               {/* IDIOMA MOBILE */}
               <LanguageSwitcher
