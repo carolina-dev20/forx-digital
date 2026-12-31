@@ -16,7 +16,7 @@ export default function Avaliacoes({ lang, alternada }: { lang: Locale; alternad
     <Secao alternada={alternada}>
       <div className="flex flex-col gap-1 md:flex-row md:items-end md:justify-between md:gap-8">
         <Titulo>{t.titulo}</Titulo>
-        <a href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener" className={`${LINK} shrink-0 md:self-end`}>
+        <a href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener" className={`${LINK} revela shrink-0 md:self-end`}>
           {t.todas(avaliacoesGoogle().total)}
         </a>
       </div>

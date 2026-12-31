@@ -23,7 +23,7 @@ export default function Projetos({ lang }: { lang: Locale }) {
     <Secao id="projetos">
       <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between md:gap-8">
         <Titulo>{t.titulo}</Titulo>
-        <Link href={todos} className={`${LINK} shrink-0 max-md:hidden md:self-end`}>
+        <Link href={todos} className={`${LINK} revela shrink-0 max-md:hidden md:self-end`}>
           {t.todos}
         </Link>
       </div>
@@ -71,7 +71,7 @@ export default function Projetos({ lang }: { lang: Locale }) {
 
       <Link
         href={todos}
-        className="inline-flex min-h-[52px] items-center gap-3 self-center rounded-full bg-amarelo px-7 text-[16px] font-semibold text-black hover:bg-white md:hidden"
+        className="revela inline-flex min-h-[52px] items-center gap-3 self-center rounded-full bg-amarelo px-7 text-[16px] font-semibold text-black hover:bg-white md:hidden"
       >
         {t.todos}
         <ArrowRight size={18} aria-hidden="true" />

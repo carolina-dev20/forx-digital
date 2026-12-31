@@ -18,7 +18,7 @@ export default function Equipe({ lang }: { lang: Locale }) {
             </blockquote>
             <figcaption className="text-[15px] text-discreto lg:text-[16px]">{t.assinatura}</figcaption>
           </figure>
-          <p className="max-w-[640px] text-[16px] leading-normal text-apoio lg:text-[17px]">{t.texto}</p>
+          <p className="revela max-w-[640px] text-[16px] leading-normal text-apoio lg:text-[17px]">{t.texto}</p>
         </div>
         <div className="revela-lista grid grid-cols-2 gap-4 lg:gap-6">
           {t.pessoas.map((pessoa) => (

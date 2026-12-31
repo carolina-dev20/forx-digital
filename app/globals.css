@@ -267,7 +267,7 @@ canvas {
 
 /* =========================================
    MOVIMENTO DA HOME E DE /clinicas
-   Tudo só com CSS. Sem suporte do navegador, ou com "movimento reduzido",
+   Sem JavaScript, ou com "movimento reduzido",
    o conteúdo aparece parado e completo.
 ========================================= */
 
@@ -324,27 +324,26 @@ canvas {
     }
   }
 
-  /* Entrada ao rolar a página. */
-  @supports (animation-timeline: view()) {
-    .revela,
-    .revela-lista > * {
-      --i: 0;
-      animation: nova-sobe linear both;
-      animation-timeline: view();
-      animation-range: entry calc(var(--i) * 45px) entry calc(200px + var(--i) * 45px);
+  /* Entrada ao rolar a página (Revelar.tsx marca cada item). */
+  @media screen {
+    [data-espera] {
+      opacity: 0;
     }
-    .revela-lista > :nth-child(2) { --i: 1; }
-    .revela-lista > :nth-child(3) { --i: 2; }
-    .revela-lista > :nth-child(4) { --i: 3; }
-    .revela-lista > :nth-child(5) { --i: 4; }
-
-    /* Processo: a linha de cada etapa se desenha da esquerda para a direita. */
-    .traco {
-      animation: nova-traco linear both;
-      animation-timeline: view();
-      animation-range: entry 60px entry 340px;
-      transform-origin: left;
+    [data-espera] .traco {
+      scale: 0 1;
     }
+  }
+  [data-surge] {
+    animation: nova-sobe 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: calc(var(--i, 0) * 160ms);
+  }
+  /* Processo: a linha de cada etapa se desenha da esquerda para a direita. */
+  .traco {
+    transform-origin: left;
+  }
+  [data-surge] .traco {
+    animation: nova-traco 1.4s cubic-bezier(0.4, 0, 0.2, 1) both;
+    animation-delay: calc(0.2s + var(--i, 0) * 160ms);
   }
 }
 
@@ -355,7 +354,7 @@ canvas {
   from { opacity: 0; translate: 60px 0; }
 }
 @keyframes nova-sobe {
-  from { opacity: 0; translate: 0 44px; }
+  from { opacity: 0; translate: 0 56px; }
 }
 @keyframes nova-traco {
   from { scale: 0 1; }

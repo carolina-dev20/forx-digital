@@ -14,7 +14,7 @@ export default function Comparacao({ lang }: { lang: Locale }) {
       <Titulo>{t.titulo}</Titulo>
 
       {/* COMPUTADOR E TABLET: tabela */}
-      <table className="w-full table-fixed border-separate border-spacing-0 text-left text-[16px] leading-[1.4] max-md:hidden lg:text-[17px]">
+      <table className="revela w-full table-fixed border-separate border-spacing-0 text-left text-[16px] leading-[1.4] max-md:hidden lg:text-[17px]">
         <caption className="sr-only">{t.titulo}</caption>
         <thead>
           <tr>
@@ -23,7 +23,7 @@ export default function Comparacao({ lang }: { lang: Locale }) {
             <th scope="col" className={`${CELULA} rounded-t-2xl bg-cartao-1 font-semibold`}>{t.colunas[2]}</th>
           </tr>
         </thead>
-        <tbody className="revela-lista">
+        <tbody>
           {t.linhas.map((linha, i) => (
             <tr key={linha.necessidade}>
               <th scope="row" className="border-t border-linha-2 py-4 pr-5 font-medium">{linha.necessidade}</th>
@@ -58,7 +58,7 @@ export default function Comparacao({ lang }: { lang: Locale }) {
         ))}
       </ul>
 
-      <p className="max-w-[760px] text-[16px] leading-normal text-apoio">{t.nota}</p>
+      <p className="revela max-w-[760px] text-[16px] leading-normal text-apoio">{t.nota}</p>
     </Secao>
   );
 }

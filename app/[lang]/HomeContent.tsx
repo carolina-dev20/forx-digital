@@ -9,6 +9,7 @@ import Duvidas from "@/app/components/nova-home/Duvidas";
 import Equipe from "@/app/components/nova-home/Equipe";
 import Processo from "@/app/components/nova-home/Processo";
 import Projetos from "@/app/components/nova-home/Projetos";
+import Revelar from "@/app/components/nova-home/Revelar";
 import Secao, { Titulo } from "@/app/components/nova-home/Secao";
 import Servicos from "@/app/components/nova-home/Servicos";
 import Topo from "@/app/components/nova-home/Topo";
@@ -35,7 +36,7 @@ export default function HomeContent({ lang }: { lang: Locale }) {
           <div className="revela">
             <Calculadora textos={calculadora} />
           </div>
-          <p className="text-[14px] leading-[1.45] text-discreto">{calculadora.aviso}</p>
+          <p className="revela text-[14px] leading-[1.45] text-discreto">{calculadora.aviso}</p>
         </Secao>
         <Avaliacoes lang={lang} alternada />
         <Equipe lang={lang} />
@@ -45,6 +46,7 @@ export default function HomeContent({ lang }: { lang: Locale }) {
 
       <SiteFooter larguraHome />
       <WhatsAppFloat />
+      <Revelar />
     </div>
   );
 }

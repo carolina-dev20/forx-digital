@@ -11,6 +11,7 @@ import Duvidas from "@/app/components/nova-home/Duvidas";
 import Equipe from "@/app/components/nova-home/Equipe";
 import Frentes from "@/app/components/nova-home/Frentes";
 import Processo from "@/app/components/nova-home/Processo";
+import Revelar from "@/app/components/nova-home/Revelar";
 import Secao, { Titulo } from "@/app/components/nova-home/Secao";
 import Topo from "@/app/components/nova-home/Topo";
 import { CALCULADORA, DEMOS, FAQS, FINAL, FRENTES, PERDAS, TOPO } from "./content";
@@ -69,7 +70,7 @@ export default function ClinicasContent() {
           <div className="revela">
             <Calculadora textos={CALCULADORA} />
           </div>
-          <p className="text-[14px] leading-[1.45] text-discreto">{CALCULADORA.aviso}</p>
+          <p className="revela text-[14px] leading-[1.45] text-discreto">{CALCULADORA.aviso}</p>
         </Secao>
 
         <Processo lang="pt" />
@@ -81,6 +82,7 @@ export default function ClinicasContent() {
 
       <SiteFooter larguraHome />
       <WhatsAppFloat />
+      <Revelar />
     </div>
   );
 }
