@@ -86,6 +86,8 @@ export type CaseGoogle = {
 /** Textos dos prints do Google em cada idioma. */
 type CaseGoogleText = { perfil: string; perfilAlt: string; busca?: string; buscaAlt?: string };
 
+export type CaseResumo = { antes: string; feito: string; agora: string };
+
 /** Partes do case que mudam com o idioma. */
 type CaseText = Pick<
   Case,
@@ -93,6 +95,8 @@ type CaseText = Pick<
 > & {
   /** Frase curta do projeto no portfólio da home. */
   subtitulo: string;
+  /** Linha do tempo da página de cases: uma frase por etapa, só com o que está em antes, oQueFizemos e depois. */
+  resumo: CaseResumo;
   altDesktop: string;
   altMobile: string;
   google?: CaseGoogleText;
@@ -126,21 +130,27 @@ const sources: CaseSource[] = [
     texto: {
       pt: {
         segmento: "Salão de beleza",
-        tipoProjeto: "Site e Google Meu Negócio",
-        subtitulo: "Site e Google Meu Negócio para salão de beleza",
-        tags: ["Site", "Google Meu Negócio", "SEO local", "WhatsApp"],
+        tipoProjeto: "Rebranding, landing page e Google Meu Negócio",
+        subtitulo: "Rebranding, landing page e Google Meu Negócio para salão de beleza",
+        resumo: {
+          antes: "Presença restrita ao Instagram, sem aparecer no Google para quem buscava um salão em Guarulhos.",
+          feito: "Rebranding completo da marca, landing page de alta conversão e estruturação do Google Meu Negócio.",
+          agora: "Marca renovada, presença própria no Google e crescimento na procura e no faturamento.",
+        },
+        tags: ["Rebranding", "Landing page", "Google Meu Negócio", "SEO local", "WhatsApp"],
         // TODO: confirmar com a cliente
         antes:
           "Só tinha presença no Instagram e não aparecia quando alguém buscava salão em Guarulhos no Google.",
         oQueFizemos: [
-          "Landing page com os serviços e informações do salão",
+          "Rebranding da marca do salão",
+          "Landing page de alta conversão, com os serviços e informações do salão",
           "Perfil no Google Meu Negócio com endereço, telefone, horário e link para o site",
           "SEO local para buscas de beleza em Guarulhos",
           "Acesso direto ao agendamento",
           "Contato pelo WhatsApp em um toque",
         ],
         depois:
-          "O salão passou a ter uma presença digital própria, com os serviços apresentados com clareza, estrutura para ser encontrado por quem busca beleza em Guarulhos e um caminho simples entre conhecer o salão e chamar no WhatsApp.",
+          "O salão teve aumento de procura e de faturamento. Passou a ter uma presença digital própria, com os serviços apresentados com clareza, estrutura para ser encontrado por quem busca beleza em Guarulhos e um caminho simples entre conhecer o salão e chamar no WhatsApp.",
         altDesktop: "Site do Cleide Beauty Salão na versão para computador",
         altMobile: "Site do Cleide Beauty Salão na versão para celular",
         // Números públicos do Perfil da Empresa no Google (print de dez/2026).
@@ -157,20 +167,26 @@ const sources: CaseSource[] = [
       },
       en: {
         segmento: "Beauty salon",
-        tipoProjeto: "Website and Google Business Profile",
-        subtitulo: "Website and Google Business Profile for a beauty salon",
-        tags: ["Website", "Google Business Profile", "Local SEO", "WhatsApp"],
+        tipoProjeto: "Rebranding, landing page and Google Business Profile",
+        subtitulo: "Rebranding, landing page and Google Business Profile for a beauty salon",
+        resumo: {
+          antes: "Presence limited to Instagram, with no visibility on Google for people looking for a salon in Guarulhos.",
+          feito: "Full rebranding, a high-converting landing page and a structured Google Business Profile.",
+          agora: "A renewed brand, its own presence on Google, and growth in demand and revenue.",
+        },
+        tags: ["Rebranding", "Landing page", "Google Business Profile", "Local SEO", "WhatsApp"],
         antes:
           "The salon was only on Instagram and did not show up when people searched Google for a salon in Guarulhos.",
         oQueFizemos: [
-          "Landing page with the salon's services and information",
+          "Rebranding of the salon",
+          "High-converting landing page with the salon's services and information",
           "Google Business Profile with address, phone, opening hours and a link to the website",
           "Local SEO for beauty searches in Guarulhos",
           "Direct access to booking",
           "One-tap WhatsApp contact",
         ],
         depois:
-          "The salon now has its own online presence, with services presented clearly, a structure to be found by people looking for beauty services in Guarulhos and a simple path from discovering the salon to messaging on WhatsApp.",
+          "The salon saw demand and revenue grow. It now has its own online presence, with services presented clearly, a structure to be found by people looking for beauty services in Guarulhos and a simple path from discovering the salon to messaging on WhatsApp.",
         altDesktop: "Cleide Beauty Salão website on desktop",
         altMobile: "Cleide Beauty Salão website on mobile",
         // Números públicos do Perfil da Empresa no Google (print de dez/2026).
@@ -187,20 +203,26 @@ const sources: CaseSource[] = [
       },
       es: {
         segmento: "Salón de belleza",
-        tipoProjeto: "Sitio web y Perfil de Empresa en Google",
-        subtitulo: "Sitio web y Perfil de Empresa en Google para salón de belleza",
-        tags: ["Sitio web", "Perfil de Empresa en Google", "SEO local", "WhatsApp"],
+        tipoProjeto: "Rebranding, landing page y Perfil de Empresa en Google",
+        subtitulo: "Rebranding, landing page y Perfil de Empresa en Google para salón de belleza",
+        resumo: {
+          antes: "Presencia limitada a Instagram, sin aparecer en Google para quien buscaba un salón en Guarulhos.",
+          feito: "Rebranding completo de la marca, landing page de alta conversión y estructuración del Perfil de Empresa en Google.",
+          agora: "Marca renovada, presencia propia en Google y crecimiento en la demanda y en la facturación.",
+        },
+        tags: ["Rebranding", "Landing page", "Perfil de Empresa en Google", "SEO local", "WhatsApp"],
         antes:
           "Solo tenía presencia en Instagram y no aparecía cuando alguien buscaba un salón en Guarulhos en Google.",
         oQueFizemos: [
-          "Landing page con los servicios e información del salón",
+          "Rebranding de la marca del salón",
+          "Landing page de alta conversión, con los servicios e información del salón",
           "Perfil de Empresa en Google con dirección, teléfono, horario y enlace al sitio web",
           "SEO local para búsquedas de belleza en Guarulhos",
           "Acceso directo a la agenda",
           "Contacto por WhatsApp con un toque",
         ],
         depois:
-          "El salón pasó a tener una presencia digital propia, con los servicios presentados con claridad, una estructura para ser encontrado por quien busca belleza en Guarulhos y un camino simple entre conocer el salón y escribir por WhatsApp.",
+          "El salón tuvo un aumento de demanda y de facturación. Pasó a tener una presencia digital propia, con los servicios presentados con claridad, una estructura para ser encontrado por quien busca belleza en Guarulhos y un camino simple entre conocer el salón y escribir por WhatsApp.",
         altDesktop: "Sitio web de Cleide Beauty Salão en la versión para computadora",
         altMobile: "Sitio web de Cleide Beauty Salão en la versión para celular",
         // Números públicos do Perfil da Empresa no Google (print de dez/2026).
@@ -240,6 +262,11 @@ const sources: CaseSource[] = [
         segmento: "Maquiagem e design de sobrancelhas",
         tipoProjeto: "Site institucional com SEO e tráfego pago",
         subtitulo: "Presença digital para profissional da beleza",
+        resumo: {
+          antes: "Sem site próprio, dependia exclusivamente das redes sociais para ser encontrada.",
+          feito: "Site institucional, SEO, perfil no Google, campanhas de tráfego pago e agendamento online.",
+          agora: "Vitrine profissional, agenda online e um caminho direto da busca no Google até o contato.",
+        },
         tags: ["Site institucional", "SEO", "Google", "Tráfego pago", "Agendamento", "Cartão digital"],
         // TODO: confirmar com a cliente
         antes: "Não tinha site próprio e dependia só das redes sociais para ser encontrada.",
@@ -269,6 +296,11 @@ const sources: CaseSource[] = [
         segmento: "Makeup and eyebrow design",
         tipoProjeto: "Business website with SEO and paid ads",
         subtitulo: "Online presence for a beauty professional",
+        resumo: {
+          antes: "With no website of her own, she relied exclusively on social media to be found.",
+          feito: "Business website, SEO, Google profile, paid ad campaigns and online booking.",
+          agora: "A professional showcase, online booking and a direct path from Google search to contact.",
+        },
         tags: ["Business website", "SEO", "Google", "Paid ads", "Online booking", "Digital business card"],
         antes: "She had no website of her own and relied only on social media to be found.",
         oQueFizemos: [
@@ -297,6 +329,11 @@ const sources: CaseSource[] = [
         segmento: "Maquillaje y diseño de cejas",
         tipoProjeto: "Sitio institucional con SEO y publicidad pagada",
         subtitulo: "Presencia digital para profesional de la belleza",
+        resumo: {
+          antes: "Sin sitio propio, dependía exclusivamente de las redes sociales para ser encontrada.",
+          feito: "Sitio institucional, SEO, perfil en Google, campañas de publicidad pagada y agenda online.",
+          agora: "Vitrina profesional, agenda online y un camino directo desde la búsqueda en Google hasta el contacto.",
+        },
         tags: ["Sitio institucional", "SEO", "Google", "Publicidad pagada", "Agenda online", "Tarjeta digital"],
         antes: "No tenía sitio web propio y dependía solo de las redes sociales para ser encontrada.",
         oQueFizemos: [
@@ -345,6 +382,11 @@ const sources: CaseSource[] = [
         segmento: "Refrigeração e climatização",
         tipoProjeto: "Landing page e Google Meu Negócio",
         subtitulo: "Landing page e Google Meu Negócio para empresa de refrigeração e ar-condicionado",
+        resumo: {
+          antes: "Sem site próprio para apresentar os serviços e receber pedidos de orçamento de empresas da região.",
+          feito: "Landing page com diagnóstico interativo de falhas, orçamento por urgência, SEO local e perfil no Google.",
+          agora: "Pedidos de orçamento chegam pelo site com o tipo de serviço e a urgência já informados.",
+        },
         tags: ["Landing page", "Google Meu Negócio", "Orçamento online", "WhatsApp", "SEO local"],
         // TODO: confirmar com a cliente
         antes:
@@ -374,6 +416,11 @@ const sources: CaseSource[] = [
         segmento: "Refrigeration and HVAC",
         tipoProjeto: "Landing page and Google Business Profile",
         subtitulo: "Landing page and Google Business Profile for a refrigeration and air conditioning company",
+        resumo: {
+          antes: "No website of its own to present its services and receive quote requests from local businesses.",
+          feito: "Landing page with interactive fault diagnosis, quotes by urgency, local SEO and a Google profile.",
+          agora: "Quote requests come in through the website with the type of service and urgency already stated.",
+        },
         tags: ["Landing page", "Google Business Profile", "Online quotes", "WhatsApp", "Local SEO"],
         antes:
           "The company had no website of its own to present its services and receive quote requests from local businesses.",
@@ -402,6 +449,11 @@ const sources: CaseSource[] = [
         segmento: "Refrigeración y climatización",
         tipoProjeto: "Landing page y Perfil de Empresa en Google",
         subtitulo: "Landing page y Perfil de Empresa en Google para empresa de refrigeración y aire acondicionado",
+        resumo: {
+          antes: "Sin sitio propio para presentar los servicios y recibir pedidos de presupuesto de empresas de la región.",
+          feito: "Landing page con diagnóstico interactivo de fallas, presupuesto por urgencia, SEO local y perfil en Google.",
+          agora: "Los pedidos de presupuesto llegan por el sitio con el tipo de servicio y la urgencia ya informados.",
+        },
         tags: ["Landing page", "Perfil de Empresa en Google", "Presupuesto online", "WhatsApp", "SEO local"],
         antes:
           "No tenía un sitio web propio para presentar sus servicios y recibir pedidos de presupuesto de comercios y empresas de la región.",
@@ -447,6 +499,11 @@ const sources: CaseSource[] = [
         segmento: "Personal trainer",
         tipoProjeto: "Landing page e CRM de agendamentos com pagamentos",
         subtitulo: "Landing page e CRM de agendamentos com pagamentos para personal trainer",
+        resumo: {
+          antes: "Sem site próprio para apresentar os planos e organizar orçamentos, horários e pagamentos.",
+          feito: "Landing page com os planos de treino, CRM de alunos, agenda online e pagamento integrado.",
+          agora: "Alunos, agenda e pagamentos geridos no CRM. O aluno escolhe o plano, agenda e paga online.",
+        },
         tags: ["Landing page", "CRM", "Agendamentos", "Pagamentos", "WhatsApp"],
         // TODO: confirmar com o cliente
         antes:
@@ -468,6 +525,11 @@ const sources: CaseSource[] = [
         segmento: "Personal trainer",
         tipoProjeto: "Landing page and booking CRM with payments",
         subtitulo: "Landing page and booking CRM with payments for a personal trainer",
+        resumo: {
+          antes: "No website of his own to present his plans and organize quotes, session times and payments.",
+          feito: "Landing page with the training plans, a client CRM, online booking and integrated payments.",
+          agora: "Clients, schedule and payments managed in the CRM. Clients choose a plan, book and pay online.",
+        },
         tags: ["Landing page", "CRM", "Online booking", "Payments", "WhatsApp"],
         antes:
           "He had no website of his own to present his training plans and organize quote requests, session times and payments.",
@@ -488,6 +550,11 @@ const sources: CaseSource[] = [
         segmento: "Entrenador personal",
         tipoProjeto: "Landing page y CRM de agenda con pagos",
         subtitulo: "Landing page y CRM de agenda con pagos para entrenador personal",
+        resumo: {
+          antes: "Sin sitio propio para presentar los planes y organizar presupuestos, horarios y pagos.",
+          feito: "Landing page con los planes de entrenamiento, CRM de alumnos, agenda online y pago integrado.",
+          agora: "Alumnos, agenda y pagos gestionados en el CRM. El alumno elige el plan, agenda y paga online.",
+        },
         tags: ["Landing page", "CRM", "Agenda online", "Pagos", "WhatsApp"],
         antes:
           "No tenía un sitio web propio para presentar sus planes de entrenamiento y organizar pedidos de presupuesto, horarios y pagos.",
@@ -529,6 +596,11 @@ const sources: CaseSource[] = [
         segmento: "Borracharia",
         tipoProjeto: "Landing page e Google Meu Negócio",
         subtitulo: "Landing page e Google Meu Negócio para borracharia",
+        resumo: {
+          antes: "Sem site próprio, com serviços, preços e horário difíceis de encontrar no Google.",
+          feito: "Landing page com serviços e preços, perfil no Google, SEO local e rota no mapa em um toque.",
+          agora: "Serviços, preços e avaliações em um só lugar, com contato imediato para emergências na rua.",
+        },
         tags: ["Landing page", "Google Meu Negócio", "SEO local", "WhatsApp"],
         // TODO: confirmar com o cliente
         antes:
@@ -558,6 +630,11 @@ const sources: CaseSource[] = [
         segmento: "Tire repair shop",
         tipoProjeto: "Landing page and Google Business Profile",
         subtitulo: "Landing page and Google Business Profile for a tire repair shop",
+        resumo: {
+          antes: "No website of its own, with services, prices and opening hours hard to find on Google.",
+          feito: "Landing page with services and prices, Google profile, local SEO and one-tap directions.",
+          agora: "Services, prices and reviews in one place, with immediate contact for roadside emergencies.",
+        },
         tags: ["Landing page", "Google Business Profile", "Local SEO", "WhatsApp"],
         antes:
           "The shop had no website of its own, and people searching Google for a tire repair shop in Santa Maria could not find its services, prices and opening hours in one place.",
@@ -585,6 +662,11 @@ const sources: CaseSource[] = [
         segmento: "Gomería",
         tipoProjeto: "Landing page y Perfil de Empresa en Google",
         subtitulo: "Landing page y Perfil de Empresa en Google para gomería",
+        resumo: {
+          antes: "Sin sitio propio, con servicios, precios y horario difíciles de encontrar en Google.",
+          feito: "Landing page con servicios y precios, perfil en Google, SEO local y ruta en el mapa con un toque.",
+          agora: "Servicios, precios y reseñas en un solo lugar, con contacto inmediato para emergencias en la calle.",
+        },
         tags: ["Landing page", "Perfil de Empresa en Google", "SEO local", "WhatsApp"],
         antes:
           "No tenía un sitio web propio, y quien buscaba una gomería en Santa Maria en Google no encontraba los servicios, los precios y el horario en un solo lugar.",
@@ -613,7 +695,7 @@ const sources: CaseSource[] = [
 ];
 
 /** Cases no idioma pedido, já com os textos no lugar. */
-export function getCases(lang: Locale): (Case & { subtitulo: string })[] {
+export function getCases(lang: Locale): (Case & Pick<CaseText, "subtitulo" | "resumo">)[] {
   return sources.map(({ texto, imagens, google, ...base }) => {
     const { altDesktop, altMobile, google: googleText, ...text } = texto[lang];
     return {

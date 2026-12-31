@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Check, Globe, Wallet } from "lucide-react";
 
 import { getCases } from "@/data/cases";
-import PortfolioCard from "@/app/components/cases/PortfolioCard";
+import CaseHistoria from "@/app/components/cases/CaseHistoria";
 import MegaMenu from "@/app/components/MegaMenu";
 import WhatsAppFloat from "@/app/components/WhatsAppFloat";
 import CaseVisual from "@/app/components/cases/CaseVisual";
@@ -169,11 +169,11 @@ export default function CasesContent() {
                 lead={t.casesLead}
               />
 
-              {/* Card detalhado do case: um embaixo do outro (no computador, imagem à esquerda e texto à direita).
+              {/* Um case embaixo do outro, cada um com a linha do tempo Antes, O que fizemos e Agora.
                   No celular, -left-2.5 compensa metade do recuo extra da seção (linha à esquerda) e centraliza o card. */}
               <div className="mt-8 grid grid-cols-[minmax(0,1fr)] gap-4 max-[820px]:relative max-[820px]:-left-2.5 lg:mt-10 lg:gap-5">
                 {cases.map((item, index) => (
-                  <PortfolioCard key={item.slug} item={item} index={index} onCasesPage />
+                  <CaseHistoria key={item.slug} item={item} index={index} />
                 ))}
               </div>
             </div>
