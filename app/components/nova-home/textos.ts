@@ -64,7 +64,7 @@ export const TEXTOS: Dict<TextosHome> = {
       passos: [
         { nome: "Anúncio", texto: "Aparece para quem já procura." },
         { nome: "Site", texto: "O visitante entende e confia." },
-        { nome: "CRM", texto: "Cada contato registrado e respondido." },
+        { nome: "CRM", texto: "O contato fica registrado." },
         { nome: "Venda", texto: "Proposta aprovada." },
       ],
     },
@@ -191,7 +191,7 @@ export const TEXTOS: Dict<TextosHome> = {
       passos: [
         { nome: "Ad", texto: "Shown to people already searching." },
         { nome: "Website", texto: "Visitors understand and trust." },
-        { nome: "CRM", texto: "Every contact recorded and answered." },
+        { nome: "CRM", texto: "Every contact is recorded." },
         { nome: "Sale", texto: "Proposal approved." },
       ],
     },
@@ -317,7 +317,7 @@ export const TEXTOS: Dict<TextosHome> = {
       passos: [
         { nome: "Anuncio", texto: "Aparece para quien ya lo busca." },
         { nome: "Sitio web", texto: "El visitante entiende y confía." },
-        { nome: "CRM", texto: "Cada contacto registrado y respondido." },
+        { nome: "CRM", texto: "El contacto queda registrado." },
         { nome: "Venta", texto: "Propuesta aprobada." },
       ],
     },
