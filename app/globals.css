@@ -32,14 +32,14 @@
 /* Cores da página inicial (app/components/nova-home). */
 @theme {
   --color-fundo: #0b0b0b;
-  --color-fundo-alt: #141414;
-  --color-cartao-1: #161616;
-  --color-cartao-2: #1b1b1b;
-  --color-cartao-3: #222222;
-  --color-linha-1: #242424;
-  --color-linha-2: #333333;
-  --color-linha-3: #4a4d4b;
-  --color-borda-botao: #5a5d5b;
+  --color-fundo-alt: #0c1c1a;
+  --color-cartao-1: #111f1d;
+  --color-cartao-2: #152724;
+  --color-cartao-3: #1b322e;
+  --color-linha-1: #1d3531;
+  --color-linha-2: #27463f;
+  --color-linha-3: #3f6a61;
+  --color-borda-botao: #4f8a7e;
   --color-apoio: #c4c7c5;
   --color-discreto: #a3a7a5;
   --color-amarelo: #fcd60e;
@@ -263,4 +263,77 @@ canvas {
 }
 .agenda-typing {
   animation: agenda-typing 1.1s steps(14, end) both;
+}
+
+/* =========================================
+   MOVIMENTO DA HOME E DE /clinicas
+   Tudo só com CSS. Sem suporte do navegador, ou com "movimento reduzido",
+   o conteúdo aparece parado e completo.
+========================================= */
+
+/* Cartões que sobem um pouco ao passar o mouse. */
+.vivo {
+  transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @media (hover: hover) {
+    .vivo:hover {
+      transform: translateY(-4px);
+    }
+  }
+
+  /* Topo: as etapas entram uma a uma e uma luz verde-água desce por elas duas vezes. */
+  .caminho > li {
+    animation:
+      nova-entra 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both,
+      nova-passa 3.2s ease-in-out 1.1s 2;
+  }
+  .caminho > li:nth-child(1) { animation-delay: 0.1s, 1.1s; }
+  .caminho > li:nth-child(2) { animation-delay: 0.22s, 1.55s; }
+  .caminho > li:nth-child(3) { animation-delay: 0.34s, 2s; }
+  .caminho > li:nth-child(4) { animation-delay: 0.46s, 2.45s; }
+
+  /* Demonstrações: remontam a cada troca de aba. */
+  [data-animar] .demo-item {
+    animation: nova-sobe 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: calc(var(--i, 0) * 110ms);
+  }
+
+  /* Entrada ao rolar a página. */
+  @supports (animation-timeline: view()) {
+    .revela,
+    .revela-lista > * {
+      --i: 0;
+      animation: nova-sobe linear both;
+      animation-timeline: view();
+      animation-range: entry calc(var(--i) * 45px) entry calc(200px + var(--i) * 45px);
+    }
+    .revela-lista > :nth-child(2) { --i: 1; }
+    .revela-lista > :nth-child(3) { --i: 2; }
+    .revela-lista > :nth-child(4) { --i: 3; }
+    .revela-lista > :nth-child(5) { --i: 4; }
+
+    /* Processo: a linha de cada etapa se desenha da esquerda para a direita. */
+    .traco {
+      animation: nova-traco linear both;
+      animation-timeline: view();
+      animation-range: entry 60px entry 340px;
+      transform-origin: left;
+    }
+  }
+}
+
+@keyframes nova-entra {
+  from { opacity: 0; translate: 28px 0; }
+}
+@keyframes nova-sobe {
+  from { opacity: 0; translate: 0 28px; }
+}
+@keyframes nova-traco {
+  from { scale: 0 1; }
+}
+@keyframes nova-passa {
+  0%, 30%, 100% { box-shadow: inset 0 0 0 1px transparent; }
+  12% { box-shadow: inset 0 0 0 2px var(--color-agua); }
 }

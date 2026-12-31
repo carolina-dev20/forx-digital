@@ -21,7 +21,15 @@ export default function Abas({
 }) {
   const id = useId();
   const [ativa, setAtiva] = useState(0);
+  /** As demonstrações só se remontam depois da primeira troca, para não piscar ao abrir a página. */
+  const [trocou, setTrocou] = useState(false);
   const botoes = useRef<(HTMLButtonElement | null)[]>([]);
+
+  function mostrar(indice: number) {
+    if (indice === ativa) return;
+    setAtiva(indice);
+    setTrocou(true);
+  }
 
   function aoTeclar(event: KeyboardEvent) {
     const destino = {
@@ -32,7 +40,7 @@ export default function Abas({
     }[event.key];
     if (destino === undefined) return;
     event.preventDefault();
-    setAtiva(destino);
+    mostrar(destino);
     botoes.current[destino]?.focus();
   }
 
@@ -56,9 +64,9 @@ export default function Abas({
             aria-controls={`${id}-painel-${i}`}
             aria-selected={i === ativa}
             tabIndex={i === ativa ? 0 : -1}
-            onClick={() => setAtiva(i)}
-            className={`min-h-11 cursor-pointer rounded-full px-2 text-[15px] font-medium whitespace-nowrap sm:px-5 lg:text-[16px] ${
-              i === ativa ? "bg-white text-black" : "text-apoio hover:text-white"
+            onClick={() => mostrar(i)}
+            className={`min-h-11 cursor-pointer rounded-full px-2 text-[15px] font-medium whitespace-nowrap transition-colors duration-200 sm:px-5 lg:text-[16px] ${
+              i === ativa ? "bg-white text-black" : "text-apoio hover:text-agua"
             }`}
           >
             <span className="sm:hidden">{aba.curto}</span>
@@ -75,6 +83,7 @@ export default function Abas({
             id={`${id}-painel-${i}`}
             aria-labelledby={`${id}-aba-${i}`}
             tabIndex={0}
+            data-animar={trocou && i === ativa ? "" : undefined}
             className={`min-w-0 rounded-3xl lg:col-start-1 lg:row-start-1 ${
               i === ativa
                 ? "opacity-100 transition-opacity duration-200 motion-reduce:transition-none"

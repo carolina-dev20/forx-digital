@@ -32,7 +32,9 @@ export default function HomeContent({ lang }: { lang: Locale }) {
         <Processo lang={lang} alternada />
         <Secao>
           <Titulo>{calculadora.titulo}</Titulo>
-          <Calculadora textos={calculadora} />
+          <div className="revela">
+            <Calculadora textos={calculadora} />
+          </div>
           <p className="text-[14px] leading-[1.45] text-discreto">{calculadora.aviso}</p>
         </Secao>
         <Avaliacoes lang={lang} alternada />

@@ -32,11 +32,12 @@ export default function Frentes({
             <p className="max-w-[520px] text-[16px] leading-normal text-apoio lg:text-[18px]">{frente.texto}</p>
             <ul className="mt-1 flex flex-col text-[16px] leading-[1.4]">
               {frente.itens.map((item) => (
-                <li key={item.texto} className="flex min-h-11 items-center border-t border-linha-2">
+                <li key={item.texto} className="flex min-h-11 items-center gap-3 border-t border-linha-2">
+                  <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-agua" />
                   {item.href ? (
                     <Link
                       href={localizePath(lang, item.href)}
-                      className="flex min-h-11 grow items-center underline-offset-4 hover:text-amarelo hover:underline!"
+                      className="flex min-h-11 grow items-center underline-offset-4 hover:text-agua hover:underline!"
                     >
                       {item.texto}
                     </Link>

@@ -20,16 +20,16 @@ export default function Comparacao({ lang }: { lang: Locale }) {
           <tr>
             <th scope="col" className="py-4 pr-5 font-normal text-discreto">{t.colunas[0]}</th>
             <th scope="col" className={`${CELULA} font-normal text-discreto`}>{t.colunas[1]}</th>
-            <th scope="col" className={`${CELULA} rounded-t-2xl bg-cartao-1 font-semibold`}>{t.colunas[2]}</th>
+            <th scope="col" className={`${CELULA} rounded-t-2xl bg-agua font-semibold text-fundo`}>{t.colunas[2]}</th>
           </tr>
         </thead>
-        <tbody>
+        <tbody className="revela-lista">
           {t.linhas.map((linha, i) => (
             <tr key={linha.necessidade}>
               <th scope="row" className="border-t border-linha-2 py-4 pr-5 font-medium">{linha.necessidade}</th>
               <td className={`${CELULA} border-t border-linha-2 text-apoio`}>{linha.separado}</td>
               <td
-                className={`${CELULA} border-t border-linha-2 bg-cartao-1 ${
+                className={`${CELULA} border-t border-linha-2 bg-cartao-2 ${
                   i === t.linhas.length - 1 ? "rounded-b-2xl" : ""
                 }`}
               >
@@ -44,9 +44,9 @@ export default function Comparacao({ lang }: { lang: Locale }) {
       </table>
 
       {/* CELULAR: um bloco por necessidade */}
-      <ul className="flex flex-col gap-3 md:hidden">
+      <ul className="revela-lista flex flex-col gap-3 md:hidden">
         {t.linhas.map((linha) => (
-          <li key={linha.necessidade} className="flex flex-col gap-3 rounded-2xl bg-cartao-1 p-5">
+          <li key={linha.necessidade} className="flex flex-col gap-3 rounded-2xl border border-linha-1 bg-cartao-1 p-5">
             <h3 className="text-[18px] leading-[1.3] font-medium tracking-[-0.015em]">{linha.necessidade}</h3>
             <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-[15px] leading-[1.4]">
               <dt className="text-discreto">{t.curtas[0]}</dt>

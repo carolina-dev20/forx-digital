@@ -35,12 +35,14 @@ export default function ClinicasContent() {
 
         <Secao alternada>
           <Titulo>{PERDAS.titulo}</Titulo>
-          <ul className="grid gap-3 md:grid-cols-3 md:gap-5 lg:gap-6">
+          <ul className="revela-lista grid gap-3 md:grid-cols-3 md:gap-5 lg:gap-6">
             {PERDAS.itens.map((item, i) => {
               const Icone = ICONES_PERDAS[i];
               return (
-                <li key={item} className="flex items-center gap-4 rounded-2xl bg-cartao-2 p-5 md:flex-col md:items-start lg:p-6">
-                  <Icone size={22} strokeWidth={1.8} aria-hidden="true" className="shrink-0 text-agua" />
+                <li key={item} className="vivo flex items-center gap-4 rounded-2xl border border-linha-1 bg-cartao-2 p-5 hover:border-agua md:flex-col md:items-start lg:p-6">
+                  <span aria-hidden="true" className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-agua text-fundo">
+                    <Icone size={22} strokeWidth={2} />
+                  </span>
                   <p className="text-[18px] leading-[1.35] font-medium tracking-[-0.015em] text-balance lg:text-[20px]">{item}</p>
                 </li>
               );
@@ -50,6 +52,7 @@ export default function ClinicasContent() {
 
         <Secao id="servicos">
           <Titulo>{FRENTES.titulo}</Titulo>
+          <div className="revela">
           <Frentes
             lang="pt"
             rotulo={FRENTES.rotulo}
@@ -60,11 +63,14 @@ export default function ClinicasContent() {
               <DemoAgenda key="agenda" textos={DEMOS.agenda} legenda={DEMOS.legenda} />,
             ]}
           />
+          </div>
         </Secao>
 
         <Secao alternada>
           <Titulo>{CALCULADORA.titulo}</Titulo>
-          <Calculadora textos={CALCULADORA} />
+          <div className="revela">
+            <Calculadora textos={CALCULADORA} />
+          </div>
           <p className="text-[14px] leading-[1.45] text-discreto">{CALCULADORA.aviso}</p>
         </Secao>
 

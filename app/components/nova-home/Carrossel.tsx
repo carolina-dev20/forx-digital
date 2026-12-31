@@ -4,7 +4,7 @@ import { ChevronLeft, ChevronRight, Globe } from "lucide-react";
 import { useRef, useState, type ReactNode } from "react";
 
 const SETA =
-  "flex size-12 shrink-0 cursor-pointer items-center justify-center rounded-full border border-linha-2 bg-cartao-2 text-white transition-colors hover:bg-cartao-3";
+  "flex size-12 shrink-0 cursor-pointer items-center justify-center rounded-full border border-linha-2 bg-cartao-2 text-white transition-colors hover:border-agua hover:text-agua";
 
 /**
  * No celular mostra um cartão por vez, com contador, setas e deslize do dedo.
@@ -67,7 +67,7 @@ export default function Carrossel({
             <span
               key={nome}
               className={`h-1.5 rounded-full transition-all motion-reduce:transition-none ${
-                i === atual ? "w-8 bg-amarelo" : "w-2 bg-linha-3"
+                i === atual ? "w-8 bg-agua" : "w-2 bg-linha-3"
               }`}
             />
           ))}

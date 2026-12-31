@@ -62,7 +62,7 @@ export default function Topo({
           </WhatsAppLink>
           <a
             href={ancora}
-            className="flex min-h-[46px] xl:min-h-[52px] items-center justify-center rounded-full border border-borda-botao px-[18px] text-[15px] font-medium xl:text-[17px] whitespace-nowrap text-white hover:border-white max-[359px]:grow sm:px-6"
+            className="flex min-h-[46px] xl:min-h-[52px] items-center justify-center rounded-full border border-borda-botao px-[18px] text-[15px] font-medium xl:text-[17px] whitespace-nowrap text-white hover:border-agua hover:text-agua max-[359px]:grow sm:px-6"
           >
             {t.secundario}
           </a>
@@ -75,24 +75,27 @@ export default function Topo({
 
       {/* CAMINHO DO CLIENTE: quatro linhas baixas e iguais, do anúncio à venda */}
       <figure className="flex flex-col gap-2.5">
-        <ol className="flex flex-col gap-1.5 xl:gap-2.5">
+        <ol className="caminho flex flex-col gap-1.5 xl:gap-2.5">
           {t.passos.map((passo, i) => {
             const Icone = icones[i];
             const venda = i === t.passos.length - 1;
             return (
               <li
                 key={passo.nome}
-                className={`flex min-h-[52px] items-center gap-3 rounded-xl px-4 xl:min-h-[72px] xl:gap-4 xl:rounded-2xl xl:px-6 py-2 ${
+                className={`flex min-h-[52px] items-center gap-2.5 rounded-xl px-3 sm:gap-3 sm:px-4 xl:min-h-[72px] xl:gap-4 xl:rounded-2xl xl:px-6 py-2 ${
                   venda
                     ? "bg-[linear-gradient(90deg,var(--color-amarelo)_45%,var(--color-agua)_100%)] text-fundo"
                     : "bg-cartao-2"
                 }`}
               >
-                <Icone
-                  strokeWidth={venda ? 2.6 : 1.8}
+                <span
                   aria-hidden="true"
-                  className={`size-[18px] shrink-0 xl:size-[22px] ${venda ? "" : "text-agua"}`}
-                />
+                  className={`flex size-7 shrink-0 items-center justify-center rounded-lg sm:size-8 xl:size-11 xl:rounded-xl ${
+                    venda ? "bg-fundo text-amarelo" : "bg-agua text-fundo"
+                  }`}
+                >
+                  <Icone strokeWidth={venda ? 2.6 : 2} className="size-[17px] xl:size-[22px]" />
+                </span>
                 <span className="flex min-w-0 grow flex-wrap items-baseline justify-between gap-x-3">
                   <span className="text-[15px] font-semibold xl:text-[19px]">{passo.nome}</span>
                   <span className={`text-[13px] sm:text-[14px] xl:text-[17px] ${venda ? "" : "text-apoio"}`}>{passo.texto}</span>
