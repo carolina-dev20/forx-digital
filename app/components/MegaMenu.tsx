@@ -419,7 +419,7 @@ export default function MegaMenu({
 
         {/* LOGO */}
         <Link
-          href={href("/#inicio")}
+          href={href("/")}
           onClick={closeMenus}
           className="shrink-0"
           aria-label="FORX Digital"

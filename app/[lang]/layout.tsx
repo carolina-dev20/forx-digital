@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 
 import CookieConsent from "@/app/components/CookieConsent";
 import Analytics from "@/app/components/analytics/Analytics";
+import EnderecoLimpo from "@/app/components/EnderecoLimpo";
 import LangProvider from "@/app/components/LangProvider";
 import WhatsAppModal from "@/app/components/WhatsAppModal";
 import s from "@/app/components/scenes/scenes.module.css";
@@ -124,6 +125,7 @@ export default async function RootLayout({
               trackLead (app/lib/track.ts) no clique.
           */}
           <Analytics />
+          <EnderecoLimpo />
           <WhatsAppModal />
           <CookieConsent />
         </LangProvider>
